@@ -3,11 +3,13 @@
 
     python3 tools/symbole_holen.py            # fehlende Begriffe holen, manifest.json und kontaktbogen.html schreiben
     python3 tools/symbole_holen.py --neu      # alle Begriffe neu holen
+    python3 tools/symbole_holen.py --verdichten   # dazu vorhandene PNG mit pngquant verkleinern (Farbpalette)
 
 Ablage: assets/symbole/<id>.svg (bevorzugt) oder <id>.png (transparent, auf 128 px verkleinert),
 dazu assets/symbole/manifest.json mit id, revision, Suchwort, Bildadresse, Lizenz, Lizenz-URL, Namensangabe und Änderungen.
 Die Apps rufen die Seite nie auf; build.py bettet nur die Bilder ein, die eine App nutzt (manifest.json der App: "symbole").
-Bilder über 15 KB werden als PNG verkleinert; geht auch das nicht, wird das Bild nicht übernommen (Meldung)."""
+Bilder über 15 KB werden als PNG verkleinert; geht auch das nicht, wird das Bild nicht übernommen (Meldung).
+Ein leer gezeichnetes SVG wird durch das PNG der Seite ersetzt. PNG bekommen mit pngquant eine Farbpalette (falls installiert)."""
 import json
 import subprocess
 import sys
@@ -57,6 +59,29 @@ def shrink_png(src: bytes, dest: Path) -> bool:
     return dest.stat().st_size <= MAX
 
 
+def leer(path: Path) -> bool:
+    """Fast nichts zu sehen (unter 2 % deckende Pixel)? Dann ist beim Zeichnen etwas schiefgegangen."""
+    from PIL import Image
+    im = Image.open(path).convert("RGBA")
+    a = im.getchannel("A").getdata()
+    return sum(1 for x in a if x > 16) < 0.02 * len(a)
+
+
+def verdichten(path: Path) -> bool:
+    """PNG mit pngquant auf eine Farbpalette bringen (sieht gleich aus, etwa ein Fünftel der Größe). True, wenn es kleiner wurde."""
+    tmp = path.with_suffix(".q.png")
+    try:
+        subprocess.run(["pngquant", "--quality=70-95", "--speed", "1", "--force", "--output", str(tmp), str(path)], check=True, capture_output=True)
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        tmp.unlink(missing_ok=True)
+        return False
+    if tmp.stat().st_size < path.stat().st_size:
+        tmp.replace(path)
+        return True
+    tmp.unlink(missing_ok=True)
+    return False
+
+
 def render_svg(svg: bytes, dest: Path) -> bool:
     """Großes SVG (meist nachgezeichnete Vorlage mit vielen Pfaden) transparent als PNG mit 128 px zeichnen;
     reicht das nicht für 15 KB, mit 64 Farben (ohne Rasterung). Ergebnis: True, wenn die Datei passt; dest.reduced zeigt die Farbreduktion."""
@@ -67,6 +92,8 @@ def render_svg(svg: bytes, dest: Path) -> bool:
         for extra in ([], ["+dither", "-colors", "64"]):
             subprocess.run(["convert", "-background", "none", "-density", "96", str(tmp), "-resize", "128x128>", "-strip", *extra,
                             "-define", "png:compression-level=9", str(dest)], check=True, capture_output=True)
+            if leer(dest):
+                return False                      # ImageMagick zeichnet manche SVG leer: dann das PNG der Seite nehmen
             if dest.stat().st_size <= MAX:
                 render_svg.reduced = bool(extra)
                 return True
@@ -86,7 +113,7 @@ def main():
         for w in ws:
             if w not in [x for x, _ in words]:
                 words.append((w, theme))
-    todo = [(w, th) for w, th in words if not any(v["word"] == w for v in man.values())]
+    todo = [(w, th) for w, th in words if not any(v["word"] == w or w in v.get("woerter", []) for v in man.values())]
     for i in range(0, len(todo), 10):
         chunk = todo[i:i + 10]
         res = get(API + urllib.parse.quote(",".join(w for w, _ in chunk)))
@@ -119,14 +146,26 @@ def main():
                     print("  – zu groß, nicht übernommen:", w); continue
             if "file" not in entry:
                 print("  – kein passendes Format:", w); continue
+            if entry["file"].endswith(".png") and verdichten(OUT / entry["file"]):
+                entry["changes"] = entry["changes"] + ["Farbpalette (pngquant)"]
             entry["approved"] = None              # Freigabe nach dem Kontaktbogen: true/false
             lab = (it.get("label") or "").lower()
             if lab != w.lower() and not lab.endswith(w.lower()):     # „Bastelschere“ für Schere passt, „Kreisverkehr“ für Kreisel nicht
                 entry["approved"] = False            # anderes Wort gefunden (z. B. Kreisel → Kreisverkehr): nicht verwenden
                 print(f"  ! {w}: gefunden wurde „{it.get('label')}“ – abgelehnt")
+            if sid in man and man[sid]["word"] != w:          # dasselbe Bild für zwei Wörter (Brief, Briefumschlag): Eintrag und Freigabe behalten
+                man[sid].setdefault("woerter", [])
+                if w not in man[sid]["woerter"]:
+                    man[sid]["woerter"].append(w)
+                print(f"  = {w}: dasselbe Bild wie „{man[sid]['word']}“"); continue
             man[sid] = entry
             print(f"  ✔ {w:14} → {entry['file']} ({(OUT / entry['file']).stat().st_size // 1024} KB)")
         time.sleep(1)                             # die Seite schonen
+    if "--verdichten" in sys.argv:                # vorhandene PNG nachträglich verkleinern
+        for e in man.values():
+            if e["file"].endswith(".png") and "Farbpalette (pngquant)" not in e["changes"] and verdichten(OUT / e["file"]):
+                e["changes"] = e["changes"] + ["Farbpalette (pngquant)"]
+                print("  ✔ verdichtet:", e["file"], (OUT / e["file"]).stat().st_size // 1024, "KB")
     man_path.write_text(json.dumps(dict(sorted(man.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     contact_sheet(man)
     print(len(man), "Bilder in assets/symbole/manifest.json")
