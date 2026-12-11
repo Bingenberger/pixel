@@ -8,7 +8,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | App | Stand |
 |---|---|
 | `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
-| `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen; Bilder warten auf Freigabe (bis dahin Textkarten); Heftseiten folgen mit Auftrag 9 |
+| `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heftseiten folgen mit Auftrag 9 |
 | `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 
 | Kern | Stand |
@@ -224,12 +224,14 @@ Neu in Auftrag 5 (`r1_wege`, Einzelheiten in `apps/r1_wege/README.md`):
 
 Neu in Auftrag 6 (`a1_alltag`, Einzelheiten in `apps/a1_alltag/README.md`):
 
-- **Bilder von symbole.urff.app** für 45 Schritte (`tools/symbole_holen.py`, Begriffe nach Themen). Abgelegt in `assets/symbole/` mit `manifest.json` und `kontaktbogen.html`. **Freigabe von Hand** (`[MANUELL]`): `approved: true` im Manifest. Bis dahin baut der Build kein Bild ein, und die Karten zeigen den Text des Schritts groß. Bei automatisch abgelehnten Synonymen (Schlafanzug → „Pyjama“, Kakao → „Kakao (Getränk)“, Socken → „Socke“, Schuhe → „Schuh“, Briefumschlag → „Brief“) steht `approved: null` mit Hinweis, damit sie geprüft werden. „Erde“ lieferte einen Globus und bleibt abgelehnt (der Ablauf „Blume säen“ nutzt die Erde nicht als Bild). Für „Geschenkpapier“ gab es kein Bild.
+- **Bilder von symbole.urff.app** für 45 Schritte (`tools/symbole_holen.py`, Begriffe nach Themen). Abgelegt in `assets/symbole/` mit `manifest.json` und `kontaktbogen.html`. **Freigabe von Hand** (`[MANUELL]`, `approved: true` im Manifest): Nach dem Kontaktbogen sind alle Bilder freigegeben außer „Erde“ (ein Globus; der Ablauf „Blume säen“ braucht kein Erde-Bild). Nicht freigegebene Bilder baut der Build nicht ein, die Karte zeigt dann den Text des Schritts groß. Für „Geschenkpapier“ gab es kein Bild. Dasselbe Bild für zwei Wörter (Brief, Briefumschlag) bleibt ein Eintrag (`woerter`), die Freigabe bleibt erhalten.
+- **Bilder kleiner:** Große SVGs zeichnet `symbole_holen.py` als PNG (128 px). Ist das Ergebnis leer (bei ImageMagick passiert das manchmal, so bei der Schere), nimmt es das PNG der Seite. PNGs bekommen mit pngquant eine Farbpalette (gleiches Aussehen, etwa ein Fünftel der Größe; als Änderung im Manifest und im Bildnachweis vermerkt). Runden der SVG-Zahlen wurde verworfen: Die Pfade nutzen relative Koordinaten, die Fehler summieren sich sichtbar.
+- **Einbetten:** SVGs stehen als Text in der App (`data:image/svg+xml;charset=utf-8,…`, Sonderzeichen und Klammern maskiert), das ist ein Drittel kleiner als Base64. Höchstens 200 KB Bilder je App (vorher 150 KB), damit die App sicher unter der Grenze von 800 KB bleibt.
 - **Abläufe als Daten:** Schritte mit Bild und Bedingungen „a vor b“. Jede Reihenfolge, die alle Bedingungen erfüllt, ist richtig (D7), z. B. Socken vor oder nach der Hose. Beim Ordnen gibt es höchstens zwei richtige Reihenfolgen (Stufe 1/2: genau eine).
 - **Legebild statt Raster-Figur:** Das Befolgen und Schreiben von Anleitungen geschieht mit sechs Formen in sechs Farben auf einem Brett (3 × 1, ab Stufe 2 3 × 3). Jede Form kommt höchstens einmal vor, Farbe und Form werden immer zusammen genannt (D14). So bleibt Modul 0 ohne Blöcke, wie im Heft.
 - **Ortsangaben:** fest („oben links“), relativ zum zuletzt gelegten Teil („rechts daneben“, „darüber“; ab Stufe 3), zu einem genannten Teil („unter das blaue Quadrat“; Stufe 4, nur beim Befolgen). Ungenaue Bausteine („daneben“, „oben“) stehen beim Schreiben bewusst zur Wahl. Pixel bleibt dort stehen und sagt unter dem eigenen Brett, warum („Wohin genau? Bei „daneben“ passen mehrere Felder.“). Das ist `COMPUTER_VERSTEHT`.
 - **Anleitung schreiben:** Teil antippen, dann Ortsangabe. Ein Satz steht kurz da („Lege [Form] oben links.“), vorgelesen und für Bildschirmleser als ganzer Satz. Es gibt höchstens einen Satz mehr, als nötig ist. „Letzten Satz löschen“ und „Ausprobieren“ stehen unten. Rollen: „Kind 1 schreibt, Kind 2 prüft“, Wechsel je Aufgabe.
 - **Fehlercodes aus abgewandelten Lösungen:** Weggelassener Satz → `BEFEHL_FEHLT`, zwei vertauschte Sätze → `REIHENFOLGE`, Teil außerhalb der Anleitung bzw. ungenaue Angabe → `COMPUTER_VERSTEHT`. Bei „Welcher Schritt fehlt?“: falsche Karte → `BEFEHL_FEHLT`, richtige Karte an falscher Stelle → `REIHENFOLGE`.
 - **Drehen des iPads:** WebKit rechnet Größen mit Container-Einheiten in tiefer liegenden Elementen nach einer Größenänderung nicht neu (das Brett behielt die Größe aus dem Hochformat). Die App hängt deshalb den Arbeitsbereich nach jeder Größenänderung einmal aus und wieder ein. Ein eigener Test prüft das in WebKit.
-- **Größe:** `a1_alltag.html` 333 KB ohne Bilder; die freigegebenen Bilder kommen dazu (höchstens 150 KB, Grenze im Build).
+- **Größe:** `a1_alltag.html` ist mit 45 Bildern (175 KB) 526 KB groß, über dem Ziel von 400 KB, unter der Grenze von 800 KB. Ohne Bilder wären es 328 KB.
 
