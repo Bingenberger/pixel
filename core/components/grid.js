@@ -195,7 +195,7 @@
       s.setAttribute('viewBox', `${-RAND} ${-RAND} ${z.b * U + 2 * RAND} ${z.h * U + 2 * RAND}`);
       s.replaceChildren();
       const L = name => { const e = el('g', { class: 'gr-' + name }); s.append(e); return e; };
-      const felder = L('felder'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
+      const felder = L('felder'), wahl = L('wahl'), pfad = L('pfad'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
       for (let x = 1; x <= z.b; x++) for (let y = 1; y <= z.h; y++)
         felder.append(el('rect', { class: 'gr-feld' + ((x + y) % 2 ? ' gr-feld-b' : ''), x: (x - 1) * U, y: (z.h - y) * U, width: U, height: U }));
       felder.append(el('rect', { class: 'gr-umriss', x: 0, y: 0, width: z.b * U, height: z.h * U }));
@@ -203,7 +203,7 @@
       for (const t of z.dinge) dinge.append(el('g', { class: 'gr-ding gr-' + t.art, 'data-x': t.x, 'data-y': t.y, transform: `translate(${this.cx(t.x)} ${this.cy(t.y)})` }, DING_SVG[t.art]));
       for (const sg of z.spur) this.strecke(spur, sg);
       for (const w of z.waende) waende.append(this.wandLinie(w));
-      this.lSpur = spur; this.lGeist = geist;
+      this.lSpur = spur; this.lGeist = geist; this.lWahl = wahl; this.lPfad = pfad;
       this.fig = el('g', { class: 'gr-figur' });
       this.dreh = el('g', { class: 'gr-dreh' });
       this.figInner = el('g', { transform: `scale(${PX})` });
@@ -220,6 +220,7 @@
       if (z.sagt) this.sage(z.sagt);
       this.sicht(this.sichtAn);
       this.beschreibe();
+      if (this.wahlFn) this.zeigeMarke(false);
     }
     strecke(layer, s) { layer.append(el('line', { class: 'gr-spur-linie', x1: this.cx(s[0]), y1: this.cy(s[1]), x2: this.cx(s[2]), y2: this.cy(s[3]) })); }
     wandLinie(w) {
@@ -382,6 +383,72 @@
       const gf = el('g', { class: 'gr-geist-figur', transform: `translate(${this.cx(f.x)} ${this.cy(f.y)}) rotate(${WINKEL[f.r]}) scale(${PX})` }, LA.Pixel.inner('ruhig'));
       this.lGeist.append(gf);
       return r;
+    }
+    /** Felder wählbar machen (Antippen, Maus, Tastatur: Pfeiltasten bewegen die Marke, Eingabe/Leertaste wählt). fn(x, y); null schaltet ab. */
+    waehle(fn) {
+      this.wahlFn = fn || null;
+      const s = this.svg;
+      if (!this._wahlKlick) {
+        this._wahlKlick = e => {
+          if (!this.wahlFn) return;
+          const m = s.getScreenCTM();
+          if (!m) return;
+          const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+          const q = pt.matrixTransform(m.inverse());
+          const x = Math.floor(q.x / U) + 1, y = this.z.h - Math.floor(q.y / U);
+          if (x < 1 || y < 1 || x > this.z.b || y > this.z.h) return;
+          this.marke = [x, y]; this.zeigeMarke(false);
+          this.wahlFn(x, y);
+        };
+        this._wahlTaste = e => {
+          if (!this.wahlFn) return;
+          const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+          const m = this.marke || [this.z.figur.x, this.z.figur.y];
+          if (d) {
+            e.preventDefault();
+            this.marke = [Math.min(this.z.b, Math.max(1, m[0] + d[0])), Math.min(this.z.h, Math.max(1, m[1] + d[1]))];
+            this.zeigeMarke(true);
+          } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.marke = m; this.wahlFn(m[0], m[1]); }
+        };
+        s.addEventListener('click', this._wahlKlick);
+        s.addEventListener('keydown', this._wahlTaste);
+      }
+      s.classList.toggle('is-waehlbar', !!fn);
+      if (fn) { s.setAttribute('tabindex', '0'); s.setAttribute('role', 'application'); }
+      else { s.removeAttribute('tabindex'); s.setAttribute('role', 'img'); this.marke = null; }
+      this.zeigeMarke(false);
+    }
+    zeigeMarke(sichtbar) {
+      const alt = this.lWahl.querySelector('.gr-marke');
+      if (alt) alt.remove();
+      if (!this.wahlFn || !this.marke || !sichtbar) return;
+      const [x, y] = this.marke;
+      this.lWahl.append(el('rect', { class: 'gr-marke', x: (x - 1) * U + 6, y: (this.z.h - y) * U + 6, width: U - 12, height: U - 12, rx: 10 }));
+      const t = LA.t || (k => k);
+      this.svg.setAttribute('aria-label', t('gr.marke', { x, y }));
+    }
+    /** Feld hervorheben (art: "wahl" – gewählt, "ok" – richtig, "hilfe" – Lösung); ohne x löscht alle. */
+    markiereFeld(x, y, art) {
+      if (x == null) { for (const r of this.lWahl.querySelectorAll('.gr-feldmarke')) r.remove(); return; }
+      this.lWahl.append(el('rect', { class: 'gr-feldmarke is-' + (art || 'wahl'), 'data-x': x, 'data-y': y, x: (x - 1) * U + 5, y: (this.z.h - y) * U + 5, width: U - 10, height: U - 10, rx: 12 }));
+    }
+    /** Weg als Linie mit einem Pfeil je Schritt (weg: [[x, y], …]); opts.nummern zählt die Schritte. null löscht. */
+    zeigeWeg(weg, opts) {
+      this.lPfad.replaceChildren();
+      if (!weg || weg.length < 2) return;
+      const o = Object.assign({}, opts);
+      this.lPfad.append(el('polyline', { class: 'gr-pfad-linie', points: weg.map(p => this.cx(p[0]).toFixed(0) + ',' + this.cy(p[1]).toFixed(0)).join(' ') }));
+      for (let i = 1; i < weg.length; i++) {
+        const a = weg[i - 1], b = weg[i], mx = (this.cx(a[0]) + this.cx(b[0])) / 2, my = (this.cy(a[1]) + this.cy(b[1])) / 2;
+        const w = Math.atan2(this.cy(b[1]) - this.cy(a[1]), this.cx(b[0]) - this.cx(a[0])) * 180 / Math.PI + 90;
+        this.lPfad.append(el('path', { class: 'gr-pfad-pfeil', d: 'M0 -13 L13 9 L-13 9Z', transform: `translate(${mx.toFixed(0)} ${my.toFixed(0)}) rotate(${w.toFixed(0)})` }));
+        if (o.nummern) {
+          const tx = el('text', { class: 'gr-pfad-nr', 'text-anchor': 'middle', x: this.cx(b[0]).toFixed(0), y: (this.cy(b[1]) - U * 0.18).toFixed(0) });
+          tx.style.fontSize = this.schrift() + 'px';
+          tx.textContent = String(i);
+          this.lPfad.append(tx);
+        }
+      }
     }
   }
 

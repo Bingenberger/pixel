@@ -97,6 +97,7 @@
   "gr.vorn": "vorn",
   "gr.links": "links",
   "gr.rechts": "rechts",
+  "gr.marke": "Gewähltes Feld: Spalte {x}, Reihe {y}.",
   "bl.palette": "Blöcke",
   "bl.programm": "Programm",
   "bl.rueck": "Rückgängig",

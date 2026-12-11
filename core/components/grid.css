@@ -31,3 +31,15 @@ svg.gr{ display:block; width:100%; height:auto; max-height:min(70vh, 44rem); mar
   .gr-figur[data-zustand="laeuft"] .px-a{ opacity:1; }
   .gr-figur[data-zustand="laeuft"] .px-b{ opacity:0; }
 }
+/* Felder wählen (waehle), Feldmarken, gezeigter Weg (zeigeWeg) */
+svg.gr.is-waehlbar{ cursor:pointer; }
+svg.gr.is-waehlbar:focus-visible{ outline:.2rem solid var(--focus,#1b63c9); outline-offset:.15rem; }
+.gr-marke{ fill:none; stroke:var(--focus,#1b63c9); stroke-width:6; stroke-dasharray:12 8; }
+.gr-feldmarke{ fill:rgba(27,99,201,.16); stroke:var(--focus,#1b63c9); stroke-width:6; }
+.gr-feldmarke.is-ok{ fill:rgba(63,154,90,.22); stroke:var(--ok,#3f9a5a); }
+.gr-feldmarke.is-hilfe{ fill:rgba(217,130,43,.2); stroke:var(--hint,#d9822b); stroke-dasharray:14 8; }
+.gr-pfad{ pointer-events:none; }
+.gr-pfad-linie{ fill:none; stroke:#7a5ea8; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; opacity:.75; }
+.gr-pfad-pfeil{ fill:#55407c; }
+.gr-pfad-nr{ fill:#2f3437; font-weight:700; paint-order:stroke; stroke:#fff; stroke-width:6px; }
+
