@@ -12,7 +12,8 @@
    LA.Blocks.editor(host, programm, opts) → { el, modell, programm(), set(p), aktiv(pfad|pfade|null), markiere(pfad|null),
        rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
-         readonly, bedingungen ([bed]), onChange(programm)
+         readonly, bedingungen ([bed]), onChange(programm),
+         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -426,7 +427,7 @@
       this.hand = null;                 // { art: "vorlage", i } | { art: "block", pfad }
       this.marke = null;                // data-key der Marke (Tastatur)
       this.aktivPfade = []; this.stellePfad = null;
-      this.el = h('div', { class: 'bl bl-' + this.o.layout + (this.o.readonly ? ' is-readonly' : '') + (this.m.lueckenModus ? ' is-luecken' : ''), 'data-layout': this.o.layout });
+      this.el = h('div', { class: 'bl bl-' + this.o.layout + (this.o.readonly ? ' is-readonly' : '') + (this.o.karten ? ' is-karten' : '') + (this.m.lueckenModus ? ' is-luecken' : ''), 'data-layout': this.o.layout });
       this.raster = h('div', { class: 'bl-raster' });
       this.leiste = h('div', { class: 'bl-leiste' });
       this.pal = h('div', { class: 'bl-palette', role: 'group', 'aria-label': t('bl.palette') });
@@ -473,6 +474,7 @@
       }
       el.append(kopf);
       el.setAttribute('aria-label', text(b));
+      if (this.o.karten) el.title = text(b);
       return el;
     }
     baueP() {
@@ -505,7 +507,7 @@
             return;
           }
           const ist = m.ist(pf);
-          const offen = frei && !ist.werteFest && !ist.unbekannt;
+          const offen = frei && !ist.werteFest && !ist.unbekannt && !this.o.karten;
           const el = this.blockEl(b, { felder: offen, pfad: pf });
           Object.assign(el.dataset, { pfad: pf.join('.'), key: 'b:' + pf.join('.') });
           el.setAttribute('role', 'listitem'); el.tabIndex = -1;
@@ -530,6 +532,7 @@
       this.prog.replaceChildren(...m.p.skripte.map((s, i) => {
         const kopf = h('div', { class: 'bl-ereignis', 'data-kat': 'ereignis', 'data-form': 'hut', style: `--k:${KATEGORIEN.ereignis.farbe};--kt:${KATEGORIEN.ereignis.tinte}` },
           h('span', { class: 'bl-sym', html: ereignisSymbol(s.wenn) }), h('span', { class: 'bl-t', text: ereignisText(s.wenn) }));
+        if (this.o.karten) Object.assign(kopf, { title: ereignisText(s.wenn) }), kopf.setAttribute('role', 'img'), kopf.setAttribute('aria-label', ereignisText(s.wenn));
         return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
       }));
       this.zustand();

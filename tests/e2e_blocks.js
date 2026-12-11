@@ -287,6 +287,23 @@ async function run(browser, name, tmp) {
     eq([await page.locator('.bl-palette').count(), await page.locator('.bl-programm button').count(), await page.locator('.bl-leiste button').count()], [0, 0, 1], 'nur lesen: keine Palette, keine Felder, nur Vorlesen');
   }
 
+  section('Kartenansicht (Befehlskarten wie im Heft)');
+  {
+    await starte(touch, null, { layout: 'streifen', palette: SICHT, karten: true });
+    await touch.tap('.bl-vorlage[data-v="1"]'); await touch.tap(letzteStelle);
+    await touch.tap('.bl-vorlage[data-v="0"]'); await touch.tap(letzteStelle);
+    eq((await prog(touch)).skripte[0].tue, [{ b: 'drehe', r: 'links' }, { b: 'gehe', n: 1 }], 'Karten legen wie Blöcke');
+    eq(await touch.evaluate(() => [...document.querySelectorAll('.bl-t')].filter(e => e.offsetParent).length), 0, 'keine Wörter sichtbar');
+    eq(await touch.locator('.bl-programm button.bl-feld').count(), 0, 'Werte gelegter Karten sind fest');
+    eq(await touch.locator('.bl-programm .bl-block').evaluateAll(els => els.map(e => [e.getAttribute('aria-label'), e.title])),
+      [['drehe dich nach links', 'drehe dich nach links'], ['gehe 1 Schritt', 'gehe 1 Schritt']], 'Wortlaut in aria-label und title');
+    eq(await touch.locator('.bl-ereignis').getAttribute('aria-label'), 'Wenn Start gedrückt', 'Startkarte benannt');
+    const g = await touch.locator('.bl-programm .bl-block').first().boundingBox();
+    ok(g.width >= 48 && g.height >= 48, 'Karte groß genug zum Tippen');
+    await touch.click('.bl-vorlesen');
+    eq(await touch.evaluate(() => ED.gelesen), 'Wenn Start gedrückt: drehe dich nach links. gehe 1 Schritt.', 'Vorlesen liest den Wortlaut');
+  }
+
   section('Aufleuchten im Takt des Interpreters (D4)');
   {
     await page.setViewportSize({ width: 1024, height: 768 });

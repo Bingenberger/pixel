@@ -78,6 +78,12 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen .bl-block:not(.bl-klammer) > .bl-kopf{ flex-direction:column; flex-wrap:nowrap; justify-content:center; text-align:center; width:6.6rem; min-height:5.4rem; padding:.3rem .25rem; gap:.1rem; line-height:1.15; }
 .bl-streifen .bl-block:not(.bl-klammer) .bl-sym svg{ width:2.3rem; height:2.3rem; }
 .bl-streifen .bl-luecke{ width:6.6rem; min-height:5.4rem; }
+.bl-streifen.is-karten .bl-t{ display:none; }   /* Wortlaut steht in aria-label und title */
+.bl-streifen.is-karten .bl-block:not(.bl-klammer) > .bl-kopf, .bl-streifen.is-karten .bl-luecke{ width:4.3rem; min-height:4.3rem; padding:.25rem; }
+.bl-streifen.is-karten .bl-ereignis{ width:4.3rem; min-height:4.3rem; }
+.bl-streifen.is-karten .bl-stelle{ min-height:4.3rem; }
+.bl-streifen.is-karten.is-hand .bl-stelle{ position:relative; z-index:1; margin:0 calc(.175rem - 22px); }  /* breite Ablagestelle, ohne den Streifen umzubrechen */
+.bl-streifen.is-karten .bl-stelle.is-leer{ flex:1 1 6rem; margin:0; }
 .bl-streifen .bl-innen{ border-left:0; border-top:.6rem solid var(--k); padding:.25rem; }
 
 /* Ziehen */

@@ -99,7 +99,12 @@ async function layoutIssues(page) {
     for (const sel of ['.work', '.home-pick', '.result-card', '.tool-box', '.bubble', '.entry .choice']) for (const box of scope.querySelectorAll(sel)) {
       if (!vis(box)) continue;
       const b = box.getBoundingClientRect();
-      for (const el of box.querySelectorAll('*')) { if (!vis(el) || el.closest('svg') && el.tagName !== 'svg') continue; const r = el.getBoundingClientRect(); if (r.right > b.right + 2 || r.bottom > b.bottom + 2 || r.left < b.left - 2 || r.top < b.top - 2) { out.push('ragt aus ' + sel + ': ' + name(el)); break; } }
+      // sichtbarer Teil: von Scrollbereichen innerhalb der Karte beschnitten (Inhalt eines scrollenden Programmstreifens ragt nicht heraus)
+      const sichtbar = el => { const q = el.getBoundingClientRect(); let r = { left: q.left, top: q.top, right: q.right, bottom: q.bottom };
+        for (let a = el.parentElement; a && a !== box; a = a.parentElement) { const st = getComputedStyle(a); if (st.overflowX === 'visible' && st.overflowY === 'visible') continue;
+          const c = a.getBoundingClientRect(); r = { left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom) }; }
+        return r.right > r.left && r.bottom > r.top ? r : null; };
+      for (const el of box.querySelectorAll('*')) { if (!vis(el) || el.closest('svg') && el.tagName !== 'svg') continue; const r = sichtbar(el); if (!r) continue; if (r.right > b.right + 2 || r.bottom > b.bottom + 2 || r.left < b.left - 2 || r.top < b.top - 2) { out.push('ragt aus ' + sel + ': ' + name(el)); break; } }
     }
     return out;
   }, EXTRA_GROUPS);
