@@ -1,0 +1,66 @@
+# Herkunft des Kerns
+
+Der Kern von Pixel ist **einmalig** übernommen aus
+[github.com/Bingenberger/mathe_lernapps](https://github.com/Bingenberger/mathe_lernapps), Commit `d87fb1d`
+(„E2E link: zweite Seite im eigenen Kontext“), Lizenz CC0 1.0. Seitdem entwickelt sich Pixel eigenständig.
+Es gibt keine Abhängigkeit im Build oder zur Laufzeit.
+
+Diese Datei hält fest, was übernommen wurde und was sich dabei geändert hat. So lassen sich Verbesserungen später
+von Hand in beide Richtungen übertragen. Der Namensraum `LA` bleibt deshalb gleich (CODING_LERNAPPS.md 5.1).
+Spätere Änderungen am Kern bitte hier unter „Abweichungen“ nachtragen.
+Im Git-Verlauf enthält der erste Commit die übernommenen Dateien unverändert. `git diff <erster Commit> -- core/` zeigt also jede Abweichung.
+
+## Übernommen (Stand `d87fb1d`)
+
+| Bereich | Dateien |
+|---|---|
+| Build | `build.py`, `handbuch.py`, `test.sh`, `LICENSE` |
+| Kern | `core/base.js`, `rng.js`, `speech.js`, `storage.js`, `profiles.js`, `log.js`, `engine.js`, `feedback.js`, `numpad.js`, `inputs.js`, `embed.js`, `scorm.js`, `teacher.js`, `shell.js`, `learningview.js`, `lvui.js`, `preset.js`, `link.js`, `qr.js`, `hefte.js`, `core.css`, `texts.json`, `template.html`, `index_template.html`, `core/baukasten/` |
+| Komponenten | `core/components/reasons.*`, `core/components/cover.*` |
+| Bilder, Schrift | `assets/fonts/` (Andika-Teilmenge, OFL), `assets/svg/` (Eulen, Fuchs, Symbole der Bedienung) |
+| Werkzeuge | `tools/symbole_holen.py` |
+| Tests | `tests/core.test.js`, `preset.test.js`, `baukasten.test.js`, `learningview.test.js`, `e2e_lib.js`, `e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `qr_vergleich.py`, `check_dist.py` |
+| Veröffentlichung | `.github/workflows/pages.yml` |
+
+**Nicht übernommen:** alle Mathe-Apps (`apps/`), alle Mathe-Komponenten, `core/hefte.json` (neu angelegt, leer),
+`core/recorder.js`, Mathe-Handbuchtexte (`handbuch/grundlagen.md` neu), `tests/fixtures/v1_0` und `tests/regression.js`,
+`tests/e2e_kern11.js`, `tests/vorschau.js`, `tests/handbuch_bilder.js`, `tests/handbuch_grundlagen_bilder.js`,
+`tests/handbuch_test.py`, `tests/lib/handschrift.js`, `tools/hefte_bauen.py`, `docs/`, die Symbolbilder in `assets/symbole/`.
+Neu statt `z0_demo`: die Demo-App `apps/k0_demo` mit `tests/e2e_k0_demo.js` (abgeleitet aus `tests/e2e_z0_demo.js`).
+
+## Abweichungen vom Original
+
+### Daten und Kennungen (kein gemeinsamer Stand mit den Mathe-Apps auf einem Gerät)
+
+- `core/storage.js`: Speicher-Präfix `ggs-lernapps:v1:` → `ggs-coding:v1:`.
+- `core/index_template.html`: Schlüssel des Regals `ggs-lernapps:regal:*` → `ggs-coding:regal:*`.
+- `core/profiles.js`: Typ der Sicherungsdatei `ggs-lernapps-export` → `ggs-coding-export`. Sicherungen der Mathe-Apps werden abgelehnt.
+- `build.py`, `core/baukasten/lib.js`: SCORM-Kennung `GGS-LERNAPP-…` → `GGS-PIXEL-…`. Sonst kollidierten gleiche Kürzel (z. B. `a1`) in Moodle.
+- Unverändert: `postMessage`-Typ `ggs-lernapp-result` (Einbettung), Schriftname „Lernapps Schrift“, Namensraum `LA`.
+
+### Build und Regal
+
+- `build.py`: `WEB` = `https://bingenberger.github.io/pixel/`. `recorder` fehlt in `CORE_MODULES`.
+  `AREAS` = GI-Inhaltsbereiche (Manifest-Feld `leitidee`). `KID_AREAS` = Alltag · Wege · Fehler suchen · Wiederholen · Ereignisse · Entscheiden · Zählen · Studio.
+  Zuordnung über das App-Kürzel (`KID_AREA_BY_ID`) statt über den Anfangsbuchstaben. Sammel-ZIPs heißen `pixel_html.zip` und `pixel_scorm.zip`.
+- `build.py`: Umgebungsvariablen `PIXEL_APPS` und `PIXEL_DIST` ersetzen `apps/` und `dist/` (für das Test-Regal). Dazu kommt die Hilfsfunktion `rel()` für Pfade außerhalb des Repositorys.
+- `handbuch.py`: Titel, Dateinamen (`pixel_lehrerhandbuch.*`), Adresse und Bereichsfarben. Pfadmeldungen über `B.rel()`.
+- `core/index_template.html`: Titel „Pixel“, Bereichsfarben und -symbole, Suchhinweis, Spalte „Inhaltsbereich“ statt „Leitidee“.
+- `core/baukasten/template.html`, `core/template.html`: Titel, Suchhinweis, `generator` = „GGS Pixel build.py“.
+
+### Mathe-Reste entfernt
+
+- `core/texts.json`: Texte der nicht übernommenen Komponenten (Präfixe `tf ab nl pv nh sb hc ol gr df mt pt sc mo ck cu pf nt gb mg tw rl bl tl gp ch cn cb`) entfernt.
+- `core/core.css`: Stile der Sprachaufnahme (`.rec-btn`, `.t-rec-item`) und die Farbvariablen `--tok-*`, `--pv-*` entfernt.
+- `core/teacher.js`: Aufruf `LA.recorder.teacherSection` entfernt.
+- `assets/svg/icons/`: `mic.svg` und `calc.svg` entfernt.
+- `tools/symbole_holen.py`: Begriffsliste geleert (sie füllt sich mit `a1_alltag`). User-Agent `pixel-build`.
+
+### Tests
+
+- `tests/core.test.js`: neuer Test für das Präfix `ggs-coding`. Die Tests für Mess-Modul und Taschenrechner (Q6, Q9) sind entfallen. Der Hefte-Test prüft nur noch, dass jede Angabe im Manifest in `core/hefte.json` steht.
+- `tests/check_dist.py`: prüft zusätzlich alle Dateien in `dist/` auf das Wort „Mathe“, auf Mathe-Komponenten und auf das alte Präfix. Erlaubte Adresse ist `bingenberger.github.io/pixel/`. `PIXEL_DIST` wird beachtet.
+- `tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js` laufen gegen das **Test-Regal** (`tests/regal_fixture.js`): vier Abwandlungen von `k0_demo`, gebaut in einen temporären Ordner. Die Suche nach Heftnummern ist entfallen (kommt mit den Heften), ebenso die Prüfung von Vorschaubildern und Handbuch-PDF/DOCX (kommen mit Auftrag 19).
+- `tests/preset.test.js`, `baukasten.test.js`, `learningview.test.js`: unverändert bis auf Präfix und SCORM-Kennung. Sie nutzen weiter ein eingebautes Beispiel-Manifest „b6“. Das ist Absicht: So bleiben die Tests mit dem Original vergleichbar.
+- `tests/e2e_lib.js`: kein simuliertes Mikrofon mehr (Sprachaufnahme nicht übernommen), Ordnername `pixel-e2e-`. Die Layout-Prüfung meldet auch Inhalte, die aus einem Auswahlknopf (`.entry .choice`) ragen.
+- `test.sh`: Standard-App `k0_demo`, `--kern` für die Kern-Tests, `set -o pipefail` (sonst würde `| tail -1` den Fehlercode eines Tests verschlucken).

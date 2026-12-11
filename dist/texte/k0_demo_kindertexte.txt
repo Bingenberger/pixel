@@ -1,0 +1,121 @@
+Kindertexte der App k0_demo – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/k0_demo/texts.json)
+-----------------------------------
+[p.1]  Pixel will zum Stern. Tippe den Befehl an.
+[p.n]  Pixel will zum Stern. Welches Programm passt? Tippe es an.
+[h1.1]  Schau genau hin: Liegt der Stern oben, unten, links oder rechts von Pixel?
+[h1.n]  Zähle die Schritte bis zum Stern: nach oben oder unten, nach links oder rechts.
+[h2]  So kommt Pixel zum Stern: {prog}.
+[ok.1]  Richtig. Mit dem Befehl „{prog}“ kommt Pixel zum Stern.
+[ok.n]  Richtig. Mit dem Programm „{prog}“ kommt Pixel zum Stern.
+[res.3]  Stark! Du findest sicher den passenden Befehl.
+[res.2]  Gut gemacht. Die meisten Befehle passen schon.
+[res.1]  Du hast geübt. Schau genau, wo der Stern liegt.
+[res.0]  Das war schwer. Wir üben die Befehle in Ruhe noch einmal.
+[dir.o]  nach oben
+[dir.u]  nach unten
+[dir.l]  nach links
+[dir.r]  nach rechts
+[side.o]  oben
+[side.u]  unten
+[side.l]  links
+[side.r]  rechts
+[board]  Spielfeld mit 5 mal 5 Feldern. Pixel steht in Spalte {px}, Reihe {py}. Der Stern liegt in Spalte {zx}, Reihe {zy}. Die Reihen zählen von unten.
+[fig.pixel]  Pixel
+[fig.stern]  Stern
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[prof.me]  Ich
+[lv.loading]  Einen Moment …
+[lv.savefail]  Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.
+[lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
+[lv.preview]  Vorschau: Es wird nichts gespeichert.
+
+Titel im Manifest
+-----------------
+[title]  Befehle
+[subtitle]  Demo-App für den Kern: Tippe den Befehl an
+[modus befehl]  Tippe den Befehl an
+[stufe 1]  Ein Befehl
+[stufe 2]  Zwei Befehle
+[stufe 3]  Drei Befehle
