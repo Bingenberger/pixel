@@ -589,9 +589,358 @@ details li small{ color:var(--mute); }
 <script>
 'use strict';
 const DATA = {
- "areas": [],
- "apps": [],
- "bulk": [],
+ "areas": [
+  {
+   "id": "algorithmen",
+   "title": "Algorithmen"
+  }
+ ],
+ "apps": [
+  {
+   "code": "R1",
+   "title": "Wege programmieren",
+   "subtitle": "Befehle und Reihenfolge: Pixel geht, wohin dein Programm sagt",
+   "klassen": [
+    2,
+    3,
+    4
+   ],
+   "area": "algorithmen",
+   "kid": "wege",
+   "file": "r1_wege.html",
+   "present": true,
+   "size": 441807,
+   "hefte": [],
+   "standards": [
+    "GI-I2-K2",
+    "LP-SU-SEQ",
+    "MKR-6.3",
+    "LP-M-WEG"
+   ],
+   "lp": [
+    "F",
+    "S",
+    "Fuchs"
+   ],
+   "link": [
+    {
+     "id": "ankommen",
+     "title": "Wo kommt Pixel an?",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    },
+    {
+     "id": "welches",
+     "title": "Welches Programm passt zum Weg?",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    },
+    {
+     "id": "legen",
+     "title": "Programm legen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    },
+    {
+     "id": "sammeln",
+     "title": "Sammle alles ein",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    },
+    {
+     "id": "kurz",
+     "title": "Kürzester Weg",
+     "profiles": [
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    },
+    {
+     "id": "partner",
+     "title": "Zu zweit: ansagen und legen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": true,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Pfeile, bis 4 Befehle"
+      },
+      {
+       "id": 2,
+       "title": "Pfeile, bis 8 Befehle, mit Wänden"
+      },
+      {
+       "id": 3,
+       "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"
+      },
+      {
+       "id": 4,
+       "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "sichtHilfe": false
+   },
+   "settingsInfo": {
+    "sichtHilfe": {
+     "label": "In Stufe 3 und 4 immer die Pfeile „vorn, links, rechts“ aus Sicht von Pixel zeigen (im Lernweg „Kleine Schritte“ immer an)"
+    }
+   },
+   "requiredSettings": [],
+   "scorm": "scorm/r1_wege_scorm.zip",
+   "scormSize": 143872,
+   "shot": null,
+   "partner": true,
+   "modes": [
+    {
+     "title": "Wo kommt Pixel an?",
+     "note": ""
+    },
+    {
+     "title": "Welches Programm passt zum Weg?",
+     "note": ""
+    },
+    {
+     "title": "Programm legen",
+     "note": ""
+    },
+    {
+     "title": "Sammle alles ein",
+     "note": ""
+    },
+    {
+     "title": "Kürzester Weg",
+     "note": "nur Fuchs"
+    },
+    {
+     "title": "Zu zweit: ansagen und legen",
+     "note": "Partnerspiel"
+    }
+   ],
+   "hb": {
+    "kern": "<p>Ein Programm ist eine Folge von Befehlen, und die Reihenfolge entscheidet, wo Pixel ankommt. Die App greift das Roboterspiel und die Wege im Raster aus dem Heft auf (D1): dieselben Pfeilkarten, dasselbe Raster, gezählt ab 1 von links unten. Erst stehen die Befehle in der Draufsicht (nach oben, unten, links, rechts), ab Stufe 3 aus Sicht von Pixel (vor, links drehen, rechts drehen; D8). Die Blickrichtung von Pixel ist immer zu sehen: Kopf und Fühler zeigen nach vorn.<\/p>",
+    "unterricht": "<p>Arbeitet zuerst im Raum und im Heft: Ein Kind ist der Roboter, eines legt die Befehlskarten, eines prüft (Rollenkarten). Danach die App in dieser Reihenfolge (D2): „Wo kommt Pixel an?“ (vorhersagen), „Welches Programm passt zum Weg?“ (untersuchen), dann „Programm legen“ und „Sammle alles ein“ (bauen). Geprüft wird immer, ob Pixel ankommt, nicht der Wortlaut: Jedes Programm, das zum Ziel führt, ist richtig (D7). Kürzere Programme sind die Forscheraufgabe „Kürzester Weg“.<\/p>\n<p>Beim Bauen läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, und Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl, das Tempo ist einstellbar. Fehler sind Lerngegenstand (D5): Hilfe 1 lässt das Programm Schritt für Schritt bis zu der Stelle laufen, an der Pixel nicht mehr näher zum Ziel kommt oder an eine Wand stößt, und markiert diesen Befehl. Hilfe 2 legt eine Lösung und führt sie vor.<\/p>\n<p>Heftbezug: Heft 1, Modul 1 „Befehl und Reihenfolge“ (Roboterspiel, Wege im Raster). Die Seitenzahlen folgen mit den Heften (Auftrag 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: links und rechts aus eigener Sicht statt aus Sicht von Pixel (vor allem, wenn Pixel nach unten schaut, also zum Kind), Drehrichtung vertauscht, Drehen als Schritt gedeutet, ein Schritt zu viel oder zu wenig (Startfeld mitgezählt), richtige Befehle in falscher Reihenfolge.<\/p>",
+    "stufen": [
+     "1 Pfeile, bis 4 Befehle",
+     "2 Pfeile, bis 8 Befehle, mit Wänden",
+     "3 Sicht von Pixel: vor und drehen, bis 6 Befehle",
+     "4 Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"
+    ],
+    "standards": [
+     "GI-I2-K2 Algorithmen, Ende Klasse 2",
+     "LP-SU-SEQ Eine Sequenz programmieren",
+     "MKR-6.3 Modellieren und Programmieren",
+     "LP-M-WEG Nach einem Wegeplan im Raum orientieren"
+    ],
+    "page": null,
+    "modes": [
+     {
+      "id": "ankommen",
+      "title": "Wo kommt Pixel an?",
+      "meta": [
+       "Phase 1",
+       "AB I",
+       "alle Profile"
+      ],
+      "html": "<p>Vorhersagen (Phase 1). Das Kind liest ein fertiges Programm und tippt auf das Feld, auf dem Pixel ankommt. Ohne Ziel auf dem Spielfeld: Das Programm muss gelesen werden. Falsche Felder werden einer Fehlvorstellung zugeordnet, wenn sie genau dort liegen, wo Pixel mit dieser Fehlvorstellung ankäme. Hilfe 1 lässt Pixel die erste Hälfte des Programms gehen.<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=ankommen"
+     },
+     {
+      "id": "welches",
+      "title": "Welches Programm passt zum Weg?",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "alle Profile"
+      ],
+      "html": "<p>Untersuchen (Phase 2). Ein Weg ist eingezeichnet; das Kind wählt das Programm, mit dem Pixel genau diesen Weg geht. Die falschen Karten sind gezielt gebaut: links und rechts vertauscht, aus der eigenen Sicht gedreht, Drehen als Schritt, ein Schritt mehr oder weniger, vertauschte Reihenfolge. Hilfe 1 nummeriert die Schritte auf dem Weg und zeigt in Stufe 3 und 4, was für Pixel links und rechts ist.<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=welches"
+     },
+     {
+      "id": "legen",
+      "title": "Programm legen",
+      "meta": [
+       "Phase 4",
+       "AB II",
+       "alle Profile"
+      ],
+      "html": "<p>Bauen (Phase 4). Pixel will zum Stern. Das Kind legt Befehlskarten (Antippen oder Ziehen) und startet das Programm. In Stufe 2 stehen Wände im Weg.<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=legen"
+     },
+     {
+      "id": "sammeln",
+      "title": "Sammle alles ein",
+      "meta": [
+       "Phase 4",
+       "AB II",
+       "alle Profile"
+      ],
+      "html": "<p>Bauen (Phase 4). Auf dem Weg liegen Blätter, Beeren und Münzen; Pixel sammelt sie ein, wenn es auf das Feld kommt. Das Ziel ist erst erreicht, wenn alles eingesammelt ist.<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=sammeln"
+     },
+     {
+      "id": "kurz",
+      "title": "Kürzester Weg",
+      "meta": [
+       "Phase 4",
+       "AB III",
+       "nur Forscher"
+      ],
+      "html": "<p>Bauen, Forscheraufgabe (Phase 4, nur Lernweg Forscher). Pixel soll mit möglichst wenigen Blöcken zum Stern; die Aufgabe nennt die kleinste Zahl. Ein Programm, das ankommt, aber länger ist, gilt hier noch nicht als gelöst. Hilfe 1 zeigt den ersten Umweg.<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=kurz&profil=Fuchs"
+     },
+     {
+      "id": "partner",
+      "title": "Zu zweit: ansagen und legen",
+      "meta": [
+       "Phase 4",
+       "AB II",
+       "alle Profile",
+       "zu zweit"
+      ],
+      "html": "<p>Zu zweit (Phase 4, D11). Der Weg ist eingezeichnet. Ein Kind sagt den Weg mit den Wörtern der Befehle an, das andere legt das Programm. Nach jeder Aufgabe tauschen die Rollen (die App zeigt, wer dran ist).<\/p>",
+      "img": null,
+      "start": "r1_wege.html?modus=partner"
+     }
+    ]
+   }
+  }
+ ],
+ "bulk": [
+  {
+   "file": "pakete/pixel_html.zip",
+   "label": "Alle Apps als HTML-Dateien",
+   "size": 143332
+  },
+  {
+   "file": "pakete/pixel_scorm.zip",
+   "label": "Alle SCORM-Pakete",
+   "size": 144004
+  }
+ ],
  "kidAreas": [
   {
    "id": "alltag",
@@ -647,11 +996,11 @@ const DATA = {
    },
    {
     "title": "Standards",
-    "html": "<p>Jede Kompetenz, die eine App auswertet, ist mindestens einem dieser Standards zugeordnet. In der Übersicht für Lehrkräfte findet die Suche Apps auch über das Kürzel, z. B. <code>MKR-6.3<\/code>.<\/p>\n<table class=\"std-tbl\"><thead><tr><th>Kürzel<\/th><th>Standard<\/th><th>Apps und Kompetenzen<\/th><\/tr><\/thead><tbody>\n<tr class=\"std-rahmen\"><th colspan=\"3\">GI-Empfehlungen „Kompetenzen für informatische Bildung im Primarbereich“ (2019)<\/th><\/tr>\n<tr id=\"std-GI-I1\"><td class=\"std-code\">GI-I1<\/td><td><b>Information und Daten<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I2\"><td class=\"std-code\">GI-I2<\/td><td><b>Algorithmen<\/b> <small>(Inhaltsbereich)<\/small><br>Grundbausteine: Anweisung, Sequenz, Wiederholung, Verzweigung.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I2-K2\"><td class=\"std-code\">GI-I2-K2<\/td><td><b>Algorithmen, Ende Klasse 2<\/b> <small>(Erwartung Ende Klasse 2)<\/small><br>Algorithmen der Lebenswelt ausführen; Grundbausteine verwenden; Algorithmen alltagssprachlich beschreiben.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I2-K4\"><td class=\"std-code\">GI-I2-K4<\/td><td><b>Algorithmen, Ende Klasse 4<\/b> <small>(Erwartung Ende Klasse 4)<\/small><br>Algorithmen mit Grundbausteinen entwerfen, realisieren und testen; in verschiedenen formalen Darstellungen darstellen; mit Fachsprache vergleichen; ein Informatiksystem programmieren.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I3\"><td class=\"std-code\">GI-I3<\/td><td><b>Sprachen und Automaten<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I3-K4\"><td class=\"std-code\">GI-I3-K4<\/td><td><b>Sprachen und Automaten, Ende Klasse 4<\/b> <small>(Erwartung Ende Klasse 4)<\/small><br>Zustände und Übergänge beschreiben; Automaten auch durch Programmieren steuern; die Notwendigkeit einer formalen Sprache erläutern.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I4\"><td class=\"std-code\">GI-I4<\/td><td><b>Informatiksysteme<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I5\"><td class=\"std-code\">GI-I5<\/td><td><b>Informatik, Mensch und Gesellschaft<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P1\"><td class=\"std-code\">GI-P1<\/td><td><b>Modellieren und Implementieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P2\"><td class=\"std-code\">GI-P2<\/td><td><b>Begründen und Bewerten<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P3\"><td class=\"std-code\">GI-P3<\/td><td><b>Strukturieren und Vernetzen<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P4\"><td class=\"std-code\">GI-P4<\/td><td><b>Kommunizieren und Kooperieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P5\"><td class=\"std-code\">GI-P5<\/td><td><b>Darstellen und Interpretieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Lehrplan Sachunterricht NRW (2021), Bereich „Technik, digitale Technologien und Arbeit“<\/th><\/tr>\n<tr id=\"std-LP-SU-SEQ\"><td class=\"std-code\">LP-SU-SEQ<\/td><td><b>Eine Sequenz programmieren<\/b> <small>(Erwartung Ende Klasse 4, S. 192)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-LP-SU-EVA\"><td class=\"std-code\">LP-SU-EVA<\/td><td><b>EVA-Prinzip<\/b> <small>(Erwartung Ende Klasse 4, S. 192)<\/small><br>Das EVA-Prinzip (Eingabe, Verarbeitung, Ausgabe) an einem Beispiel simulieren und beschreiben.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-LP-SU-COD\"><td class=\"std-code\">LP-SU-COD<\/td><td><b>Codierung und Verschlüsselung unterscheiden<\/b> <small>(Bereich „Demokratie und Gesellschaft“, S. 185)<\/small><br>Nur für eine spätere Erweiterung.<\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Medienkompetenzrahmen NRW, Bereich 6 „Problemlösen und Modellieren“<\/th><\/tr>\n<tr id=\"std-MKR-6.1\"><td class=\"std-code\">MKR-6.1<\/td><td><b>Prinzipien der digitalen Welt<\/b> <small>(Teilkompetenz)<\/small><br>Grundlegende Prinzipien und Funktionsweisen der digitalen Welt identifizieren, kennen, verstehen und bewusst nutzen.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-MKR-6.2\"><td class=\"std-code\">MKR-6.2<\/td><td><b>Algorithmen erkennen<\/b> <small>(Teilkompetenz)<\/small><br>Algorithmische Muster und Strukturen in verschiedenen Kontexten erkennen, nachvollziehen und reflektieren.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-MKR-6.3\"><td class=\"std-code\">MKR-6.3<\/td><td><b>Modellieren und Programmieren<\/b> <small>(Teilkompetenz)<\/small><br>Probleme formalisiert beschreiben, eine strukturierte, algorithmische Sequenz planen, diese durch Programmieren umsetzen und die gefundene Lösung beurteilen.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-MKR-6.4\"><td class=\"std-code\">MKR-6.4<\/td><td><b>Bedeutung von Algorithmen<\/b> <small>(Teilkompetenz)<\/small><br>Einflüsse von Algorithmen und die Auswirkung der Automatisierung von Prozessen in der digitalen Welt beschreiben und reflektieren.<\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Querbezüge: Lehrplan Mathematik NRW und KMK-Strategie „Bildung in der digitalen Welt“<\/th><\/tr>\n<tr id=\"std-LP-M-WEG\"><td class=\"std-code\">LP-M-WEG<\/td><td><b>Nach einem Wegeplan im Raum orientieren<\/b> <small>(Lehrplan Mathematik NRW)<\/small><br>Bezug zu MKR 6.2 und 6.3.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-LP-M-ALG\"><td class=\"std-code\">LP-M-ALG<\/td><td><b>Strukturiert, auch algorithmisch vorgehen<\/b> <small>(Lehrplan Mathematik NRW)<\/small><br>Bezug zu MKR 6.3.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-KMK-5.5\"><td class=\"std-code\">KMK-5.5<\/td><td><b>Algorithmen erkennen und formulieren<\/b> <small>(KMK-Strategie „Bildung in der digitalen Welt“ (2017))<\/small><\/td><td>–<\/td><\/tr>\n<\/tbody><\/table>"
+    "html": "<p>Jede Kompetenz, die eine App auswertet, ist mindestens einem dieser Standards zugeordnet. In der Übersicht für Lehrkräfte findet die Suche Apps auch über das Kürzel, z. B. <code>MKR-6.3<\/code>.<\/p>\n<table class=\"std-tbl\"><thead><tr><th>Kürzel<\/th><th>Standard<\/th><th>Apps und Kompetenzen<\/th><\/tr><\/thead><tbody>\n<tr class=\"std-rahmen\"><th colspan=\"3\">GI-Empfehlungen „Kompetenzen für informatische Bildung im Primarbereich“ (2019)<\/th><\/tr>\n<tr id=\"std-GI-I1\"><td class=\"std-code\">GI-I1<\/td><td><b>Information und Daten<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I2\"><td class=\"std-code\">GI-I2<\/td><td><b>Algorithmen<\/b> <small>(Inhaltsbereich)<\/small><br>Grundbausteine: Anweisung, Sequenz, Wiederholung, Verzweigung.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I2-K2\"><td class=\"std-code\">GI-I2-K2<\/td><td><b>Algorithmen, Ende Klasse 2<\/b> <small>(Erwartung Ende Klasse 2)<\/small><br>Algorithmen der Lebenswelt ausführen; Grundbausteine verwenden; Algorithmen alltagssprachlich beschreiben.<\/td><td><b>R1<\/b> Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden<br><b>R1<\/b> Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen<\/td><\/tr>\n<tr id=\"std-GI-I2-K4\"><td class=\"std-code\">GI-I2-K4<\/td><td><b>Algorithmen, Ende Klasse 4<\/b> <small>(Erwartung Ende Klasse 4)<\/small><br>Algorithmen mit Grundbausteinen entwerfen, realisieren und testen; in verschiedenen formalen Darstellungen darstellen; mit Fachsprache vergleichen; ein Informatiksystem programmieren.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I3\"><td class=\"std-code\">GI-I3<\/td><td><b>Sprachen und Automaten<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I3-K4\"><td class=\"std-code\">GI-I3-K4<\/td><td><b>Sprachen und Automaten, Ende Klasse 4<\/b> <small>(Erwartung Ende Klasse 4)<\/small><br>Zustände und Übergänge beschreiben; Automaten auch durch Programmieren steuern; die Notwendigkeit einer formalen Sprache erläutern.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I4\"><td class=\"std-code\">GI-I4<\/td><td><b>Informatiksysteme<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-I5\"><td class=\"std-code\">GI-I5<\/td><td><b>Informatik, Mensch und Gesellschaft<\/b> <small>(Inhaltsbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P1\"><td class=\"std-code\">GI-P1<\/td><td><b>Modellieren und Implementieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P2\"><td class=\"std-code\">GI-P2<\/td><td><b>Begründen und Bewerten<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P3\"><td class=\"std-code\">GI-P3<\/td><td><b>Strukturieren und Vernetzen<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P4\"><td class=\"std-code\">GI-P4<\/td><td><b>Kommunizieren und Kooperieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr id=\"std-GI-P5\"><td class=\"std-code\">GI-P5<\/td><td><b>Darstellen und Interpretieren<\/b> <small>(Prozessbereich)<\/small><\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Lehrplan Sachunterricht NRW (2021), Bereich „Technik, digitale Technologien und Arbeit“<\/th><\/tr>\n<tr id=\"std-LP-SU-SEQ\"><td class=\"std-code\">LP-SU-SEQ<\/td><td><b>Eine Sequenz programmieren<\/b> <small>(Erwartung Ende Klasse 4, S. 192)<\/small><\/td><td><b>R1<\/b> Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden<br><b>R1<\/b> Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen<\/td><\/tr>\n<tr id=\"std-LP-SU-EVA\"><td class=\"std-code\">LP-SU-EVA<\/td><td><b>EVA-Prinzip<\/b> <small>(Erwartung Ende Klasse 4, S. 192)<\/small><br>Das EVA-Prinzip (Eingabe, Verarbeitung, Ausgabe) an einem Beispiel simulieren und beschreiben.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-LP-SU-COD\"><td class=\"std-code\">LP-SU-COD<\/td><td><b>Codierung und Verschlüsselung unterscheiden<\/b> <small>(Bereich „Demokratie und Gesellschaft“, S. 185)<\/small><br>Nur für eine spätere Erweiterung.<\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Medienkompetenzrahmen NRW, Bereich 6 „Problemlösen und Modellieren“<\/th><\/tr>\n<tr id=\"std-MKR-6.1\"><td class=\"std-code\">MKR-6.1<\/td><td><b>Prinzipien der digitalen Welt<\/b> <small>(Teilkompetenz)<\/small><br>Grundlegende Prinzipien und Funktionsweisen der digitalen Welt identifizieren, kennen, verstehen und bewusst nutzen.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-MKR-6.2\"><td class=\"std-code\">MKR-6.2<\/td><td><b>Algorithmen erkennen<\/b> <small>(Teilkompetenz)<\/small><br>Algorithmische Muster und Strukturen in verschiedenen Kontexten erkennen, nachvollziehen und reflektieren.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-MKR-6.3\"><td class=\"std-code\">MKR-6.3<\/td><td><b>Modellieren und Programmieren<\/b> <small>(Teilkompetenz)<\/small><br>Probleme formalisiert beschreiben, eine strukturierte, algorithmische Sequenz planen, diese durch Programmieren umsetzen und die gefundene Lösung beurteilen.<\/td><td><b>R1<\/b> Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen<\/td><\/tr>\n<tr id=\"std-MKR-6.4\"><td class=\"std-code\">MKR-6.4<\/td><td><b>Bedeutung von Algorithmen<\/b> <small>(Teilkompetenz)<\/small><br>Einflüsse von Algorithmen und die Auswirkung der Automatisierung von Prozessen in der digitalen Welt beschreiben und reflektieren.<\/td><td>–<\/td><\/tr>\n<tr class=\"std-rahmen\"><th colspan=\"3\">Querbezüge: Lehrplan Mathematik NRW und KMK-Strategie „Bildung in der digitalen Welt“<\/th><\/tr>\n<tr id=\"std-LP-M-WEG\"><td class=\"std-code\">LP-M-WEG<\/td><td><b>Nach einem Wegeplan im Raum orientieren<\/b> <small>(Lehrplan Mathematik NRW)<\/small><br>Bezug zu MKR 6.2 und 6.3.<\/td><td><b>R1<\/b> Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden<br><b>R1<\/b> Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen<\/td><\/tr>\n<tr id=\"std-LP-M-ALG\"><td class=\"std-code\">LP-M-ALG<\/td><td><b>Strukturiert, auch algorithmisch vorgehen<\/b> <small>(Lehrplan Mathematik NRW)<\/small><br>Bezug zu MKR 6.3.<\/td><td>–<\/td><\/tr>\n<tr id=\"std-KMK-5.5\"><td class=\"std-code\">KMK-5.5<\/td><td><b>Algorithmen erkennen und formulieren<\/b> <small>(KMK-Strategie „Bildung in der digitalen Welt“ (2017))<\/small><\/td><td>–<\/td><\/tr>\n<\/tbody><\/table>"
    },
    {
     "title": "Fehlercodes",
-    "html": "<p>Aufgaben und Ablenker sind auf bekannte Fehlvorstellungen gebaut. Erkennt eine App eine davon, steht der Code im Protokoll und in der Auswertung für Lehrkräfte.<\/p>\n<table class=\"std-tbl\"><thead><tr><th>Code<\/th><th>Fehlvorstellung<\/th><th>Apps<\/th><\/tr><\/thead><tbody>\n<tr id=\"fc-PERSPEKTIVE\"><td class=\"std-code\">PERSPEKTIVE<\/td><td>Links und rechts aus eigener Sicht statt aus Sicht der Figur<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-LINKS_RECHTS\"><td class=\"std-code\">LINKS_RECHTS<\/td><td>Drehrichtung vertauscht<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-DREHEN_ALS_GEHEN\"><td class=\"std-code\">DREHEN_ALS_GEHEN<\/td><td>Drehen wird als Schritt in die neue Richtung gedeutet<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-ZAEHLEN±1\"><td class=\"std-code\">ZAEHLEN±1<\/td><td>Ein Schritt zu viel oder zu wenig (Startfeld mitgezählt)<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-REIHENFOLGE\"><td class=\"std-code\">REIHENFOLGE<\/td><td>Richtige Befehle, falsche Reihenfolge<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FEHLT\"><td class=\"std-code\">BEFEHL_FEHLT<\/td><td>Fehlersuche: Im Programm fehlt ein Befehl<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEFEHL_ZUVIEL\"><td class=\"std-code\">BEFEHL_ZUVIEL<\/td><td>Fehlersuche: Im Programm steht ein Befehl zu viel<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FALSCH\"><td class=\"std-code\">BEFEHL_FALSCH<\/td><td>Fehlersuche: Im Programm steht ein falscher Befehl<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_ANZAHL±1\"><td class=\"std-code\">SCHLEIFE_ANZAHL±1<\/td><td>Wiederholungszahl um eins daneben<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_NUR_LETZTER\"><td class=\"std-code\">SCHLEIFE_NUR_LETZTER<\/td><td>Meint, nur der letzte Befehl werde wiederholt<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_KOERPER\"><td class=\"std-code\">SCHLEIFE_KOERPER<\/td><td>Befehl steht fälschlich in oder außerhalb der Wiederholung<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-EREIGNIS_FALSCH\"><td class=\"std-code\">EREIGNIS_FALSCH<\/td><td>Falsches Ereignis gewählt; meint, Programme laufen „von selbst“<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-GLEICHZEITIG\"><td class=\"std-code\">GLEICHZEITIG<\/td><td>Meint, zwei Programme der Figur liefen nacheinander statt nebeneinander<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_UMGEKEHRT\"><td class=\"std-code\">BEDINGUNG_UMGEKEHRT<\/td><td>Falls- und Sonst-Zweig vertauscht<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_EINMAL\"><td class=\"std-code\">BEDINGUNG_EINMAL<\/td><td>Meint, „falls“ prüfe dauerhaft; prüft aber nur im Moment der Ausführung<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_SETZEN_AENDERN\"><td class=\"std-code\">ZAEHLER_SETZEN_AENDERN<\/td><td>„Setze auf“ und „ändere um“ verwechselt<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_ALT\"><td class=\"std-code\">ZAEHLER_ALT<\/td><td>Rechnet mit dem alten Wert weiter<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-COMPUTER_VERSTEHT\"><td class=\"std-code\">COMPUTER_VERSTEHT<\/td><td>Erwartet, dass der Computer die Absicht errät (unvollständiges Programm)<\/td><td>–<\/td><\/tr>\n<\/tbody><\/table>"
+    "html": "<p>Aufgaben und Ablenker sind auf bekannte Fehlvorstellungen gebaut. Erkennt eine App eine davon, steht der Code im Protokoll und in der Auswertung für Lehrkräfte.<\/p>\n<table class=\"std-tbl\"><thead><tr><th>Code<\/th><th>Fehlvorstellung<\/th><th>Apps<\/th><\/tr><\/thead><tbody>\n<tr id=\"fc-PERSPEKTIVE\"><td class=\"std-code\">PERSPEKTIVE<\/td><td>Links und rechts aus eigener Sicht statt aus Sicht der Figur<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-LINKS_RECHTS\"><td class=\"std-code\">LINKS_RECHTS<\/td><td>Drehrichtung vertauscht<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-DREHEN_ALS_GEHEN\"><td class=\"std-code\">DREHEN_ALS_GEHEN<\/td><td>Drehen wird als Schritt in die neue Richtung gedeutet<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-ZAEHLEN±1\"><td class=\"std-code\">ZAEHLEN±1<\/td><td>Ein Schritt zu viel oder zu wenig (Startfeld mitgezählt)<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-REIHENFOLGE\"><td class=\"std-code\">REIHENFOLGE<\/td><td>Richtige Befehle, falsche Reihenfolge<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FEHLT\"><td class=\"std-code\">BEFEHL_FEHLT<\/td><td>Fehlersuche: Im Programm fehlt ein Befehl<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEFEHL_ZUVIEL\"><td class=\"std-code\">BEFEHL_ZUVIEL<\/td><td>Fehlersuche: Im Programm steht ein Befehl zu viel<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FALSCH\"><td class=\"std-code\">BEFEHL_FALSCH<\/td><td>Fehlersuche: Im Programm steht ein falscher Befehl<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_ANZAHL±1\"><td class=\"std-code\">SCHLEIFE_ANZAHL±1<\/td><td>Wiederholungszahl um eins daneben<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_NUR_LETZTER\"><td class=\"std-code\">SCHLEIFE_NUR_LETZTER<\/td><td>Meint, nur der letzte Befehl werde wiederholt<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_KOERPER\"><td class=\"std-code\">SCHLEIFE_KOERPER<\/td><td>Befehl steht fälschlich in oder außerhalb der Wiederholung<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-EREIGNIS_FALSCH\"><td class=\"std-code\">EREIGNIS_FALSCH<\/td><td>Falsches Ereignis gewählt; meint, Programme laufen „von selbst“<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-GLEICHZEITIG\"><td class=\"std-code\">GLEICHZEITIG<\/td><td>Meint, zwei Programme der Figur liefen nacheinander statt nebeneinander<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_UMGEKEHRT\"><td class=\"std-code\">BEDINGUNG_UMGEKEHRT<\/td><td>Falls- und Sonst-Zweig vertauscht<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_EINMAL\"><td class=\"std-code\">BEDINGUNG_EINMAL<\/td><td>Meint, „falls“ prüfe dauerhaft; prüft aber nur im Moment der Ausführung<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_SETZEN_AENDERN\"><td class=\"std-code\">ZAEHLER_SETZEN_AENDERN<\/td><td>„Setze auf“ und „ändere um“ verwechselt<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_ALT\"><td class=\"std-code\">ZAEHLER_ALT<\/td><td>Rechnet mit dem alten Wert weiter<\/td><td>–<\/td><\/tr>\n<tr id=\"fc-COMPUTER_VERSTEHT\"><td class=\"std-code\">COMPUTER_VERSTEHT<\/td><td>Erwartet, dass der Computer die Absicht errät (unvollständiges Programm)<\/td><td>–<\/td><\/tr>\n<\/tbody><\/table>"
    }
   ],
   "files": []

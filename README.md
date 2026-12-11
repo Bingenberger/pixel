@@ -8,13 +8,14 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | App | Stand |
 |---|---|
 | `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
+| `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
 | Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3) |
-| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel` |
+| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5) |
 
 ## Bauen und testen
 
@@ -22,6 +23,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 python3 build.py k0_demo --scorm     # dist/k0_demo.html, dist/scorm/k0_demo_scorm.zip, dist/texte/k0_demo_kindertexte.txt
 python3 build.py --all --scorm       # alle Apps, Regal (dist/index.html), Kursbaukasten, Sammel-ZIPs
 ./test.sh k0_demo --webkit --kern    # bauen + alle Tests in Chromium und WebKit, mit den Kern-Tests
+./test.sh r1_wege --webkit          # dasselbe für eine App
 ```
 
 Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht:
@@ -39,6 +41,8 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Blockeditor | `node tests/blocks.test.js` | Datenmodell (Einfügen, Verschieben, Entfernen, Felder, Rückgängig, Palette, Höchstzahl, feste Blöcke, Lückenprogramm, Einfügestellen), Blocktexte und Vorlesen, verbotene Wörter |
 | Browser, Blockeditor | `node tests/e2e_blocks.js [--webkit] [--shots]` | Aufgaben wie in `r1_wege` nur durch Antippen (Touch) und nur durch Ziehen gelöst, Tastatur, Rückgängig, Papierkorb mit Rückfrage, Lückenprogramm, Aufleuchten im Takt, Layout in vier Formaten (Ziele ≥ 44 px, Schrift ≥ 20 px) |
 | Browser, Rasterwelt | `node tests/e2e_grid.js [--webkit] [--shots]` | animierter Lauf = `simulate`, Tempo, Bewegung reduzieren, Geisterfigur, Sicht-Pfeile, Layout in vier Formaten, Schrift ≥ 20 px |
+| Aufgaben `r1_wege` | `node apps/r1_wege/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt, Lösung über `LA.Grid.simulate` nachgerechnet, Länge und Befehle der Stufe, keine Wand auf dem Weg, genau eine passende Karte, Fehlercodes der Ablenker), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle für Hilfe 1, schnelle Ausführung = Rasterwelt (~1 min) |
+| Browser, `r1_wege` | `node tests/e2e_r1_wege.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Ziehen, Feld mit Pfeiltasten), Aufleuchten im Takt, Schritt, Tempo, Abbruch zählt nicht, Rückmeldestufen mit Abweichungsstelle, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js`, `e2e_blocks.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
@@ -197,4 +201,18 @@ Neu in Auftrag 4:
 - **Lückenprogramm** (`luecken`): Die Blöcke an diesen Pfaden werden zu Lücken. Alles andere ist fest, auch die Werte. Eine gefüllte Lücke lässt sich mit einem anderen Block aus der Palette tauschen. `programm()` lässt offene Lücken weg, `offen()` zählt sie (die App startet erst, wenn alle gefüllt sind).
 - **Höchstzahl** (`maxBloecke`): Anzeige „3 von 8 Blöcken“. Bei voller Zahl wird die Palette grau, und beim Antippen erscheint „Mehr Blöcke passen nicht.“
 - **Aufleuchten:** `aktiv(pfade)` nimmt die Pfade aus `onSchritt` des Interpreters, `markiere(pfad)` zeigt die Stelle für Hilfe 1.
+
+Neu in Auftrag 5 (`r1_wege`, Einzelheiten in `apps/r1_wege/README.md`):
+
+- **Kartenansicht im Blockeditor** (`karten: true`, nur `streifen`): Befehlskarten wie im Heft – Symbol und Wert („↑ oben“, „↰ links“, „↥ 1“), ohne die Wörter „gehe nach“ / „drehe dich nach“. Der Wortlaut bleibt in `aria-label`, `title` und beim Vorlesen. Werte gelegter Karten sind fest: Wer eine andere Richtung will, legt eine andere Karte. So passen bis zu 14 Karten neben das Spielfeld, ohne Schrift (≥ 20 px) oder Tippflächen (≥ 48 px) zu verkleinern.
+- **Langes Programm:** Der Programmstreifen scrollt in sich, der Arbeitsbereich nicht. Beim Ablauf rollt der leuchtende Block ins Bild. Das Spielfeld richtet sich nach der Höhe des Arbeitsbereichs (Container-Einheiten). Nur auf dem Handy scrollt der Arbeitsbereich, dort stehen Spielfeld und Programm untereinander.
+- **Rasterwelt:** `waehle(fn)` (Feld antippen oder mit Pfeiltasten und Eingabetaste wählen), `markiereFeld(x, y, art)`, `zeigeWeg(weg, { nummern })` (eingezeichneter Weg mit Pfeilen, für Hilfe 1 nummeriert). Text `gr.marke`.
+- **Befehle der Stufen:** Stufe 1/2 Pfeilkarten (`gehenach` oben/rechts/unten/links, je ein Feld), Stufe 3/4 Sicht von Pixel (`gehe 1`, `drehe links/rechts`).
+- **Fehlercodes aus abgewandelten Programmen** (in dieser Reihenfolge geprüft): `PERSPEKTIVE` = Drehungen gespiegelt, solange Pixel nach unten schaut (das Kind dreht aus eigener Sicht); `LINKS_RECHTS` = links/rechts vertauscht; `DREHEN_ALS_GEHEN` = jede Drehung bringt Pixel ein Feld weiter; `ZAEHLEN±1` = ein Schritt mehr oder weniger (bei „Wo kommt Pixel an?“: ein Feld vor oder hinter dem Ziel in Blickrichtung); `REIHENFOLGE` = zwei Befehle vertauscht.
+- **Prüfung über das Ergebnis (D7):** Jedes Programm, das zum Stern führt (bzw. alles einsammelt), ist richtig, auch mit Umweg. Ausnahme „Kürzester Weg“ (Forscher): Dort zählt erst die kleinste Zahl Blöcke; ein längeres Programm, das ankommt, bekommt „Das geht noch kürzer.“ Höchstzahl dort: kleinste Zahl + 2. „Welches Programm passt?“ prüft, ob Pixel genau den eingezeichneten Weg geht.
+- **Hilfe 1 = Abweichungsstelle:** Abstände zum Ziel per Breitensuche (Feld und Blickrichtung). Abweichung ist die Wand, an die Pixel stößt, oder der Befehl, nach dem Pixel dem Ziel nie wieder näher kommt als vorher. Hilfe 1 lässt das Programm im Schritt-Lauf bis dorthin laufen und markiert den Befehl.
+- **Bedienleiste:** Start, Schritt (ein Befehl je Tippen; am Ende wird geprüft), Tempo (langsam/mittel/schnell), Zurück auf Anfang. Ein abgebrochener Lauf zählt nicht als Antwort. Neues Symbol `step` (Schritt).
+- **Zu zweit:** Die Rollen „sagt an“ und „legt“ wechseln mit jeder Aufgabe.
+- **Größe:** `r1_wege.html` ist mit fünf Komponenten 431 KB groß (Ziel 400 KB, Grenze 800 KB). Den größten Teil machen Schrift, Figuren und die Kern-Komponenten aus.
+- **Prüfung „ragt aus der Karte“** (`tests/e2e_lib.js`) berücksichtigt jetzt Scrollbereiche: Was in einem scrollenden Streifen außer Sicht liegt, ragt nicht heraus.
 
