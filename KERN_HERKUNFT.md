@@ -71,3 +71,5 @@ Neu statt `z0_demo`: die Demo-App `apps/k0_demo` mit `tests/e2e_k0_demo.js` (abg
   `handbuch.py`: Kapitel „Standards“ und „Fehlercodes“ werden erzeugt, Standards je App. `core/index_template.html`: Ansicht „Standards“, Suche nach Kürzel, Spalte und Kartenzeile „Standards“.
   `tests/check_dist.py`: „Lehrplan Mathematik“ erlaubt. Neu: `tests/standards_test.py`.
 - Auftrag 2: neue Komponenten `core/components/programm.js` und `interp.js`. `core/texts.json`: Schlüssel `ip.grenze`. Neu: `tests/interp.test.js`, `tests/lib/testwelt.js`.
+- Auftrag 3: neue Komponenten `core/components/pixel.js`, `grid.js`, `grid.css`, Dateien `assets/svg/pixel/`, Werkzeug `tools/pixel_svg.js`. `core/texts.json`: Schlüssel `gr.*`. Neu: `tests/grid.test.js`, `tests/e2e_grid.js`.
+

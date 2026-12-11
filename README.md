@@ -7,12 +7,13 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 
 | App | Stand |
 |---|---|
-| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1) |
+| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
 
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
+| Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3) |
 
 ## Bauen und testen
 
@@ -33,9 +34,11 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Lernweg, Lösbarkeit, Fehlercodes |
 | Standards, Fehlercodes | `python3 tests/standards_test.py` | Kataloge gegen CODING_LERNAPPS.md 4.1/4.3, Build-Abbruch bei Kompetenz ohne Standard, unbekanntem Kürzel oder Fehlercode, Tabellen im Handbuch |
 | Programmformat, Interpreter | `node tests/interp.test.js` | jeder Block der Stufen 1–5 gegen eine Test-Welt (`tests/lib/testwelt.js`), Reihum mit zwei Skripten, Endlosschutz, unbekannte Blöcke, Wiederholbarkeit, 1000 Zufallsprogramme |
+| Rasterwelt | `node tests/grid.test.js` | Welt als Daten, `simulate` (Wände, Rand, Ziele, Dinge, Malspur, Abfragen), `simulate` = Schritt-Lauf, Figur-Dateien aktuell |
+| Browser, Rasterwelt | `node tests/e2e_grid.js [--webkit] [--shots]` | animierter Lauf = `simulate`, Tempo, Bewegung reduzieren, Geisterfigur, Sicht-Pfeile, Layout in vier Formaten, Schrift ≥ 20 px |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
-| Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
+| Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
 | QR-Encoder | `python3 tests/qr_vergleich.py` | `core/qr.js` Modul für Modul gegen die Python-Bibliothek `qrcode` |
 
 **Test-Regal** (`tests/regal_fixture.js`): Die Kern-Tests bauen vier Abwandlungen von `k0_demo` (verschiedene Klassen und Bereiche,
@@ -45,8 +48,9 @@ So hängen sie nicht davon ab, welche Apps es gerade gibt. Das echte `dist/` ble
 ## Aufbau
 
 - `core/` – Kernbibliothek (Namensraum `LA`): `base`, `rng`, `speech`, `storage`, `profiles`, `log`, `engine`, `feedback`, `numpad`, `inputs`, `embed`, `preset`, `scorm`, `learningview`, `hefte`, `teacher`, `lvui`, `qr`, `link`, `shell`, dazu `core.css`, `texts.json`, `template.html`, `index_template.html` (Regal), `baukasten/`.
-  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch), `programm` (Programmformat und Blockvorrat), `interp` (Ausführung; braucht `programm`, im Manifest `"components": ["programm", "interp"]`). Noch offen: `grid`, `blocks`, `buehne` (Aufträge 3, 4 und 11).
+  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch), `programm` (Programmformat und Blockvorrat), `interp` (Ausführung; braucht `programm`), `pixel` (die Figur), `grid` (Rasterwelt; im Manifest `"components": ["programm", "interp", "pixel", "grid"]`). Noch offen: `blocks`, `buehne` (Aufträge 4 und 11).
 - `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `handbuch.md`, `README.md`.
+- `assets/svg/pixel/` – Pixel als 16 SVG-Dateien (4 Zustände × 4 Richtungen) für Heft und Handbuch, erzeugt mit `node tools/pixel_svg.js` aus `core/components/pixel.js`.
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL), Eulen und Fuchs als Begleiter der Lernwege, Symbole der Bedienung.
 - `handbuch/grundlagen.md` – allgemeine Kapitel des Lehrerhandbuchs (vorläufig, vollständig mit Auftrag 19).
 - `dist/` – fertige Dateien (eingecheckt, für GitHub Pages). `tests/` – Tests.
@@ -112,7 +116,7 @@ Neu in Pixel (Auftrag 0):
 - **Spielfeld-Koordinaten:** Spalten und Reihen zählen ab 1 von links unten (wie die Bühne in 5.5), auch im kleinen Spielfeld von `k0_demo`.
 - **Befehlskarten** sind eine eigene Eingabe (`mode.input`) mit Pfeilen als SVG, weil die eingebettete Schrift keine Pfeilzeichen enthält. Stufe 1 zeigt Pfeil und Wort, ab Stufe 2 nur Pfeilkarten (Vorlesetext und `aria-label` mit Worten).
 - **Falsche Karten bleiben wählbar.** Sie werden orange gestrichelt markiert, aber nicht gesperrt, damit die Rückmeldestufen des Kerns (nochmal, Hilfe 1, Hilfe 2) gleich bleiben.
-- **Pixel-Zeichnung:** `k0_demo` zeichnet einen vorläufigen Käfer. Die endgültige Figur in vier Richtungen und vier Zuständen kommt mit Auftrag 3 nach `assets/svg/`.
+- **Pixel-Zeichnung:** `k0_demo` nutzt seit Auftrag 3 die Figur aus `core/components/pixel.js` (Komponente `pixel`, ohne Rasterwelt).
 - **Hefte:** `core/hefte.json` ist leer. Format und Heftsuche im Regal werden mit Auftrag 9 an die Pixel-Hefte angepasst.
 - **Handbuch:** `handbuch/grundlagen.md` ist eine vorläufige Kurzfassung. PDF/DOCX und Vorschaubilder kommen mit Auftrag 19.
 
@@ -144,4 +148,17 @@ Neu in Auftrag 2:
 - **Unbekanntes:** Unbekannte Blöcke und ungültige Auswahlwerte (z. B. `drehe` nach „oben“) werden ohne Takt übersprungen. Unbekannte Ereignisse starten nie, unbekannte Bedingungen gelten als „nein“. Beim Laden bleibt alles erhalten und wird mit Pfad gemeldet, so geht beim Speichern nichts verloren.
 - **Mehrere Figuren:** `LA.Interp.create` nimmt auch `[{ figur, programm }, …]`. „Wenn ich angetippt werde“ startet nur die Skripte der angetippten Figur (Vorbereitung für die Bühne, Auftrag 11).
 - **Endlosschutz:** Nach `maxSchritte` Takten (Voreinstellung 2000) endet der Lauf mit dem Kindertext `ip.grenze`. Das Studio setzt später `maxSchritte: Infinity`.
+
+Neu in Auftrag 3:
+
+- **Pixel** ist ein grüner Käfer in Draufsicht. Vorn sind ein dunkler Kopf mit Augen und zwei Fühler mit gelben Spitzen, so ist die Blickrichtung auch ohne Farbe eindeutig. Zustände: ruhig, läuft (Beine wechseln), freut sich (lachende Augen, Funken), stutzt (große Augen, geknickte Fühler). Die Zeichnung steht einmal in `core/components/pixel.js`, die Dateien in `assets/svg/pixel/` werden daraus erzeugt.
+- **„gehe nach oben/unten/links/rechts“ dreht Pixel in Laufrichtung**, bevor Pixel geht. In Draufsicht zeigt so der Kopf immer, wohin es geht (D8: Blickrichtung immer sichtbar). Die Test-Welt des Interpreters dreht nicht, die Rasterwelt schon.
+- **Sammeldinge** werden beim Betreten eines Feldes eingesammelt (kein eigener Block), jedes Ding einmal. Arten: Blatt, Beere, Münze (eigene Formen, nicht nur Farben). Ziele sind Sterne. Wände sind dicke braune Balken zwischen zwei Feldern, der Rand wirkt wie eine Wand.
+- **Gegen Wand oder Rand:** Pixel bleibt im Feld davor, stutzt, und der Lauf endet (`ende.grund = "welt"`, `info = "wand"`). Die Stelle im Programm steht in `ende.pfad`.
+- **Malspur** nur mit `malen: true`, je Schritt eine Strecke; Springen („gehe zu Feld“) malt nicht.
+- **Ein Verlauf für beides:** Die Welt meldet Ereignisse (`schritt`, `drehe`, `stoss`, `sammle`, …). `simulate` sammelt sie, die Ansicht spielt genau diese ab. Der animierte Lauf zeigt deshalb immer, was `simulate` berechnet (Test in `e2e_grid.js`).
+- **Tempo:** Ein Feld dauert einen Takt (Voreinstellung 250 ms), die Gehbewegung 90 % davon. Mit „Bewegung reduzieren“ (Systemeinstellung) springt Pixel von Feld zu Feld, ohne Gehbewegung und Beinanimation. Der Takt des Programms bleibt gleich, damit man dem Ablauf folgen kann.
+- **Schrift im Spielfeld** (Sicht-Pfeile „vorn/links/rechts“, Sprechblase) ist bei jeder Größe mindestens 20 px groß. Bei kleinen Feldern ragt sie dafür über Nachbarfelder.
+- **Pixel ist mindestens 32 px groß**, wenn das Spielfeld höchstens 10 Spalten hat (auch auf dem Handy). Das Studio mit 16 × 12 Feldern ist davon ausgenommen.
+- **Größe:** Das Spielfeld nimmt die volle Breite und höchstens 70 % der Bildschirmhöhe ein.
 

@@ -111,6 +111,17 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
 [lv.preview]  Vorschau: Es wird nichts gespeichert.
 [ip.grenze]  Pixel hat schon sehr viele Schritte gemacht. Darum hält das Programm jetzt an. Läuft eine Wiederholung immer weiter?
+[gr.feld]  Spielfeld mit {b} Spalten und {h} Reihen.
+[gr.pixel]  Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.
+[gr.ziel]  Ein Ziel ist in Spalte {x}, Reihe {y}.
+[gr.dinge]  Dinge zum Einsammeln: {n}.
+[gr.r.oben]  oben
+[gr.r.rechts]  rechts
+[gr.r.unten]  unten
+[gr.r.links]  links
+[gr.vorn]  vorn
+[gr.links]  links
+[gr.rechts]  rechts
 
 Titel im Manifest
 -----------------
