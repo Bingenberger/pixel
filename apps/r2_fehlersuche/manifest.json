@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "id": "r2",
+  "file": "r2_fehlersuche.html",
+  "title": "Fehler suchen",
+  "subtitle": "Programme testen: Kommt Pixel ans Ziel? Finde den Fehler und repariere ihn",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": ["programm", "interp", "pixel", "grid", "blocks"],
+  "related": ["r1"],
+  "modes": [
+    {"id": "laeuft", "title": "Läuft das Programm zum Ziel?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeigen", "title": "Zeige den Befehl, der nicht stimmt", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "reparieren", "title": "Repariere das Programm", "phase": 3, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zwei", "title": "Zwei Fehler", "phase": 3, "ab": "III", "timed": false, "partner": false, "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Pfeile, bis 5 Befehle, eine oder zwei Wände"},
+    {"id": 2, "title": "Pfeile mit Zahlen, bis 6 Befehle, mit Wänden"},
+    {"id": 3, "title": "Sicht von Pixel: gehen und drehen, bis 6 Befehle"},
+    {"id": 4, "title": "Sicht von Pixel, bis 8 Befehle, Wände, Pixel schaut in jede Richtung"}
+  ],
+  "settings": {"sichtHilfe": false},
+  "settingsInfo": {
+    "sichtHilfe": {"label": "In Stufe 3 und 4 immer die Pfeile „vorn, links, rechts“ aus Sicht von Pixel zeigen (im Lernweg „Kleine Schritte“ immer an)"}
+  },
+  "errorCodes": {
+    "BEFEHL_FEHLT": "ein fehlender Befehl wird übersehen oder nicht ergänzt",
+    "BEFEHL_ZUVIEL": "ein überzähliger Befehl wird übersehen oder nicht gelöscht",
+    "BEFEHL_FALSCH": "ein falscher Befehl (Richtung, Drehung, Art) wird übersehen oder nicht ersetzt",
+    "REIHENFOLGE": "zwei Befehle in falscher Reihenfolge werden übersehen oder nicht getauscht",
+    "ZAEHLEN±1": "eine um eins falsche Zahl wird übersehen oder nicht korrigiert"
+  },
+  "competences": [
+    {"id": "testen", "title": "Ein Programm testen: vorhersagen, ob Pixel ans Ziel kommt, und die Stelle finden, an der es nicht stimmt", "modes": ["laeuft", "zeigen"], "standards": ["GI-I2-K4", "MKR-6.3"], "hefte": {}},
+    {"id": "reparieren", "title": "Ein fehlerhaftes Programm reparieren und durch Testen prüfen", "modes": ["reparieren", "zwei"], "standards": ["GI-I2-K4", "GI-P2", "MKR-6.3"], "hefte": {}}
+  ]
+}

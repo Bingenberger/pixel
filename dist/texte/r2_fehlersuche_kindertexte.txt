@@ -1,0 +1,249 @@
+Kindertexte der App r2_fehlersuche – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/r2_fehlersuche/texts.json)
+------------------------------------------
+[p.laeuft]  Pixel will zum Stern. Kommt Pixel mit diesem Programm an? Lies genau und tippe deine Antwort an.
+[p.zeigen]  Ein Befehl stimmt nicht. Darum kommt Pixel nicht zum Stern. Tippe auf diesen Befehl.
+[p.reparieren]  Pixel kommt nicht zum Stern. Repariere das Programm und tippe auf Start.
+[p.zwei]  In diesem Programm sind zwei Fehler. Repariere beide und tippe auf Start.
+[a.ja]  Ja, Pixel kommt zum Stern.
+[a.wand]  Nein, Pixel stößt an eine Wand oder an den Rand.
+[a.vorbei]  Nein, Pixel geht über den Stern hinaus.
+[a.woanders]  Nein, Pixel kommt gar nicht zum Stern.
+[h1.laeuft]  Pixel geht die ersten {n} Befehle. Wie geht es weiter?
+[h1.laeuft.1]  Pixel geht den ersten Befehl. Wie geht es weiter?
+[h1.zeigen]  Der gestrichelte Weg führt zum Stern. Schau genau: Wo geht Pixel anders?
+[h1.bau]  Ich lasse das Programm Schritt für Schritt laufen.
+[h1.wand]  Hier stößt Pixel an. Schau dir diesen Befehl an.
+[h1.umweg]  Ab hier kommt Pixel nicht mehr näher zum Stern. Schau dir diesen Befehl an.
+[h1.kurz]  Pixel ist noch nicht am Stern. Fehlt ein Befehl oder stimmt eine Zahl nicht?
+[h1.leer]  Das Programm ist leer. Der erste Befehl ist „{b}“.
+[h2.laeuft.ja]  Schau, wie Pixel geht. Pixel kommt zum Stern.
+[h2.laeuft.wand]  Schau, wie Pixel geht. Pixel stößt an.
+[h2.laeuft.vorbei]  Schau, wie Pixel geht. Pixel geht über den Stern hinaus.
+[h2.laeuft.woanders]  Schau, wie Pixel geht. Pixel kommt nicht zum Stern.
+[h2.zeigen]  Schau, wie Pixel mit dem richtigen Befehl geht.
+[h2.bau]  So kommt Pixel zum Stern. Schau zu.
+[f.fehlt]  Hier fehlt ein Befehl.
+[f.zuviel]  Dieser Befehl ist zu viel.
+[f.falsch]  Dieser Befehl ist falsch.
+[f.reihenfolge]  Diese Befehle sind vertauscht.
+[f.zahl]  Die Zahl stimmt nicht.
+[ok.laeuft]  Richtig. Du hast das Programm gut getestet.
+[ok.zeigen]  Richtig. Diesen Befehl musst du reparieren.
+[ok.reparieren]  Super! Das Programm bringt Pixel jetzt zum Stern.
+[ok.zwei]  Super! Du hast beide Fehler gefunden und repariert.
+[res.3]  Stark! Du findest Fehler sicher und reparierst jedes Programm.
+[res.2]  Gut gemacht. Die meisten Fehler hast du gefunden.
+[res.1]  Du hast geübt. Lass das Programm Schritt für Schritt laufen und schau genau hin.
+[res.0]  Das war schwer. Wir testen die Programme in Ruhe noch einmal.
+[k.start]  Start
+[k.schritt]  Schritt
+[k.anfang]  Zurück auf Anfang
+[k.tempo]  Tempo
+[k.tempo.0]  langsam
+[k.tempo.1]  mittel
+[k.tempo.2]  schnell
+[k.tippe]  Tippe auf den Befehl, der nicht stimmt.
+[kurz.vor]  vor
+[kurz.links]  links drehen
+[kurz.rechts]  rechts drehen
+[kurz.oben]  oben
+[kurz.unten]  unten
+[kurz.l]  links
+[kurz.r]  rechts
+[k.befehl]  Befehl {n}
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[prof.me]  Ich
+[lv.loading]  Einen Moment …
+[lv.savefail]  Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.
+[lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
+[lv.preview]  Vorschau: Es wird nichts gespeichert.
+[ip.grenze]  Pixel hat schon sehr viele Schritte gemacht. Darum hält das Programm jetzt an. Läuft eine Wiederholung immer weiter?
+[gr.feld]  Spielfeld mit {b} Spalten und {h} Reihen.
+[gr.pixel]  Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.
+[gr.ziel]  Ein Ziel ist in Spalte {x}, Reihe {y}.
+[gr.dinge]  Dinge zum Einsammeln: {n}.
+[gr.r.oben]  oben
+[gr.r.rechts]  rechts
+[gr.r.unten]  unten
+[gr.r.links]  links
+[gr.vorn]  vorn
+[gr.links]  links
+[gr.rechts]  rechts
+[gr.marke]  Gewähltes Feld: Spalte {x}, Reihe {y}.
+[bl.palette]  Blöcke
+[bl.programm]  Programm
+[bl.rueck]  Rückgängig
+[bl.wieder]  Wiederholen
+[bl.vorlesen]  Vorlesen
+[bl.weg]  Papierkorb
+[bl.weg.frage]  {n} Blöcke wegwerfen?
+[bl.weg.ja]  Ja, wegwerfen
+[bl.weg.nein]  Nein, behalten
+[bl.zahl]  {n} von {max} Blöcken
+[bl.voll]  Mehr Blöcke passen nicht.
+[bl.leer]  Lege hier Blöcke hin.
+[bl.luecke]  Lücke
+[bl.hier]  Hier einfügen
+[bl.hand]  Tippe auf eine Stelle im Programm.
+[bl.ok]  OK
+[bl.f.zahl]  Wähle eine Zahl von {von} bis {bis}.
+[bl.f.wahl]  Wähle aus.
+[bl.f.text]  Schreibe einen Text.
+[bl.f.name]  Schreibe einen Namen.
+[bl.f.bed]  Wähle eine Bedingung.
+[bl.gehe]  gehe {n} {n:Schritt|Schritte}
+[bl.gehenach]  gehe nach {r}
+[bl.gehenach.n]  gehe {n} {n:Schritt|Schritte} nach {r}
+[bl.drehe]  drehe dich nach {r}
+[bl.gehezu]  gehe zu Spalte {x}, Reihe {y}
+[bl.sage]  sage {text}
+[bl.ton]  spiele Ton {ton}
+[bl.warte]  warte {n} {n:Sekunde|Sekunden}
+[bl.zeige]  zeige dich
+[bl.verstecke]  verstecke dich
+[bl.wiederhole]  wiederhole {n}-mal
+[bl.immer]  wiederhole immer
+[bl.sende]  sende Nachricht {name}
+[bl.szene]  wechsle zu Szene {name}
+[bl.falls]  falls {bed}
+[bl.bis]  wiederhole bis {bed}
+[bl.setze]  setze {z} auf {n}
+[bl.aendere]  ändere {z} um {n}
+[bl.unbekannt]  unbekannter Block
+[bl.sonst]  sonst
+[bl.ende.wiederholung]  Ende der Wiederholung
+[bl.ende.falls]  Ende von falls
+[bl.bd.frei]  das Feld {wo} frei ist
+[bl.bd.beruehrt]  ich {was} berühre
+[bl.bd.muenze]  die Münze Kopf zeigt
+[bl.bd.zaehler]  {z} {op} {n} ist
+[bl.ev.start]  Wenn Start gedrückt
+[bl.ev.angetippt]  Wenn ich angetippt werde
+[bl.ev.knopf]  Wenn Knopf {name} gedrückt
+[bl.ev.taste]  Wenn Pfeiltaste {richtung} gedrückt
+[bl.ev.nachricht]  Wenn ich Nachricht {name} empfange
+[bl.ev.szene]  Wenn Szene {name} beginnt
+[bl.w.oben]  oben
+[bl.w.unten]  unten
+[bl.w.links]  links
+[bl.w.rechts]  rechts
+[bl.w.vorn]  vorn
+[bl.w.rand]  den Rand
+[bl.op.gleich]  gleich
+[bl.op.kleiner]  kleiner als
+[bl.op.groesser]  größer als
+[bl.ton.c]  C
+[bl.ton.d]  D
+[bl.ton.e]  E
+[bl.ton.f]  F
+[bl.ton.g]  G
+[bl.ton.a]  A
+[bl.ton.h]  H
+[bl.ton.c2]  hohes C
+[bl.zufall]  Zufall {von} bis {bis}
+[bl.vorgabe.sage]  Hallo!
+[bl.vorgabe.nachricht]  los
+[bl.vorgabe.szene]  Szene 1
+[bl.vorgabe.zaehler]  Punkte
+[bl.kat.bewegung]  Bewegung
+[bl.kat.aussehen]  Aussehen und Klang
+[bl.kat.wiederholung]  Wiederholung
+[bl.kat.ereignis]  Ereignis
+[bl.kat.buehne]  Bühne
+[bl.kat.entscheidung]  Entscheidung
+[bl.kat.zaehler]  Zähler
+
+Titel im Manifest
+-----------------
+[title]  Fehler suchen
+[subtitle]  Programme testen: Kommt Pixel ans Ziel? Finde den Fehler und repariere ihn
+[modus laeuft]  Läuft das Programm zum Ziel?
+[modus zeigen]  Zeige den Befehl, der nicht stimmt
+[modus reparieren]  Repariere das Programm
+[modus zwei]  Zwei Fehler
+[stufe 1]  Pfeile, bis 5 Befehle, eine oder zwei Wände
+[stufe 2]  Pfeile mit Zahlen, bis 6 Befehle, mit Wänden
+[stufe 3]  Sicht von Pixel: gehen und drehen, bis 6 Befehle
+[stufe 4]  Sicht von Pixel, bis 8 Befehle, Wände, Pixel schaut in jede Richtung

@@ -1,0 +1,53 @@
+/* r2_fehlersuche. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe (wie r1_wege). */
+.stage:has(> .r2){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
+.r2{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
+.r2-feld{ flex:0 0 auto; width:min(100cqh, 48cqw, 34rem); align-self:center; }
+
+/* Lesen und Zeigen (laeuft, zeigen): Spielfeld links, daneben das Programm, umbrochen wie Textzeilen */
+.r2-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; justify-content:safe center; gap:.35rem; }
+.r2-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r2-seite .bl-raster{ flex:0 0 auto; gap:.35rem; }
+
+/* Reparieren (reparieren, zwei): Spielfeld links, daneben Werkzeugleiste und Palette; darunter die Programmzeile */
+.r2-bau{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"feld leiste" "feld palette" "feld ." "prog prog"; align-items:start; gap:.35rem 1.2rem; }
+.r2-bau .r2-seite, .r2-bau .r2-seite .bl, .r2-bau .r2-seite .bl-raster{ display:contents; }
+.r2-bau .r2-feld{ grid-area:feld; width:min(calc(100cqh - 6.6rem), 48cqw, 34rem); align-self:center; }
+.r2-bau .bl-leiste{ grid-area:leiste; }
+.r2-bau .bl-palette{ grid-area:palette; padding:.3rem; }
+.r2-bau .bl-programm{ grid-area:prog; }
+
+/* sehr breiter, flacher Arbeitsbereich (Laptop, Tafel): Programmzeile rechts unter der Palette */
+@container (aspect-ratio > 3){
+  .r2-bau{ grid-template-rows:auto auto auto minmax(0,1fr); grid-template-areas:"feld leiste" "feld palette" "feld prog" "feld ."; }
+  .r2-bau .r2-feld{ width:min(100cqh, 40cqw, 34rem); }
+}
+/* Hochformat: alles untereinander */
+@container (aspect-ratio < 1.15){
+  .r2{ flex-direction:column; align-items:center; }
+  .r2-feld{ width:min(100cqw, calc(100cqh - 16rem), 34rem); }
+  .r2-seite{ width:100%; flex:1 1 0; justify-content:flex-start; }
+  .r2-bau{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto; grid-template-areas:"feld" "leiste" "palette" "prog"; }
+  .r2-bau .r2-feld{ justify-self:center; width:min(100cqw, calc(100cqh - 15.5rem), 34rem); }
+}
+/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
+@container (max-width: 30rem){
+  .r2{ height:auto; flex-direction:column; align-items:center; }
+  .r2-feld, .r2-bau .r2-feld{ width:100cqw; }
+  .r2-seite{ flex:0 0 auto; width:100%; }
+}
+
+.r2 .bl.is-laeuft .bl-palette, .r2 .bl.is-laeuft .bl-programm, .r2 .bl.is-laeuft .bl-leiste{ pointer-events:none; }
+.r2 .bl.is-laeuft .bl-palette{ opacity:.5; }
+.r2-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.r2-k{ min-height:3rem; padding:.3rem 1rem; }
+.r2-start{ min-width:7rem; }
+/* Antworten „Läuft das Programm?“: zwei Spalten, „Ja“ grün umrandet, „Nein“ rot umrandet (Farbe nie allein: das Wort steht vorn) */
+.r2-antworten{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.5rem; width:min(100%, 48rem); margin:0 auto; }
+.r2-antwort{ min-height:3rem; padding:.35rem .8rem; text-align:left; line-height:1.2; }
+.r2-antwort.r2-ja{ border-left:.45rem solid var(--ok, #2e7d32); }
+.r2-antwort:not(.r2-ja){ border-left:.45rem solid #c0392b; }
+.r2-antwort.is-solution{ outline:.2rem solid var(--ok); outline-offset:.15rem; }
+@media (min-width: 1200px){ .r2-antworten{ grid-template-columns:repeat(4, minmax(0, 1fr)); width:min(100%, 80rem); } }   /* Laptop, Tafel: eine Zeile, mehr Platz für das Spielfeld */
+@media (max-width: 30rem){ .r2-antworten{ grid-template-columns:minmax(0, 1fr); } }
+.r2-tipphinweis{ margin:0; text-align:center; color:var(--mute); }
