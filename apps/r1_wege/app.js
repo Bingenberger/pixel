@@ -465,7 +465,16 @@
         onChange: () => { if (ui.zustand) ui.zustand(); } });
     }
     ui.stopp = () => { if (ui.ip) { ui.ip.stopp(); ui.ip = null; } };
-    if (ctx.onLeave) ctx.onLeave(() => ui.stopp());
+    // WebKit (iPad beim Drehen) rechnet Größen mit Container-Einheiten in verschachtelten Elementen nach einer Größenänderung
+    // nicht neu: dann den Arbeitsbereich einmal aus- und wieder einhängen (wie a1_alltag, nachgetragen in Auftrag 7).
+    let gr = null;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
+      const neu = stage.clientWidth + 'x' + stage.clientHeight;
+      if (gr && gr !== neu && wrap.parentNode) { const p = wrap.parentNode, n = wrap.nextSibling; p.removeChild(wrap); p.insertBefore(wrap, n); }
+      gr = neu;
+    }) : null;
+    if (ro) ro.observe(stage);
+    if (ctx.onLeave) ctx.onLeave(() => { ui.stopp(); if (ro) ro.disconnect(); });
   }
 
   /** Lauf zeigen: Pixel auf Anfang, Programm (oder sein Anfang) animiert, Blöcke leuchten im Takt (D4). */
