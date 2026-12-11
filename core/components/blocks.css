@@ -54,6 +54,8 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-block.is-stelle > .bl-kopf{ box-shadow:0 0 0 .22rem #fff, 0 0 0 .45rem var(--hint,#d9822b); }
 .bl-vorlage.is-aus{ opacity:.4; cursor:not-allowed; }
 .bl.is-readonly .bl-block{ cursor:default; touch-action:auto; }
+.bl.is-readonly .bl-block[role="button"]{ cursor:pointer; }                     /* onTippe: Block antippen */
+.bl-block.is-wahl > .bl-kopf{ box-shadow:0 0 0 .22rem #fff, 0 0 0 .45rem var(--focus,#1b63c9); }
 .bl-block:focus-visible, .bl-stelle:focus-visible, .bl-luecke:focus-visible{ outline:.22rem solid var(--focus,#1b63c9); outline-offset:.18rem; }
 
 /* Einfügestellen und Lücken */
@@ -93,7 +95,12 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen.is-karten .bl-liste{ flex:1 0 auto; }
 .bl-streifen.is-karten .bl-programm .bl-block{ flex-shrink:0; }
 .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:var(--karte, 4.3rem); min-width:48px; }
-.bl-streifen.is-karten.is-schmal .bl-programm .bl-feld{ display:none; }   /* schmale Karte: nur das Symbol */
+.bl-streifen.is-karten.is-schmal .bl-programm span.bl-feld, .bl-streifen.is-karten.is-schmal:not(.is-zahlen) .bl-programm .bl-feld{ display:none; }   /* schmale Karte: nur das Symbol (zahlen: Symbol und Zahl) */
+/* zahlen: Die Zahl gelegter Karten ist ein Knopf zum Ändern (Tippfläche 48 px); die Karte wird höchstens so schmal wie dieser Knopf */
+.bl-streifen.is-karten.is-zahlen .bl-programm button.bl-feld{ min-width:48px; min-height:48px; padding:0 .3rem; }
+.bl-streifen.is-karten.is-zahlen .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ min-width:calc(48px + .5rem); }
+/* Karte mit Zahl („→ 3“): das Symbol zeigt die Richtung, die Zahl steht daneben (zahlen: als Knopf zum Ändern) */
+.bl-streifen.is-karten .bl-kopf:has(.bl-feld[data-feld="n"]) .bl-feld[data-feld="r"]{ display:none; }
 .bl-streifen.is-karten.is-readonly .bl-programm .bl-block{ touch-action:auto; }
 /* nur lesen: alles auf einen Blick, umbrochen wie Textzeilen (Startkarte vorn, jede Zeile beginnt links) */
 .bl-streifen.is-karten.is-readonly .bl-programm{ overflow:visible; }

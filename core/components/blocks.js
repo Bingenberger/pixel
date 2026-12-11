@@ -10,10 +10,12 @@
        stellen(ohnePfad) → [{ pfad, art: "einfuegen" | "luecke", voll }]   ist(pfad) → { fest, werteFest, luecke, gefuellt, unbekannt }
        programm() (Export: ohne offene Lücken, ohne interne Marken), anzahl(), offen(), voll(), unter(pfad), leerbar(), block(pfad)
    LA.Blocks.editor(host, programm, opts) → { el, modell, programm(), set(p), aktiv(pfad|pfade|null), markiere(pfad|null),
-       rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
+       waehle(pfad|null), rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
          readonly, bedingungen ([bed]), onChange(programm),
-         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
+         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title),
+         zahlen (mit karten: Zahlen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
+         onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -427,7 +429,7 @@
       this.hand = null;                 // { art: "vorlage", i } | { art: "block", pfad }
       this.marke = null;                // data-key der Marke (Tastatur)
       this.aktivPfade = []; this.stellePfad = null;
-      this.el = h('div', { class: 'bl bl-' + this.o.layout + (this.o.readonly ? ' is-readonly' : '') + (this.o.karten ? ' is-karten' : '') + (this.m.lueckenModus ? ' is-luecken' : ''), 'data-layout': this.o.layout });
+      this.el = h('div', { class: 'bl bl-' + this.o.layout + (this.o.readonly ? ' is-readonly' : '') + (this.o.karten ? ' is-karten' : '') + (this.o.karten && this.o.zahlen ? ' is-zahlen' : '') + (this.m.lueckenModus ? ' is-luecken' : ''), 'data-layout': this.o.layout });
       this.raster = h('div', { class: 'bl-raster' });
       this.leiste = h('div', { class: 'bl-leiste' });
       this.pal = h('div', { class: 'bl-palette', role: 'group', 'aria-label': t('bl.palette') });
@@ -473,7 +475,7 @@
           continue;
         }
         if (teil.feld == null) { kopf.append(h('span', { class: 'bl-t', text: teil.text })); continue; }
-        const offen = kontext.felder;
+        const offen = kontext.felder === true || (kontext.felder === 'wert' && teil.art === 'wert');
         kopf.append(h(offen ? 'button' : 'span', { class: 'bl-feld', type: offen ? 'button' : null, tabindex: offen ? '-1' : null, 'data-feld': teil.feld, 'data-art': teil.art,
           'data-key': offen ? 'f:' + kontext.pfad.join('.') + ':' + teil.feld : null, 'aria-label': offen ? text(b) + ': ' + teil.text : null, text: teil.text }));
       }
@@ -512,10 +514,10 @@
             return;
           }
           const ist = m.ist(pf);
-          const offen = frei && !ist.werteFest && !ist.unbekannt && !this.o.karten;
+          const offen = frei && !ist.werteFest && !ist.unbekannt && (!this.o.karten || (this.o.zahlen ? 'wert' : false));
           const el = this.blockEl(b, { felder: offen, pfad: pf });
           Object.assign(el.dataset, { pfad: pf.join('.'), key: 'b:' + pf.join('.') });
-          el.setAttribute('role', 'listitem'); el.tabIndex = -1;
+          el.setAttribute('role', this.o.readonly && this.o.onTippe ? 'button' : 'listitem'); el.tabIndex = -1;
           if (ist.fest) el.classList.add('is-fest');
           if (ist.fest && !m.lueckenModus) el.firstChild.append(h('span', { class: 'bl-schloss', html: SYM.schloss }));
           if (ist.gefuellt) el.classList.add('is-gefuellt', 'bl-luecke-voll');
@@ -548,12 +550,12 @@
     passe() {
       if (!this.o.karten || this.o.readonly || this.hand || !this.prog.isConnected) return;
       const p = this.prog, bl = p.querySelectorAll('.bl-block'), sk = p.querySelector('.bl-skript');
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, gross = 4.3 * rem;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, gross = 4.3 * rem, min = this.o.zahlen ? 48 + 0.5 * rem : 48;
       if (!bl.length || !sk || !p.clientWidth) { this.el.style.removeProperty('--karte'); this.el.classList.remove('is-schmal'); return; }
       const cs = getComputedStyle(p), innen = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const ende = sk.querySelector(':scope > .bl-liste > :last-child') || sk.lastElementChild;
       const noetig = ende.getBoundingClientRect().right - sk.getBoundingClientRect().left;
-      const w = Math.max(48, Math.min(gross, Math.floor(bl[0].getBoundingClientRect().width + (innen - noetig) / bl.length)));
+      const w = Math.max(min, Math.min(gross, Math.floor(bl[0].getBoundingClientRect().width + (innen - noetig) / bl.length)));
       this.el.style.setProperty('--karte', w + 'px');
       this.el.classList.toggle('is-schmal', w < 3.8 * rem);
     }
@@ -572,6 +574,7 @@
       this.kWeg.disabled = !!this.o.readonly || (m.leerbar() === 0);
       for (const p of this.aktivPfade) { const b = this.blockAn(p); if (b) b.classList.add('is-aktiv'); }
       if (this.stellePfad) { const b = this.blockAn(this.stellePfad); if (b) b.classList.add('is-stelle'); }
+      if (this.wahlPfad) { const b = this.blockAn(this.wahlPfad); if (b) { b.classList.add('is-wahl'); b.setAttribute('aria-pressed', 'true'); } }
       this.infoText(this.hand ? t('bl.hand') : '');
       this.roving();
     }
@@ -671,7 +674,11 @@
       if (e.target.closest('.bl-leiste')) return;
       const feld = e.target.closest('.bl-programm button.bl-feld');
       if (feld) { this.lass(); this.marke = feld.dataset.key; this.feldOeffnen(feld); return; }
-      if (this.o.readonly) return;
+      if (this.o.readonly) {
+        const b = e.target.closest('.bl-programm .bl-block');
+        if (b && this.o.onTippe) { this.marke = b.dataset.key; this.o.onTippe(keyPfad(b.dataset.pfad)); }
+        return;
+      }
       const st = e.target.closest('.bl-stelle, .bl-luecke');
       if (st && this.hand) { this.ablegen(keyPfad(st.dataset.stelle)); return; }
       const voll = e.target.closest('.bl-luecke-voll');
@@ -818,7 +825,7 @@
       if (k !== 'Enter' && k !== ' ') return;
       e.preventDefault();
       if (cur.classList.contains('bl-feld')) { this.lass(); this.feldOeffnen(cur); return; }
-      if (this.o.readonly) return;
+      if (this.o.readonly) { if (this.o.onTippe && cur.dataset.pfad) this.o.onTippe(keyPfad(cur.dataset.pfad)); return; }
       if (this.hand && cur.dataset.stelle && (cur.classList.contains('bl-stelle') || cur.classList.contains('bl-luecke'))) {
         if (!this.ablegen(keyPfad(cur.dataset.stelle))) this.fokusMarke();
         return;
@@ -939,6 +946,12 @@
       for (const b of this.prog.querySelectorAll('.is-stelle')) b.classList.remove('is-stelle');
       this.stellePfad = pfad || null;
       if (pfad) { const b = this.blockAn(pfad); if (b) { b.classList.add('is-stelle'); this.zeige(b); } }
+    }
+    /** Gewählten Block zeigen („Zeige den Befehl, der nicht stimmt“). */
+    waehle(pfad) {
+      for (const b of this.prog.querySelectorAll('.is-wahl')) { b.classList.remove('is-wahl'); b.setAttribute('aria-pressed', 'false'); }
+      this.wahlPfad = pfad || null;
+      if (pfad) { const b = this.blockAn(pfad); if (b) { b.classList.add('is-wahl'); b.setAttribute('aria-pressed', 'true'); } }
     }
     destroy() {
       if (this._ro) this._ro.disconnect();
