@@ -1,0 +1,111 @@
+/* a1_alltag. Der Arbeitsbereich ist ein Größen-Container: Karten und Brett richten sich nach Breite und Höhe. */
+.stage:has(> .a1){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
+.a1{ width:100%; height:100%; min-height:0; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.a1-titel{ margin:0; font-size:1.25rem; text-align:center; }
+
+/* Bildkarte: Bild (freigegeben) und Text; ohne Bild nur der Text, größer */
+.a1-karte{ display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:.25rem;
+  width:min(9.5rem, calc((100cqw - 1rem) / var(--n,4) - .7rem)); min-height:min(9rem, 28cqh); padding:.4rem .35rem; border:.14rem solid var(--line); border-radius:.8rem; background:var(--card); color:var(--ink);
+  font:inherit; font-size:1rem; line-height:1.2; text-align:center; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:anywhere; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
+button.a1-karte{ cursor:pointer; }
+button.a1-karte:active{ transform:scale(.97); }
+.a1-bild{ display:block; width:min(5.5rem, calc(min(9.5rem, calc((100cqw - 1rem) / var(--n,4) - .7rem)) - 1.2rem), 20cqh); aspect-ratio:1; flex:0 0 auto; }
+.a1-bild .sym-img{ width:100%; height:100%; object-fit:contain; }
+.a1-karte.ohne-bild{ justify-content:center; font-size:1.1rem; font-weight:600; background:#fffdf5; }
+.a1-karte.is-hand{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-soft); }
+.a1-karte.is-solution{ border-color:var(--ok); background:var(--okbg); box-shadow:0 0 0 .2rem var(--ok); }
+.a1-karte.is-nachbar{ border-color:var(--hint); border-style:dashed; }
+
+/* ordnen: nummerierte Plätze, darunter der Vorrat */
+.a1-ordnen{ --n:4; }
+.a1-plaetze{ display:flex; justify-content:center; gap:.6rem; margin:0; padding:0; list-style:none; }
+.a1-platz{ position:relative; display:flex; border-radius:.9rem; }
+.a1-nr{ position:absolute; top:-.55rem; left:-.45rem; z-index:1; min-width:1.6rem; height:1.6rem; border-radius:.8rem; background:var(--accent-d); color:var(--on-accent);
+  font-weight:700; font-size:1rem; line-height:1.6rem; text-align:center; }
+.a1-leer{ display:block; width:min(9.5rem, calc((100cqw - 1rem) / var(--n,4) - .7rem)); min-height:min(9rem, 28cqh); border:.16rem dashed var(--line); border-radius:.8rem; background:rgba(0,0,0,.03); }
+.a1-platz.is-ok .a1-karte{ border-color:var(--ok); }
+.a1-platz.is-stelle .a1-karte, .a1-platz.is-stelle .a1-leer{ border-color:var(--hint); box-shadow:0 0 0 .22rem #fff, 0 0 0 .45rem var(--hint); }
+.a1-vorrat{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; min-height:min(9rem, 28cqh); padding:.4rem; border-radius:.9rem; background:rgba(0,0,0,.035); }
+
+/* fehlt: Reihe mit Lücke oder mit Einfügestellen; Auswahlkarten im Eingabebereich */
+.a1-fehlt{ --n:4; }
+.a1-reihe{ display:flex; align-items:center; justify-content:center; gap:.3rem; }
+.a1-luecke{ display:flex; align-items:center; justify-content:center; width:min(9.5rem, calc((100cqw - 1rem) / var(--n,4) - .7rem)); min-height:min(9rem, 28cqh);
+  border:.16rem dashed var(--accent-d); border-radius:.8rem; font-size:2.4rem; font-weight:700; color:var(--accent-d); background:var(--accent-soft); }
+.a1-luecke.is-stelle{ border-color:var(--hint); box-shadow:0 0 0 .22rem #fff, 0 0 0 .45rem var(--hint); }
+.a1-stelle{ flex:0 0 auto; width:48px; min-height:min(9rem, 28cqh); display:flex; align-items:center; justify-content:center; padding:0; border:.14rem dashed var(--line);
+  border-radius:.6rem; background:transparent; color:var(--mute); font:inherit; font-size:1.6rem; font-weight:700; cursor:pointer; }
+.a1-stelle.is-wahl{ border-style:solid; border-color:var(--accent-d); background:var(--accent-soft); color:var(--accent-d); }
+.a1-stelle.is-stelle{ border-color:var(--hint); box-shadow:0 0 0 .2rem var(--hint); }
+.a1-wahlen{ --n:4; display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.a1-wahlen .a1-karte{ min-height:0; }
+.a1-wahlen .a1-bild{ width:min(4rem, 10cqh); }
+
+/* Legebild: Brett, Teile, Anleitung */
+.a1.a1-befolgen{ flex-direction:row; align-items:stretch; justify-content:center; gap:1rem 1.6rem; }
+.a1-links{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.a1-rechts{ flex:1 1 0; min-width:0; max-width:34rem; display:flex; flex-direction:column; gap:.5rem; }
+.a1-brett{ grid-template-columns:repeat(var(--w), max(48px, min(6.5rem, calc((100cqh - 7.5rem) / var(--h)), calc(40cqw / var(--w))))); grid-template-rows:repeat(var(--h), max(48px, min(6.5rem, calc((100cqh - 7.5rem) / var(--h)), calc(40cqw / var(--w))))); display:grid; 
+  gap:.25rem; padding:.3rem; border-radius:.8rem; background:#e9dcc3; box-shadow:inset 0 0 0 .14rem #c9b48c; }
+.a1-feld{ display:flex; align-items:center; justify-content:center; padding:.35rem; border:0; border-radius:.5rem; background:#fbf6ea; font:inherit; }
+button.a1-feld{ cursor:pointer; }
+.a1-brett.is-aktiv .a1-feld:empty{ background:#fffaf0; box-shadow:inset 0 0 0 .1rem #d9c9a6; }
+.a1-feld.is-stelle{ box-shadow:0 0 0 .2rem #fff, 0 0 0 .4rem var(--hint); }
+.a1-form{ width:100%; height:100%; display:block; }
+.a1-teile{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; min-height:3.6rem; }
+.a1-teil{ width:3.6rem; height:3.6rem; padding:.35rem; border:.14rem solid var(--line); border-radius:.6rem; background:var(--card); cursor:pointer; }
+.a1-teil.is-hand{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); transform:translateY(-.2rem); }
+.a1-teil:disabled{ opacity:.3; cursor:default; }
+.a1-saetze{ margin:0; padding:.5rem .6rem .5rem 2.4rem; border-radius:.8rem; background:var(--card); border:.14rem solid var(--line); font-size:1.15rem; line-height:1.35; }
+.a1-satz{ padding:.2rem .3rem; border-radius:.4rem; cursor:pointer; }
+.a1-satz + .a1-satz{ margin-top:.25rem; }
+.a1-satz.is-aktiv{ background:var(--accent-soft); outline:.14rem solid var(--accent-d); }
+.a1-satz.is-ok{ color:var(--ok-ink); }
+.a1-satz.is-stelle{ background:var(--hintbg); outline:.16rem solid var(--hint); }
+
+/* anleitung schreiben: ein Raster über den ganzen Arbeitsbereich.
+   Quer: Vorlage und Pixels Brett | Sätze | Teile und Ortsangaben. Hoch: Vorlage neben den Sätzen, Pixels Brett neben den Werkzeugen. */
+.a1.a1-anleitung{ display:grid; grid-template-columns:auto minmax(16rem,1fr) minmax(0,max-content); grid-template-rows:auto auto minmax(0,1fr);
+  grid-template-areas:"bilder rolle rolle" "bilder teile orte" "bilder liste orte"; align-items:start; justify-items:stretch; gap:.4rem 1.2rem; }
+.a1-anleitung .a1-links{ grid-area:bilder; }
+.a1-anleitung .a1-rechts, .a1-anleitung .a1-werkzeug{ display:contents; }
+.a1-anleitung .a1-rolle{ grid-area:rolle; }
+.a1-anleitung .a1-teile{ grid-area:teile; justify-content:flex-start; min-height:0; gap:.3rem; }
+.a1-anleitung .a1-teil{ width:max(48px, 2.7rem); height:max(48px, 2.7rem); padding:.25rem; }
+.a1-anleitung .a1-saetze{ grid-area:liste; }
+.a1-anleitung .a1-brett{ grid-template-columns:repeat(var(--w), max(34px, min(4.6rem, calc((100cqh - 6.2rem) / 2 / var(--h)), calc(22cqw / var(--w))))); grid-template-rows:repeat(var(--h), max(34px, min(4.6rem, calc((100cqh - 6.2rem) / 2 / var(--h)), calc(22cqw / var(--w))))); }
+.a1-bild-box{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.15rem; }
+.a1-bild-box figcaption{ font-size:1rem; color:var(--mute); text-align:center; max-width:11rem; }
+.a1-bild-box figcaption.is-meldung{ color:var(--hint-ink); font-weight:700; }
+.a1-rolle{ margin:0; font-size:1rem; color:var(--mute); }
+.a1-saetze.is-schreiben{ min-height:3rem; padding-top:.35rem; padding-bottom:.35rem; padding-right:.3rem; font-size:1rem; line-height:1.3; }
+.a1-saetze.is-schreiben .a1-satz{ padding:.05rem .3rem; }
+.a1-saetze.is-schreiben .a1-satz + .a1-satz{ margin-top:.1rem; }
+.a1-mini{ display:inline-block; width:1.25em; height:1.25em; vertical-align:-.3em; }
+.a1-knoepfe{ display:flex; justify-content:center; gap:.8rem; }
+.a1-weg{ min-height:48px; }
+.a1-orte{ grid-area:orte; display:flex; flex-direction:column; align-items:stretch; gap:.4rem; }
+.a1-ortraster{ display:grid; grid-template-columns:repeat(var(--w), minmax(0, 7.6rem)); gap:.3rem; }
+.a1-woerter{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; max-width:calc(3 * 7.6rem + .6rem); }
+.a1-ort{ min-height:48px; padding:.05rem .35rem; font-size:1rem; line-height:1.1; }
+.a1-ort.is-wort{ background:#f3efe6; }
+.a1-ort:disabled{ opacity:.45; }
+
+/* Eingabebereich */
+.a1-fertig{ min-width:10rem; }
+
+/* Hochformat: Brett oben, Anleitung darunter */
+@container (aspect-ratio < 1.15){
+  .a1.a1-befolgen{ flex-direction:column; align-items:center; }
+  .a1-rechts{ width:100%; max-width:40rem; flex:0 0 auto; }
+  .a1-brett{ grid-template-columns:repeat(var(--w), max(48px, min(6.5rem, calc((100cqh - 9rem - var(--s,3) * 2.3rem) / var(--h)), calc((100cqw - 6rem) / var(--w))))); grid-template-rows:repeat(var(--h), max(48px, min(6.5rem, calc((100cqh - 9rem - var(--s,3) * 2.3rem) / var(--h)), calc((100cqw - 6rem) / var(--w))))); }
+  .a1.a1-anleitung{ grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto auto minmax(0,1fr);
+    grid-template-areas:"rolle rolle" "bilder orte" "teile teile" "liste liste"; gap:.5rem 1rem; }
+  .a1-anleitung .a1-teile{ justify-content:center; }
+  .a1-anleitung .a1-orte{ align-items:center; }
+  .a1-saetze.is-schreiben{ columns:2; column-gap:1.2rem; }
+  .a1-saetze.is-schreiben .a1-satz{ break-inside:avoid; }
+  .a1-anleitung .a1-brett{ grid-template-columns:repeat(var(--w), max(34px, min(4.4rem, calc((100cqh - 18rem) / 2 / var(--h)), calc(26cqw / var(--w))))); grid-template-rows:repeat(var(--h), max(34px, min(4.4rem, calc((100cqh - 18rem) / 2 / var(--h)), calc(26cqw / var(--w))))); }
+  .a1-anleitung .a1-rolle{ text-align:center; }
+  .a1-karte, .a1-leer, .a1-luecke{ min-height:min(9rem, 20cqh); }
+}

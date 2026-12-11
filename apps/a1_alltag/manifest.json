@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "id": "a1",
+  "file": "a1_alltag.html",
+  "title": "Abläufe im Alltag",
+  "subtitle": "Reihenfolge und genaue Anleitungen: So denkt ein Computer",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": [],
+  "settings": {},
+  "related": ["r1"],
+  "modes": [
+    {"id": "ordnen", "title": "Bilder eines Ablaufs ordnen", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "befolgen", "title": "Anleitung befolgen: ein Legebild", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fehlt", "title": "Welcher Schritt fehlt?", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "anleitung", "title": "Zu zweit: eine genaue Anleitung schreiben", "phase": 4, "ab": "III", "timed": false, "partner": true, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Kurze Abläufe (3 Schritte), Legebild in einer Reihe"},
+    {"id": 2, "title": "4 Schritte, Legebild 3 × 3 mit Ortsangaben"},
+    {"id": 3, "title": "4 bis 5 Schritte, fehlender Schritt ohne Lücke, Legebild mit „daneben, darüber, darunter“"},
+    {"id": 4, "title": "5 Schritte, Legebild mit Bezug auf andere Teile"}
+  ],
+  "errorCodes": {
+    "REIHENFOLGE": "richtige Schritte, falsche Reihenfolge (auch: „daneben“ auf das falsche Teil bezogen)",
+    "BEFEHL_FEHLT": "einen Schritt übersehen oder in der Anleitung vergessen",
+    "COMPUTER_VERSTEHT": "erwartet, dass der Computer errät, was gemeint ist (ungenaue Ortsangabe, Teil, das nicht in der Anleitung steht)"
+  },
+  "competences": [
+    {"id": "ablauf", "title": "Die Schritte eines Ablaufs aus dem Alltag in die richtige Reihenfolge bringen und fehlende Schritte erkennen", "modes": ["ordnen", "fehlt"], "standards": ["GI-I2-K2", "MKR-6.2"], "hefte": {}},
+    {"id": "anleitung", "title": "Eine Anleitung genau befolgen und selbst eine eindeutige Anleitung schreiben", "modes": ["befolgen", "anleitung"], "standards": ["GI-I2-K2", "GI-P5", "MKR-6.2"], "hefte": {}}
+  ],
+  "symbole": ["zahnpasta", "zahnbuerste", "becher", "wasserhahn", "handtuch", "milch", "loeffel", "kakao-getraenk", "teller", "brot", "butter", "kaese",
+              "schaufel", "samen", "giesskanne", "blume", "stift", "brief", "briefmarke", "briefkasten", "unterhose", "hose", "socke", "schuh", "pullover", "jacke",
+              "mehl", "ei", "schuessel", "backofen", "kuchen", "tomate", "pizza", "pyjama", "buch", "bett", "schutzhelm", "fahrrad", "ampel",
+              "bastelschere", "klebeband", "schleife", "geschenk", "apfel", "messer"]
+}
