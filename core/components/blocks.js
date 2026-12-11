@@ -13,7 +13,7 @@
        rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
          readonly, bedingungen ([bed]), onChange(programm),
-         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
+         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile, die seitlich rollt; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -605,6 +605,7 @@
       this.hand = null;
       if (!r) { this.zustand(); return false; }
       this.geaendert('b:' + r.join('.'));
+      this.zeige(this.blockAn(r), true);
       return true;
     }
     wegwerfen(pfad) {
@@ -718,13 +719,20 @@
       }
       e.preventDefault();
       z.geist.style.transform = `translate(${e.clientX - z.dx}px, ${e.clientY - z.dy}px)`;
-      this.rollen(e.clientY);
+      this.rollen(e.clientX, e.clientY);
       this.vorschau(this.zielBei(e.clientX, e.clientY));
     }
-    rollen(y) {
+    rollen(x, y) {
       const r = this.prog.getBoundingClientRect(), rand = 48;
-      if (this.prog.scrollHeight <= this.prog.clientHeight) return;
-      if (y < r.top + rand) this.prog.scrollTop -= 12; else if (y > r.bottom - rand) this.prog.scrollTop += 12;
+      if (this.prog.scrollHeight > this.prog.clientHeight) { if (y < r.top + rand) this.prog.scrollTop -= 12; else if (y > r.bottom - rand) this.prog.scrollTop += 12; }
+      if (this.prog.scrollWidth > this.prog.clientWidth) { if (x < r.left + rand) this.prog.scrollLeft -= 12; else if (x > r.right - rand) this.prog.scrollLeft += 12; }
+    }
+    /** Block im Programmbereich ins Bild rollen (nur der Programmbereich rollt, nicht die Seite); mitStelle: auch die Einfügestelle dahinter. */
+    zeige(el, mitStelle) {
+      if (!el) return;
+      const p = this.prog, a = p.getBoundingClientRect(), b = el.getBoundingClientRect(), rechts = b.right + (mitStelle ? 56 : 8);
+      if (b.left < a.left) p.scrollLeft -= a.left - b.left + 8; else if (rechts > a.right) p.scrollLeft += rechts - a.right;
+      if (b.top < a.top) p.scrollTop -= a.top - b.top + 8; else if (b.bottom > a.bottom) p.scrollTop += b.bottom - a.bottom + 8;
     }
     /** Ziel unter dem Zeiger: { weg: true } (Palette oder Papierkorb), { stelle: el } (nächste Einfügestelle) oder null. */
     zielBei(x, y) {
@@ -903,14 +911,14 @@
         const b = this.blockAn(p);
         if (!b) continue;
         b.classList.add('is-aktiv');
-        if (b.scrollIntoView && this.prog.scrollHeight > this.prog.clientHeight) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        this.zeige(b);
       }
     }
     /** Stelle im Programm hervorheben (Hilfe 1: hier weicht Pixel ab). */
     markiere(pfad) {
       for (const b of this.prog.querySelectorAll('.is-stelle')) b.classList.remove('is-stelle');
       this.stellePfad = pfad || null;
-      if (pfad) { const b = this.blockAn(pfad); if (b) b.classList.add('is-stelle'); }
+      if (pfad) { const b = this.blockAn(pfad); if (b) { b.classList.add('is-stelle'); this.zeige(b); } }
     }
     destroy() {
       if (this.offenerDialog) this.offenerDialog.zu();

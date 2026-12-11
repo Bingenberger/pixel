@@ -302,6 +302,24 @@ async function run(browser, name, tmp) {
     ok(g.width >= 48 && g.height >= 48, 'Karte groß genug zum Tippen');
     await touch.click('.bl-vorlesen');
     eq(await touch.evaluate(() => ED.gelesen), 'Wenn Start gedrückt: drehe dich nach links. gehe 1 Schritt.', 'Vorlesen liest den Wortlaut');
+    // langes Programm in schmalem Streifen: eine Zeile, die seitlich rollt; Leuchten und Markierung rollen ins Bild
+    const lang = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: Array.from({ length: 14 }, (_, i) => i % 2 ? { b: 'gehe', n: 1 } : { b: 'drehe', r: 'links' }) }] };
+    await touch.evaluate(() => { document.getElementById('m').style.width = '420px'; });
+    await starte(touch, lang, { layout: 'streifen', palette: SICHT, karten: true });
+    const lage = i => touch.evaluate(i => { const p = document.querySelector('.bl-programm'), a = p.getBoundingClientRect(), b = document.querySelector(`.bl-block[data-pfad="0.tue.${i}"]`).getBoundingClientRect();
+      return { zeilen: new Set([...p.querySelectorAll('.bl-block')].map(e => Math.round(e.getBoundingClientRect().top))).size, rollt: p.scrollWidth > p.clientWidth, sicht: b.left >= a.left - 1 && b.right <= a.right + 1 }; }, i);
+    eq(await lage(0), { zeilen: 1, rollt: true, sicht: true }, 'langes Programm: eine Zeile, rollt seitlich');
+    await touch.evaluate(() => ED.aktiv([0, 'tue', 12]));
+    eq((await lage(12)).sicht, true, 'leuchtender Block rollt ins Bild');
+    await touch.evaluate(() => ED.markiere([0, 'tue', 1]));
+    eq((await lage(1)).sicht, true, 'markierte Stelle (Hilfe 1) rollt ins Bild');
+    await touch.evaluate(() => { ED.markiere(null); ED.aktiv(null); });
+    await touch.tap('.bl-vorlage[data-v="0"]');
+    await touch.evaluate(() => { document.activeElement.blur(); document.querySelector('.bl-programm').scrollLeft = 0; ED.ablegen([0, 'tue', 14]); });   // ohne Fokus (z. B. nach Ziehen mit der Maus)
+    eq((await lage(14)).sicht, true, 'neu gelegte Karte am Ende ist zu sehen');
+    await starte(touch, lang, { layout: 'streifen', karten: true, readonly: true });
+    eq((await lage(13)).rollt, false, 'nur lesen: umbrochen wie Textzeilen, nichts zu rollen');
+    await touch.evaluate(() => { document.getElementById('m').style.width = ''; });
   }
 
   section('Aufleuchten im Takt des Interpreters (D4)');
