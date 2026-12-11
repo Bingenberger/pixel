@@ -89,8 +89,59 @@ def sections(path: Path) -> list[tuple[str, str]]:
     return [(parts[i].strip(), parts[i + 1]) for i in range(1, len(parts), 2)]
 
 
+def regal_manifests() -> list[dict]:
+    """Manifeste aller Apps im Regal (ohne Demo-Apps), sortiert nach Kürzel."""
+    ms = [json.loads(B.read(p / "manifest.json")) for p in sorted(B.APPS.iterdir()) if (p / "manifest.json").exists()]
+    return sorted((m for m in ms if m.get("index") is not False), key=lambda m: m["id"])
+
+
+def standards_html(manifests: list[dict]) -> str:
+    """Kapitel „Standards“: alle Kürzel aus core/standards.json, je Bezugsrahmen, mit den Apps und Kompetenzen dazu."""
+    e = html.escape
+    use: dict[str, list[str]] = {}
+    for m in manifests:
+        for c in m["competences"]:
+            for k in c["standards"]:
+                use.setdefault(k, []).append(f'<b>{e(m["id"].upper())}</b> {e(c["title"])}')
+    out = ['<p>Jede Kompetenz, die eine App auswertet, ist mindestens einem dieser Standards zugeordnet. '
+           'In der Übersicht für Lehrkräfte findet die Suche Apps auch über das Kürzel, z. B. <code>MKR-6.3</code>.</p>',
+           '<table class="std-tbl"><thead><tr><th>Kürzel</th><th>Standard</th><th>Apps und Kompetenzen</th></tr></thead><tbody>']
+    for r in B.STANDARDS["rahmen"]:
+        out.append(f'<tr class="std-rahmen"><th colspan="3">{e(r["titel"])}</th></tr>')
+        for st in (x for x in B.STANDARDS["standards"] if x["rahmen"] == r["id"]):
+            desc = f'<b>{e(st["titel"])}</b> <small>({e(st["art"])}{", " + e(st["stelle"]) if st.get("stelle") else ""})</small>'
+            if st.get("text"):
+                desc += f'<br>{e(st["text"])}'
+            apps = "<br>".join(use.get(st["id"], [])) or "–"
+            out.append(f'<tr id="std-{e(st["id"])}"><td class="std-code">{e(st["id"])}</td><td>{desc}</td><td>{apps}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def fehlercodes_html(manifests: list[dict]) -> str:
+    """Kapitel „Fehlercodes“: Katalog core/errorcodes.json mit den Apps, die den Code vergeben."""
+    e = html.escape
+    out = ['<p>Aufgaben und Ablenker sind auf bekannte Fehlvorstellungen gebaut. Erkennt eine App eine davon, '
+           'steht der Code im Protokoll und in der Auswertung für Lehrkräfte.</p>',
+           '<table class="std-tbl"><thead><tr><th>Code</th><th>Fehlvorstellung</th><th>Apps</th></tr></thead><tbody>']
+    for c in B.ERRORCODES["codes"]:
+        apps = ", ".join(e(m["id"].upper()) for m in manifests if c["id"] in m["errorCodes"]) or "–"
+        out.append(f'<tr id="fc-{e(c["id"])}"><td class="std-code">{e(c["id"])}</td><td>{e(c["text"])}</td><td>{apps}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
 def grundlagen() -> list[dict]:
-    return [{"title": t, "html": md(body)} for t, body in sections(SRC / "grundlagen.md")]
+    """Kapitel aus handbuch/grundlagen.md, dazu die erzeugten Tabellen „Standards“ und „Fehlercodes“."""
+    ms = regal_manifests()
+    return ([{"title": t, "html": md(body)} for t, body in sections(SRC / "grundlagen.md")]
+            + [{"title": "Standards", "html": standards_html(ms)}, {"title": "Fehlercodes", "html": fehlercodes_html(ms)}])
+
+
+def app_standards(m: dict) -> list[str]:
+    """Standards einer App (alle Kompetenzen, ohne Doppelte, in der Reihenfolge von core/standards.json)."""
+    have = {k for c in m.get("competences", []) for k in c.get("standards", [])}
+    return [f'{s["id"]} {s["titel"]}' for s in B.STANDARDS["standards"] if s["id"] in have]
 
 
 def ranges(nums: list[int]) -> str:
@@ -159,6 +210,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
         "kern": md(secs["Kern"]), "unterricht": md(secs["Unterricht"]),
         "stufen": [f"{l['id']} {l['title']}" for l in m.get("levels", [])],
         "kompetenzen": [c["title"] for c in m.get("competences", [])],
+        "standards": app_standards(m),
         "einstellungen": [re.sub(r"\s*:\s*$", "", info[k]["label"]) for k in m.get("settings", {}) if k in info],
         "modes": modes,
     }
@@ -189,7 +241,7 @@ def for_index(adir: Path, m: dict) -> dict | None:
         return None
     pages = json.loads(B.read(SEITEN)) if SEITEN.exists() else {}
     start = {mo["id"]: m["file"] + "?modus=" + mo["id"] + ("&profil=Fuchs" if mo.get("profiles") == ["Fuchs"] else "") for mo in m["modes"]}
-    return {"kern": d["kern"], "unterricht": d["unterricht"], "stufen": d["stufen"], "page": pages.get(d["code"]),
+    return {"kern": d["kern"], "unterricht": d["unterricht"], "stufen": d["stufen"], "standards": d["standards"], "page": pages.get(d["code"]),
             "modes": [dict({k: v for k, v in mo.items() if not k.startswith("_")}, start=start[mo["id"]]) for mo in d["modes"]]}
 
 
@@ -254,6 +306,12 @@ strong{ font-weight:700; }
 .basics h2{ font-size:14pt; margin:7mm 0 2mm; break-after:avoid; }
 .basics section:first-of-type h2{ margin-top:0; }
 .basics p, .basics ul{ max-width:150mm; }
+.std-tbl{ width:100%; border-collapse:collapse; font-size:8.5pt; line-height:1.3; margin-top:2mm; }
+.std-tbl th, .std-tbl td{ text-align:left; vertical-align:top; padding:1.2mm 1.6mm; border-bottom:.3mm solid #d5dbe0; }
+.std-tbl thead th{ font-size:8pt; border-bottom:.5mm solid #2a3033; }
+.std-tbl tr{ break-inside:avoid; }
+.std-tbl .std-rahmen th{ background:#f3f5f7; font-size:9pt; padding-top:2mm; }
+.std-tbl .std-code{ font-weight:700; white-space:nowrap; }
 .shot{ margin:3mm 0 4.5mm; max-width:150mm; break-inside:avoid; }
 .shot img{ display:block; width:100%; border:.3mm solid #b9c1c7; border-radius:1.2mm; }
 .shot figcaption{ font-size:8.8pt; color:var(--mute); margin-top:1.3mm; line-height:1.35; }
@@ -315,7 +373,7 @@ def print_html(apps: list[dict], chapters: list[dict], pages: dict) -> str:
     body = []
     for a in apps:
         side = []
-        for head, items in (("Stufen", a["stufen"]), ("Kompetenzen in der Auswertung", a["kompetenzen"]), ("Einstellungen der Lehrkraft", a["einstellungen"])):
+        for head, items in (("Stufen", a["stufen"]), ("Kompetenzen in der Auswertung", a["kompetenzen"]), ("Standards", a["standards"]), ("Einstellungen der Lehrkraft", a["einstellungen"])):
             if items:
                 side.append(f"<h3>{head}</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
         modes = []
@@ -411,7 +469,7 @@ def docx_html(apps: list[dict], chapters: list[dict]) -> str:
         out.append(f'<h1 style="page-break-before:always">{a["code"]} {e(a["title"])}</h1>')
         out.append(f'<p><i>{e(a["subtitle"])}</i></p><p class="meta">{e(_area(a))} · {a["klassen"]} · {len(a["modes"])} Spielvarianten · Datei {e(a["file"])}</p>')
         out.append(f'<h2>Didaktischer Kern</h2>{a["kern"]}<h2>Im Unterricht</h2>{a["unterricht"]}')
-        for head, items in (("Stufen", a["stufen"]), ("Kompetenzen in der Auswertung", a["kompetenzen"]), ("Einstellungen der Lehrkraft", a["einstellungen"])):
+        for head, items in (("Stufen", a["stufen"]), ("Kompetenzen in der Auswertung", a["kompetenzen"]), ("Standards", a["standards"]), ("Einstellungen der Lehrkraft", a["einstellungen"])):
             if items:
                 out.append(f"<h3>{head}</h3><ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
         out.append("<h2>Spielvarianten</h2>")
