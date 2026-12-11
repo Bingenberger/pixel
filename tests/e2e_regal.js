@@ -1,13 +1,15 @@
-/* E2E-Test des Lernapp-Regals (Z0, dist/index.html): Kinderansicht, Zugang zur Lehrkraftansicht, Tabelle mit Heftbezug,
-   Suche nach Heftnummern, Link-Generator mit QR-Code (nur gültige Parameter laut Manifest), ausgegraute fehlende Apps.
-   Die Karten, Filter, Downloads und das Handbuch der Lehrkraftansicht prüft e2e_index.js.
+/* E2E-Test des Regals (index.html): Kinderansicht, Zugang zur Lehrkraftansicht, Tabelle, Suche,
+   Link-Generator mit QR-Code (nur gültige Parameter laut Manifest), ausgegraute fehlende Apps.
+   Läuft gegen das Test-Regal (tests/regal_fixture.js: Abwandlungen von k0_demo in einem temporären Ordner).
+   Die Suche nach Heftnummern kommt mit den Heften (Auftrag 9). Die Karten, Filter, Downloads und das Handbuch prüft e2e_index.js.
    Aufruf: node tests/e2e_regal.js [--webkit] [--shots] */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const pw = require(process.env.PW_PATH || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist');
+const FX = require('./regal_fixture.js').build();
+const ROOT = path.join(__dirname, '..'), DIST = FX.dist;
 const FILE0 = 'file://' + path.join(DIST, 'index.html');
 const args = process.argv.slice(2), WEBKIT = args.includes('--webkit'), SHOTS = args.includes('--shots');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.zip': 'application/zip', '.jpg': 'image/jpeg', '.png': 'image/png' };
@@ -25,13 +27,10 @@ const serve = () => new Promise(res => {
   srv.listen(0, '127.0.0.1', () => res(srv));
 });
 
-const manifests = fs.readdirSync(path.join(ROOT, 'apps')).map(a => path.join(ROOT, 'apps', a, 'manifest.json')).filter(f => fs.existsSync(f))
-  .map(f => JSON.parse(fs.readFileSync(f, 'utf8'))).filter(m => m.index !== false);
-const hefte = JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'hefte.json'), 'utf8'));
-const KID = { a: 'zahl', b: 'rechnen', c: 'mal', d: 'knobeln', e: 'groessen', f: 'geo', g: 'knobeln' };
-const kidArea = m => m.regal || KID[m.id[0]];
-/** Heftnummern eines Manifests (wie build.py heft_labels) */
-const heftNrs = m => { const s = new Set(); for (const c of m.competences || []) for (const [kind, refs] of Object.entries(c.hefte || {})) for (const r of refs) { const t = hefte[r.split(' ')[0]]; if (t && t.reihe !== 'Fuchs') s.add('K' + t.klasse + '-' + t.heft + (kind === 'F' ? 'F' : '')); } return s; };
+const manifests = FX.manifests;
+const KID = { a1: 'alltag', r1: 'wege', r2: 'fehler', r3: 'wiederholen', r4: 'ereignisse', r5: 'entscheiden', r6: 'zaehlen', s1: 'studio' };
+const kidArea = m => m.regal || KID[m.id];
+const KID_AREAS = ['alltag', 'wege', 'fehler', 'wiederholen', 'ereignisse', 'entscheiden', 'zaehlen', 'studio'];
 
 (async () => {
   const srv = await serve(), ORIGIN = 'http://127.0.0.1:' + srv.address().port + '/';
@@ -81,38 +80,38 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
   section('Kinderansicht: Bereiche, Vorlesen');
   await page.locator('#k-klasse').click();
   await page.locator('.k-num[data-k="2"]').click();
-  for (const a of ['zahl', 'rechnen', 'mal', 'geo', 'groessen', 'knobeln']) {
+  for (const a of KID_AREAS) {
     const b = page.locator(`.k-area[data-area="${a}"]`);
     if (await b.isHidden()) continue;
     await b.click();
     eq(await tiles(page), want(m => m.klassen.includes(2) && kidArea(m) === a), 'Bereich ' + a);
     eq(await b.getAttribute('aria-pressed'), 'true', 'Bereich ' + a + ' gedrückt');
   }
-  ok(/Knobeln|Größen|Geometrie/.test(await said(page)), 'Bereichsname wird vorgelesen');
+  ok(/Alltag|Wege|Ereignisse|Studio/.test(await said(page)), 'Bereichsname wird vorgelesen');
   await page.locator('.k-area[data-area=""]').click();
   eq(await tiles(page), want(m => m.klassen.includes(2)), '„Alle“ zeigt wieder alle');
-  await page.locator('.k-tile[data-code="a3"] .k-say').click();
-  eq(await said(page), manifests.find(m => m.id === 'a3').title, 'Lautsprecher liest den App-Namen');
+  await page.locator('.k-tile[data-code="x1"] .k-say').click();
+  eq(await said(page), manifests.find(m => m.id === 'x1').title, 'Lautsprecher liest den App-Namen');
   ok(await page.$$eval('.k-tile:not([hidden])', els => els.every(e => e.querySelector('.k-say') && e.querySelector('.k-name').textContent.trim())), 'jede Kachel mit Namen und Lautsprecher');
-  ok(await page.$$eval('.k-tile:not([hidden]) img', is => is.length > 0), 'Kacheln mit Bild');
+  ok(await page.$$eval('.k-tile:not([hidden]) .k-pic', ps => ps.length > 0 && ps.every(p => p.querySelector('img, .none'))), 'Kacheln mit Bild oder Kürzel (Vorschaubilder kommen mit Auftrag 19)');
 
   section('Kinderansicht: Klasse 1 (Nichtleser) und Start');
   await page.locator('#k-klasse').click();
   ok(await page.locator('#k-pick').isVisible(), 'Klassenknopf führt zur Klassenwahl');
   await page.locator('.k-num[data-k="1"]').click();
-  const first = page.locator('.k-tile[data-code="a1"] a.k-open');
+  const first = page.locator('.k-tile[data-code="x3"] a.k-open');
   await first.click();
   ok(page.url().endsWith('index.html') || page.url().includes('index.html#'), 'Klasse 1: erstes Tippen startet nicht');
-  ok(/Plättchen|tippe noch einmal/i.test(await said(page)), 'Klasse 1: erstes Tippen liest den Namen vor');
-  ok(await page.locator('.k-tile[data-code="a1"]').evaluate(e => e.classList.contains('is-armed')), 'Kachel ist markiert');
+  ok(/Richtung|tippe noch einmal/i.test(await said(page)), 'Klasse 1: erstes Tippen liest den Namen vor');
+  ok(await page.locator('.k-tile[data-code="x3"]').evaluate(e => e.classList.contains('is-armed')), 'Kachel ist markiert');
   await first.click();
-  await page.waitForURL(/a1_plaettchenfeld\.html\?klasse=1/);
+  await page.waitForURL(/x3_pflicht\.html\?klasse=1/);
   await page.waitForSelector('#app .top');
   ok(await page.evaluate(() => LA.shell.params.klasse === 1), 'die App bekommt die Klasse');
   await page.goBack(); await page.waitForSelector('#k-grid');
   await page.locator('#k-klasse').click(); await page.locator('.k-num[data-k="3"]').click();
-  await page.locator('.k-tile[data-code="b5"] a.k-open').click();
-  await page.waitForURL(/b5_schriftlich_addieren\.html\?klasse=3/);
+  await page.locator('.k-tile[data-code="x2"] a.k-open').click();
+  await page.waitForURL(/x2_forscher\.html\?klasse=3/);
   ok(true, 'ab Klasse 2: ein Tippen startet die App');
   await page.goto(FILE0 + '#kinder=2'); await page.reload();
   eq([await page.evaluate(() => REGAL.view), await page.locator('#k-klasse-n').textContent()], ['kids', '2'], 'Link #kinder=2 (z. B. QR-Code an der Tafel)');
@@ -142,31 +141,17 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
   ok(await page.locator('#gate').evaluate(d => d.open), 'auch mit der Tastatur (Enter 3 Sekunden halten)');
   await page.locator('#gate-cancel').click();
 
-  section('Tabelle mit Heftbezug und Suche nach Heftnummer');
+  section('Tabelle und Suche');
   await page.goto(FILE0 + '#ansicht=tabelle'); await page.reload();
   ok(await page.locator('#tbl').isVisible() && await page.locator('#list').isHidden(), 'Tabellenansicht über die Adresse');
   eq(await page.locator('#tbl-body tr').count(), manifests.length, 'eine Zeile je App');
   const rowsShown = () => page.$$eval('#tbl-body tr:not([hidden])', t => t.map(r => r.dataset.code).sort());
-  for (const m of manifests) {
-    const cell = await page.locator(`#tbl-body tr[data-code="${m.id}"] td.hefte`).textContent();
-    const nrs = heftNrs(m);
-    ok([...nrs].every(n => cell.includes(n + ' „')), m.id + ': Heftbezug mit Nummer und Titel (' + [...nrs].join(', ') + ')');
-  }
-  const all = new Map(manifests.map(m => [m.id, heftNrs(m)]));
-  const someNr = [...all.values()].flatMap(s => [...s]).find(n => /^K2-\d+$/.test(n)) || [...all.values()].flatMap(s => [...s])[0];
-  await page.locator('#q').fill(someNr);
-  eq(await rowsShown(), manifests.filter(m => all.get(m.id).has(someNr) || all.get(m.id).has(someNr + 'F')).map(m => m.id).sort(), 'Suche nach Heftnummer ' + someNr);
+  for (const m of manifests) ok((await page.locator(`#tbl-body tr[data-code="${m.id}"]`).textContent()).includes(m.title), m.id + ': Zeile mit Titel');
+  await page.locator('#q').fill('stern');
+  eq(await rowsShown(), ['x1'], 'Suche nach Stichwort „Stern“');
   ok(/suche=/.test(page.url()), 'Suche steht in der Adresse');
-  const one = [...new Set([...all.values()].flatMap(s => [...s]))].find(n => /^K\d-1\d$/.test(n));
-  if (one) {
-    const short = one.slice(0, -1);                                   // K1-16 → K1-1
-    await page.locator('#q').fill(short);
-    ok(!(await rowsShown()).some(id => !all.get(id).has(short) && !all.get(id).has(short + 'F') && all.get(id).has(one)), short + ' findet nicht ' + one);
-  }
-  await page.locator('#q').fill('rechenrahmen');
-  ok((await rowsShown()).includes('a2') && (await rowsShown()).includes('a3'), 'Suche nach Stichwort „Rechenrahmen“');
   await page.locator('#v-cards').click();
-  ok((await page.$$eval('.app:not([hidden])', e => e.map(x => x.id))).includes('a2'), 'dieselbe Suche gilt für die Karten');
+  eq(await page.$$eval('.app:not([hidden])', e => e.map(x => x.id)), ['x1'], 'dieselbe Suche gilt für die Karten');
   await page.locator('#reset').click();
   ok(await page.locator('#tbl-body tr .row-acts').count() === manifests.length, 'jede Zeile mit Starten und Link');
 
@@ -201,38 +186,44 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
   }
   ok(!bad.length, combos + ' Kombinationen ergeben gültige Links mit QR-Code' + (bad.length ? ': ' + bad.slice(0, 5).join(' | ') : ''));
   const neg = await page.evaluate(() => [
-    REGAL.validate('a1_plaettchenfeld.html?modus=gibtsnicht'), REGAL.validate('a1_plaettchenfeld.html?modus=blitz&stufe=99'),
-    REGAL.validate('a1_plaettchenfeld.html?modus=blitz&runde=0'), REGAL.validate('a1_plaettchenfeld.html?modus=blitz&embed=ja'),
-    REGAL.validate('a1_plaettchenfeld.html?farbe=rot'), REGAL.validate('gibtsnicht.html')].map(x => x.length > 0));
+    REGAL.validate('x1_wege.html?modus=gibtsnicht'), REGAL.validate('x1_wege.html?modus=befehl&stufe=99'),
+    REGAL.validate('x1_wege.html?modus=befehl&runde=0'), REGAL.validate('x1_wege.html?modus=befehl&embed=ja'),
+    REGAL.validate('x1_wege.html?farbe=rot'), REGAL.validate('gibtsnicht.html')].map(x => x.length > 0));
   eq(neg, [true, true, true, true, true, true], 'Prüfung erkennt ungültige Parameter');
   // Einstellungen der App im Link (Vorgabe wie beim Kursbaukasten)
-  await page.evaluate(() => REGAL.openLink('b3'));
-  eq(await page.$$eval('#lg-sets [data-set]', e => e.map(x => x.dataset.set)), ['material', 'rechenart'], 'B3: Einstellungen der App im Link-Generator');
+  const vOf = () => page.evaluate(() => { const u = document.getElementById('lg-url').value, v = new URL(u).searchParams.get('vorgabe'); return { bad: REGAL.validate(u), v: v && JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, '+').replace(/_/g, '/'))))), cap: document.getElementById('lg-cap').textContent }; });
+  await page.evaluate(() => REGAL.openLink('x1'));
+  eq(await page.$$eval('#lg-sets [data-set]', e => e.map(x => x.dataset.set)), ['richtungen'], 'X1: Einstellung der App im Link-Generator');
   ok(!(await page.locator('#lg-url').inputValue()).includes('vorgabe='), 'Voreinstellungen: Link ohne Vorgabe');
-  await page.selectOption('#lg-sets select[data-set="rechenart"]', 'minus');
+  await page.locator('#lg-sets input[data-set="richtungen"]').check();
   {
-    const r = await page.evaluate(() => { const u = document.getElementById('lg-url').value, v = new URL(u).searchParams.get('vorgabe'); return { bad: REGAL.validate(u), v: JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, '+').replace(/_/g, '/'))))), cap: document.getElementById('lg-cap').textContent }; });
-    eq([r.bad, r.v], [[], { v: 1, app: 'b3', app_settings: { rechenart: 'minus' } }], 'geänderte Rechenart: gültiger Link mit Vorgabe');
+    const r = await vOf();
+    eq([r.bad, r.v], [[], { v: 1, app: 'x1', app_settings: { richtungen: true } }], 'geänderte Einstellung: gültiger Link mit Vorgabe');
     ok(r.cap.endsWith('mit eigenen Einstellungen'), 'Beschriftung nennt eigene Einstellungen');
   }
   ok(await page.locator('#lg-sets').isHidden() === false, 'Abschnitt sichtbar');
   await page.locator('#lg-close').click();
-  await page.evaluate(() => REGAL.openLink('g3'));
+  await page.evaluate(() => REGAL.openLink('x3'));
+  eq(await page.$$eval('#lg-sets [data-set]', e => e.map(x => x.dataset.set)), ['richtungen', 'start'], 'X3: beide Einstellungen');
+  await page.selectOption('#lg-sets select[data-set="start"]', 'u');
+  eq((await vOf()).v, { v: 1, app: 'x3', app_settings: { start: 'u' } }, 'Pflicht-Einstellung geht immer mit');
+  await page.locator('#lg-close').click();
+  await page.evaluate(() => REGAL.openLink('x2'));
   ok(await page.locator('#lg-sets').isHidden(), 'App ohne Einstellungen: kein Abschnitt');
   await page.locator('#lg-close').click();
-  const vneg = await page.evaluate(() => { const V = o => 'b3_rechenstrich.html?modus=schritt&vorgabe=' + btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    return [V({ v: 1, app: 'a5', app_settings: { rechenart: 'minus' } }), V({ v: 1, app: 'b3', app_settings: { farbe: 'rot' } }), V({ v: 1, app: 'b3', app_settings: { rechenart: 'mal' } }), 'b3_rechenstrich.html?vorgabe=%%%'].map(u => REGAL.validate(u).length > 0); });
+  const vneg = await page.evaluate(() => { const V = o => 'x1_wege.html?modus=befehl&vorgabe=' + btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return [V({ v: 1, app: 'x4', app_settings: { richtungen: true } }), V({ v: 1, app: 'x1', app_settings: { farbe: 'rot' } }), V({ v: 1, app: 'x1', app_settings: { richtungen: 'vielleicht' } }), 'x1_wege.html?vorgabe=%%%'].map(u => REGAL.validate(u).length > 0); });
   eq(vneg, [true, true, true, true], 'Prüfung erkennt falsche Vorgaben (andere App, unbekannte Einstellung, ungültiger Wert, unlesbar)');
   const fuchsOnly = manifests.flatMap(m => m.modes.filter(mo => mo.profiles && !mo.profiles.includes('S')).map(mo => [m.file, mo.id]))[0];
   if (fuchsOnly) ok((await page.evaluate(([f, mo]) => REGAL.validate(f + '?modus=' + mo + '&profil=S'), fuchsOnly)).length > 0, 'Lernweg, den die Übung nicht hat, wird erkannt');
-  await page.evaluate(() => REGAL.openLink('a1'));
-  ok(/^https:\/\/.+a1_plaettchenfeld\.html/.test(await page.locator('#lg-url').inputValue()) && await page.locator('#lg-off').isVisible(), 'als Datei geöffnet: Link auf die Online-Fassung, mit Hinweis');
+  await page.evaluate(() => REGAL.openLink('x1'));
+  ok(/^https:\/\/bingenberger\.github\.io\/pixel\/x1_wege\.html/.test(await page.locator('#lg-url').inputValue()) && await page.locator('#lg-off').isVisible(), 'als Datei geöffnet: Link auf die Online-Fassung, mit Hinweis');
   if (!WEBKIT) {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator('#lg-png').click()]);
-    ok(dl && /^qr_a1_.*\.png$/.test(dl.suggestedFilename()), 'QR-Code als Bild speichern' + (dl ? ' (' + dl.suggestedFilename() + ')' : ''));
+    ok(dl && /^qr_x1_.*\.png$/.test(dl.suggestedFilename()), 'QR-Code als Bild speichern' + (dl ? ' (' + dl.suggestedFilename() + ')' : ''));
   }
   await page.locator('#lg-close').click();
-  if (SHOTS) { await page.evaluate(() => REGAL.openLink('b3')); await page.screenshot({ path: path.join(__dirname, 'screenshots', 'regal', 'linkgenerator.png') }); await page.locator('#lg-close').click(); }
+  if (SHOTS) { await page.evaluate(() => REGAL.openLink('x3')); await page.screenshot({ path: path.join(__dirname, 'screenshots', 'regal', 'linkgenerator.png') }); await page.locator('#lg-close').click(); }
 
   section('Erzeugte Links starten Übung und Stufe (im Netz)');
   ({ ctx, page } = await open());
@@ -259,34 +250,32 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
   ok(!bad.length, started + ' Links starten genau die gewählte Übung und Stufe' + (bad.length ? ': ' + bad.slice(0, 4).join(' | ') : ''));
   {
     await page.goto(ORIGIN + 'index.html#lehrkraft');
-    const url = await page.evaluate(() => REGAL.linkFor('b3', { modus: 'schritt', stufe: 3, profil: 'S', settings: { rechenart: 'minus' } }));
+    const url = await page.evaluate(() => REGAL.linkFor('x1', { modus: 'befehl', stufe: 2, profil: 'S', settings: { richtungen: true } }));
     await page.goto(url);
     if (await page.locator('.profile-tile').count()) await page.locator('.profile-tile').last().click();
-    if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
-    eq(await page.evaluate(() => [LA.profiles.settings.app.rechenart, LA.shell.round.modeId, LA.shell.task.data.t.op]), ['minus', 'schritt', '−'], 'Link mit Einstellung „nur Minus“ startet B3 mit Minusaufgaben');
+    eq(await page.evaluate(() => [LA.profiles.settings.app.richtungen, LA.shell.round.modeId, LA.shell.round.level, !!document.querySelector('.board-wrap.show-sides')]), [true, 'befehl', 2, true], 'Link mit Einstellung startet X1 mit Richtungswörtern am Spielfeld');
   }
 
   section('Fehlende Datei im Ordner: Kachel ausgegraut (beim Bauen)');
   await page.goto(ORIGIN + 'index.html#kinder=2');
   eq(await page.evaluate(() => DATA.apps.filter(a => !a.present).map(a => a.code)), [], 'beim Bauen fehlt keine App-Datei');
   {
-    const f = path.join(DIST, 'e5_waage.html'), tmp = f + '.weg';
-    const { execFileSync } = require('child_process');
+    const f = path.join(DIST, 'x4_studio.html'), tmp = f + '.weg';
     fs.renameSync(f, tmp);
     try {
-      execFileSync('python3', [path.join(ROOT, 'build.py'), '--index'], { cwd: ROOT, stdio: 'pipe' });
-      await page.goto(ORIGIN + 'index.html#kinder=2'); await page.reload();
-      ok(await page.locator('.k-tile[data-code="e5"]').evaluate(e => e.classList.contains('is-missing')), 'e5 fehlt: Kachel ausgegraut');
-      ok(!(await page.locator('.k-tile[data-code="e3"]').evaluate(e => e.classList.contains('is-missing'))), 'vorhandene Apps bleiben normal');
-      await page.locator('.k-tile[data-code="e5"] .k-open').click({ force: true });
+      FX.rebuild(['--index']);
+      await page.goto(ORIGIN + 'index.html#kinder=4'); await page.reload();
+      ok(await page.locator('.k-tile[data-code="x4"]').evaluate(e => e.classList.contains('is-missing')), 'x4 fehlt: Kachel ausgegraut');
+      ok(!(await page.locator('.k-tile[data-code="x1"]').evaluate(e => e.classList.contains('is-missing'))), 'vorhandene Apps bleiben normal');
+      await page.locator('.k-tile[data-code="x4"] .k-open').click({ force: true });
       await page.waitForTimeout(300);
       ok(/index\.html/.test(page.url()) && /kommt bald/.test(await said(page)), 'ausgegraute Kachel startet nichts und sagt „kommt bald“');
       await page.goto(ORIGIN + 'index.html#ansicht=tabelle'); await page.reload();
-      ok(await page.locator('#tbl-body tr[data-code="e5"]').evaluate(e => e.classList.contains('is-missing') && /fehlt/.test(e.textContent)), 'Tabelle: Zeile ausgegraut, „Datei fehlt im Ordner“');
-      ok(await page.locator('#e5').count() === 0, 'keine Karte zum Herunterladen einer fehlenden Datei');
+      ok(await page.locator('#tbl-body tr[data-code="x4"]').evaluate(e => e.classList.contains('is-missing') && /fehlt/.test(e.textContent)), 'Tabelle: Zeile ausgegraut, „Datei fehlt im Ordner“');
+      ok(await page.locator('#x4').count() === 0, 'keine Karte zum Herunterladen einer fehlenden Datei');
     } finally {
       fs.renameSync(tmp, f);
-      execFileSync('python3', [path.join(ROOT, 'build.py'), '--index'], { cwd: ROOT, stdio: 'pipe' });
+      FX.rebuild(['--index']);
     }
   }
 
@@ -301,7 +290,7 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
 
   eq(network, [], 'keine Zugriffe ins Internet');
   eq(errors, [], 'keine Fehler in der Konsole');
-  await browser.close(); srv.close();
+  await browser.close(); srv.close(); FX.cleanup();
   console.log(fails ? `${fails} von ${checks} Prüfungen fehlgeschlagen (E2E regal).` : `${checks} Prüfungen bestanden (E2E regal).`);
   process.exit(fails ? 1 : 0);
 })();

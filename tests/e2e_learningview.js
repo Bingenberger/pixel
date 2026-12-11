@@ -2,7 +2,7 @@
    Das Elternfenster läuft unter https://learningview.org (über Playwright bedient, kein Netz), die App in einem
    iframe mit sandbox="allow-scripts" – wie hochgeladene Inhalte: kein localStorage, Origin "null".
    Geprüft: student (Lernweg wählen, üben, speichern, Ergebnis, wieder laden), preview, studentReview, class (Freigabe,
-   Ablehnung, Namen als Text), settings (Vorlage speichern, danach gilt sie beim Üben), Pflicht-Einstellung (b6).
+   Ablehnung, Namen als Text), settings (Vorlage speichern, danach gilt sie beim Üben), Pflicht-Einstellung (x3 aus dem Test-Regal, tests/regal_fixture.js).
    Aufruf: node tests/e2e_learningview.js [--webkit] */
 'use strict';
 const fs = require('fs');
@@ -14,7 +14,8 @@ const WEBKIT = process.argv.includes('--webkit');
 let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log('  ✘ ' + msg); } };
 const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ' (erhalten: ' + JSON.stringify(a) + ', erwartet: ' + JSON.stringify(b) + ')');
-const FILES = { z0_demo: 'z0_demo.html', b6: 'b6_schriftlich_subtrahieren.html' };
+const FX = require('./regal_fixture.js').build();
+const FILES = { k0_demo: path.join(DIST, 'k0_demo.html'), x3: path.join(FX.dist, 'x3_pflicht.html') };
 
 const HOST = `<!doctype html><html><head><meta charset="utf-8"><title>LV</title></head><body style="margin:0">
 <iframe id="f" sandbox="allow-scripts" style="width:1180px;height:760px;border:0"></iframe>
@@ -47,7 +48,7 @@ addEventListener('message', e => {
 function appHtml(url) {
   const q = new URL(url).searchParams, file = FILES[q.get('app')];
   const lvObj = JSON.stringify({ mode: q.get('mode'), appTemplate: q.get('tpl') || '' }).replace(/</g, '\\u003c');
-  return fs.readFileSync(path.join(DIST, file), 'utf8').replace('<head>', '<head><script>window.learningView = ' + lvObj + ';</script>');
+  return fs.readFileSync(file, 'utf8').replace('<head>', '<head><script>window.learningView = ' + lvObj + ';</script>');
 }
 
 async function playRound(frame) {
@@ -59,10 +60,7 @@ async function playRound(frame) {
       if (await b0.count()) { await b0.click({ timeout: 2000 }).catch(() => {}); await frame.waitForTimeout(150); continue; }
     }
     const sol = await frame.evaluate(() => { const s = LA.shell; if (!s.task || s.task.done) return null; if (s.mode.solve) { s.onAnswer(s.mode.solve(s.task)); return null; } return s.task.solution; });
-    if (sol != null) {                       // Demo-App: Lösung über den Ziffernblock eintippen
-      for (const d of String(sol)) await frame.locator('.np-key', { hasText: new RegExp('^' + d + '$') }).click();
-      await frame.locator('.np-ok').click();
-    }
+    if (sol != null) await frame.locator('.cmd[data-value="' + sol + '"]').click();     // Demo-App: passende Befehlskarte antippen
     await frame.waitForTimeout(120);
     const b = frame.locator('.bubble-actions .btn:visible, .confirm-box .btn:visible, .np-ok:visible').last();
     if (await b.count()) await b.click({ timeout: 2000 }).catch(() => {});
@@ -95,11 +93,11 @@ async function playRound(frame) {
   const hostLog = () => page.evaluate(() => JSON.parse(localStorage.getItem('log') || '[]'));
   const clearLog = () => page.evaluate(() => localStorage.removeItem('log'));
   const stored = (app, sid) => page.evaluate(([a, s]) => { const x = JSON.parse(localStorage.getItem('ans:' + a) || '{}')[s]; return x ? JSON.parse(x) : null; }, [app, sid]);
-  await page.goto(LV + 'host.html?app=z0_demo&mode=preview');       // gleiche Origin für localStorage des Elternfensters
+  await page.goto(LV + 'host.html?app=k0_demo&mode=preview');       // gleiche Origin für localStorage des Elternfensters
   await page.evaluate(() => localStorage.clear());
 
   console.log('• Üben (student): erster Start, Lernweg, Runde, Speichern, Ergebnis');
-  let fr = await open('app=z0_demo&mode=student&sid=1');
+  let fr = await open('app=k0_demo&mode=student&sid=1');
   eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'erster Start: Lernweg wählen');
   eq(await fr.locator('.lp-tile').count(), 3, 'drei Lernwege');
   eq(await fr.locator('.top-btn.back, [aria-label="Zurück"]').count(), 0, 'kein Zurück zur Profilwahl');
@@ -112,8 +110,8 @@ async function playRound(frame) {
   await fr.locator('.btn-go').click();
   ok(await playRound(fr), 'Runde durchgespielt');
   await page.waitForTimeout(800);
-  let st = await stored('z0_demo', '1');
-  ok(st && st.version === 1 && st.app === 'z0', 'Stand in LearningView gespeichert');
+  let st = await stored('k0_demo', '1');
+  ok(st && st.version === 1 && st.app === 'k0', 'Stand in LearningView gespeichert');
   eq(st && [st.lp, st.pdata.rounds], ['F', 1], 'Lernweg und Runde im Stand');
   ok(st && st.pdata.log.length >= 5, 'Protokoll im Stand');
   const log1 = await hostLog();
@@ -123,20 +121,20 @@ async function playRound(frame) {
   const stars = await fr.evaluate(() => LA.shell.session.pdata.stars);
 
   console.log('• Wieder öffnen: Stand kommt aus LearningView');
-  fr = await open('app=z0_demo&mode=student&sid=1');
+  fr = await open('app=k0_demo&mode=student&sid=1');
   eq(await fr.evaluate(() => LA.shell.screen), 'home', 'direkt der Startbildschirm');
   eq(await fr.evaluate(() => [LA.shell.session.lp, LA.shell.session.pdata.rounds, LA.shell.session.pdata.stars]), ['F', 1, stars], 'Lernweg, Runden, Sterne wieder da');
-  fr = await open('app=z0_demo&mode=student&sid=2');
+  fr = await open('app=k0_demo&mode=student&sid=2');
   eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'anderes Kind: eigener, leerer Stand');
   await fr.locator('.lp-tile[data-lp="S"]').click();
   await fr.locator('.btn-go').click();
   ok(await playRound(fr), 'Runde des zweiten Kindes');
   await page.waitForTimeout(800);
-  eq((await stored('z0_demo', '2') || {}).lp, 'S', 'Stand des zweiten Kindes');
+  eq((await stored('k0_demo', '2') || {}).lp, 'S', 'Stand des zweiten Kindes');
 
   console.log('• Vorschau: üben ohne Speichern');
   await clearLog();
-  fr = await open('app=z0_demo&mode=preview&sid=7');
+  fr = await open('app=k0_demo&mode=preview&sid=7');
   ok(['guestlp', 'home'].includes(await fr.evaluate(() => LA.shell.screen)), 'Vorschau startet');
   await fr.locator('.lp-tile[data-lp="S"]').click();
   await fr.locator('.btn-go').click();
@@ -147,19 +145,19 @@ async function playRound(frame) {
 
   console.log('• Einzelne Schülerlösung (studentReview)');
   await clearLog();
-  fr = await open('app=z0_demo&mode=studentReview&sid=1');
+  fr = await open('app=k0_demo&mode=studentReview&sid=1');
   await fr.waitForSelector('.lv-view .t-comp');
-  eq(await fr.locator('.lv-view .t-comp').count(), 2, 'beide Kompetenzen');
+  eq(await fr.locator('.lv-view .t-comp').count(), 1, 'die Kompetenz der App');
   ok(/Kleine Schritte/.test(await fr.locator('.lv-view').textContent()), 'Lernweg genannt');
   eq(await fr.locator('.lv-view button:has-text("zurücksetzen")').count(), 0, 'nichts zum Zurücksetzen');
   await page.waitForTimeout(600);
   eq((await hostLog()).filter(e => ['saveAnswerData', 'result'].includes(e.type)).length, 0, 'nur lesen: nichts gespeichert, kein Ergebnis');
-  fr = await open('app=z0_demo&mode=studentReview&sid=9');
+  fr = await open('app=k0_demo&mode=studentReview&sid=9');
   await fr.waitForSelector('.lv-view .t-note');
   ok(/noch nicht bearbeitet/.test(await fr.locator('.lv-view').textContent()), 'Kind ohne Stand');
 
   console.log('• Klassenübersicht (class)');
-  fr = await open('app=z0_demo&mode=class');
+  fr = await open('app=k0_demo&mode=class');
   await fr.waitForFunction(() => /fragt nach/.test(document.querySelector('.lv-view').textContent));
   ok(true, 'Hinweis während der Freigabe');
   await fr.waitForSelector('.lv-view .t-class');
@@ -174,47 +172,48 @@ async function playRound(frame) {
   await fr.locator('.t-back').click();
   await fr.waitForSelector('.lv-view .t-class');
   ok(true, 'zurück zur Übersicht');
-  fr = await open('app=z0_demo&mode=class&consent=deny');
+  fr = await open('app=k0_demo&mode=class&consent=deny');
   await fr.waitForSelector('.lv-view .t-warn');
   ok(/nicht freigegeben/.test(await fr.locator('.lv-view .t-warn').textContent()), 'Ablehnung wird erklärt');
   eq(await fr.locator('.lv-view .t-class').count(), 0, 'ohne Freigabe keine Tabelle');
 
   console.log('• Einstellungen (settings) und ihre Wirkung');
-  fr = await open('app=z0_demo&mode=settings');
+  fr = await open('app=k0_demo&mode=settings');
   await fr.waitForSelector('.lv-view input[name="modus"]');
-  await fr.locator('.lv-view input[name="modus"][value="tippen"]').check();
+  await fr.locator('.lv-view input[name="modus"][value="befehl"]').check();
   await fr.selectOption('#lv-stufe', '2');
   await fr.locator('#lv-fest').check();
   await fr.selectOption('#lv-profil', 'S');
   await fr.fill('#lv-runde', '4'); await fr.locator('#lv-runde').dispatchEvent('change');
   await fr.waitForFunction(() => /Gespeichert/.test(document.querySelector('.lv-status').textContent));
-  const tpl = JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:z0_demo'))));
-  eq(tpl, { version: 1, preset: { v: 1, app: 'z0', modi: ['tippen'], stufe: 2, stufeFest: true, profil: 'S', runde: 4 } }, 'Vorlage gespeichert');
+  const tpl = JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:k0_demo'))));
+  eq(tpl, { version: 1, preset: { v: 1, app: 'k0', modi: ['befehl'], stufe: 2, stufeFest: true, profil: 'S', runde: 4 } }, 'Vorlage gespeichert');
   eq(await fr.evaluate(() => [...document.querySelectorAll('#lv-profil option')].map(o => o.value)), ['', 'F', 'S', 'Fuchs'], 'Lernweg auch offen lassbar');
-  fr = await open('app=z0_demo&mode=settings');
+  fr = await open('app=k0_demo&mode=settings');
   await fr.waitForSelector('#lv-stufe');
-  eq(await fr.evaluate(() => [document.querySelector('input[value="tippen"]').checked, document.querySelector('#lv-stufe').value, document.querySelector('#lv-profil').value, document.querySelector('#lv-runde').value]),
+  eq(await fr.evaluate(() => [document.querySelector('input[value="befehl"]').checked, document.querySelector('#lv-stufe').value, document.querySelector('#lv-profil').value, document.querySelector('#lv-runde').value]),
     [true, '2', 'S', '4'], 'Einstellungen beim erneuten Öffnen wieder da');
-  fr = await open('app=z0_demo&mode=student&sid=5');
+  fr = await open('app=k0_demo&mode=student&sid=5');
   eq(await fr.evaluate(() => [LA.shell.screen, LA.shell.round && LA.shell.round.level, LA.shell.session.lp, LA.preset.active && LA.preset.active.runde]), ['round', 2, 'S', 4], 'Kind übt sofort mit der Vorgabe: Übung, Stufe 2, Standard, 4 Aufgaben');
 
-  console.log('• Pflicht-Einstellung (b6)');
-  fr = await open('app=b6&mode=student&sid=1');
-  eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'b6: Lernweg wählen');
+  console.log('• Pflicht-Einstellung (x3)');
+  fr = await open('app=x3&mode=student&sid=1');
+  eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'x3: Lernweg wählen');
   await fr.locator('.lp-tile[data-lp="S"]').click();
   await fr.waitForSelector('.lv-setup');
   eq(await fr.locator('.setup-open').count(), 0, 'keine Rechenfrage, kein Einstellen im Kinderbildschirm');
   ok(/Einstellungen/.test(await fr.locator('.lv-setup').textContent()), 'Hinweis auf die Einstellungen in LearningView');
-  fr = await open('app=b6&mode=settings');
-  await fr.waitForSelector('.lv-view select[data-set="verfahren"]');
-  ok(await fr.locator('.lv-problems').isVisible() && /Verfahren/.test(await fr.locator('.lv-problems').textContent()), 'Hinweis: Verfahren fehlt');
-  await fr.selectOption('.lv-view select[data-set="verfahren"]', 'ergaenzen');
+  await page.waitForFunction(() => /"lp":"S"/.test(JSON.parse(localStorage.getItem('ans:x3') || '{}')['1'] || ''), null, { timeout: 5000 }).catch(() => {});   // gebündeltes Speichern abwarten
+  fr = await open('app=x3&mode=settings');
+  await fr.waitForSelector('.lv-view select[data-set="start"]');
+  ok(await fr.locator('.lv-problems').isVisible() && /Startrichtung/.test(await fr.locator('.lv-problems').textContent()), 'Hinweis: Pflicht-Einstellung fehlt');
+  await fr.selectOption('.lv-view select[data-set="start"]', 'u');
   await fr.waitForFunction(() => /Gespeichert/.test(document.querySelector('.lv-status').textContent));
-  ok(await fr.locator('.lv-problems').isHidden(), 'mit Verfahren kein Hinweis mehr');
-  eq(JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:b6')))).preset.app_settings, { verfahren: 'ergaenzen' }, 'Verfahren in der Vorlage');
-  fr = await open('app=b6&mode=student&sid=1');
+  ok(await fr.locator('.lv-problems').isHidden(), 'mit Pflicht-Einstellung kein Hinweis mehr');
+  eq(JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:x3')))).preset.app_settings, { start: 'u' }, 'Pflicht-Einstellung in der Vorlage');
+  fr = await open('app=x3&mode=student&sid=1');
   await fr.waitForFunction(() => LA.shell.screen === 'home');      // Lernweg ist schon gespeichert
-  ok(true, 'b6 mit Vorlage: Kind kann üben');
+  ok(true, 'x3 mit Vorlage: Kind kann üben');
 
   console.log('• Sicherheit und Netz');
   eq(network, [], 'keine Netzzugriffe');
@@ -222,7 +221,7 @@ async function playRound(frame) {
   const frames = page.frames().filter(x => x.url().includes('app.html'));
   eq(await frames[0].evaluate(() => { try { return typeof window.localStorage.getItem; } catch (e) { return 'gesperrt'; } }), 'gesperrt', 'iframe ohne localStorage wie in LearningView');
 
-  await browser.close();
+  await browser.close(); FX.cleanup();
   console.log(fails ? fails + ' von ' + checks + ' Prüfungen fehlgeschlagen (E2E learningview).' : checks + ' Prüfungen bestanden (E2E learningview).');
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
