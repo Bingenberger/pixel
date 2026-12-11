@@ -1,0 +1,33 @@
+/* grid.css – Rasterwelt (grid.js) und Figur Pixel (pixel.js). Farbe ist nie alleiniger Bedeutungsträger:
+   Wände sind dicke Balken, Ziele Sterne, Dinge haben eigene Formen. */
+.gr-wrap{ position:relative; width:100%; }
+svg.gr{ display:block; width:100%; height:auto; max-height:min(70vh, 44rem); margin:0 auto; overflow:visible; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+.gr-feld{ fill:#f3f6ef; stroke:#c8d2c2; stroke-width:2; }
+.gr-feld-b{ fill:#e9efe2; }
+.gr-umriss{ fill:none; stroke:#7f8c78; stroke-width:5; }
+.gr-wand{ stroke:#6b4f3a; stroke-width:12; stroke-linecap:round; }
+.gr-ziel{ fill:#f6c945; stroke:#a97d10; stroke-width:4; stroke-linejoin:round; }
+.gr-ziel.is-erreicht{ fill:#ffe48a; stroke-width:6; }
+.gr-ding.is-weg{ opacity:.35; }
+.gr-spur-linie{ stroke:#3d6fb6; stroke-width:10; stroke-linecap:round; }
+.gr-geist{ pointer-events:none; }
+.gr-geist-weg{ fill:none; stroke:#5a6470; stroke-width:6; stroke-dasharray:14 12; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+.gr-geist-figur{ opacity:.4; }
+.gr-sicht path{ fill:#2f6db5; stroke:#fff; stroke-width:3; }
+.gr-sicht text{ font:700 26px "Lernapps Schrift", sans-serif; fill:#1f2a33; paint-order:stroke; stroke:#fff; stroke-width:7px; stroke-linejoin:round; }
+.gr-blase rect{ fill:#fff; stroke:#26302b; stroke-width:3; }
+.gr-blase text{ font:700 26px "Lernapps Schrift", sans-serif; fill:#1f2a33; }
+.gr-figur{ transition:opacity .2s; }
+
+/* Pixel läuft: zwei Beinstellungen im Wechsel */
+.px-b{ opacity:0; }
+.gr-figur[data-zustand="laeuft"] .px-a{ animation:px-a .32s steps(1) infinite; }
+.gr-figur[data-zustand="laeuft"] .px-b{ animation:px-b .32s steps(1) infinite; }
+@keyframes px-a{ 0%{ opacity:1; } 50%{ opacity:0; } }
+@keyframes px-b{ 0%{ opacity:0; } 50%{ opacity:1; } }
+
+@media (prefers-reduced-motion: reduce){
+  .gr-figur, .gr-figur *{ transition:none !important; animation:none !important; }
+  .gr-figur[data-zustand="laeuft"] .px-a{ opacity:1; }
+  .gr-figur[data-zustand="laeuft"] .px-b{ opacity:0; }
+}

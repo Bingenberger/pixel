@@ -1,6 +1,6 @@
 #!/bin/bash
 # Baut eine App und führt ihre Tests aus:  ./test.sh [app] [--shots] [--webkit] [--kern]     (Standard: k0_demo)
-#   --kern     zusätzlich die Tests des Kerns: Regal, Übersicht, Kursbaukasten, LearningView, Link/QR (gegen das Test-Regal),
+#   --kern     zusätzlich die Tests des Kerns: Regal, Übersicht, Kursbaukasten, LearningView, Link/QR (gegen das Test-Regal), Rasterwelt,
 #              QR-Encoder gegen die Python-Bibliothek qrcode (falls installiert)
 #   --webkit   Browser-Tests auch in WebKit (Safari-Engine), nicht nur in Chromium
 # Umgebung: PW_PATH = Pfad zum playwright-Modul, CHROME_PATH = Chromium, WEBKIT_PATH = WebKit-Startskript (optional).
@@ -18,13 +18,14 @@ node tests/baukasten.test.js | tail -1
 node tests/learningview.test.js | tail -1
 python3 tests/standards_test.py | tail -1
 node tests/interp.test.js | tail -1
+node tests/grid.test.js | tail -1
 node "apps/$app/tasks.test.js" | tail -1
 python3 tests/check_dist.py
 node "tests/e2e_$app.js" "${flags[@]}"
 if [ "$kern" = 1 ]; then
   python3 -c 'import qrcode' 2>/dev/null && python3 tests/qr_vergleich.py | tail -1
-  for t in regal index baukasten learningview link; do
-    if [ "$t" = link ]; then node tests/e2e_link.js "${webkit[@]}" | tail -1; continue; fi      # Link-Test startet WebKit selbst (e2e_lib)
+  for t in regal index baukasten learningview link grid; do
+    if [ "$t" = link ] || [ "$t" = grid ]; then node "tests/e2e_$t.js" "${webkit[@]}" | tail -1; continue; fi      # starten WebKit selbst (e2e_lib)
     node "tests/e2e_$t.js" | tail -1
     if [ ${#webkit[@]} -gt 0 ]; then node "tests/e2e_$t.js" --webkit | tail -1; fi
   done
