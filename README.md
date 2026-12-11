@@ -11,13 +11,14 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heftseiten folgen mit Auftrag 9 |
 | `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 | `r2_fehlersuche` Fehler suchen (Modul 2) | fertig (Auftrag 7), vier Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
+| `r3_wiederholung` Wiederholung (Modul 3) | fertig (Auftrag 8), fünf Übungsformen mit Malspur, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
-| Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3) |
-| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5); Zahlen auf Karten ändern, Befehl antippen (Auftrag 7) |
+| Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3), vorgezeichnetes Bild `vorlage` (Auftrag 8) |
+| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5); Zahlen auf Karten ändern, Befehl antippen (Auftrag 7); Wiederholung als waagerechte Klammer in der Kartenansicht (Auftrag 8) |
 
 ## Bauen und testen
 
@@ -48,6 +49,8 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Aufgaben `a1_alltag` | `node apps/a1_alltag/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (Lösung angenommen, Reihenfolge unabhängig nachgerechnet, Karten nie schon richtig, höchstens zwei richtige Reihenfolgen, genau eine passende Karte, jede passende Stelle richtig, Legebild = Anleitung, Lösung aus den Bausteinen legbar), jeder Fehlercode durch einen eigenen Test, Hilfe-1-Stelle, Bilder im Manifest und in der Bibliothek |
 | Aufgaben `r2_fehlersuche` | `node apps/r2_fehlersuche/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt, Lösung über `LA.Grid.simulate` nachgerechnet, Länge und Befehle der Stufe, fehlerhaftes Programm verfehlt das Ziel, eingebaute Fehlerart genau nachgeprüft, alle Antworten unabhängig nachgerechnet: Ausgänge, antippbare Befehle, bei „Zwei Fehler“ reicht kein einzelner Eingriff), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle für Hilfe 1 (~1,5 min; `R2_N=500` für einen schnellen Lauf) |
 | Browser, `r2_fehlersuche` | `node tests/e2e_r2_fehlersuche.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antwort antippen, Befehl antippen und mit der Tastatur wählen, Befehl wegwerfen, Zahl ändern, neu legen), Rückmeldestufen mit Weg, markierter Stelle und Vorführung, Fehlercodes im Protokoll, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
+| Aufgaben `r3_wiederholung` | `node apps/r3_wiederholung/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt mit Malspur, Bild der Lösung über `LA.Grid.simulate` nachgerechnet, kein Strich doppelt, Befehle, Längen und Anzahlen der Stufe, keine zusammenfassbaren Nachbarn, Ablenker mit eigenem Bild und Fehlercode, langes Programm = ausgeschriebene Wiederholung, Ziel beim Kürzen, Höchstzahl beim Bauen lässt das Bild ohne Wiederholung nicht zu), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle in der Wiederholung für Hilfe 1, schnelle Ausführung = Rasterwelt (~2 min; `R3_N=500` für einen schnellen Lauf) |
+| Browser, `r3_wiederholung` | `node tests/e2e_r3_wiederholung.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Bild und kurzes Programm antippen, Papierkorb, Wiederholung und Wiederholung in der Wiederholung nur durch Antippen legen, Zahl über den Ziffernblock), Malspur und Vorlage, Rückmeldestufen (eine Runde vorführen, Muster leuchtet, Abweichungsstelle in der Wiederholung, Lösung), Fehlercodes im Protokoll, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
 | Browser, `a1_alltag` | `node tests/e2e_a1_alltag.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Finger), Rückmeldestufen mit markierter Stelle, Fehlercodes im Protokoll, Pixel bleibt bei „daneben“ stehen, Rollenwechsel, Beispiel im Lernweg F, Drehen des Tablets, Layout in vier Formaten mit längster Anleitung (dazu Handy) |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
@@ -250,3 +253,13 @@ Neu in Auftrag 7 (`r2_fehlersuche`, Einzelheiten in `apps/r2_fehlersuche/README.
 - **Drehen des iPads:** derselbe Ausweg wie in `a1_alltag` (Arbeitsbereich nach einer Größenänderung aus- und wieder einhängen); ohne ihn war der Arbeitsbereich in WebKit nach dem Drehen zu groß. Nachgetragen auch in `r1_wege`: Dort schlug der WebKit-Layouttest aus demselben Grund fehl (sieben Prüfungen, Laptop und Tafel nach dem Hochformat).
 - **Größe:** `r2_fehlersuche.html` ist 434 KB groß (wie `r1_wege`, über dem Ziel, unter der Grenze).
 
+Neu in Auftrag 8 (`r3_wiederholung`, Einzelheiten in `apps/r3_wiederholung/README.md`):
+
+- **Karten statt Stapel (Abweichung von 5.6):** 5.6 sieht für Klammerblöcke das Layout `stapel` vor. Auf dem Tablet im Querformat bleiben neben Aufgabe, Spielfeld und Antworten nur etwa 250 px Höhe. Ein Programm mit acht Befehlen untereinander passte nicht und hätte gerollt werden müssen (Rückmeldung nach Auftrag 5: Rollen vermeiden). Deshalb nutzt Modul 3 die Befehlskarten aus Modul 1 und 2, die Wiederholung liegt als waagerechte Klammer in der Kartenzeile: Kopfkarte „⟳ 3“ (Zahl antippbar), dahinter die Karten im orangen Rahmen. Das Studio nutzt weiter `stapel`.
+- **Malspur als Ergebnis (D7):** Geprüft wird die Menge der gemalten Striche (ohne Richtung), ohne Anstoßen. Jedes Programm, das genau das Bild malt, ist richtig, auch ohne Wiederholung. Die Länge begrenzen die Höchstzahl der Blöcke („Baue“) bzw. das Ziel „höchstens … Blöcke“ („Mach es kürzer“).
+- **Muster ohne Doppeldeutigkeit:** Ausgeschrieben lassen sich keine zwei Nachbarn zusammenfassen, kein Strich wird zweimal gemalt (sonst sähe man die Anzahl der Runden nicht). Aus Sicht von Pixel wechseln sich gehen und drehen ab.
+- **Ablenker aus Fehlvorstellungen:** Anzahl ± 1, nur der letzte Befehl in der Wiederholung, ein Befehl in statt vor/nach der Wiederholung (und umgekehrt), je mit Fehlercode, jedes Bild verschieden. „1-mal“ kommt nicht vor.
+- **„Wiederholung in der Wiederholung“:** Höchstzahl so knapp, dass die naheliegende Lösung mit nur einer Wiederholung nicht passt; 7 × 7 Felder, kleine Zahlen.
+- **Hilfe 1 in Wiederholungen:** `verfolge` ordnet jedem Ereignis der Rasterwelt Takt und Pfad des Blocks zu. Hilfe 1 lässt das Programm bis zum ersten falschen Strich (oder zum Anstoßen) laufen und markiert die Karte in der Klammer. Ist das Bild richtig, aber zu lang, sagt Hilfe 1 „Es geht kürzer“ (Protokoll: „sonst“).
+- **Rasterwelt:** `vorlage` (vorgezeichnete Striche, grau gestrichelt und breiter als die blaue Malspur). **Blockeditor:** Klammer in der Kartenansicht waagerecht; `passe` zählt nur Karten.
+- **Größe:** `r3_wiederholung.html` ist etwa 440 KB groß (wie `r1_wege` und `r2_fehlersuche`).
