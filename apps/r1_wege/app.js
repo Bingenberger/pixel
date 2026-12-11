@@ -445,7 +445,7 @@
   function render(stage, task, ctx) {
     const d = task.data, ui = task._ui = { ctx };
     const feld = h('div', { class: 'r1-feld' }), rechts = h('div', { class: 'r1-seite' });
-    const wrap = h('div', { class: 'r1 r1-' + d.art }, feld, rechts);
+    const wrap = h('div', { class: 'r1 r1-' + d.art + (d.art === 'ankommen' || d.art === 'welches' ? '' : ' r1-bau') }, feld, rechts);
     stage.append(wrap);
     const startWelt = kopie(d.welt);
     if (d.art === 'ankommen') startWelt.ziele = [];

@@ -1,28 +1,53 @@
-/* r1_wege: Spielfeld und Programm. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe.
-   Das Programm ist eine Kartenzeile, die seitlich rollt, wenn sie länger wird (Blockeditor, Option karten). */
+/* r1_wege. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe. */
 .stage:has(> .r1){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
 .r1{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
 .r1-feld{ flex:0 0 auto; width:min(100cqh, 48cqw, 34rem); align-self:center; }
+
+/* Bauen (legen, sammeln, kurz, partner): Spielfeld links, daneben Rolle, Werkzeugleiste und Palette;
+   darunter über die volle Breite die Programmzeile (Karten werden schmaler, bis alles in eine Zeile passt). */
+.r1-bau{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto auto minmax(0,1fr) auto;
+  grid-template-areas:"feld rolle" "feld leiste" "feld palette" "feld ." "prog prog"; align-items:start; gap:.35rem 1.2rem; }
+.r1-bau .r1-seite, .r1-bau .r1-seite .bl, .r1-bau .r1-seite .bl-raster{ display:contents; }
+.r1-bau .r1-feld{ grid-area:feld; width:min(calc(100cqh - 6.6rem), 48cqw, 34rem); align-self:center; }
+.r1-bau .r1-rolle{ grid-area:rolle; }
+.r1-bau .bl-leiste{ grid-area:leiste; }
+.r1-bau .bl-palette{ grid-area:palette; padding:.3rem; }
+.r1-bau .bl-programm{ grid-area:prog; }
+.r1-partner .r1-feld{ width:min(calc(100cqh - 6.6rem), 44cqw, 34rem); }
+
+/* sehr breiter, flacher Arbeitsbereich (Laptop, Tafel): Programmzeile rechts unter der Palette, das Spielfeld nutzt die ganze Höhe */
+@container (aspect-ratio > 3){
+  .r1-bau{ grid-template-rows:auto auto auto auto minmax(0,1fr); grid-template-areas:"feld rolle" "feld leiste" "feld palette" "feld prog" "feld ."; }
+  .r1-bau .r1-feld, .r1-partner .r1-feld{ width:min(100cqh, 40cqw, 34rem); }
+}
+/* Lesen und Wählen: Spielfeld und Seite nebeneinander */
 .r1-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; gap:.35rem; }
 .r1-seite:empty{ display:none; }
 .r1-welches .r1-feld{ width:min(100cqh, 100cqw, 34rem); }
 .r1-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
-.r1-seite .bl-raster{ flex:0 0 auto; }   /* nie zusammendrücken: lieber meldet die Layoutprüfung, dass es nicht passt */
-/* Werkzeugleiste, Palette und Programm untereinander, jedes in einer Zeile */
-.r1-seite .bl-raster{ grid-template-rows:auto auto auto; align-content:start; gap:.35rem; }
-.r1-seite .bl-palette{ padding:.3rem; }
-.r1-seite .bl.is-readonly .bl-raster{ grid-template-rows:auto auto; }
-/* Hochformat: Spielfeld oben, Programm darunter */
+.r1-seite .bl-raster{ flex:0 0 auto; gap:.35rem; }
+
+/* Hochformat: alles untereinander */
 @container (aspect-ratio < 1.15){
   .r1{ flex-direction:column; align-items:center; }
-  .r1-feld{ width:min(100cqw, calc(100cqh - 17rem), 34rem); }
+  .r1-feld{ width:min(100cqw, calc(100cqh - 15rem), 34rem); }
   .r1-welches .r1-feld{ width:min(100cqw, 100cqh, 34rem); }
-  .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:min(100cqw, calc(100cqh - 19.5rem), 34rem); }   /* Rollenzeile bzw. umbrochenes Programm */
+  .r1-ankommen .r1-feld{ width:min(100cqw, calc(100cqh - 19.5rem), 34rem); }   /* umbrochenes Programm */
   .r1-seite{ width:100%; flex:1 1 0; }
+  .r1-bau{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto auto; grid-template-areas:"feld" "rolle" "leiste" "palette" "prog"; }
+  .r1-bau .r1-feld{ justify-self:center; width:min(100cqw, calc(100cqh - 15.5rem), 34rem); }
+  .r1-partner .r1-feld{ width:min(100cqw, calc(100cqh - 17.5rem), 34rem); }
 }
+/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
+@container (max-width: 30rem){
+  .r1{ height:auto; }
+  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld, .r1-ankommen .r1-feld, .r1-bau .r1-feld{ width:100cqw; }
+  .r1-seite{ flex:0 0 auto; }
+}
+
 .r1 .bl.is-laeuft .bl-palette, .r1 .bl.is-laeuft .bl-programm, .r1 .bl.is-laeuft .bl-leiste{ pointer-events:none; }
 .r1 .bl.is-laeuft .bl-palette{ opacity:.5; }
-.r1-rolle{ align-self:flex-start; margin:0; padding:.2rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
+.r1-rolle{ align-self:flex-start; justify-self:start; margin:0; padding:.2rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
 .r1-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
 .r1-k{ min-height:3rem; padding:.3rem 1rem; }
 .r1-start{ min-width:7rem; }
@@ -33,11 +58,4 @@
 .r1-sym{ display:inline-flex; padding:.2rem; border-radius:.35rem; background:#2a62b8; color:#fff; }
 .r1-sym svg{ width:1.7rem; height:1.7rem; }
 .r1-karte.is-solution{ outline:.2rem solid var(--ok); outline-offset:.15rem; }
-/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
-@container (max-width: 30rem){
-  .r1{ flex-direction:column; align-items:stretch; height:auto; }
-  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:100cqw; align-self:center; }
-  .r1-seite{ flex:0 0 auto; }
-  .r1-seite .bl-programm{ max-height:none; }
-}
 .r1-feldhinweis{ margin:0; text-align:center; color:var(--mute); }

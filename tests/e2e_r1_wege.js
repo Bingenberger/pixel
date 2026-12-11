@@ -207,8 +207,9 @@ async function run(browser, name) {
       eq(await page.locator('.r1 .bl-programm .bl-block').count(), max, modus + ': ' + max + ' Blöcke gelegt');
       const z = await page.evaluate(() => { const p = document.querySelector('.r1 .bl-programm'), a = p.getBoundingClientRect(), bl = [...p.querySelectorAll('.bl-block')];
         const l = bl[bl.length - 1].getBoundingClientRect();
-        return { zeilen: new Set(bl.map(b => Math.round(b.getBoundingClientRect().top))).size, rollt: p.scrollWidth > p.clientWidth, letzte: l.left >= a.left - 1 && l.right <= a.right + 1 }; });
-      eq(z, { zeilen: 1, rollt: true, letzte: true }, modus + ': Karten in einer Zeile, die seitlich rollt; die zuletzt gelegte ist zu sehen');
+        return { zeilen: new Set(bl.map(b => Math.round(b.getBoundingClientRect().top))).size, rollt: p.scrollWidth > p.clientWidth + 1, letzte: l.left >= a.left - 1 && l.right <= a.right + 1,
+          schmal: document.querySelector('.r1 .bl').classList.contains('is-schmal'), breite: Math.round(bl[0].getBoundingClientRect().width) >= 48 }; });
+      eq(z, { zeilen: 1, rollt: false, letzte: true, schmal: true, breite: true }, modus + ': alle Karten in einer Zeile, verkleinert (nur Symbol, ≥ 48 px), nichts zu rollen');
     }
     for (const [fmt, [w, h]] of Object.entries(FORMATE)) {
       await page.setViewportSize({ width: w, height: h });
@@ -220,6 +221,7 @@ async function run(browser, name) {
         return { feld: s.width / t.b, unten: s.bottom, breit: document.scrollingElement.scrollWidth <= innerWidth + 1 };
       });
       ok(m.breit, `${modus} ${fmt}: nicht breiter als der Bildschirm`);
+      if ((modus === 'legen' || modus === 'partner') && w > h) ok(await page.evaluate(() => { const p = document.querySelector('.r1 .bl-programm'); return p.scrollWidth <= p.clientWidth + 1; }), `${modus} ${fmt}: volles Programm in einer Zeile ohne Rollen`);
       if (modus === 'ankommen') ok(await page.evaluate(() => { const p = document.querySelector('.r1 .bl-programm'), a = p.getBoundingClientRect();
         return [...p.querySelectorAll('.bl-block')].every(b => { const r = b.getBoundingClientRect(); return r.left >= a.left - 1 && r.right <= a.right + 1 && r.bottom <= a.bottom + 1; }); }), `${modus} ${fmt}: ganzes Programm ohne Rollen lesbar`);
       ok(m.feld >= 37, `${modus} ${fmt}: Felder groß genug für Pixel (${Math.round(m.feld)} px)`);
