@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="GGS Lernapps build.py __VERSION__">
+<title>Kursbaukasten · Mathe-Lernapps</title>
+<style>
+@font-face{ font-family:"Lernapps Schrift"; font-weight:400; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT400__) format("woff2"); }
+@font-face{ font-family:"Lernapps Schrift"; font-weight:700; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT700__) format("woff2"); }
+__CSS__
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <div class="owl" aria-hidden="true">__OWL__</div>
+    <div>
+      <h1>Kursbaukasten</h1>
+      <p class="lead">Einzelne Übungen einer App mit fester Einstellung zusammenstellen: als <b>Moodle-Lernpaket (SCORM)</b>, als <b>HTML-Datei</b> (auch für eine LearningView-Aufgabe) oder als <b>Link</b>. Die Kinder können die Vorgabe nicht ändern – auch nicht zu Hause.</p>
+      <p class="back"><a href="index.html#lehrkraft=1">← Zur Übersicht für Lehrkräfte</a></p>
+    </div>
+  </div>
+</header>
+
+<p class="offline wrap" id="offline" hidden></p>
+
+<main class="wrap bk">
+  <section class="step" aria-labelledby="h-app">
+    <h2 id="h-app"><span class="nr">1</span> App wählen</h2>
+    <label class="search"><span class="sr-only">App suchen</span>
+      <input type="search" id="q" placeholder="Suchen, z. B. Uhr, B6 oder K3-12" autocomplete="off">
+    </label>
+    <ul class="apps" id="apps" aria-label="Apps"></ul>
+  </section>
+
+  <form class="step" id="form" hidden aria-labelledby="h-set" onsubmit="return false">
+    <h2 id="h-set"><span class="nr">2</span> <span id="app-title"></span> <button type="button" class="link-btn" id="change">andere App</button></h2>
+
+    <fieldset class="grp"><legend>Übungen</legend><div class="opts" id="modes"></div></fieldset>
+
+    <div class="row2">
+      <fieldset class="grp"><legend>Stufe</legend>
+        <select id="stufe" aria-label="Stufe"></select>
+        <label class="chk"><input type="checkbox" id="stufeFest"> Stufe festhalten (kein Auf- und Absteigen)</label>
+      </fieldset>
+      <fieldset class="grp"><legend>Lernweg</legend><select id="profil" aria-label="Lernweg"></select></fieldset>
+    </div>
+
+    <fieldset class="grp" id="grp-app" hidden><legend>Einstellungen dieser App</legend><div id="appset"></div></fieldset>
+
+    <fieldset class="grp"><legend>Weitere Angaben</legend>
+      <label class="num">Aufgaben je Runde <input type="number" id="runde" min="3" max="30" placeholder="wie voreingestellt"></label>
+      <label class="chk"><input type="checkbox" id="nichtleser"> Nichtleser-Modus (alles wird vorgelesen, Knöpfe mit Symbolen)</label>
+      <label class="num">Moodle: abgeschlossen nach <input type="number" id="abschluss" min="1" max="50" value="1"> Runde(n)</label>
+    </fieldset>
+
+    <h2><span class="nr">3</span> Herunterladen</h2>
+    <label class="titel">Titel (in Moodle und im Browser) <input type="text" id="titel" maxlength="200"></label>
+    <ul class="problems" id="problems" aria-live="polite"></ul>
+    <div class="acts">
+      <button type="button" class="btn primary" id="b-scorm">Moodle-Lernpaket (SCORM)</button>
+      <button type="button" class="btn" id="b-html">HTML-Datei</button>
+      <button type="button" class="btn" id="b-link">Link kopieren</button>
+      <button type="button" class="btn" id="b-try">Ausprobieren</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <label class="linkout" id="linkout" hidden>Link <input type="text" id="link" readonly></label>
+    <details class="help"><summary>So kommt das Paket in Moodle</summary>
+      <ol><li>Im Kurs „Bearbeiten einschalten“ → „Aktivität oder Material anlegen“ → <b>Lernpaket</b>.</li>
+        <li>Die heruntergeladene ZIP-Datei hochladen, Namen übernehmen.</li>
+        <li>Bewertung: „Höchste Bewertung“ oder „Letzter Versuch“. Auf Tablets ist „Neues Fenster“ als Darstellung oft angenehmer.</li>
+        <li>Optional: Abschluss „Status: abgeschlossen“ – zählt nach der oben eingestellten Rundenzahl.</li></ol>
+      <p>Der Lernstand wird über Moodle gespeichert und gilt in der Schule und zu Hause. Bei der HTML-Datei bleibt er auf dem jeweiligen Gerät.</p>
+    </details>
+  </form>
+</main>
+<footer class="foot"><div class="wrap">Version __VERSION__ · Der Kursbaukasten erzeugt die Dateien in diesem Browser, es wird nichts hochgeladen.</div></footer>
+
+<script>
+var BK_DATA = __DATA__;
+</script>
+<script>
+__LIB__
+</script>
+<script>
+__UI__
+</script>
+</body>
+</html>

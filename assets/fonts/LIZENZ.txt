@@ -1,0 +1,13 @@
+Andika New Basic (Schnitte Regular und Bold), Copyright (c) 2004-2015 SIL International,
+lizenziert unter der SIL Open Font License 1.1 (OFL), Volltext in OFL.txt.
+
+Die Dateien andika-400.woff2 und andika-700.woff2 sind eine veränderte Fassung (Modified Version
+im Sinne der OFL): auf die in den Lernapps benötigten Zeichen (Latin-1, einige Satz- und Rechenzeichen)
+reduziert. Weil "Andika" ein reservierter Schriftname ist, heißt die Teilmenge "Lernapps Schrift".
+Copyright-Hinweis und Lizenztext stecken zusätzlich in den Schriftdateien selbst (name-Tabelle, ID 0 und 13)
+und damit in jeder gebauten App.
+
+Erzeugt mit: pyftsubset AndikaNewBasic_R.ttf / _B.ttf --flavor=woff2 --no-hinting --name-IDs='*',
+danach Namens-IDs 1, 4 und 6 auf "Lernapps Schrift" gesetzt.
+
+Für die Schrift gilt ausschließlich die OFL, nicht die CC0-Widmung des übrigen Projekts.

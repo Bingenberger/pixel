@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Lernapps</title>
+<style>
+@font-face{ font-family:"Lernapps Schrift"; font-weight:400; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT400__) format("woff2"); }
+@font-face{ font-family:"Lernapps Schrift"; font-weight:700; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT700__) format("woff2"); }
+:root{
+  --ink:#2a3033; --mute:#5c656b; --paper:#fbfbf8; --card:#ffffff; --line:#d5dade; --karo:#c9dcec;
+  --go:#2f62a3; --go-d:#234b7e; --focus:#1b63c9;
+  --zahlen:#2f62a3; --muster:#7a5ea8; --groessen:#2e7d4a; --raum:#b4570c; --daten:#ae2f2b;
+  --k-zahl:#2f62a3; --k-rechnen:#ae2f2b; --k-mal:#7a5ea8; --k-geo:#b4570c; --k-groessen:#2e7d4a; --k-knobeln:#8a6a00;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:17px; -webkit-text-size-adjust:100%; scroll-padding-top:9rem; }
+body{ margin:0; font-family:"Lernapps Schrift","Trebuchet MS",sans-serif; line-height:1.45; color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums; }
+h1,h2,h3,p,ul{ margin:0; padding:0; }
+button,input{ font:inherit; color:inherit; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+.wrap{ max-width:86rem; margin:0 auto; padding:0 1.25rem; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* ---------- Kopf: Rechenkästchen wie im Matheheft ---------- */
+.head{ --k:1.25rem; background-color:#fff;
+  background-image:linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+  background-size:var(--k) var(--k); background-position:center top; border-bottom:2px solid var(--ink); }
+.head .wrap{ display:grid; grid-template-columns:auto 1fr; gap:calc(var(--k) * 1) calc(var(--k) * 1.2); align-items:center; padding-top:calc(var(--k) * 2); padding-bottom:calc(var(--k) * 2); }
+.owl{ width:calc(var(--k) * 5); }
+.owl svg{ display:block; width:100%; height:auto; }
+.head h1{ font-size:2.6rem; line-height:calc(var(--k) * 2.5); font-weight:700; letter-spacing:-.01em; }
+.lead{ max-width:44rem; font-size:1.06rem; line-height:var(--k); background:#fff; padding:0 .15rem; box-shadow:0 0 0 .2rem #fff; margin-top:calc(var(--k) * .5); }
+.bulk{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.6rem; }
+.bulk a{ display:inline-flex; align-items:center; gap:.45rem; min-height:2.6rem; padding:.3rem .9rem; background:#fff; border:2px solid var(--ink); border-radius:.4rem; text-decoration:none; font-weight:700; }
+.bulk a:hover{ background:var(--ink); color:#fff; }
+.bulk small{ font-weight:400; font-size:.85rem; opacity:.8; }
+.ico{ width:1.1em; height:1.1em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---------- Filterleiste ---------- */
+.filters{ position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.filters .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; padding-top:.7rem; padding-bottom:.7rem; }
+.f-group{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; border:0; margin:0; padding:0; min-width:0; }
+.f-group legend, .f-label{ float:left; padding:0; margin-right:.5rem; font-weight:700; font-size:.95rem; }
+.search{ position:relative; flex:1 1 15rem; max-width:22rem; }
+.search input{ width:100%; min-height:2.6rem; padding:.3rem .8rem .3rem 2.3rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; }
+.search .ico{ position:absolute; left:.7rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--mute); }
+.chip{ display:inline-flex; align-items:center; gap:.4rem; min-height:2.6rem; padding:.2rem .8rem; border:2px solid var(--line); border-radius:1.3rem; background:#fff; cursor:pointer; }
+.chip:hover{ border-color:var(--ink); }
+.chip[aria-pressed="true"]{ border-color:var(--ink); background:var(--ink); color:#fff; font-weight:700; }
+.chip .dot{ width:.8rem; height:.8rem; border-radius:50%; background:var(--c); flex:none; }
+.chip[aria-pressed="true"] .dot{ box-shadow:0 0 0 2px #fff; }
+.chip.num{ min-width:2.6rem; justify-content:center; padding:.2rem .6rem; }
+#f-bereich{ order:3; flex-basis:100%; }
+.status{ display:flex; align-items:center; gap:.8rem; margin-left:auto; font-size:.95rem; color:var(--mute); }
+.reset{ border:0; background:none; padding:.4rem .2rem; min-height:2.6rem; text-decoration:underline; cursor:pointer; color:var(--ink); }
+
+/* ---------- Bereiche und Karten ---------- */
+main{ padding:1.6rem 0 4rem; }
+.area{ margin-top:2.2rem; }
+.area:first-child{ margin-top:0; }
+.area-head{ display:flex; align-items:baseline; gap:.7rem; padding-bottom:.45rem; border-bottom:3px solid var(--c); }
+.area-head h2{ font-size:1.5rem; line-height:1.2; }
+.area-head span{ color:var(--mute); font-size:.95rem; }
+.grid{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(17.5rem, 1fr)); gap:1.2rem; margin-top:1.1rem; }
+.app{ display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:.5rem; overflow:hidden; }
+.shot{ position:relative; display:block; aspect-ratio:4 / 3; background:#eef1f4; border-bottom:1px solid var(--line); overflow:hidden; }
+.shot img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.shot .none{ position:absolute; inset:0; display:grid; place-items:center; font-size:4.5rem; font-weight:700; color:var(--c); opacity:.35; }
+.code{ position:absolute; left:.6rem; top:.6rem; min-width:2.5rem; padding:.05rem .45rem; text-align:center; font-weight:700; font-size:1.05rem; color:#fff; background:var(--c); border-radius:.3rem; box-shadow:0 0 0 2px #fff; }
+.body{ display:flex; flex-direction:column; gap:.5rem; flex:1; padding:.85rem 1rem 1rem; }
+.app h3{ font-size:1.22rem; line-height:1.25; }
+.sub{ color:var(--mute); font-size:.95rem; }
+.meta{ display:flex; flex-wrap:wrap; gap:.35rem; font-size:.85rem; }
+.meta span{ padding:.05rem .5rem; border:1px solid var(--line); border-radius:.3rem; background:var(--paper); }
+details{ font-size:.92rem; }
+summary{ cursor:pointer; padding:.35rem 0; min-height:2rem; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.2em; }
+details ul{ list-style:none; padding:.2rem 0 .3rem; }
+details li{ padding:.12rem 0 .12rem .9rem; position:relative; }
+details li::before{ content:""; position:absolute; left:0; top:.72em; width:.4rem; height:.4rem; border-radius:50%; background:var(--c); }
+details li small{ color:var(--mute); }
+.acts{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:auto; padding-top:.4rem; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:2.8rem; padding:.3rem .6rem; border-radius:.4rem; border:2px solid var(--ink); background:#fff; text-decoration:none; font-weight:700; text-align:left; line-height:1.15; }
+.btn:hover{ background:var(--ink); color:#fff; }
+.btn span{ white-space:nowrap; }
+.btn small{ display:block; font-weight:400; font-size:.78rem; opacity:.8; }
+.btn.go{ grid-column:1 / -1; background:var(--go); border-color:var(--go); color:#fff; font-size:1.05rem; }
+.btn.go:hover{ background:var(--go-d); border-color:var(--go-d); }
+
+.hb-open{ display:flex; align-items:center; gap:.45rem; width:100%; min-height:2.4rem; padding:.25rem .1rem; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:none; cursor:pointer; font-size:.95rem; text-align:left; }
+.hb-open:hover{ background:var(--paper); }
+.hb-open .ico{ color:var(--c); }
+.hb-open small{ margin-left:auto; color:var(--mute); font-size:.85rem; }
+.bulk button{ display:inline-flex; align-items:center; gap:.45rem; min-height:2.6rem; padding:.3rem .9rem; background:#fff; border:2px solid var(--ink); border-radius:.4rem; font-weight:700; cursor:pointer; }
+.bulk button:hover{ background:var(--ink); color:#fff; }
+
+/* ---------- Handbuch im Fenster ---------- */
+#hb{ width:min(62rem, calc(100vw - 2rem)); max-height:calc(100vh - 2rem); padding:0; border:0; border-radius:.6rem; color:var(--ink); background:#fff; box-shadow:0 1rem 3rem rgba(0,0,0,.25); }
+#hb::backdrop{ background:rgba(42,48,51,.55); }
+#hb[open]{ display:flex; flex-direction:column; }
+.hb-top{ display:flex; align-items:flex-start; gap:1rem; padding:1rem 1.3rem .9rem; border-bottom:4px solid var(--c); }
+.hb-top .hb-area{ font-size:.85rem; font-weight:700; color:var(--c); }
+.hb-top h2{ display:flex; align-items:center; gap:.6rem; font-size:1.55rem; line-height:1.2; }
+.hb-top h2 .code{ position:static; box-shadow:none; }
+.hb-top .sub{ margin-top:.2rem; }
+.hb-close{ margin-left:auto; flex:none; }
+.hb-body{ overflow-y:auto; padding:1.1rem 1.3rem 1.6rem; }
+.hb-body h3{ font-size:1.15rem; margin:1.4rem 0 .4rem; }
+.hb-body h3:first-child{ margin-top:0; }
+.hb-body p + p, .hb-body p + ul, .hb-body ul + p{ margin-top:.5rem; }
+.hb-body ul, .hb-body ol{ padding-left:1.3rem; }
+.hb-body .shot{ margin:.8rem 0 1.1rem; max-width:44rem; }
+.hb-body .shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.4rem; }
+.hb-body .shot figcaption{ font-size:.9rem; color:var(--mute); margin-top:.35rem; }
+.hb-body code{ font-family:inherit; font-weight:700; background:#eef1f4; padding:0 .3em; border-radius:.25em; }
+.hb-links{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+.hb-links .btn{ min-height:2.4rem; padding:.25rem .8rem; }
+.hb-cols{ display:grid; grid-template-columns:1fr 17rem; gap:1.5rem; }
+.hb-side{ background:var(--paper); border:1px solid var(--line); border-radius:.4rem; padding:.8rem 1rem; font-size:.92rem; align-self:start; }
+.hb-side h3{ font-size:1rem; margin:0 0 .3rem; }
+.hb-mode{ display:grid; grid-template-columns:20rem 1fr; gap:1.2rem; padding:1.1rem 0; border-top:1px solid var(--line); }
+.hb-mode img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; border:1px solid var(--line); border-radius:.35rem; background:#eef1f4; }
+.hb-mode h4{ font-size:1.1rem; line-height:1.25; }
+.hb-meta{ display:flex; flex-wrap:wrap; gap:.3rem; margin:.35rem 0 .55rem; font-size:.82rem; }
+.hb-meta span{ padding:0 .45rem; border:1px solid var(--line); border-radius:.3rem; color:var(--mute); }
+.hb-meta span.id{ color:var(--ink); font-weight:700; border-color:var(--c); }
+.hb-mode .go-mode{ display:inline-block; margin-top:.55rem; font-weight:700; font-size:.92rem; }
+
+.empty{ margin:3rem auto; max-width:30rem; text-align:center; }
+.empty p{ font-size:1.15rem; margin-bottom:.8rem; }
+.foot{ border-top:1px solid var(--line); padding:1.4rem 0 2.5rem; color:var(--mute); font-size:.9rem; }
+.foot p{ max-width:60rem; }
+.foot p + p{ margin-top:.5rem; }
+
+/* ---------- Lernapp-Regal: Kinderansicht (Z0) ---------- */
+.kids{ min-height:100vh; display:flex; flex-direction:column; }
+.k-head{ --k:1.25rem; background-color:#fff; border-bottom:2px solid var(--ink);
+  background-image:linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px); background-size:var(--k) var(--k); }
+.k-head .wrap{ display:flex; align-items:center; gap:.8rem; padding-top:.9rem; padding-bottom:.9rem; }
+.k-owl{ width:3.6rem; flex:none; }
+.k-owl svg{ display:block; width:100%; height:auto; }
+.k-head h1{ flex:1 1 auto; min-width:0; font-size:2rem; line-height:1.1; background:#fff; padding:0 .2rem; }
+.k-say{ display:inline-grid; place-items:center; flex:none; width:3.2rem; height:3.2rem; border:2px solid var(--ink); border-radius:50%; background:#fff; cursor:pointer; padding:0; }
+.k-say svg{ width:1.7rem; height:1.7rem; }
+.k-say:hover, .k-say.is-on{ background:var(--ink); color:#fff; }
+.k-klasse{ display:inline-flex; align-items:center; gap:.4rem; min-height:3.2rem; padding:.2rem 1rem; border:2px solid var(--ink); border-radius:1.6rem; background:#fff; font-weight:700; font-size:1.15rem; cursor:pointer; }
+.k-klasse b{ display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:50%; background:var(--ink); color:#fff; }
+.k-teacher{ position:relative; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; flex:none; width:4.4rem; min-height:3.2rem; border:0; background:none; color:var(--mute); font-size:.7rem; line-height:1.1; cursor:pointer; overflow:hidden; padding:.1rem; touch-action:none; -webkit-user-select:none; user-select:none; }
+.k-teacher svg{ width:1.6rem; height:1.6rem; }
+.k-teacher .hold{ position:absolute; left:0; bottom:0; height:4px; width:0; background:var(--ink); }
+.k-teacher.is-holding .hold{ width:100%; transition:width 3s linear; }
+.k-hint{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); z-index:30; max-width:calc(100vw - 2rem); padding:.6rem 1rem; border-radius:.5rem; background:var(--ink); color:#fff; font-size:.95rem; }
+
+.k-pick{ padding:2.2rem 0 3rem; text-align:center; }
+.k-pick h2{ display:flex; align-items:center; justify-content:center; gap:.8rem; font-size:1.9rem; }
+.k-pick-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:1.1rem; margin-top:1.6rem; }
+.k-num{ display:grid; place-items:center; width:7rem; height:7rem; border:3px solid var(--ink); border-radius:1.2rem; background:#fff; font-size:3.4rem; font-weight:700; cursor:pointer; }
+.k-num:hover, .k-num:focus-visible{ background:var(--ink); color:#fff; }
+
+.k-areas{ position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.k-areas .wrap{ display:flex; gap:.5rem; overflow-x:auto; padding-top:.7rem; padding-bottom:.7rem; }
+.k-area{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; flex:none; min-width:5.6rem; min-height:4.6rem; padding:.3rem .6rem; border:2px solid var(--line); border-radius:.8rem; background:#fff; color:var(--c, var(--ink)); font-weight:700; font-size:.88rem; cursor:pointer; }
+.k-area svg{ width:2rem; height:2rem; }
+.k-area span{ color:var(--ink); }
+.k-area[aria-pressed="true"]{ border-color:var(--c, var(--ink)); background:var(--c, var(--ink)); color:#fff; }
+.k-area[aria-pressed="true"] span{ color:#fff; }
+.k-main{ flex:1; width:100%; padding-top:1.4rem; padding-bottom:3rem; }
+.k-pick{ width:100%; flex:1; }
+.k-grid{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); gap:1.1rem; }
+.k-tile{ position:relative; min-width:0; display:flex; flex-direction:column; background:#fff; border:2px solid var(--line); border-bottom:6px solid var(--c); border-radius:1rem; overflow:hidden; }
+.k-open{ display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit; }
+.k-pic{ position:relative; display:block; aspect-ratio:4 / 3; background:#eef1f4; overflow:hidden; }
+.k-pic img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.k-pic .none{ position:absolute; inset:0; display:grid; place-items:center; font-size:3.5rem; font-weight:700; color:var(--c); opacity:.4; }
+.k-name{ display:block; padding:.6rem .8rem .8rem; overflow-wrap:anywhere; hyphens:auto; font-size:1.3rem; font-weight:700; line-height:1.2; }
+.k-tile .k-say{ position:absolute; right:.5rem; top:.5rem; box-shadow:0 .15rem .5rem rgba(0,0,0,.2); }
+.k-tile.is-armed{ border-color:var(--c); box-shadow:0 0 0 4px var(--c); }
+.k-tile.is-missing{ opacity:.45; filter:grayscale(1); border-style:dashed; }
+.k-tile.is-missing .k-open{ cursor:not-allowed; }
+.k-soon{ display:block; padding:0 .8rem .7rem; font-size:.95rem; color:var(--mute); }
+.k-none{ padding:2rem 0; text-align:center; font-size:1.2rem; }
+.k-foot{ padding:1rem 0 2rem; color:var(--mute); font-size:.85rem; }
+
+/* ---------- Lehrkraftansicht: Zugang, Ansichten, Tabelle, Link-Generator ---------- */
+.views{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.views .chip{ font-weight:700; }
+.views a.chip{ text-decoration:none; color:inherit; }
+.views .to-kids{ margin-left:auto; }
+.tbl-wrap{ padding:1.6rem 1.25rem 4rem; overflow-x:auto; }
+.tbl{ width:100%; border-collapse:collapse; font-size:.95rem; background:#fff; }
+.tbl th, .tbl td{ padding:.45rem .55rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.tbl th{ position:sticky; top:0; background:var(--paper); font-size:.85rem; }
+.tbl td.code-c{ font-weight:700; color:var(--c); white-space:nowrap; }
+.tbl td.hefte{ font-size:.85rem; min-width:14rem; }
+.tbl tr.is-missing td{ color:var(--mute); }
+.tbl .btn{ min-height:2.5rem; white-space:nowrap; }
+.tbl .row-acts{ display:flex; gap:.4rem; }
+.meta.hefte-meta span{ background:#fff; }
+.btn.link-open{ grid-column:1 / -1; }
+.btn .ico-svg svg, .btn > svg{ width:1.1em; height:1.1em; }
+
+.dlg{ width:min(46rem, calc(100vw - 2rem)); max-height:calc(100vh - 2rem); padding:0; border:0; border-radius:.6rem; color:var(--ink); background:#fff; box-shadow:0 1rem 3rem rgba(0,0,0,.25); }
+.dlg::backdrop{ background:rgba(42,48,51,.55); }
+.dlg-in{ padding:1.1rem 1.3rem 1.3rem; }
+.dlg h2{ font-size:1.35rem; margin-bottom:.4rem; }
+.dlg-acts{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; margin-top:1rem; }
+.gate-dlg{ width:min(24rem, calc(100vw - 2rem)); }
+.gate-row{ display:flex; align-items:center; gap:.8rem; margin-top:.8rem; font-size:1.6rem; font-weight:700; }
+.gate-row input{ width:6rem; min-height:2.8rem; padding:.2rem .6rem; border:2px solid var(--ink); border-radius:.4rem; font-size:1.4rem; }
+.gate-msg{ min-height:1.4rem; margin-top:.4rem; color:#ae2f2b; }
+.lg-cols{ display:grid; grid-template-columns:1fr 14rem; gap:1.2rem; margin-top:.6rem; }
+.lg-form{ display:flex; flex-direction:column; gap:.55rem; }
+.lg-row{ display:grid; grid-template-columns:7rem 1fr; align-items:center; gap:.5rem; }
+.lg-row span{ font-weight:700; font-size:.92rem; }
+.lg-form select{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; font:inherit; min-width:0; }
+.lg-check{ display:flex; align-items:center; gap:.5rem; min-height:2.4rem; font-size:.95rem; }
+.lg-check input{ width:1.3rem; height:1.3rem; flex:none; }
+.lg-sets{ display:flex; flex-direction:column; gap:.4rem; margin:0; padding:.4rem .7rem .5rem; border:2px solid var(--line); border-radius:.5rem; min-width:0; }
+.lg-sets legend{ font-weight:700; font-size:.92rem; padding:0 .3rem; }
+#lg-sets-in{ display:flex; flex-direction:column; gap:.4rem; }
+.lg-set{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,11rem); align-items:center; gap:.5rem; font-size:.92rem; }
+.lg-set input[type=number]{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; font:inherit; min-width:0; }
+.lg-url{ width:100%; min-height:2.6rem; padding:.2rem .5rem; border:2px solid var(--line); border-radius:.4rem; font-size:.85rem; }
+.lg-note{ font-size:.85rem; color:var(--mute); }
+.lg-fig{ margin:0; text-align:center; }
+.lg-fig svg{ display:block; width:100%; height:auto; }
+.lg-cap{ font-size:.85rem; margin-top:.3rem; }
+
+@media (max-width:48rem){
+  .lg-cols{ grid-template-columns:1fr; }
+  .lg-fig{ max-width:14rem; margin:0 auto; }
+  .hb-cols, .hb-mode{ grid-template-columns:1fr; }
+  .hb-mode img{ max-width:24rem; }
+}
+@media (max-width:40rem){
+  html{ font-size:16px; scroll-padding-top:1rem; }
+  #hb{ width:100vw; max-width:100vw; max-height:100vh; height:100vh; border-radius:0; }
+  .hb-top, .hb-body{ padding-left:1rem; padding-right:1rem; }
+  .head .wrap{ grid-template-columns:1fr; }
+  .owl{ width:calc(var(--k) * 3); }
+  .head h1{ font-size:2rem; }
+  .filters{ position:static; }
+  .status{ margin-left:0; width:100%; justify-content:space-between; }
+  .k-head h1{ font-size:1.35rem; }
+  .k-owl{ width:2.6rem; }
+  .k-klasse{ padding:.2rem .6rem; font-size:1rem; }
+  .k-num{ width:5.4rem; height:5.4rem; font-size:2.8rem; }
+  .k-grid{ grid-template-columns:repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap:.8rem; }
+  .k-head .wrap{ gap:.5rem; }
+  .k-name{ font-size:1.1rem; }
+  .lg-row{ grid-template-columns:1fr; }
+}
+@media print{ .filters, .bulk, .acts, .views{ display:none; } }
+</style>
+</head>
+<body>
+<div id="kids" class="kids" hidden>
+  <header class="k-head">
+    <div class="wrap">
+      <div class="k-owl" aria-hidden="true">__OWL__</div>
+      <h1>Mathe-Lernapps</h1>
+      <button type="button" class="k-say" id="k-say-head" aria-label="Vorlesen">__SPEAKER__</button>
+      <button type="button" class="k-klasse" id="k-klasse" hidden><span>Klasse</span> <b id="k-klasse-n"></b></button>
+      <button type="button" class="k-teacher" id="k-teacher" aria-label="Für Lehrkräfte: 3 Sekunden gedrückt halten">__GEAR__<span>Lehrkräfte</span><i class="hold" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <section class="k-pick wrap" id="k-pick" hidden aria-labelledby="k-pick-h">
+    <h2><span id="k-pick-h">In welche Klasse gehst du?</span><button type="button" class="k-say" id="k-say-pick" aria-label="Frage vorlesen">__SPEAKER__</button></h2>
+    <div class="k-pick-row" id="k-pick-row"></div>
+  </section>
+  <nav class="k-areas" id="k-areas" aria-label="Bereiche" hidden><div class="wrap" id="k-areas-row"></div></nav>
+  <main class="k-main wrap" id="k-main" hidden><ul class="k-grid" id="k-grid"></ul><p class="k-none" id="k-none" hidden>Hier gibt es noch keine App.</p></main>
+  <footer class="k-foot"><div class="wrap">Version __VERSION__ · Lernstände bleiben auf diesem Gerät.</div></footer>
+</div>
+
+<div id="teacher" hidden>
+<header class="head">
+  <div class="wrap">
+    <div class="owl" aria-hidden="true">__OWL__</div>
+    <div>
+      <h1>Mathe-Lernapps</h1>
+      <p class="lead"><span id="total"></span> Apps für die Klassen <span id="kl-range">1 bis 4</span>. Jede App ist eine einzelne Datei: gleich hier starten, für den Unterricht ohne Internet herunterladen oder als SCORM-Paket in die Lernplattform laden. Das Lehrerhandbuch erklärt jede Spielvariante mit Bild und didaktischer Funktion.</p>
+    </div>
+    <div class="bulk" id="bulk"></div>
+    <div class="views" role="group" aria-label="Ansicht">
+      <button type="button" class="chip" id="v-cards" aria-pressed="true">Karten</button>
+      <button type="button" class="chip" id="v-table" aria-pressed="false">Tabelle mit Heftbezug</button>
+      <a class="chip" id="to-baukasten" href="baukasten.html" title="Einzelne Übungen mit fester Einstellung als Moodle-Paket, HTML-Datei oder Link">Kursbaukasten: Übungen für Moodle</a>
+      <button type="button" class="chip to-kids" id="to-kids">Zur Kinderansicht</button>
+    </div>
+  </div>
+</header>
+
+<div class="filters" role="search" aria-label="Apps filtern">
+  <div class="wrap">
+    <label class="search"><span class="sr-only">App suchen</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" id="q" placeholder="Suchen, z. B. Uhr, Rechenrahmen oder K2-15" autocomplete="off">
+    </label>
+    <fieldset class="f-group" id="f-klasse"><legend>Klasse</legend></fieldset>
+    <fieldset class="f-group" id="f-bereich"><legend>Bereich</legend></fieldset>
+    <div class="status"><span id="count" aria-live="polite"></span><button type="button" class="reset" id="reset" hidden>Filter zurücksetzen</button></div>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+<div class="wrap tbl-wrap" id="tbl-view" hidden>
+  <table class="tbl" id="tbl"><caption class="sr-only">Alle Apps mit Klasse, Leitidee, Heftbezug und Lernwegen</caption>
+    <thead><tr><th scope="col">App</th><th scope="col">Titel</th><th scope="col">Klasse</th><th scope="col">Leitidee</th><th scope="col">Heftbezug</th><th scope="col">Lernwege</th><th scope="col"><span class="sr-only">Aktionen</span></th></tr></thead>
+    <tbody id="tbl-body"></tbody></table>
+</div>
+
+<dialog id="hb" aria-labelledby="hb-title">
+  <div class="hb-top"><div><p class="hb-area" id="hb-area"></p><h2 id="hb-title"></h2><p class="sub" id="hb-sub"></p></div>
+    <button type="button" class="btn hb-close" id="hb-close">Schließen</button></div>
+  <div class="hb-body" id="hb-body"></div>
+</dialog>
+
+<dialog id="lg" class="dlg" aria-labelledby="lg-title">
+  <div class="dlg-in">
+    <h2 id="lg-title">Link und QR-Code</h2>
+    <p class="lg-note" id="lg-sub">Wer den Link öffnet oder den Code scannt, startet direkt diese Übung. Für Moodle, das interaktive Heft oder die Tafel.</p>
+    <div class="lg-cols">
+      <div class="lg-form">
+        <label class="lg-row"><span>Übung</span><select id="lg-mode"></select></label>
+        <label class="lg-row" id="lg-level-row"><span>Stufe</span><select id="lg-level"></select></label>
+        <label class="lg-row"><span>Lernweg</span><select id="lg-lp"></select></label>
+        <label class="lg-row" id="lg-runde-row"><span>Rundenlänge</span><select id="lg-runde"></select></label>
+        <label class="lg-check"><input type="checkbox" id="lg-embed"> Einbetten (ohne Kopfzeile, z. B. in Moodle oder im Heft)</label>
+        <label class="lg-check"><input type="checkbox" id="lg-lock"> Nur diese Übung anbieten</label>
+        <label class="lg-check"><input type="checkbox" id="lg-noread"> Für Kinder, die noch nicht lesen</label>
+        <fieldset class="lg-sets" id="lg-sets" hidden><legend>Einstellungen der App</legend><div id="lg-sets-in"></div>
+          <p class="lg-note">Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.</p></fieldset>
+        <input type="text" readonly class="lg-url" id="lg-url" aria-label="Link">
+        <p class="lg-note" id="lg-off" hidden>Die Seite ist als Datei geöffnet: Der Link zeigt auf die Online-Fassung.</p>
+      </div>
+      <figure class="lg-fig"><div id="lg-qr"></div><figcaption class="lg-cap" id="lg-cap"></figcaption></figure>
+    </div>
+    <div class="dlg-acts">
+      <button type="button" class="btn" id="lg-copy">Link kopieren</button>
+      <button type="button" class="btn" id="lg-png">QR-Code speichern</button>
+      <button type="button" class="btn go" id="lg-close">Schließen</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Die Apps speichern Lernstände nur im Browser des Geräts. Sie laden nichts aus dem Internet nach und laufen nach dem Herunterladen auch per Doppelklick.</p>
+    <p>Startet ein Herunterladen-Knopf die Datei nur im Browser, hilft ein Rechtsklick auf den Knopf und „Ziel speichern unter“. Stand: __DATE__, Version __VERSION__.</p>
+    <p>Alle Apps sind gemeinfrei (CC0 1.0): frei nutzen, verändern und weitergeben, ohne Nachfrage. Die eingebettete Schrift beruht auf Andika New Basic von SIL International und steht unter der SIL Open Font License 1.1.</p>
+  </div>
+</footer>
+</div>
+
+<dialog id="gate" class="dlg gate-dlg" aria-labelledby="gate-title">
+  <form class="dlg-in" method="dialog" id="gate-form">
+    <h2 id="gate-title">Bereich für Lehrkräfte</h2>
+    <p>Bitte die Aufgabe lösen:</p>
+    <div class="gate-row"><span id="gate-q"></span><input type="text" inputmode="numeric" autocomplete="off" id="gate-in" aria-label="Ergebnis"></div>
+    <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
+    <div class="dlg-acts"><button type="button" class="btn" id="gate-cancel">Abbrechen</button><button type="submit" class="btn go" id="gate-ok">Öffnen</button></div>
+  </form>
+</dialog>
+<div class="k-hint" id="k-hint" role="status" hidden></div>
+
+<script>
+__QR__
+</script>
+<script>
+'use strict';
+const DATA = __DATA__;
+(function () {
+  const h = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === 'text') el.textContent = v; else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v === true ? '' : v); }
+    el.append(...kids.filter(k => k != null));
+    return el;
+  };
+  const ICON = { down: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>', play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    book: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>' };
+  const kb = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB';
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+  const klassen = k => k.length === 1 ? 'Klasse ' + k[0] : 'Klasse ' + k[0] + ' bis ' + k[k.length - 1];
+
+  const state = { q: '', k: 0, b: new Set(), hb: '', table: false };
+  const list = document.getElementById('list'), q = document.getElementById('q');
+  const PRESENT = DATA.apps.filter(a => a.present);
+  const $ = id => document.getElementById(id);
+  const store = {                                       // Browser-Speicher kann fehlen (privates Fenster, Datei): dann ohne Merken
+    get(k, ss) { try { return (ss ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } },
+    set(k, v, ss) { try { if (v == null) (ss ? sessionStorage : localStorage).removeItem(k); else (ss ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* ohne Speicher */ } }
+  };
+  const KEY_KLASSE = 'ggs-lernapps:regal:klasse', KEY_TEACHER = 'ggs-lernapps:regal:lehrkraft';
+  const REGAL = window.REGAL = { said: [] };
+  $('total').textContent = PRESENT.length;
+  { const ks = [...new Set(PRESENT.flatMap(a => a.klassen))].sort(); if (ks.length) $('kl-range').textContent = ks[0] === ks[ks.length - 1] ? String(ks[0]) : ks[0] + ' bis ' + ks[ks.length - 1]; }
+  /* Heftnummern („K4-15“, „K1-13F“, „FuchsK1-3“) werden genau gesucht, damit „K1-1“ nicht auch K1-16 findet; K1-13 findet auch das F-Heft K1-13F. */
+  const heftNr = l => norm(l.split(' „')[0]).replace(/\s+/g, '');
+  const heftTokens = app => new Set(app.hefte.flatMap(l => [heftNr(l), heftNr(l).replace(/f$/, '')]));
+  const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w);
+  const match = (c, words) => words.every(w => isHeftWord(w) ? c.heft.has(w) : c.hay.includes(w));
+
+  /* ----- Sammel-Downloads ----- */
+  document.getElementById('bulk').append(...DATA.bulk.map(b => h('a', { href: b.file, download: b.file.split('/').pop(), html: ICON.down + '<span>' + b.label + ' <small>' + kb(b.size) + '</small></span>' })));
+  const HB = DATA.handbuch || { grundlagen: [], files: [] };
+  const pdf = HB.files.find(f => f.file.endsWith('.pdf'));
+  if (HB.grundlagen.length) document.getElementById('bulk').append(h('button', { type: 'button', id: 'hb-basics', html: ICON.book + '<span>Lehrerhandbuch: Grundlagen</span>' }));
+  document.getElementById('bulk').append(...HB.files.map(f => h('a', { href: f.file, download: f.file.split('/').pop(), html: ICON.down + '<span>Lehrerhandbuch ' + f.label + ' <small>' + kb(f.size) + '</small></span>' })));
+
+  /* ----- Filterknöpfe ----- */
+  const kBtns = [0, 1, 2, 3, 4].map(k => h('button', { type: 'button', class: 'chip' + (k ? ' num' : ''), 'data-k': k, 'aria-label': k ? 'Klasse ' + k : 'alle Klassen', text: k ? String(k) : 'alle' }));
+  document.getElementById('f-klasse').append(...kBtns);
+  const bBtns = DATA.areas.map(a => h('button', { type: 'button', class: 'chip', 'data-b': a.id, style: '--c:var(--' + a.id + ')' }, h('span', { class: 'dot' }), h('span', { text: a.title })));
+  document.getElementById('f-bereich').append(...bBtns);
+  kBtns.forEach(b => b.addEventListener('click', () => { state.k = +b.dataset.k; apply(); }));
+  bBtns.forEach(b => b.addEventListener('click', () => { const id = b.dataset.b; if (state.b.has(id)) state.b.delete(id); else state.b.add(id); apply(); }));
+  q.addEventListener('input', () => { state.q = q.value; apply(); });
+  document.getElementById('reset').addEventListener('click', () => { state.q = ''; state.k = 0; state.b.clear(); q.value = ''; apply(); q.focus(); });
+
+  function heftShort(app) { return [...new Set(app.hefte.map(l => l.split(' „')[0]))].join(', '); }
+  function linkBtn(app) {
+    const b = h('button', { type: 'button', class: 'btn link-open', 'aria-label': app.title + ': Link und QR-Code zu einer Übung', html: '__QRICON__<span>Link und QR-Code</span>' });
+    b.addEventListener('click', () => openLink(app.code.toLowerCase(), b));
+    return b;
+  }
+
+  /* ----- Karten ----- */
+  const cards = [];
+  const sections = DATA.areas.map(a => {
+    const grid = h('ul', { class: 'grid' }), n = h('span');
+    const sec = h('section', { class: 'area', style: '--c:var(--' + a.id + ')', 'aria-labelledby': 'h-' + a.id }, h('div', { class: 'area-head' }, h('h2', { id: 'h-' + a.id, text: a.title }), n), grid);
+    for (const app of PRESENT.filter(x => x.area === a.id)) {
+      const shot = h('a', { class: 'shot', href: app.file, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' },
+        app.shot ? h('img', { src: app.shot, alt: '', loading: 'lazy', width: 512, height: 384 }) : h('span', { class: 'none', text: app.code }),
+        h('span', { class: 'code', text: app.code }));
+      const modes = app.hb
+        ? h('button', { type: 'button', class: 'hb-open', 'data-hb': app.code.toLowerCase(), 'aria-label': app.title + ': Handbuch mit ' + app.modes.length + ' Spielvarianten öffnen',
+            html: ICON.book + '<span>Handbuch</span><small>' + app.modes.length + ' Spielvarianten</small>' })
+        : h('details', null, h('summary', { text: app.modes.length + ' Übungsformen ansehen' }),
+          h('ul', null, ...app.modes.map(m => h('li', null, m.title, m.note ? h('small', { text: ' · ' + m.note }) : null))));
+      if (app.hb) modes.addEventListener('click', () => openHb(app.code.toLowerCase(), modes));
+      const li = h('li', { class: 'app', id: app.code.toLowerCase() },
+        shot,
+        h('div', { class: 'body' },
+          h('h3', { text: app.title }),
+          h('p', { class: 'sub', text: app.subtitle }),
+          h('p', { class: 'meta' }, h('span', { text: klassen(app.klassen) }), app.partner ? h('span', { text: 'mit Partnerspiel' }) : null),
+          app.hefte.length ? h('p', { class: 'meta hefte-meta', title: app.hefte.join(' · ') }, h('span', { text: 'Hefte: ' + heftShort(app) })) : null,
+          modes,
+          h('div', { class: 'acts' },
+            h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', 'aria-label': app.title + ' starten', html: ICON.play + '<span>Starten</span>' }),
+            h('a', { class: 'btn', href: app.file, download: app.file, 'aria-label': app.title + ': HTML-Datei herunterladen, ' + kb(app.size), html: ICON.down + '<span>HTML<small>Datei, ' + kb(app.size) + '</small></span>' }),
+            app.scorm ? h('a', { class: 'btn', href: app.scorm, download: app.scorm.split('/').pop(), 'aria-label': app.title + ': SCORM-Paket herunterladen, ' + kb(app.scormSize), html: ICON.down + '<span>SCORM<small>Paket, ' + kb(app.scormSize) + '</small></span>' }) : null,
+            linkBtn(app))));
+      grid.append(li);
+      cards.push({ app, li, hay: norm([app.code, app.title, app.subtitle, a.title, ...app.modes.map(m => m.title), ...app.hefte].join(' ')), heft: heftTokens(app) });
+    }
+    list.append(sec);
+    return { a, sec, n };
+  });
+  const empty = h('div', { class: 'empty', hidden: true }, h('p', { text: 'Zu diesen Filtern gibt es keine App.' }), h('button', { type: 'button', class: 'btn', text: 'Alle Apps zeigen' }));
+  empty.querySelector('button').addEventListener('click', () => document.getElementById('reset').click());
+  list.append(empty);
+
+  /* ----- Tabelle: alle Apps mit Klasse, Leitidee, Heftbezug (hefte.json), Lernwegen; fehlende Dateien ausgegraut ----- */
+  const LP_NAME = { F: 'F', S: 'Standard', Fuchs: 'Fuchs' };
+  const rows = DATA.apps.map(app => {
+    const area = DATA.areas.find(a => a.id === app.area) || { title: '' };
+    const acts = h('td', null, app.present ? h('div', { class: 'row-acts' },
+      h('a', { class: 'btn', href: app.file, target: '_blank', rel: 'noopener', 'aria-label': app.title + ' starten', html: ICON.play + '<span>Starten</span>' }), linkBtn(app)) : h('span', { text: 'Datei fehlt im Ordner' }));
+    const tr = h('tr', { class: app.present ? '' : 'is-missing', 'data-code': app.code.toLowerCase(), style: '--c:var(--' + app.area + ')' },
+      h('td', { class: 'code-c', text: app.code }), h('td', null, h('strong', { text: app.title }), h('br'), h('small', { text: app.subtitle })),
+      h('td', { text: app.klassen.join(', ') }), h('td', { text: area.title }),
+      h('td', { class: 'hefte', text: app.hefte.join(' · ') || '–' }), h('td', { text: app.lp.map(x => LP_NAME[x]).join(' · ') || '–' }), acts);
+    $('tbl-body').append(tr);
+    return { app, tr, hay: norm([app.code, app.title, app.subtitle, area.title, ...app.hefte].join(' ')), heft: heftTokens(app) };
+  });
+  $('v-cards').addEventListener('click', () => { state.table = false; apply(); });
+  $('v-table').addEventListener('click', () => { state.table = true; apply(); });
+
+  function apply(skipHash) {
+    const words = norm(state.q).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!state.k || c.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(c.app.area)) && match(c, words);
+      c.li.hidden = !ok; if (ok) shown++;
+    }
+    for (const r of rows) r.tr.hidden = !((!state.k || r.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(r.app.area)) && match(r, words));
+    for (const s of sections) { const n = cards.filter(c => c.app.area === s.a.id && !c.li.hidden).length; s.sec.hidden = !n; s.n.textContent = n === 1 ? '1 App' : n + ' Apps'; }
+    kBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === state.k)));
+    bBtns.forEach(b => b.setAttribute('aria-pressed', String(state.b.has(b.dataset.b))));
+    const active = !!(words.length || state.k || state.b.size);
+    document.getElementById('count').textContent = active ? shown + ' von ' + cards.length + ' Apps' : cards.length + ' Apps';
+    document.getElementById('reset').hidden = !active;
+    empty.hidden = shown > 0;
+    $('v-cards').setAttribute('aria-pressed', String(!state.table)); $('v-table').setAttribute('aria-pressed', String(state.table));
+    list.hidden = state.table; $('tbl-view').hidden = !state.table;
+    if (!skipHash) writeHash();
+  }
+  function writeHash() {                               // Filter und offenes Handbuch in der Adresse merken: der Link lässt sich so weitergeben
+    const p = new URLSearchParams();
+    if (state.k) p.set('klasse', state.k);
+    if (state.b.size) p.set('bereich', [...state.b].join(','));
+    if (state.q.trim()) p.set('suche', state.q.trim());
+    if (state.hb) p.set('handbuch', state.hb);
+    if (state.table) p.set('ansicht', 'tabelle');
+    const hash = p.toString();
+    try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) { /* file:// in manchen Browsern */ }
+  }
+
+  /* ----- Handbuch im Fenster: je App Kern, Unterricht und alle Spielvarianten; dazu die Grundlagen ----- */
+  const dlg = document.getElementById('hb'), hbBody = document.getElementById('hb-body');
+  let hbReturn = null;
+  function openHb(key, from) {
+    const app = DATA.apps.find(a => a.code.toLowerCase() === key && a.hb);
+    if (key !== 'grundlagen' && !app) return false;
+    if (key === 'grundlagen' && !HB.grundlagen.length) return false;
+    hbBody.replaceChildren();
+    const area = app ? DATA.areas.find(a => a.id === app.area) : null;
+    dlg.style.setProperty('--c', app ? 'var(--' + app.area + ')' : 'var(--ink)');
+    document.getElementById('hb-area').textContent = app ? area.title : 'Lehrerhandbuch';
+    const title = document.getElementById('hb-title');
+    title.replaceChildren(...(app ? [h('span', { class: 'code', text: app.code }), h('span', { text: app.title })] : [h('span', { text: 'Grundlagen' })]));
+    document.getElementById('hb-sub').textContent = app ? app.subtitle + ' · ' + klassen(app.klassen) : 'Lernprofile, Rückmeldung, Bereich für Lehrkräfte, Diagnose und Datenschutz';
+    const links = h('div', { class: 'hb-links' });
+    if (app) links.append(h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', html: ICON.play + '<span>App starten</span>' }));
+    if (pdf) links.append(h('a', { class: 'btn', href: pdf.file + (app && app.hb.page ? '#page=' + app.hb.page : ''), target: '_blank', rel: 'noopener',
+      html: ICON.book + '<span>' + (app && app.hb.page ? 'Im PDF ab Seite ' + app.hb.page : 'Ganzes Handbuch als PDF') + '</span>' }));
+    if (links.children.length) hbBody.append(links);
+    if (app) {
+      const side = h('aside', { class: 'hb-side' }, h('h3', { text: 'Stufen' }), h('ul', null, ...app.hb.stufen.map(s => h('li', { text: s }))));
+      hbBody.append(h('div', { class: 'hb-cols' }, h('div', null, h('h3', { text: 'Didaktischer Kern' }), h('div', { html: app.hb.kern }),
+        h('h3', { text: 'Im Unterricht' }), h('div', { html: app.hb.unterricht })), side));
+      hbBody.append(h('h3', { text: app.hb.modes.length + ' Spielvarianten' }));
+      for (const m of app.hb.modes) {
+        hbBody.append(h('div', { class: 'hb-mode', id: 'hb-' + m.id },
+          m.img ? h('img', { src: m.img, alt: 'Bildschirmfoto: ' + m.title, loading: 'lazy', width: 768, height: 576 }) : h('div'),
+          h('div', null, h('h4', { text: m.title }),
+            h('p', { class: 'hb-meta' }, h('span', { class: 'id', text: m.id, title: 'Kurzname für Links: ?modus=' + m.id }), ...m.meta.map(x => h('span', { text: x }))),
+            h('div', { html: m.html }),
+            h('a', { class: 'go-mode', href: m.start, target: '_blank', rel: 'noopener', text: 'Diese Spielvariante starten' }))));
+      }
+    } else {
+      for (const c of HB.grundlagen) hbBody.append(h('h3', { text: c.title }), h('div', { html: c.html }));
+    }
+    hbReturn = from || null;
+    state.hb = key;
+    writeHash();
+    if (!dlg.open) dlg.showModal();
+    hbBody.scrollTop = 0;
+    document.getElementById('hb-close').focus();
+    return true;
+  }
+  document.getElementById('hb-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });          // Klick neben das Fenster
+  dlg.addEventListener('close', () => { state.hb = ''; writeHash(); if (hbReturn && document.contains(hbReturn)) hbReturn.focus(); hbReturn = null; });
+  const basicsBtn = document.getElementById('hb-basics');
+  if (basicsBtn) basicsBtn.addEventListener('click', () => openHb('grundlagen', basicsBtn));
+
+  /* ----- Link-Generator: nur Parameter, die es laut Manifest gibt (Übung, Stufe der Übung, Lernweg der Übung) ----- */
+  const LP_LONG = [['F', 'Kleine Schritte (lila Eule)'], ['S', 'Standard (graue Eule)'], ['Fuchs', 'Forscher (Fuchs)']];
+  const lg = $('lg'), lgSel = { mode: $('lg-mode'), level: $('lg-level'), lp: $('lg-lp'), runde: $('lg-runde') };
+  const RUNDEN = [5, 10, 15, 20];
+  const online = /^https?:$/.test(location.protocol);
+  const baseFor = app => online ? new URL(app.file, location.href).href : DATA.web + app.file;
+  let lgApp = null, lgReturn = null, lgCurrent = null;
+  const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+  /** Einstellungen der App, die der Link mitnimmt: Abweichungen von der Voreinstellung und Pflicht-Einstellungen */
+  let lgVals = {};
+  const lgChanged = app => { const def = app.settings || {}, need = app.requiredSettings || [], out = {}; for (const k of Object.keys(lgVals)) if (lgVals[k] !== def[k] || (need.includes(k) && lgVals[k] !== '')) out[k] = lgVals[k]; return out; };
+  function lgSettings(app) {
+    const info = app.settingsInfo || {}, def = app.settings || {}, need = app.requiredSettings || [];
+    lgVals = Object.assign({}, def);
+    const rows = Object.keys(def).map(k => {
+      const i = info[k], d = def[k];
+      if (i.options) {
+        const s = h('select', { 'data-set': k, 'aria-label': i.label }, ...((need.includes(k) || d === '') ? [h('option', { value: '', text: '– bitte wählen –' })] : []), ...i.options.map(o => h('option', { value: String(o[0]), text: o[1] })));
+        s.value = String(d);
+        s.addEventListener('change', () => { const o = i.options.find(x => String(x[0]) === s.value); lgVals[k] = o ? o[0] : s.value; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), s);
+      }
+      if (typeof d === 'boolean') { const cb = h('input', { type: 'checkbox', 'data-set': k }); cb.checked = d; cb.addEventListener('change', () => { lgVals[k] = cb.checked; lgDraw(); }); return h('label', { class: 'lg-check' }, cb, ' ' + i.label); }
+      if (typeof d === 'number') {
+        const n = h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: d, 'aria-label': i.label });
+        n.addEventListener('input', () => { const v = Number(n.value); lgVals[k] = n.value !== '' && Number.isFinite(v) ? Math.max(i.min != null ? i.min : v, Math.min(i.max != null ? i.max : v, v)) : d; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), n);
+      }
+      return null;
+    }).filter(Boolean);
+    $('lg-sets-in').replaceChildren(...rows);
+    $('lg-sets').hidden = !rows.length;
+  }
+  /** Adresse aus gewählten Werten. o: { modus, stufe, profil, runde, embed, lock, nichtleser, settings } */
+  REGAL.linkFor = (code, o) => {
+    const app = DATA.apps.find(a => a.code.toLowerCase() === String(code).toLowerCase());
+    const q = new URLSearchParams();
+    if (o.modus) q.set('modus', o.modus);
+    if (o.stufe != null && o.stufe !== '') q.set('stufe', String(o.stufe));
+    if (o.profil) q.set('profil', o.profil);
+    if (o.runde) q.set('runde', String(o.runde));
+    for (const f of ['embed', 'lock', 'nichtleser']) if (o[f]) q.set(f, '1');
+    if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', b64u(JSON.stringify({ v: 1, app: app.code.toLowerCase(), app_settings: o.settings })));      // Format von core/preset.js
+    const qs = q.toString();
+    return baseFor(app) + (qs ? '?' + qs : '');
+  };
+  /** Prüfung gegen das Manifest: [] = gültig, sonst die Beanstandungen */
+  REGAL.validate = url => {
+    const u = new URL(url, location.href), file = u.pathname.split('/').pop();
+    const app = DATA.apps.find(a => a.file === file && a.present);
+    if (!app) return ['unbekannte Datei ' + file];
+    const bad = [], p = u.searchParams, mode = app.link.find(m => m.id === p.get('modus'));
+    for (const k of p.keys()) if (!['modus', 'stufe', 'profil', 'runde', 'embed', 'lock', 'nichtleser', 'vorgabe'].includes(k)) bad.push('unbekannter Parameter ' + k);
+    if (p.has('vorgabe')) {
+      let v = null; try { v = unb64u(p.get('vorgabe')); } catch (e) { bad.push('Vorgabe nicht lesbar'); }
+      if (v) {
+        if (v.v !== 1 || v.app !== app.code.toLowerCase()) bad.push('Vorgabe gehört nicht zu dieser App');
+        for (const [k, x] of Object.entries(v.app_settings || {})) {
+          const i = (app.settingsInfo || {})[k], d = (app.settings || {})[k];
+          if (!i) bad.push('unbekannte Einstellung ' + k);
+          else if (i.options ? !i.options.some(o => o[0] === x) : typeof x !== typeof d || (typeof x === 'number' && ((i.min != null && x < i.min) || (i.max != null && x > i.max)))) bad.push('Einstellung ' + k + ' = ' + x);
+        }
+      }
+    }
+    if (p.has('modus') && !mode) bad.push('unbekannte Übung ' + p.get('modus'));
+    if (p.has('stufe') && !(mode && mode.levels.some(l => String(l.id) === p.get('stufe')))) bad.push('Stufe ' + p.get('stufe') + ' gibt es in dieser Übung nicht');
+    if (p.has('profil') && !(mode && mode.profiles.includes(p.get('profil')))) bad.push('Lernweg ' + p.get('profil') + ' passt nicht zur Übung');
+    if (p.has('runde') && !(/^\d+$/.test(p.get('runde')) && +p.get('runde') >= 1 && +p.get('runde') <= 30)) bad.push('Rundenlänge ' + p.get('runde'));
+    for (const f of ['embed', 'lock', 'nichtleser']) if (p.has(f) && p.get(f) !== '1') bad.push(f + '=' + p.get(f));
+    return bad;
+  };
+  function lgFill(keepLevel) {
+    const mode = lgApp.link.find(m => m.id === lgSel.mode.value) || lgApp.link[0];
+    const prevLevel = lgSel.level.value;
+    lgSel.level.replaceChildren(...mode.levels.map(l => h('option', { value: String(l.id), text: l.title })));
+    if (keepLevel && mode.levels.some(l => String(l.id) === prevLevel)) lgSel.level.value = prevLevel;
+    $('lg-level-row').hidden = mode.levels.length < 2;
+    const prev = lgSel.lp.value, opts = LP_LONG.filter(([id]) => mode.profiles.includes(id));
+    if (mode.profiles.length === 3) opts.unshift(['', 'Nicht festlegen (Kind oder Gast wählt)']);
+    lgSel.lp.replaceChildren(...opts.map(([id, t]) => h('option', { value: id, text: t })));
+    lgSel.lp.value = opts.some(([id]) => id === prev) ? prev : opts[0][0];
+    $('lg-runde-row').hidden = mode.free;
+    lgDraw();
+  }
+  function lgDraw() {
+    const mode = lgApp.link.find(m => m.id === lgSel.mode.value);
+    const o = { modus: mode.id, stufe: $('lg-level-row').hidden ? null : lgSel.level.value, profil: lgSel.lp.value,
+      runde: $('lg-runde-row').hidden ? '' : lgSel.runde.value, embed: $('lg-embed').checked, lock: $('lg-lock').checked, nichtleser: $('lg-noread').checked, settings: lgChanged(lgApp) };
+    const url = REGAL.linkFor(lgApp.code, o);
+    const lv = mode.levels.find(l => String(l.id) === String(o.stufe));
+    const cap = [lgApp.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.profil ? (LP_LONG.find(x => x[0] === o.profil) || [])[1] : null, Object.keys(o.settings).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
+    $('lg-url').value = url;
+    $('lg-qr').innerHTML = LA.qr.svg(url, { label: 'QR-Code: ' + cap.join(', ') });
+    $('lg-cap').textContent = cap.join(' · ');
+    lgCurrent = { url, cap, o };
+    REGAL.current = lgCurrent;
+  }
+  function openLink(code, from) {
+    lgApp = DATA.apps.find(a => a.code.toLowerCase() === code && a.present);
+    if (!lgApp) return;
+    $('lg-title').textContent = 'Link und QR-Code: ' + lgApp.title;
+    lgSel.mode.replaceChildren(...lgApp.link.map(m => h('option', { value: m.id, text: m.title + (m.partner ? ' (Partnerspiel)' : '') })));
+    lgSel.runde.replaceChildren(h('option', { value: '', text: 'wie eingestellt' }), ...RUNDEN.map(n => h('option', { value: String(n), text: n + ' Aufgaben' })));
+    for (const id of ['lg-embed', 'lg-lock', 'lg-noread']) $(id).checked = false;
+    lgSel.lp.replaceChildren();
+    lgSettings(lgApp);
+    $('lg-off').hidden = online;
+    lgFill(false);
+    lgReturn = from || null;
+    lg.showModal();
+  }
+  REGAL.openLink = openLink;
+  lgSel.mode.addEventListener('change', () => lgFill(false));
+  for (const el of [lgSel.level, lgSel.lp, lgSel.runde, $('lg-embed'), $('lg-lock'), $('lg-noread')]) el.addEventListener('change', lgDraw);
+  $('lg-url').addEventListener('focus', () => $('lg-url').select());
+  $('lg-close').addEventListener('click', () => lg.close());
+  lg.addEventListener('click', e => { if (e.target === lg) lg.close(); });
+  lg.addEventListener('close', () => { if (lgReturn && document.contains(lgReturn)) lgReturn.focus(); lgReturn = null; });
+  $('lg-copy').addEventListener('click', () => {
+    const done = () => hint('Link kopiert.');
+    const fallback = () => { const i = $('lg-url'); i.focus(); i.select(); try { document.execCommand('copy'); done(); } catch (e) { hint('Bitte den Link markieren und kopieren.'); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lgCurrent.url).then(done, fallback); else fallback();
+  });
+  $('lg-png').addEventListener('click', () => {
+    const { url, cap, o } = lgCurrent;
+    const qd = LA.qr.encode(url, 'M'), cell = 10, z = 4, w = Math.max((qd.size + 2 * z) * cell, 560);
+    const c = document.createElement('canvas'), x0 = Math.round((w - (qd.size + 2 * z) * cell) / 2);
+    c.width = w; c.height = (qd.size + 2 * z) * cell + 34 * cap.length + 24;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#000';
+    for (let y = 0; y < qd.size; y++) for (let x = 0; x < qd.size; x++) if (qd.dark(x, y)) ctx.fillRect(x0 + (x + z) * cell, (y + z) * cell, cell, cell);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#2a3033';
+    cap.forEach((t, i) => { ctx.font = (i === 0 ? '700 ' : '') + '24px "Lernapps Schrift", sans-serif'; ctx.fillText(t, w / 2, (qd.size + 2 * z) * cell + 30 + 34 * i, w - 20); });
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = ['qr', lgApp.code.toLowerCase(), o.modus, o.stufe != null ? 'stufe' + o.stufe : null, o.profil || null, Object.keys(o.settings || {}).length ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
+    document.body.append(a); a.click(); a.remove();
+  });
+
+  /* ----- Hinweis unten (kurz eingeblendet) ----- */
+  let hintT = null;
+  function hint(text) { const el = $('k-hint'); el.textContent = text; el.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { el.hidden = true; }, 2600); }
+
+  /* ----- Vorlesen (Kinderansicht, Q2): Browser-Sprachausgabe, deutsche Stimme ----- */
+  function say(text) {
+    REGAL.said.push(text);
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE'; u.rate = 0.95;
+      const v = speechSynthesis.getVoices().find(x => /^de/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { /* ohne Sprachausgabe */ }
+  }
+
+  /* ----- Kinderansicht: Klasse wählen, Bereiche, große Kacheln. Klasse 1: erstes Tippen liest vor, zweites startet (wie Q2). ----- */
+  const KICON = {
+    zahl: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="inherit">123</text></svg>',
+    rechnen: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 5v8M3 9h8M14 17h7"/></svg>',
+    mal: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="6.5" cy="12" r="2.2"/><circle cx="17" cy="7.5" r="2.2"/><circle cx="17" cy="16.5" r="2.2"/></svg>',
+    geo: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 3.5 12.5 13h-11z"/><rect x="12.5" y="11" width="8.5" height="8.5"/></svg>',
+    groessen: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6 8v3.5M10 8v2.5M14 8v3.5M18 8v2.5"/></svg>',
+    knobeln: '<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor" font-family="inherit">?</text></svg>',
+    alle: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>'
+  };
+  const kid = { k: 0, area: '' };
+  const kidTiles = DATA.apps.map(app => {
+    const href = app.file + '?klasse=';
+    const pic = h('span', { class: 'k-pic' }, app.shot ? h('img', { src: app.shot, alt: '', loading: 'lazy', width: 512, height: 384 }) : h('span', { class: 'none', text: app.code }));
+    const open = app.present
+      ? h('a', { class: 'k-open', href, 'aria-label': app.title }, pic, h('span', { class: 'k-name', text: app.title }))
+      : h('div', { class: 'k-open', 'aria-disabled': 'true', role: 'link', 'aria-label': app.title + ' (kommt bald)' }, pic, h('span', { class: 'k-name', text: app.title }), h('span', { class: 'k-soon', text: 'kommt bald' }));
+    const sp = h('button', { type: 'button', class: 'k-say', 'aria-label': app.title + ' vorlesen', html: '__SPEAKER__' });
+    const li = h('li', { class: 'k-tile' + (app.present ? '' : ' is-missing'), 'data-code': app.code.toLowerCase(), style: '--c:var(--k-' + app.kid + ')' }, open, sp);
+    sp.addEventListener('click', () => say(app.present ? app.title : app.title + '. Diese App kommt bald.'));
+    open.addEventListener('click', e => {
+      if (!app.present || li.classList.contains('is-missing')) { e.preventDefault(); say(app.title + '. Diese App kommt bald.'); return; }
+      if (kid.k === 1 && !li.classList.contains('is-armed')) {        // Nichtleser: erst hören, dann starten
+        e.preventDefault();
+        for (const t of kidTiles) t.li.classList.remove('is-armed');
+        li.classList.add('is-armed'); say(app.title + '. Tippe noch einmal zum Starten.');
+      }
+    });
+    $('k-grid').append(li);
+    return { app, li, open };
+  });
+  const kAreaBtns = [{ id: '', title: 'Alle' }, ...DATA.kidAreas].map(a => {
+    const b = h('button', { type: 'button', class: 'k-area', 'data-area': a.id, style: a.id ? '--c:var(--k-' + a.id + ')' : null, html: KICON[a.id || 'alle'] + '<span>' + a.title + '</span>' });
+    b.addEventListener('click', () => { kid.area = a.id; say(a.id ? a.title : 'Alle Apps'); kidApply(); });
+    $('k-areas-row').append(b);
+    return b;
+  });
+  [1, 2, 3, 4].forEach(k => {
+    const b = h('button', { type: 'button', class: 'k-num', 'data-k': k, 'aria-label': 'Klasse ' + k, text: String(k) });
+    b.addEventListener('click', () => { setKidClass(k); say('Klasse ' + k); });
+    $('k-pick-row').append(b);
+  });
+  function setKidClass(k) { kid.k = k; kid.area = ''; store.set(KEY_KLASSE, k ? String(k) : null); kidApply(); }
+  function kidApply() {
+    const pick = !kid.k;
+    $('k-pick').hidden = !pick; $('k-areas').hidden = pick; $('k-main').hidden = pick; $('k-klasse').hidden = pick;
+    $('k-klasse-n').textContent = kid.k || '';
+    $('k-klasse').setAttribute('aria-label', 'Klasse ' + kid.k + ' – andere Klasse wählen');
+    let n = 0;
+    const has = id => kidTiles.some(t => t.app.klassen.includes(kid.k) && t.app.kid === id);
+    for (const b of kAreaBtns) { b.hidden = !!b.dataset.area && !has(b.dataset.area); b.setAttribute('aria-pressed', String(b.dataset.area === kid.area)); }
+    for (const t of kidTiles) {
+      const ok = !pick && t.app.klassen.includes(kid.k) && (!kid.area || t.app.kid === kid.area);
+      t.li.hidden = !ok; if (ok) n++;
+      t.li.classList.remove('is-armed');
+      if (t.app.present) t.open.setAttribute('href', t.app.file + '?klasse=' + kid.k);
+    }
+    $('k-none').hidden = pick || n > 0;
+  }
+  $('k-klasse').addEventListener('click', () => { setKidClass(0); say('In welche Klasse gehst du?'); });
+  $('k-say-head').addEventListener('click', () => say(kid.k ? 'Mathe-Lernapps. Tippe auf eine App. Der Lautsprecher liest den Namen vor.' : 'Mathe-Lernapps. In welche Klasse gehst du?'));
+  $('k-say-pick').addEventListener('click', () => say('In welche Klasse gehst du? Tippe auf deine Zahl.'));
+  /* ----- Zugang zur Lehrkraftansicht wie T10: 3 Sekunden gedrückt halten, dann kleine Rechenaufgabe ----- */
+  const gate = $('gate'), gateIn = $('gate-in');
+  let gateA = 0;
+  function newGate() { const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4); gateA = a * b; REGAL.gateAnswer = gateA; $('gate-q').textContent = a + ' · ' + b + ' ='; gateIn.value = ''; }
+  function openGate() { newGate(); $('gate-msg').textContent = ''; gate.showModal(); gateIn.focus(); }
+  REGAL.openGate = openGate;
+  $('gate-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (parseInt(gateIn.value, 10) === gateA) { gate.close(); store.set(KEY_TEACHER, '1', true); showView('teacher'); }
+    else { $('gate-msg').textContent = 'Das stimmt nicht. Neue Aufgabe:'; newGate(); gateIn.focus(); }
+  });
+  $('gate-cancel').addEventListener('click', () => gate.close());
+  {
+    const btn = $('k-teacher');
+    let t = null, done = false;
+    const start = () => { if (t) return; done = false; btn.classList.add('is-holding'); t = setTimeout(() => { stop(); done = true; openGate(); }, 3000); };
+    const stop = () => { clearTimeout(t); t = null; btn.classList.remove('is-holding'); };
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); start(); });
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); start(); } });
+    btn.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') stop(); });
+    btn.addEventListener('click', () => { if (!done && !gate.open) hint('Für Lehrkräfte: 3 Sekunden gedrückt halten.'); done = false; });
+  }
+
+  /* ----- Ansicht wählen: Kinder (Startseite) oder Lehrkräfte ----- */
+  let view = '';
+  function showView(v) {
+    view = v;
+    $('kids').hidden = v !== 'kids'; $('teacher').hidden = v !== 'teacher';
+    document.title = v === 'kids' ? 'Mathe-Lernapps' : 'Mathe-Lernapps – Übersicht für Lehrkräfte';
+    if (v === 'kids') kidApply(); else apply(true);
+    REGAL.view = v;
+  }
+  $('to-kids').addEventListener('click', () => {
+    store.set(KEY_TEACHER, null, true);
+    state.q = ''; state.k = 0; state.b.clear(); state.table = false; q.value = '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* Datei */ }
+    showView('kids');
+  });
+
+  function fromHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (p.has('kinder')) {                                 // z. B. QR-Code an der Tafel: index.html#kinder=2
+      const kk = parseInt(p.get('kinder'), 10);
+      if ([1, 2, 3, 4].includes(kk)) setKidClass(kk);
+      return showView('kids');
+    }
+    const teacherLink = ['klasse', 'bereich', 'suche', 'handbuch', 'ansicht', 'lehrkraft'].some(k => p.has(k));
+    if (!teacherLink && store.get(KEY_TEACHER, true) !== '1') return showView('kids');
+    store.set(KEY_TEACHER, '1', true);                     // Link aus dem Lehrerhandbuch o. Ä.: in diesem Tab bleibt die Lehrkraftansicht
+    const k = parseInt(p.get('klasse'), 10);
+    state.k = [1, 2, 3, 4].includes(k) ? k : 0;
+    state.b = new Set((p.get('bereich') || '').split(',').filter(id => DATA.areas.some(a => a.id === id)));
+    state.q = p.get('suche') || ''; q.value = state.q;
+    state.table = p.get('ansicht') === 'tabelle';
+    showView('teacher');
+    const want = (p.get('handbuch') || '').toLowerCase();
+    if (want && want !== state.hb) openHb(want);
+    else if (!want && dlg.open) dlg.close();
+  }
+  { const kk = parseInt(store.get(KEY_KLASSE), 10); if ([1, 2, 3, 4].includes(kk)) kid.k = kk; }
+  addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

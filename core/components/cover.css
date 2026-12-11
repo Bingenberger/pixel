@@ -1,0 +1,6 @@
+/* Abdecktuch */
+.cover-host{ position:relative; }
+.cover{ position:absolute; inset:-.35rem; z-index:3; display:grid; place-items:center; border-radius:.9rem; border:.14rem solid rgba(0,0,0,.35);
+  background:repeating-linear-gradient(135deg, rgba(255,255,255,.13) 0 .55rem, transparent .55rem 1.1rem), var(--accent-d); color:#fff; font-size:1.1rem; font-weight:700; line-height:1.2; animation:cover-in .2s ease-out; }
+.cover.no-anim{ animation:none; }
+@keyframes cover-in{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0 0 0 0); } }
