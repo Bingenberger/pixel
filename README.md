@@ -213,6 +213,6 @@ Neu in Auftrag 5 (`r1_wege`, Einzelheiten in `apps/r1_wege/README.md`):
 - **Hilfe 1 = Abweichungsstelle:** Abstände zum Ziel per Breitensuche (Feld und Blickrichtung). Abweichung ist die Wand, an die Pixel stößt, oder der Befehl, nach dem Pixel dem Ziel nie wieder näher kommt als vorher. Hilfe 1 lässt das Programm im Schritt-Lauf bis dorthin laufen und markiert den Befehl.
 - **Bedienleiste:** Start, Schritt (ein Befehl je Tippen; am Ende wird geprüft), Tempo (langsam/mittel/schnell), Zurück auf Anfang. Ein abgebrochener Lauf zählt nicht als Antwort. Neues Symbol `step` (Schritt).
 - **Zu zweit:** Die Rollen „sagt an“ und „legt“ wechseln mit jeder Aufgabe.
-- **Größe:** `r1_wege.html` ist mit fünf Komponenten 431 KB groß (Ziel 400 KB, Grenze 800 KB). Den größten Teil machen Schrift, Figuren und die Kern-Komponenten aus.
+- **Größe:** `r1_wege.html` ist mit fünf Komponenten 431 KB groß (Ziel 400 KB, Grenze 800 KB). Den größten Teil machen Schrift, Figuren und die Kern-Komponenten aus. So abgenommen (Rückmeldung nach Auftrag 5).
 - **Prüfung „ragt aus der Karte“** (`tests/e2e_lib.js`) berücksichtigt jetzt Scrollbereiche: Was in einem scrollenden Streifen außer Sicht liegt, ragt nicht heraus.
 
