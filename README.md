@@ -8,6 +8,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | App | Stand |
 |---|---|
 | `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
+| `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen; Bilder warten auf Freigabe (bis dahin Textkarten); Heftseiten folgen mit Auftrag 9 |
 | `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 
 | Kern | Stand |
@@ -43,6 +44,8 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Browser, Rasterwelt | `node tests/e2e_grid.js [--webkit] [--shots]` | animierter Lauf = `simulate`, Tempo, Bewegung reduzieren, Geisterfigur, Sicht-Pfeile, Layout in vier Formaten, Schrift ≥ 20 px |
 | Aufgaben `r1_wege` | `node apps/r1_wege/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt, Lösung über `LA.Grid.simulate` nachgerechnet, Länge und Befehle der Stufe, keine Wand auf dem Weg, genau eine passende Karte, Fehlercodes der Ablenker), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle für Hilfe 1, schnelle Ausführung = Rasterwelt (~1 min) |
 | Browser, `r1_wege` | `node tests/e2e_r1_wege.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Ziehen, Feld mit Pfeiltasten), Aufleuchten im Takt, Schritt, Tempo, Abbruch zählt nicht, volles Programm in einer Zeile ohne Rollen, Rückmeldestufen mit Abweichungsstelle, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
+| Aufgaben `a1_alltag` | `node apps/a1_alltag/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (Lösung angenommen, Reihenfolge unabhängig nachgerechnet, Karten nie schon richtig, höchstens zwei richtige Reihenfolgen, genau eine passende Karte, jede passende Stelle richtig, Legebild = Anleitung, Lösung aus den Bausteinen legbar), jeder Fehlercode durch einen eigenen Test, Hilfe-1-Stelle, Bilder im Manifest und in der Bibliothek |
+| Browser, `a1_alltag` | `node tests/e2e_a1_alltag.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Finger), Rückmeldestufen mit markierter Stelle, Fehlercodes im Protokoll, Pixel bleibt bei „daneben“ stehen, Rollenwechsel, Beispiel im Lernweg F, Drehen des Tablets, Layout in vier Formaten mit längster Anleitung (dazu Handy) |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js`, `e2e_blocks.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
@@ -218,4 +221,15 @@ Neu in Auftrag 5 (`r1_wege`, Einzelheiten in `apps/r1_wege/README.md`):
 - **Zu zweit:** Die Rollen „sagt an“ und „legt“ wechseln mit jeder Aufgabe.
 - **Größe:** `r1_wege.html` ist mit fünf Komponenten 431 KB groß (Ziel 400 KB, Grenze 800 KB). Den größten Teil machen Schrift, Figuren und die Kern-Komponenten aus. So abgenommen (Rückmeldung nach Auftrag 5).
 - **Prüfung „ragt aus der Karte“** (`tests/e2e_lib.js`) berücksichtigt jetzt Scrollbereiche: Was in einem scrollenden Streifen außer Sicht liegt, ragt nicht heraus.
+
+Neu in Auftrag 6 (`a1_alltag`, Einzelheiten in `apps/a1_alltag/README.md`):
+
+- **Bilder von symbole.urff.app** für 45 Schritte (`tools/symbole_holen.py`, Begriffe nach Themen). Abgelegt in `assets/symbole/` mit `manifest.json` und `kontaktbogen.html`. **Freigabe von Hand** (`[MANUELL]`): `approved: true` im Manifest. Bis dahin baut der Build kein Bild ein, und die Karten zeigen den Text des Schritts groß. Bei automatisch abgelehnten Synonymen (Schlafanzug → „Pyjama“, Kakao → „Kakao (Getränk)“, Socken → „Socke“, Schuhe → „Schuh“, Briefumschlag → „Brief“) steht `approved: null` mit Hinweis, damit sie geprüft werden. „Erde“ lieferte einen Globus und bleibt abgelehnt (der Ablauf „Blume säen“ nutzt die Erde nicht als Bild). Für „Geschenkpapier“ gab es kein Bild.
+- **Abläufe als Daten:** Schritte mit Bild und Bedingungen „a vor b“. Jede Reihenfolge, die alle Bedingungen erfüllt, ist richtig (D7), z. B. Socken vor oder nach der Hose. Beim Ordnen gibt es höchstens zwei richtige Reihenfolgen (Stufe 1/2: genau eine).
+- **Legebild statt Raster-Figur:** Das Befolgen und Schreiben von Anleitungen geschieht mit sechs Formen in sechs Farben auf einem Brett (3 × 1, ab Stufe 2 3 × 3). Jede Form kommt höchstens einmal vor, Farbe und Form werden immer zusammen genannt (D14). So bleibt Modul 0 ohne Blöcke, wie im Heft.
+- **Ortsangaben:** fest („oben links“), relativ zum zuletzt gelegten Teil („rechts daneben“, „darüber“; ab Stufe 3), zu einem genannten Teil („unter das blaue Quadrat“; Stufe 4, nur beim Befolgen). Ungenaue Bausteine („daneben“, „oben“) stehen beim Schreiben bewusst zur Wahl. Pixel bleibt dort stehen und sagt unter dem eigenen Brett, warum („Wohin genau? Bei „daneben“ passen mehrere Felder.“). Das ist `COMPUTER_VERSTEHT`.
+- **Anleitung schreiben:** Teil antippen, dann Ortsangabe. Ein Satz steht kurz da („Lege [Form] oben links.“), vorgelesen und für Bildschirmleser als ganzer Satz. Es gibt höchstens einen Satz mehr, als nötig ist. „Letzten Satz löschen“ und „Ausprobieren“ stehen unten. Rollen: „Kind 1 schreibt, Kind 2 prüft“, Wechsel je Aufgabe.
+- **Fehlercodes aus abgewandelten Lösungen:** Weggelassener Satz → `BEFEHL_FEHLT`, zwei vertauschte Sätze → `REIHENFOLGE`, Teil außerhalb der Anleitung bzw. ungenaue Angabe → `COMPUTER_VERSTEHT`. Bei „Welcher Schritt fehlt?“: falsche Karte → `BEFEHL_FEHLT`, richtige Karte an falscher Stelle → `REIHENFOLGE`.
+- **Drehen des iPads:** WebKit rechnet Größen mit Container-Einheiten in tiefer liegenden Elementen nach einer Größenänderung nicht neu (das Brett behielt die Größe aus dem Hochformat). Die App hängt deshalb den Arbeitsbereich nach jeder Größenänderung einmal aus und wieder ein. Ein eigener Test prüft das in WebKit.
+- **Größe:** `a1_alltag.html` 333 KB ohne Bilder; die freigegebenen Bilder kommen dazu (höchstens 150 KB, Grenze im Build).
 
