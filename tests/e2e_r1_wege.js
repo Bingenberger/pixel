@@ -73,6 +73,30 @@ async function run(browser, name) {
     await weiter(page);
   }
 
+  section('Tablet: Programm mit dem Finger ziehen (Touch-Ereignisse, nur Chromium)');
+  if (name === 'Chromium') {
+    const tctx = await newContext(browser, { hasTouch: true, viewport: { width: 1024, height: 768 }, reducedMotion: 'reduce' });
+    const tp = await newPage(tctx), cdp = await tctx.newCDPSession(tp);
+    const send = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const mitte = async sel => { const b = await tp.locator(sel).first().boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    await tp.goto(url('legen', 4, 'S', { seed: 21 }));
+    const t = await aufgabe(tp);
+    for (const b of t.loesung) {
+      const [x0, y0] = await mitte(`.r1 .bl-vorlage[data-v="${platz(b)}"]`);
+      await send('touchStart', x0, y0);
+      for (let i = 1; i <= 4; i++) await send('touchMove', x0, y0 + i * 4);
+      const [x1, y1] = await mitte(ende);
+      for (let i = 1; i <= 8; i++) await send('touchMove', x0 + (x1 - x0) * i / 8, y0 + 16 + (y1 - y0 - 16) * i / 8);
+      await send('touchEnd');
+    }
+    eq((await tp.evaluate(() => LA.shell.task._ui.ed.programm())).skripte[0].tue, t.loesung, 'Lösung mit dem Finger gezogen');
+    await tp.tap('.r1-start');
+    await tp.locator('.confirm-box .btn').waitFor({ state: 'visible', timeout: 20000 });
+    ok(await tp.evaluate(() => LA.shell.round.last.ok), 'mit dem Finger gelegt: gelöst');
+    eq(tctx.network, [], 'Tablet: keine Zugriffe ins Internet');
+    await tctx.close();
+  }
+
   section('Rückmeldestufen: nochmal schauen, Hilfe 1 an der Abweichungsstelle, Hilfe 2');
   await page.goto(url('legen', 2, 'S', { seed: 5 }));
   {

@@ -489,7 +489,7 @@ svg.gr.is-waehlbar:focus-visible{ outline:.2rem solid var(--focus,#1b63c9); outl
 .bl-skript + .bl-skript{ margin-top:1rem; }
 
 /* Blöcke */
-.bl-block{ position:relative; color:var(--kt); touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab; border-radius:.4rem; }
+.bl-block{ position:relative; color:var(--kt); touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; cursor:grab; border-radius:.4rem; }
 .bl-kopf{ display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .4rem; min-height:48px; padding:.25rem .6rem; background:var(--k); border-radius:inherit; font-weight:700; }
 .bl-sym{ display:flex; flex:none; }
 .bl-sym svg{ width:1.35em; height:1.35em; }
@@ -558,12 +558,12 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen.is-karten .bl-stelle{ width:.2rem; }
 .bl-streifen.is-karten.is-hand .bl-stelle{ position:relative; z-index:1; margin:0 calc(.1rem - 22px); }  /* breite Ablagestelle, ohne den Streifen umzubrechen */
 .bl-streifen.is-karten .bl-stelle.is-leer{ flex:1 1 6rem; min-width:10rem; margin:0; }
-/* eine Zeile, von links nach rechts gelesen; ist sie länger, rollt der Programmbereich seitlich (mit dem Finger: auch über die Karten) */
+/* eine Zeile, von links nach rechts gelesen; passt sie trotz schmaler Karten nicht, rollt der Programmbereich seitlich (mit dem Finger über freie Flächen) */
 .bl-streifen.is-karten .bl-programm{ min-height:0; padding:.4rem; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; }
 .bl-streifen.is-karten .bl-skript, .bl-streifen.is-karten .bl-liste{ flex-wrap:nowrap; }
 .bl-streifen.is-karten .bl-skript{ width:max-content; min-width:100%; }
 .bl-streifen.is-karten .bl-liste{ flex:1 0 auto; }
-.bl-streifen.is-karten .bl-programm .bl-block{ touch-action:pan-x; flex-shrink:0; }
+.bl-streifen.is-karten .bl-programm .bl-block{ flex-shrink:0; }
 .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:var(--karte, 4.3rem); min-width:48px; }
 .bl-streifen.is-karten.is-schmal .bl-programm .bl-feld{ display:none; }   /* schmale Karte: nur das Symbol */
 .bl-streifen.is-karten.is-readonly .bl-programm .bl-block{ touch-action:auto; }
@@ -5715,6 +5715,10 @@ var LA_DATA = {
       this.el.addEventListener('click', this._klick);
       this.el.addEventListener('keydown', this._taste);
       this.el.addEventListener('pointerdown', this._runter);
+      // Safari auf iPad/iPhone kennt touch-action nur teilweise: Liegt der Finger auf einem Block, darf die Seite nicht rollen,
+      // sonst bricht der Browser das Ziehen ab (pointercancel). Nicht passiv, damit preventDefault wirkt.
+      this._touch = e => { if (this.zug && this.zug.touch) e.preventDefault(); };
+      this.el.addEventListener('touchmove', this._touch, { passive: false });
     }
 
     /* --- Darstellung --- */
@@ -5968,7 +5972,7 @@ var LA_DATA = {
         if (!ist || ist.fest) return;
       }
       if (el.classList.contains('bl-vorlage') && this.m.voll()) return;
-      this.zug = { el, id: e.pointerId, x: e.clientX, y: e.clientY, an: false };
+      this.zug = { el, id: e.pointerId, x: e.clientX, y: e.clientY, an: false, touch: e.pointerType === 'touch' };
       this._zieh = ev => this.zieh(ev);
       this._los = ev => this.los(ev);
       g.addEventListener('pointermove', this._zieh, true);
@@ -6204,6 +6208,7 @@ var LA_DATA = {
       this.el.removeEventListener('click', this._klick);
       this.el.removeEventListener('keydown', this._taste);
       this.el.removeEventListener('pointerdown', this._runter);
+      this.el.removeEventListener('touchmove', this._touch);
       this.el.remove();
     }
   }
