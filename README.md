@@ -7,7 +7,11 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 
 | App | Stand |
 |---|---|
-| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0) |
+| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1) |
+
+| Kern | Stand |
+|---|---|
+| Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 
 ## Bauen und testen
 
@@ -26,6 +30,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Kernlogik | `node tests/core.test.js` | Zufall, Speicher (Präfix `ggs-coding`), Migration, Profile, Export/Import, Rundenablauf, Stufen, Leitner, Protokoll, SCORM-Stand |
 | Vorgaben, Baukasten, LearningView | `node tests/preset.test.js`, `baukasten.test.js`, `learningview.test.js` | Kursbaukasten-Vorgaben, ZIP und Link, LearningView-Protokoll |
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Lernweg, Lösbarkeit, Fehlercodes |
+| Standards, Fehlercodes | `python3 tests/standards_test.py` | Kataloge gegen CODING_LERNAPPS.md 4.1/4.3, Build-Abbruch bei Kompetenz ohne Standard, unbekanntem Kürzel oder Fehlercode, Tabellen im Handbuch |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
@@ -51,7 +56,17 @@ So meldet sich eine App beim Kern: wie in den Mathe-Lernapps (`LA.app = { modes:
 
 `dist/index.html` ist das Regal: Kinderansicht nach Bereichen (Alltag · Wege · Fehler suchen · Wiederholen · Ereignisse · Entscheiden · Zählen · Studio),
 Lehrkraftansicht (Zahnrad 3 Sekunden halten) mit Karten, Tabelle, Link-Generator und QR-Code, gegliedert nach den GI-Inhaltsbereichen.
+Die Ansicht **Standards** zeigt alle Kürzel aus `core/standards.json` mit den Apps dazu (Adresse `#ansicht=standards`).
+Die Suche findet Apps auch über Standard-Kürzel: `MKR-6.3` genau, `GI-I2` alle Standards, die so beginnen.
 `dist/baukasten.html` erzeugt einzelne Übungen mit fester Vorgabe als HTML-Datei, SCORM-Paket oder Link. Beides wie im Kern der Mathe-Lernapps.
+
+## Standards und Fehlercodes
+
+- `core/standards.json` – Bezugsrahmen (GI, Lehrplan Sachunterricht, Medienkompetenzrahmen, Querbezüge) und alle Kürzel aus CODING_LERNAPPS.md 4.1.
+- `core/errorcodes.json` – Fehlvorstellungen aus CODING_LERNAPPS.md 4.3.
+- Manifest ab **Format 2** (`"format": 2`): Jede Kompetenz nennt `"standards": [Kürzel, …]`. `errorCodes` darf nur Codes aus dem Katalog nennen, der Text dort darf die Fehlvorstellung für die App genauer fassen.
+  `build.py` bricht ab bei fehlendem Format, bei einer Kompetenz ohne Standard, bei unbekanntem Kürzel und bei unbekanntem Fehlercode.
+- Das Handbuch erzeugt daraus die Kapitel „Standards“ und „Fehlercodes“ (am Ende der Grundlagen) und nennt bei jeder App ihre Standards.
 
 ## Veröffentlichen über GitHub Pages
 
@@ -81,6 +96,16 @@ Neu in Pixel (Auftrag 0):
 - **Pixel-Zeichnung:** `k0_demo` zeichnet einen vorläufigen Käfer. Die endgültige Figur in vier Richtungen und vier Zuständen kommt mit Auftrag 3 nach `assets/svg/`.
 - **Hefte:** `core/hefte.json` ist leer. Format und Heftsuche im Regal werden mit Auftrag 9 an die Pixel-Hefte angepasst.
 - **Handbuch:** `handbuch/grundlagen.md` ist eine vorläufige Kurzfassung. PDF/DOCX und Vorschaubilder kommen mit Auftrag 19.
+
+Neu in Auftrag 1:
+
+- **Manifest-Format 2:** Die Standards einer Kompetenz stehen im Manifest als Liste reiner Kürzel. Zusätze wie „GI-I2-K4 (testen)“ aus der Modulübersicht 4.5 stehen im Titel der Kompetenz, nicht im Kürzel. Migration von Format 1: `"format": 2` setzen und je Kompetenz `standards` ergänzen. Betroffen war nur `k0_demo`.
+- **Standards von `k0_demo`:** GI-I2-K2, LP-M-WEG, MKR-6.2. Das Zuordnen von Pfeil und Weg ist ein Wegeplan, Befehle sind Grundbausteine.
+- **Rahmen-Kürzel sind keine Standards:** Ein Manifest nennt immer ein Kürzel aus der Liste (z. B. `MKR-6.3`), nie nur den Rahmen (`MKR`).
+- **Querbezug Mathematik:** „Lehrplan Mathematik NRW“ steht als Querbezug in den Standards. `check_dist.py` lässt genau diese Bezeichnung zu, jedes andere „Mathe“ in `dist/` bleibt ein Fehler.
+- **Seitenzahlen des Lehrplans Sachunterricht** (S. 192, S. 185) sind aus der Spezifikation übernommen und in `core/standards.json` mit `"pruefen"` markiert. Sie sind noch am Original zu prüfen.
+- **Fehlercodes in der Auswertung der App:** Die App zeigt weiter den Text aus ihrem Manifest. Der Katalog legt fest, welche Codes es gibt.
+- **Regal:** Klasse und Bereich filtern in der Standards-Ansicht die Apps je Zeile, nicht die Zeilen. Ein Klick auf eine App führt zu ihrer Karte.
 
 ## Lizenz
 

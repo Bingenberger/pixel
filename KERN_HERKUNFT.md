@@ -64,3 +64,10 @@ Neu statt `z0_demo`: die Demo-App `apps/k0_demo` mit `tests/e2e_k0_demo.js` (abg
 - `tests/preset.test.js`, `baukasten.test.js`, `learningview.test.js`: unverändert bis auf Präfix und SCORM-Kennung. Sie nutzen weiter ein eingebautes Beispiel-Manifest „b6“. Das ist Absicht: So bleiben die Tests mit dem Original vergleichbar.
 - `tests/e2e_lib.js`: kein simuliertes Mikrofon mehr (Sprachaufnahme nicht übernommen), Ordnername `pixel-e2e-`. Die Layout-Prüfung meldet auch Inhalte, die aus einem Auswahlknopf (`.entry .choice`) ragen.
 - `test.sh`: Standard-App `k0_demo`, `--kern` für die Kern-Tests, `set -o pipefail` (sonst würde `| tail -1` den Fehlercode eines Tests verschlucken).
+
+### Nach der Übernahme (spätere Aufträge)
+
+- Auftrag 1 (K5): `core/standards.json`, `core/errorcodes.json` neu. `build.py`: `MANIFEST_FORMAT = 2`, Prüfung von Standards und Fehlercodes in `check_manifest` (auch beim Bau des Regals), Standards je App in den Regal-Daten.
+  `handbuch.py`: Kapitel „Standards“ und „Fehlercodes“ werden erzeugt, Standards je App. `core/index_template.html`: Ansicht „Standards“, Suche nach Kürzel, Spalte und Kartenzeile „Standards“.
+  `tests/check_dist.py`: „Lehrplan Mathematik“ erlaubt. Neu: `tests/standards_test.py`.
+
