@@ -55,12 +55,13 @@ async function run(browser, name) {
     ok(await page.locator('.r1-start').isDisabled(), 'Start ist aus, solange kein Block liegt');
     await legeAntippen(page, t.loesung);
     // Aufleuchten mitschreiben
-    await page.evaluate(() => { window.LEUCHT = []; const ed = LA.shell.task._ui.ed, alt = ed.aktiv.bind(ed); ed.aktiv = p => { alt(p); const e = document.querySelector('.r1 .bl-block.is-aktiv'); window.LEUCHT.push([p ? JSON.stringify(p) : null, e ? e.dataset.pfad : null, document.querySelector('.r1 .gr-figur').dataset.x + ',' + document.querySelector('.r1 .gr-figur').dataset.y]); }; });
+    await page.evaluate(() => { window.LEUCHT = []; const ed = LA.shell.task._ui.ed, alt = ed.aktiv.bind(ed); ed.aktiv = p => { alt(p); const e = document.querySelector('.r1 .bl-block.is-aktiv'); const pr = document.querySelector('.r1 .bl-programm').getBoundingClientRect(), er = e && e.getBoundingClientRect(); window.LEUCHT.push([p ? JSON.stringify(p) : null, e ? e.dataset.pfad : null, !e || (er.left >= pr.left - 1 && er.right <= pr.right + 1), document.querySelector('.r1 .gr-figur').dataset.x + ',' + document.querySelector('.r1 .gr-figur').dataset.y]); }; });
     await start(page);
     await wartenAufWeiter(page);
     const l = await page.evaluate(() => window.LEUCHT);
     eq(l.filter(x => x[0]).map(x => x[1]), t.loesung.map((_, i) => '0.tue.' + i), 'jeder Befehl leuchtet einmal, in Reihenfolge');
     eq(l[l.length - 1][0], null, 'am Ende leuchtet nichts mehr');
+    ok(l.every(x => x[2]), 'der leuchtende Befehl ist immer zu sehen');
     eq(await page.evaluate(() => { const f = document.querySelector('.r1 .gr-figur'); return [+f.dataset.x, +f.dataset.y]; }), t.ende, 'Pixel steht am Stern');
     ok(/Stern/.test(await page.locator('.bubble-text').textContent()), 'Lob: „… zum Stern“');
     await weiter(page);
@@ -204,6 +205,10 @@ async function run(browser, name) {
       const t = await aufgabe(page); const bl = Array.from({ length: max }, (_, i) => t.loesung[i % t.loesung.length]);
       await legeAntippen(page, bl);
       eq(await page.locator('.r1 .bl-programm .bl-block').count(), max, modus + ': ' + max + ' Blöcke gelegt');
+      const z = await page.evaluate(() => { const p = document.querySelector('.r1 .bl-programm'), a = p.getBoundingClientRect(), bl = [...p.querySelectorAll('.bl-block')];
+        const l = bl[bl.length - 1].getBoundingClientRect();
+        return { zeilen: new Set(bl.map(b => Math.round(b.getBoundingClientRect().top))).size, rollt: p.scrollWidth > p.clientWidth, letzte: l.left >= a.left - 1 && l.right <= a.right + 1 }; });
+      eq(z, { zeilen: 1, rollt: true, letzte: true }, modus + ': Karten in einer Zeile, die seitlich rollt; die zuletzt gelegte ist zu sehen');
     }
     for (const [fmt, [w, h]] of Object.entries(FORMATE)) {
       await page.setViewportSize({ width: w, height: h });
@@ -215,6 +220,8 @@ async function run(browser, name) {
         return { feld: s.width / t.b, unten: s.bottom, breit: document.scrollingElement.scrollWidth <= innerWidth + 1 };
       });
       ok(m.breit, `${modus} ${fmt}: nicht breiter als der Bildschirm`);
+      if (modus === 'ankommen') ok(await page.evaluate(() => { const p = document.querySelector('.r1 .bl-programm'), a = p.getBoundingClientRect();
+        return [...p.querySelectorAll('.bl-block')].every(b => { const r = b.getBoundingClientRect(); return r.left >= a.left - 1 && r.right <= a.right + 1 && r.bottom <= a.bottom + 1; }); }), `${modus} ${fmt}: ganzes Programm ohne Rollen lesbar`);
       ok(m.feld >= 37, `${modus} ${fmt}: Felder groß genug für Pixel (${Math.round(m.feld)} px)`);
       if (fmt !== 'handy') ok(m.unten <= h + 1, `${modus} ${fmt}: Spielfeld ganz zu sehen`);
       if (SHOTS && name === 'Chromium') {

@@ -555,7 +555,18 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen.is-karten .bl-ereignis{ width:4.3rem; min-height:4.3rem; }
 .bl-streifen.is-karten .bl-stelle{ min-height:4.3rem; }
 .bl-streifen.is-karten.is-hand .bl-stelle{ position:relative; z-index:1; margin:0 calc(.175rem - 22px); }  /* breite Ablagestelle, ohne den Streifen umzubrechen */
-.bl-streifen.is-karten .bl-stelle.is-leer{ flex:1 1 6rem; margin:0; }
+.bl-streifen.is-karten .bl-stelle.is-leer{ flex:1 1 6rem; min-width:10rem; margin:0; }
+/* eine Zeile, von links nach rechts gelesen; ist sie länger, rollt der Programmbereich seitlich (mit dem Finger: auch über die Karten) */
+.bl-streifen.is-karten .bl-programm{ min-height:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; }
+.bl-streifen.is-karten .bl-skript, .bl-streifen.is-karten .bl-liste{ flex-wrap:nowrap; }
+.bl-streifen.is-karten .bl-skript{ width:max-content; min-width:100%; }
+.bl-streifen.is-karten .bl-liste{ flex:1 0 auto; }
+.bl-streifen.is-karten .bl-programm .bl-block{ touch-action:pan-x; flex-shrink:0; }
+.bl-streifen.is-karten.is-readonly .bl-programm .bl-block{ touch-action:auto; }
+/* nur lesen: alles auf einen Blick, umbrochen wie Textzeilen (Startkarte vorn, jede Zeile beginnt links) */
+.bl-streifen.is-karten.is-readonly .bl-programm{ overflow:visible; }
+.bl-streifen.is-karten.is-readonly .bl-skript{ flex-wrap:wrap; width:auto; }
+.bl-streifen.is-karten.is-readonly .bl-liste{ display:contents; }
 .bl-streifen .bl-innen{ border-left:0; border-top:.6rem solid var(--k); padding:.25rem; }
 
 /* Ziehen */
@@ -578,32 +589,31 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
 
 /* ===== apps/r1_wege/app.css ===== */
-/* r1_wege: Spielfeld und Programm. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe,
-   das Programm füllt den Rest und scrollt in sich, wenn es länger wird (der leuchtende Block rollt beim Ablauf ins Bild). */
+/* r1_wege: Spielfeld und Programm. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe.
+   Das Programm ist eine Kartenzeile, die seitlich rollt, wenn sie länger wird (Blockeditor, Option karten). */
 .stage:has(> .r1){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
 .r1{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
 .r1-feld{ flex:0 0 auto; width:min(100cqh, 48cqw, 34rem); align-self:center; }
-.r1-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; gap:.5rem; }
+.r1-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; gap:.35rem; }
 .r1-seite:empty{ display:none; }
 .r1-welches .r1-feld{ width:min(100cqh, 100cqw, 34rem); }
-.r1-seite .bl{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-.r1-seite .bl-raster{ flex:1 1 auto; min-height:0; grid-template-rows:auto auto minmax(0,1fr); }
-.r1-seite .bl.is-readonly .bl-raster{ grid-template-rows:auto minmax(0,1fr); }
-.r1-seite .bl-programm{ min-height:5rem; }
-/* Palette als Kartenstapel (2 Spalten) links neben dem Programmstreifen: die Höhe hängt nicht von der Breite ab */
-.r1-seite .bl:not(.is-readonly) .bl-raster{ grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); grid-template-areas:"leiste leiste" "palette programm"; }
-.r1-seite .bl-palette{ display:grid; grid-template-columns:repeat(2, max-content); align-content:start; align-self:start; }
+.r1-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r1-seite .bl-raster{ flex:0 0 auto; }   /* nie zusammendrücken: lieber meldet die Layoutprüfung, dass es nicht passt */
+/* Werkzeugleiste, Palette und Programm untereinander, jedes in einer Zeile */
+.r1-seite .bl-raster{ grid-template-rows:auto auto auto; align-content:start; gap:.35rem; }
+.r1-seite .bl-palette{ padding:.3rem; }
+.r1-seite .bl.is-readonly .bl-raster{ grid-template-rows:auto auto; }
 /* Hochformat: Spielfeld oben, Programm darunter */
 @container (aspect-ratio < 1.15){
   .r1{ flex-direction:column; align-items:center; }
-  .r1-feld{ width:min(100cqw, calc(100cqh - 15rem), 34rem); }
+  .r1-feld{ width:min(100cqw, calc(100cqh - 17rem), 34rem); }
   .r1-welches .r1-feld{ width:min(100cqw, 100cqh, 34rem); }
-  .r1-partner .r1-feld{ width:min(100cqw, calc(100cqh - 17.5rem), 34rem); }
+  .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:min(100cqw, calc(100cqh - 19.5rem), 34rem); }   /* Rollenzeile bzw. umbrochenes Programm */
   .r1-seite{ width:100%; flex:1 1 0; }
 }
 .r1 .bl.is-laeuft .bl-palette, .r1 .bl.is-laeuft .bl-programm, .r1 .bl.is-laeuft .bl-leiste{ pointer-events:none; }
 .r1 .bl.is-laeuft .bl-palette{ opacity:.5; }
-.r1-rolle{ align-self:flex-start; margin:0; padding:.35rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
+.r1-rolle{ align-self:flex-start; margin:0; padding:.2rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
 .r1-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
 .r1-k{ min-height:3rem; padding:.3rem 1rem; }
 .r1-start{ min-width:7rem; }
@@ -617,7 +627,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 /* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
 @container (max-width: 30rem){
   .r1{ flex-direction:column; align-items:stretch; height:auto; }
-  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld{ width:100cqw; align-self:center; }
+  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:100cqw; align-self:center; }
   .r1-seite{ flex:0 0 auto; }
   .r1-seite .bl-programm{ max-height:none; }
 }
@@ -5242,7 +5252,7 @@ var LA_DATA = {
        rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
          readonly, bedingungen ([bed]), onChange(programm),
-         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
+         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile, die seitlich rollt; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -5834,6 +5844,7 @@ var LA_DATA = {
       this.hand = null;
       if (!r) { this.zustand(); return false; }
       this.geaendert('b:' + r.join('.'));
+      this.zeige(this.blockAn(r), true);
       return true;
     }
     wegwerfen(pfad) {
@@ -5947,13 +5958,20 @@ var LA_DATA = {
       }
       e.preventDefault();
       z.geist.style.transform = `translate(${e.clientX - z.dx}px, ${e.clientY - z.dy}px)`;
-      this.rollen(e.clientY);
+      this.rollen(e.clientX, e.clientY);
       this.vorschau(this.zielBei(e.clientX, e.clientY));
     }
-    rollen(y) {
+    rollen(x, y) {
       const r = this.prog.getBoundingClientRect(), rand = 48;
-      if (this.prog.scrollHeight <= this.prog.clientHeight) return;
-      if (y < r.top + rand) this.prog.scrollTop -= 12; else if (y > r.bottom - rand) this.prog.scrollTop += 12;
+      if (this.prog.scrollHeight > this.prog.clientHeight) { if (y < r.top + rand) this.prog.scrollTop -= 12; else if (y > r.bottom - rand) this.prog.scrollTop += 12; }
+      if (this.prog.scrollWidth > this.prog.clientWidth) { if (x < r.left + rand) this.prog.scrollLeft -= 12; else if (x > r.right - rand) this.prog.scrollLeft += 12; }
+    }
+    /** Block im Programmbereich ins Bild rollen (nur der Programmbereich rollt, nicht die Seite); mitStelle: auch die Einfügestelle dahinter. */
+    zeige(el, mitStelle) {
+      if (!el) return;
+      const p = this.prog, a = p.getBoundingClientRect(), b = el.getBoundingClientRect(), rechts = b.right + (mitStelle ? 56 : 8);
+      if (b.left < a.left) p.scrollLeft -= a.left - b.left + 8; else if (rechts > a.right) p.scrollLeft += rechts - a.right;
+      if (b.top < a.top) p.scrollTop -= a.top - b.top + 8; else if (b.bottom > a.bottom) p.scrollTop += b.bottom - a.bottom + 8;
     }
     /** Ziel unter dem Zeiger: { weg: true } (Palette oder Papierkorb), { stelle: el } (nächste Einfügestelle) oder null. */
     zielBei(x, y) {
@@ -6132,14 +6150,14 @@ var LA_DATA = {
         const b = this.blockAn(p);
         if (!b) continue;
         b.classList.add('is-aktiv');
-        if (b.scrollIntoView && this.prog.scrollHeight > this.prog.clientHeight) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        this.zeige(b);
       }
     }
     /** Stelle im Programm hervorheben (Hilfe 1: hier weicht Pixel ab). */
     markiere(pfad) {
       for (const b of this.prog.querySelectorAll('.is-stelle')) b.classList.remove('is-stelle');
       this.stellePfad = pfad || null;
-      if (pfad) { const b = this.blockAn(pfad); if (b) b.classList.add('is-stelle'); }
+      if (pfad) { const b = this.blockAn(pfad); if (b) { b.classList.add('is-stelle'); this.zeige(b); } }
     }
     destroy() {
       if (this.offenerDialog) this.offenerDialog.zu();

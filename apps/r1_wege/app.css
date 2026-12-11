@@ -1,29 +1,28 @@
-/* r1_wege: Spielfeld und Programm. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe,
-   das Programm füllt den Rest und scrollt in sich, wenn es länger wird (der leuchtende Block rollt beim Ablauf ins Bild). */
+/* r1_wege: Spielfeld und Programm. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe.
+   Das Programm ist eine Kartenzeile, die seitlich rollt, wenn sie länger wird (Blockeditor, Option karten). */
 .stage:has(> .r1){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
 .r1{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
 .r1-feld{ flex:0 0 auto; width:min(100cqh, 48cqw, 34rem); align-self:center; }
-.r1-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; gap:.5rem; }
+.r1-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:40rem; display:flex; flex-direction:column; gap:.35rem; }
 .r1-seite:empty{ display:none; }
 .r1-welches .r1-feld{ width:min(100cqh, 100cqw, 34rem); }
-.r1-seite .bl{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-.r1-seite .bl-raster{ flex:1 1 auto; min-height:0; grid-template-rows:auto auto minmax(0,1fr); }
-.r1-seite .bl.is-readonly .bl-raster{ grid-template-rows:auto minmax(0,1fr); }
-.r1-seite .bl-programm{ min-height:5rem; }
-/* Palette als Kartenstapel (2 Spalten) links neben dem Programmstreifen: die Höhe hängt nicht von der Breite ab */
-.r1-seite .bl:not(.is-readonly) .bl-raster{ grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); grid-template-areas:"leiste leiste" "palette programm"; }
-.r1-seite .bl-palette{ display:grid; grid-template-columns:repeat(2, max-content); align-content:start; align-self:start; }
+.r1-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r1-seite .bl-raster{ flex:0 0 auto; }   /* nie zusammendrücken: lieber meldet die Layoutprüfung, dass es nicht passt */
+/* Werkzeugleiste, Palette und Programm untereinander, jedes in einer Zeile */
+.r1-seite .bl-raster{ grid-template-rows:auto auto auto; align-content:start; gap:.35rem; }
+.r1-seite .bl-palette{ padding:.3rem; }
+.r1-seite .bl.is-readonly .bl-raster{ grid-template-rows:auto auto; }
 /* Hochformat: Spielfeld oben, Programm darunter */
 @container (aspect-ratio < 1.15){
   .r1{ flex-direction:column; align-items:center; }
-  .r1-feld{ width:min(100cqw, calc(100cqh - 15rem), 34rem); }
+  .r1-feld{ width:min(100cqw, calc(100cqh - 17rem), 34rem); }
   .r1-welches .r1-feld{ width:min(100cqw, 100cqh, 34rem); }
-  .r1-partner .r1-feld{ width:min(100cqw, calc(100cqh - 17.5rem), 34rem); }
+  .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:min(100cqw, calc(100cqh - 19.5rem), 34rem); }   /* Rollenzeile bzw. umbrochenes Programm */
   .r1-seite{ width:100%; flex:1 1 0; }
 }
 .r1 .bl.is-laeuft .bl-palette, .r1 .bl.is-laeuft .bl-programm, .r1 .bl.is-laeuft .bl-leiste{ pointer-events:none; }
 .r1 .bl.is-laeuft .bl-palette{ opacity:.5; }
-.r1-rolle{ align-self:flex-start; margin:0; padding:.35rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
+.r1-rolle{ align-self:flex-start; margin:0; padding:.2rem .8rem; border-radius:1rem; background:var(--accent-soft); font-weight:700; }
 .r1-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
 .r1-k{ min-height:3rem; padding:.3rem 1rem; }
 .r1-start{ min-width:7rem; }
@@ -37,7 +36,7 @@
 /* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
 @container (max-width: 30rem){
   .r1{ flex-direction:column; align-items:stretch; height:auto; }
-  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld{ width:100cqw; align-self:center; }
+  .r1-feld, .r1-welches .r1-feld, .r1-partner .r1-feld, .r1-ankommen .r1-feld{ width:100cqw; align-self:center; }
   .r1-seite{ flex:0 0 auto; }
   .r1-seite .bl-programm{ max-height:none; }
 }
