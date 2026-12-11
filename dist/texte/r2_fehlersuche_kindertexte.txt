@@ -144,6 +144,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [gr.pixel]  Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.
 [gr.ziel]  Ein Ziel ist in Spalte {x}, Reihe {y}.
 [gr.dinge]  Dinge zum Einsammeln: {n}.
+[gr.vorlage]  Ein Bild aus {n} Strichen ist vorgezeichnet.
 [gr.r.oben]  oben
 [gr.r.rechts]  rechts
 [gr.r.unten]  unten

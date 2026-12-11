@@ -434,6 +434,7 @@ svg.gr{ display:block; width:100%; height:auto; max-height:min(70vh, 44rem); mar
 .gr-ziel{ fill:#f6c945; stroke:#a97d10; stroke-width:4; stroke-linejoin:round; }
 .gr-ziel.is-erreicht{ fill:#ffe48a; stroke-width:6; }
 .gr-ding.is-weg{ opacity:.35; }
+.gr-vorlage-linie{ stroke:#8d969c; stroke-width:16; stroke-linecap:round; stroke-dasharray:22 14; opacity:.75; }   /* vorgezeichnetes Bild: grau gestrichelt, breiter als die Malspur */
 .gr-spur-linie{ stroke:#3d6fb6; stroke-width:10; stroke-linecap:round; }
 .gr-geist{ pointer-events:none; }
 .gr-geist-weg{ fill:none; stroke:#5a6470; stroke-width:6; stroke-dasharray:14 12; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
@@ -579,6 +580,16 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen.is-karten.is-readonly .bl-skript{ flex-wrap:wrap; width:auto; }
 .bl-streifen.is-karten.is-readonly .bl-liste{ display:contents; }
 .bl-streifen .bl-innen{ border-left:0; border-top:.6rem solid var(--k); padding:.25rem; }
+/* Kartenansicht mit Wiederholung: die Klammer liegt waagerecht in der Zeile – Kopfkarte „⟳ 3“, dahinter die Karten im Rahmen, rechts der Abschluss */
+.bl-streifen.is-karten .bl-klammer{ display:flex; align-items:stretch; flex-shrink:0; }
+.bl-streifen.is-karten .bl-klammer > .bl-kopf{ flex-direction:column; flex-wrap:nowrap; justify-content:center; gap:.1rem; min-width:3.2rem; min-height:4.3rem; padding:.25rem .35rem; border-radius:.4rem 0 0 .4rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-kopf .bl-sym svg{ width:2rem; height:2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-innen{ display:flex; align-items:stretch; min-height:0; border-top:.3rem solid var(--k); border-bottom:.3rem solid var(--k); padding:.2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-innen > .bl-liste{ display:flex; flex:1 0 auto; flex-wrap:nowrap; gap:.2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-fuss{ width:.65rem; height:auto; border-radius:0 .4rem .4rem 0; }
+.bl-streifen.is-karten.is-readonly .bl-klammer{ flex-shrink:1; max-width:100%; }                      /* nur lesen: die Karten in der Klammer umbrechen, wenn die Zeile nicht reicht */
+.bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen{ min-width:0; }
+.bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex:1 1 auto; flex-wrap:wrap; }
 
 /* Ziehen */
 .bl-zieh{ position:fixed; z-index:60; margin:0; pointer-events:none; opacity:.92; box-shadow:0 .5rem 1.2rem rgba(0,0,0,.3); }
@@ -930,6 +941,7 @@ var LA_DATA = {
   "gr.pixel": "Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.",
   "gr.ziel": "Ein Ziel ist in Spalte {x}, Reihe {y}.",
   "gr.dinge": "Dinge zum Einsammeln: {n}.",
+  "gr.vorlage": "Ein Bild aus {n} Strichen ist vorgezeichnet.",
   "gr.r.oben": "oben",
   "gr.r.rechts": "rechts",
   "gr.r.unten": "unten",
@@ -4801,7 +4813,8 @@ var LA_DATA = {
 
    Welt als reine Daten, gezählt ab 1 von links unten:
      { b, h, waende: [[x1,y1,x2,y2]] (zwischen Nachbarfeldern), figur: { x, y, r }, ziele: [[x,y]], dinge: [{ x, y, art }],
-       spur: [[x1,y1,x2,y2]], malen, sichtbar, sagt, gesammelt }          r: oben | rechts | unten | links
+       spur: [[x1,y1,x2,y2]], vorlage: [[x1,y1,x2,y2]], malen, sichtbar, sagt, gesammelt }          r: oben | rechts | unten | links
+       vorlage: vorgezeichnetes Bild (gestrichelt, unter der Malspur), ohne Wirkung auf den Lauf („Male dieses Bild“)
    LA.Grid.normalisiere(daten), LA.Grid.pruefe(daten) → [Probleme]
    LA.Grid.welt(daten, { onEreignis }) → Welt für LA.Interp (tue, frage) mit zustand() und verlauf
    LA.Grid.simulate(daten, programm, { seed, maxSchritte }) → { zustand, verlauf, ende, takte, amZiel, alleZiele, alleDinge, weg }
@@ -4837,6 +4850,7 @@ var LA_DATA = {
       ziele: liste(d.ziele).filter(Array.isArray).map(z => [z[0], z[1]]),
       dinge: liste(d.dinge).filter(t => t && typeof t === 'object').map(t => ({ x: t.x, y: t.y, art: DINGE.includes(t.art) ? t.art : 'blatt' })),
       spur: liste(d.spur).filter(Array.isArray).map(s => s.slice(0, 4)),
+      vorlage: liste(d.vorlage).filter(Array.isArray).map(s => s.slice(0, 4)),
       malen: !!d.malen, sichtbar: d.sichtbar !== false, sagt: typeof d.sagt === 'string' ? d.sagt : '',
       gesammelt: liste(d.gesammelt).map(kopie)
     };
@@ -4858,6 +4872,10 @@ var LA_DATA = {
     liste(d.waende).forEach((w, i) => {
       const ok = Array.isArray(w) && w.length === 4 && drauf(w[0], w[1]) && drauf(w[2], w[3]) && Math.abs(w[0] - w[2]) + Math.abs(w[1] - w[3]) === 1;
       if (!ok) out.push(`Wand ${i + 1} liegt nicht zwischen zwei Nachbarfeldern.`);
+    });
+    liste(d.vorlage).forEach((w, i) => {
+      const ok = Array.isArray(w) && w.length === 4 && drauf(w[0], w[1]) && drauf(w[2], w[3]) && Math.abs(w[0] - w[2]) + Math.abs(w[1] - w[3]) === 1;
+      if (!ok) out.push(`Strich ${i + 1} der Vorlage liegt nicht zwischen zwei Nachbarfeldern.`);
     });
     return out;
   }
@@ -4993,12 +5011,13 @@ var LA_DATA = {
       s.setAttribute('viewBox', `${-RAND} ${-RAND} ${z.b * U + 2 * RAND} ${z.h * U + 2 * RAND}`);
       s.replaceChildren();
       const L = name => { const e = el('g', { class: 'gr-' + name }); s.append(e); return e; };
-      const felder = L('felder'), wahl = L('wahl'), pfad = L('pfad'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
+      const felder = L('felder'), wahl = L('wahl'), pfad = L('pfad'), vorlage = L('vorlage'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
       for (let x = 1; x <= z.b; x++) for (let y = 1; y <= z.h; y++)
         felder.append(el('rect', { class: 'gr-feld' + ((x + y) % 2 ? ' gr-feld-b' : ''), x: (x - 1) * U, y: (z.h - y) * U, width: U, height: U }));
       felder.append(el('rect', { class: 'gr-umriss', x: 0, y: 0, width: z.b * U, height: z.h * U }));
       for (const q of z.ziele) ziele.append(el('polygon', { class: 'gr-ziel', 'data-x': q[0], 'data-y': q[1], points: stern(36, 15), transform: `translate(${this.cx(q[0])} ${this.cy(q[1])})` }));
       for (const t of z.dinge) dinge.append(el('g', { class: 'gr-ding gr-' + t.art, 'data-x': t.x, 'data-y': t.y, transform: `translate(${this.cx(t.x)} ${this.cy(t.y)})` }, DING_SVG[t.art]));
+      for (const sg of z.vorlage) vorlage.append(el('line', { class: 'gr-vorlage-linie', x1: this.cx(sg[0]), y1: this.cy(sg[1]), x2: this.cx(sg[2]), y2: this.cy(sg[3]) }));
       for (const sg of z.spur) this.strecke(spur, sg);
       for (const w of z.waende) waende.append(this.wandLinie(w));
       this.lSpur = spur; this.lGeist = geist; this.lWahl = wahl; this.lPfad = pfad;
@@ -5047,6 +5066,7 @@ var LA_DATA = {
       const teile = [t('gr.feld', { b: z.b, h: z.h }), t('gr.pixel', { x: z.figur.x, y: z.figur.y, r: t('gr.r.' + z.figur.r) })];
       for (const q of z.ziele) teile.push(t('gr.ziel', { x: q[0], y: q[1] }));
       if (z.dinge.length) teile.push(t('gr.dinge', { n: z.dinge.length }));
+      if (z.vorlage.length) teile.push(t('gr.vorlage', { n: z.vorlage.length }));
       this.svg.setAttribute('aria-label', teile.join(' '));
     }
 
@@ -5817,13 +5837,14 @@ var LA_DATA = {
         Reicht auch das nicht, rollt die Zeile. Nicht, während ein Block in der Hand ist: Die Ziele sollen nicht unter dem Finger wandern. */
     passe() {
       if (!this.o.karten || this.o.readonly || this.hand || !this.prog.isConnected) return;
-      const p = this.prog, bl = p.querySelectorAll('.bl-block'), sk = p.querySelector('.bl-skript');
+      const p = this.prog, sk = p.querySelector('.bl-skript');
+      const bl = [...p.querySelectorAll('.bl-block')].filter(b => !b.classList.contains('bl-klammer'));   // Karten; eine Klammer wächst mit ihren Karten
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, gross = 4.3 * rem, min = this.o.zahlen ? 48 + 0.5 * rem : 48;
       if (!bl.length || !sk || !p.clientWidth) { this.el.style.removeProperty('--karte'); this.el.classList.remove('is-schmal'); return; }
       const cs = getComputedStyle(p), innen = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const ende = sk.querySelector(':scope > .bl-liste > :last-child') || sk.lastElementChild;
       const noetig = ende.getBoundingClientRect().right - sk.getBoundingClientRect().left;
-      const w = Math.max(min, Math.min(gross, Math.floor(bl[0].getBoundingClientRect().width + (innen - noetig) / bl.length)));
+      const w = Math.max(min, Math.min(gross, Math.floor(bl[0].querySelector('.bl-kopf').getBoundingClientRect().width + (innen - noetig) / bl.length)));
       this.el.style.setProperty('--karte', w + 'px');
       this.el.classList.toggle('is-schmal', w < 3.8 * rem);
     }

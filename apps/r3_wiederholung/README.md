@@ -1,0 +1,23 @@
+# r3_wiederholung – Wiederholung (Modul 3)
+
+Fünf Übungsformen nach D2 in der Rasterwelt (`grid`, mit Malspur) mit dem Blockeditor (`blocks`, Layout `streifen` mit Karten; die Wiederholung liegt als waagerechte Klammer in der Kartenzeile).
+
+| Übungsform | Phase | Lernwege | Antwort |
+|---|---|---|---|
+| `malt` Was malt Pixel? | 1 | alle | eines von vier Bildern |
+| `muster` Finde das Muster im langen Programm | 2 | alle | eines von vier kurzen Programmen |
+| `kuerzer` Mach es kürzer | 3 | alle | Programm ändern, Start |
+| `baue` Baue mit Wiederholung | 4 | alle | Programm bauen, Start |
+| `doppelt` Wiederholung in der Wiederholung | 4 | Forscher | Programm bauen, Start |
+
+- **Stufen:** 1 Pfeile ohne Zahl, 6 × 6, zwei Befehle werden wiederholt · 2 Pfeile mit Zahlen (1–3), 7 × 7, bis drei Befehle, ein Befehl davor oder danach · 3 gehe/drehe aus Sicht von Pixel, 7 × 7, Pixel schaut nach oben · 4 gehe/drehe, bis vier Befehle, bis zwei Befehle davor und danach, Pixel schaut in jede Richtung. Lernwege: Tabelle in `app.js` (`STUFE`) und `tasks.test.js`. „Wiederholung in der Wiederholung“: 7 × 7, kleine Zahlen (Pfeile 1, sonst bis 2), mit Pfeilen immer zwei Befehle neben der inneren Wiederholung (ein einzelner führte immer zurück). „Finde das Muster“: mindestens drei Runden, höchstens ein Befehl davor oder danach, langes Programm bis zwei Befehle länger als beim Kürzen (es wird nur gelesen).
+- **Aufgaben aus der Lösung:** Muster (der wiederholte Teil), Anzahl, Befehle davor und danach; ausgeschrieben dürfen keine zwei Nachbarn sich zusammenfassen lassen (keine „→ →“, keine zwei Drehungen, kein „gehe, gehe“), kein Strich wird doppelt gemalt, das Bild passt aufs Feld. Ein Befehl danach ist nie eine Drehung (sie malte nichts). Aus Sicht von Pixel wechseln sich gehen und drehen ab, darum hat das Muster dort zwei oder vier Befehle.
+- **Prüfung über das Bild (D7):** Menge der gemalten Striche (ohne Richtung) gleich der Vorlage, ohne Anstoßen. „Mach es kürzer“: dazu höchstens so viele Blöcke wie die Lösung (Wiederholung zählt mit, wie `LA.Programm.zaehle`); richtiges Bild, aber zu lang → „laenger“ (Hilfe 1 sagt es). „Baue“: Höchstzahl Lösung + 1 (Lernweg F + 2), und das Bild ohne Wiederholung muss länger sein. „Wiederholung in der Wiederholung“: Höchstzahl so, dass die naheliegende Lösung mit nur einer Wiederholung (innere ausgeschrieben) nicht passt.
+- **Ablenker** („Was malt Pixel?“, „Finde das Muster“): aus der Lösung abgewandelt, je mit Fehlercode: Anzahl ± 1 (`SCHLEIFE_ANZAHL±1`), nur der letzte Befehl in der Wiederholung, die anderen einmal davor (`SCHLEIFE_NUR_LETZTER`), der erste oder letzte Befehl aus der Wiederholung heraus bzw. der Befehl davor oder danach hinein (`SCHLEIFE_KOERPER`). Möglichst ein Ablenker je Code; jedes Bild anders, keiner stößt an.
+- **Fehlercodes beim Bauen:** aus dem Vergleich mit abgewandelten Programmen des Kindes, in dieser Reihenfolge: Anzahl einer Wiederholung ± 1; Wiederholung mit nur einem Befehl, und die Befehle direkt davor gehören hinein; ein Befehl in eine Wiederholung hinein oder aus ihr heraus. Sonst kein Code.
+- **Hilfen:** „Was malt Pixel?“: Pixel malt die Befehle davor und die Wiederholung einmal, dann das ganze Programm. „Finde das Muster“: das erste Muster malen und hervorheben, dann das lange Programm. Bauen: Lauf bis zum ersten falschen Strich oder zum Anstoßen (`verfolge` ordnet jedem Ereignis der Welt Takt und Pfad des Blocks zu, auch in der Wiederholung), Block markieren; dann Lösung legen und vorführen.
+- **Karten statt Stapel:** 5.6 sieht für Klammerblöcke das Layout `stapel` vor. Auf dem Tablet bleiben neben Spielfeld, Aufgabe und Antworten aber nur etwa 250 px Höhe; ein Programm mit acht Befehlen untereinander passte nicht, und Rollen wollten wir vermeiden (Rückmeldung nach Auftrag 5). Deshalb Befehlskarten wie in Modul 1 und 2, die Wiederholung als waagerechte Klammer „⟳ 3 [→ ↑]“. Das Studio (Auftrag 11) nutzt weiter `stapel`.
+- **Blockeditor (Kern, Auftrag 8):** In der Kartenansicht liegt eine Klammer waagerecht in der Zeile (Kopfkarte mit Symbol und Zahl, die Karten im Rahmen, rechts der Abschluss); nur zum Lesen brechen die Karten in der Klammer um. Das Einpassen der Kartenbreite (`passe`) zählt nur Karten, nicht die Klammer.
+- **Rasterwelt (Kern, Auftrag 8):** `vorlage` in der Welt: vorgezeichnete Striche, grau gestrichelt und breiter als die blaue Malspur, ohne Wirkung auf den Lauf.
+- **Einstellung** `sichtHilfe` wie in r1_wege.
+- **Tests:** `node apps/r3_wiederholung/tasks.test.js` (10 000 Aufgaben je Übungsform × Stufe × Lernweg, alles über `LA.Grid.simulate` nachgerechnet; mit `R3_N=500` schneller), `node tests/e2e_r3_wiederholung.js [--webkit] [--shots]`.

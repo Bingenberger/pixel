@@ -1,0 +1,87 @@
+/* r3_wiederholung. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe (wie r1_wege, r2_fehlersuche). */
+.stage:has(> .r3){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
+.r3{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
+.r3-feld{ flex:0 0 auto; width:min(100cqh, 48cqw, 34rem); align-self:center; }
+
+/* Lesen (malt, muster): Spielfeld links, daneben das Programm als Befehlskarten, umbrochen wie Textzeilen */
+.r3-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:44rem; display:flex; flex-direction:column; justify-content:safe center; gap:.35rem; }
+.r3-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r3-seite .bl-raster{ flex:0 0 auto; gap:.35rem; }
+.r3-lesen .r3-seite .bl-raster{ display:flex; flex-direction:column; align-items:stretch; }   /* WebKit: Rasterzeile für das zweizeilige Programm zu niedrig (wie bei den Antworten) */
+/* langes Programm („Finde das Muster“): kleinere Karten, damit es auf einen Blick passt (nur lesen, keine Tippziele) */
+.r3-lesen .bl-programm{ --karte:3.3rem; }
+.r3-lesen .bl-programm .bl-block > .bl-kopf{ min-height:3.4rem !important; padding:.15rem !important; }
+.r3-lesen .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:3.3rem !important; }
+.r3-lesen .bl-programm .bl-block .bl-sym svg{ width:1.7rem; height:1.7rem; }
+.r3-lesen .bl-programm .bl-ereignis{ min-height:3.4rem; width:2.2rem; }
+.r3-lesen .r3-feld{ width:min(100cqh, 40cqw, 34rem); }
+.r3-lesen .r3-seite{ max-width:62rem; }
+
+/* Bauen (kuerzer, baue, doppelt): Spielfeld links, daneben Werkzeugleiste und Palette; darunter die Programmzeile (wie r2_fehlersuche) */
+.r3-bau{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"feld leiste" "feld palette" "feld ." "prog prog"; align-items:start; gap:.35rem 1.2rem; }
+.r3-bau .r3-seite, .r3-bau .r3-seite .bl, .r3-bau .r3-seite .bl-raster{ display:contents; }
+.r3-bau .r3-feld{ grid-area:feld; width:min(calc(100cqh - 7rem), 48cqw, 34rem); align-self:center; }
+.r3-bau .bl-leiste{ grid-area:leiste; }
+.r3-bau .bl-palette{ grid-area:palette; padding:.3rem; }
+.r3-bau .bl-programm{ grid-area:prog; }
+.r3-ziel{ margin:0 0 0 .3rem; padding:.1rem .6rem; border-radius:.6rem; border:2px solid var(--line, #d9dde0); background:#fff; font-weight:700; }
+.r3-ziel.is-ok{ border-color:var(--ok, #2e7d32); }
+
+/* sehr breiter, flacher Arbeitsbereich (Laptop, Tafel): Programmzeile rechts unter der Palette */
+@container (aspect-ratio > 3){
+  .r3-bau{ grid-template-rows:auto auto auto minmax(0,1fr); grid-template-areas:"feld leiste" "feld palette" "feld prog" "feld ."; }
+  .r3-bau .r3-feld{ width:min(100cqh, 40cqw, 34rem); }
+}
+/* Hochformat: alles untereinander */
+@container (aspect-ratio < 1.15){
+  .r3{ flex-direction:column; align-items:center; }
+  .r3-feld{ width:min(100cqw, calc(100cqh - 12rem), 34rem); }
+  .r3-seite{ width:100%; flex:1 1 0; justify-content:flex-start; }
+  .r3-bau{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto; grid-template-areas:"feld" "leiste" "palette" "prog"; }
+  .r3-bau .r3-feld{ justify-self:center; width:min(100cqw, calc(100cqh - 18rem), 34rem); }
+}
+/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
+@container (max-width: 30rem){
+  .r3{ height:auto; flex-direction:column; align-items:center; }
+  .r3-feld, .r3-bau .r3-feld, .r3-lesen .r3-feld{ width:100cqw; }
+  .r3-seite{ flex:0 0 auto; width:100%; }
+}
+
+.r3 .bl.is-laeuft .bl-palette, .r3 .bl.is-laeuft .bl-programm, .r3 .bl.is-laeuft .bl-leiste{ pointer-events:none; }
+.r3 .bl.is-laeuft .bl-palette{ opacity:.5; }
+.r3-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.r3-k{ min-height:3rem; padding:.3rem 1rem; }
+.r3-start{ min-width:7rem; }
+
+/* Auswahl: Bilder (malt) und kurze Programme (muster) */
+/* Flexbox statt Raster: WebKit bemisst die Zeilen eines Rasters mit minmax(0, 1fr) nach der schmalsten Inhaltsbreite
+   (Karten einzeln untereinander) und korrigiert das ohne spätere Animation nicht, bei „Bewegung reduzieren“ blieb für das Spielfeld nichts übrig. */
+.entry .choices.r3-optionen{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.5rem; width:min(100%, 60rem); margin:0 auto; }
+.entry .choices.r3-optionen > .choice.r3-wahl{ flex:1 1 calc(25% - .5rem); min-width:0; max-width:none; }
+.r3-optionen-muster{ width:min(100%, 56rem); }
+.entry .choices.r3-optionen-muster > .choice.r3-wahl{ flex-basis:calc(50% - .5rem); }
+
+@media (max-width: 30rem){ .entry .choices.r3-optionen-muster > .choice.r3-wahl{ flex-basis:100%; } .entry .choices.r3-optionen-malt > .choice.r3-wahl{ flex-basis:calc(50% - .5rem); } }
+.r3-wahl{ display:flex; align-items:center; gap:.5rem; min-height:3rem; padding:.35rem .6rem; text-align:left; }
+.r3-optionen-malt .r3-wahl{ justify-content:center; padding:.3rem; }
+.r3-wahl.is-solution{ outline:.2rem solid var(--ok); outline-offset:.15rem; }
+.r3-buchstabe{ flex:none; font-weight:700; }
+.r3-bild-svg{ display:block; width:100%; max-width:9rem; max-height:min(8rem, 15vh); aspect-ratio:1; }
+.r3-bild-grund{ fill:#f3f6ef; stroke:#7f8c78; stroke-width:1.5; }
+.r3-bild-gitter{ stroke:#c8d2c2; stroke-width:.8; }
+.r3-bild-strich{ stroke:#3d6fb6; stroke-width:4; stroke-linecap:round; }
+.r3-bild-start{ fill:#fff; stroke:#2f3437; stroke-width:2.5; }
+
+/* kurzes Programm als Zeile aus Befehlskarten: [⟳ 3-mal | → ↑] (Farben wie im Blockeditor: Bewegung blau, Wiederholung orange) */
+.r3-kompakt{ display:flex; flex-wrap:wrap; align-items:center; min-width:0; gap:.25rem; }
+.r3-wahl .r3-kompakt{ flex:1 1 auto; }
+.r3-optionen-muster .r3-wahl.btn{ min-width:0; min-height:3rem; padding:.2rem .5rem; }
+.r3-karte{ display:inline-flex; align-items:center; gap:.1rem; min-height:2.3rem; padding:.15rem .35rem; border-radius:.3rem; background:#2a62b8; color:#fff; font-weight:700; }
+.r3-karte svg, .r3-mal svg{ width:1.2em; height:1.2em; }
+.r3-schleife{ display:inline-flex; align-items:center; max-width:100%; gap:.25rem; padding:.2rem .3rem .2rem .2rem; border:.25rem solid #a85508; border-radius:.45rem; }
+.r3-mal{ display:inline-flex; align-items:center; gap:.15rem; align-self:stretch; padding:.15rem .35rem; border-radius:.25rem; background:#a85508; color:#fff; font-weight:700; white-space:nowrap; }
+.r3-innen{ display:inline-flex; flex-wrap:wrap; min-width:0; gap:.25rem; }
+/* das lange Programm hat bis zu 14 Karten: noch etwas schmaler, damit es auf Laptop und Tafel in eine Zeile passt */
+.r3-muster .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:3rem !important; }
+.r3-muster .bl-programm .bl-skript{ gap:.25rem; }

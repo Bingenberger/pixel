@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "id": "r3",
+  "file": "r3_wiederholung.html",
+  "title": "Wiederholung",
+  "subtitle": "Muster finden und Programme mit Wiederholung kürzer machen: Pixel malt Bilder",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": ["programm", "interp", "pixel", "grid", "blocks"],
+  "related": ["r1", "r2"],
+  "modes": [
+    {"id": "malt", "title": "Was malt Pixel?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Finde das Muster im langen Programm", "phase": 2, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kuerzer", "title": "Mach es kürzer", "phase": 3, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "baue", "title": "Baue mit Wiederholung", "phase": 4, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "doppelt", "title": "Wiederholung in der Wiederholung", "phase": 4, "ab": "III", "timed": false, "partner": false, "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Pfeile, zwei Befehle werden wiederholt"},
+    {"id": 2, "title": "Pfeile mit Zahlen, bis drei Befehle werden wiederholt, ein Befehl davor oder danach"},
+    {"id": 3, "title": "Sicht von Pixel: gehen und drehen werden wiederholt"},
+    {"id": 4, "title": "Sicht von Pixel, bis vier Befehle werden wiederholt, Befehle davor und danach, Pixel schaut in jede Richtung"}
+  ],
+  "settings": {"sichtHilfe": false},
+  "settingsInfo": {
+    "sichtHilfe": {"label": "In Stufe 3 und 4 immer die Pfeile „vorn, links, rechts“ aus Sicht von Pixel zeigen (im Lernweg „Kleine Schritte“ immer an)"}
+  },
+  "errorCodes": {
+    "SCHLEIFE_ANZAHL±1": "wiederholt einmal zu oft oder zu selten",
+    "SCHLEIFE_NUR_LETZTER": "meint, nur der letzte Befehl vor dem Ende werde wiederholt",
+    "SCHLEIFE_KOERPER": "ein Befehl steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt"
+  },
+  "competences": [
+    {"id": "lesen", "title": "Programme mit Wiederholung lesen: vorhersagen, was Pixel malt, und das Muster in einem langen Programm finden", "modes": ["malt", "muster"], "standards": ["GI-I2-K4", "MKR-6.2"], "hefte": {}},
+    {"id": "bauen", "title": "Programme mit Wiederholung verkürzen und bauen, auch mit einer Wiederholung in der Wiederholung", "modes": ["kuerzer", "baue", "doppelt"], "standards": ["GI-I2-K4", "MKR-6.2", "MKR-6.3"], "hefte": {}}
+  ]
+}
