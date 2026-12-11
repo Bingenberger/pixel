@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "id": "r1",
+  "file": "r1_wege.html",
+  "title": "Wege programmieren",
+  "subtitle": "Befehle und Reihenfolge: Pixel geht, wohin dein Programm sagt",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": ["programm", "interp", "pixel", "grid", "blocks"],
+  "modes": [
+    {"id": "ankommen", "title": "Wo kommt Pixel an?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "welches", "title": "Welches Programm passt zum Weg?", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "legen", "title": "Programm legen", "phase": 4, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sammeln", "title": "Sammle alles ein", "phase": 4, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kurz", "title": "Kürzester Weg", "phase": 4, "ab": "III", "timed": false, "partner": false, "profiles": ["Fuchs"]},
+    {"id": "partner", "title": "Zu zweit: ansagen und legen", "phase": 4, "ab": "II", "timed": false, "partner": true, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Pfeile, bis 4 Befehle"},
+    {"id": 2, "title": "Pfeile, bis 8 Befehle, mit Wänden"},
+    {"id": 3, "title": "Sicht von Pixel: vor und drehen, bis 6 Befehle"},
+    {"id": 4, "title": "Sicht von Pixel, bis 10 Befehle, Pixel schaut in jede Richtung"}
+  ],
+  "settings": {"sichtHilfe": false},
+  "settingsInfo": {
+    "sichtHilfe": {"label": "In Stufe 3 und 4 immer die Pfeile „vorn, links, rechts“ aus Sicht von Pixel zeigen (im Lernweg „Kleine Schritte“ immer an)"}
+  },
+  "errorCodes": {
+    "PERSPEKTIVE": "links und rechts aus eigener Sicht statt aus Sicht von Pixel",
+    "LINKS_RECHTS": "Drehrichtung oder Pfeil links/rechts vertauscht",
+    "DREHEN_ALS_GEHEN": "Drehen als Schritt in die neue Richtung gedeutet",
+    "ZAEHLEN±1": "ein Schritt zu viel oder zu wenig",
+    "REIHENFOLGE": "richtige Befehle, falsche Reihenfolge"
+  },
+  "competences": [
+    {"id": "lesen", "title": "Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden", "modes": ["ankommen", "welches"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "LP-M-WEG"], "hefte": {}},
+    {"id": "bauen", "title": "Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen", "modes": ["legen", "sammeln", "kurz", "partner"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "MKR-6.3", "LP-M-WEG"], "hefte": {}}
+  ]
+}
