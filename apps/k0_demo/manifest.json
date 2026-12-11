@@ -7,7 +7,7 @@
   "subtitle": "Demo-App für den Kern: Tippe den Befehl an",
   "klassen": [2, 3, 4],
   "leitidee": "Algorithmen",
-  "components": [],
+  "components": ["pixel"],
   "modes": [
     {"id": "befehl", "title": "Tippe den Befehl an", "phase": 2, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
   ],

@@ -105,15 +105,10 @@
     return el;
   };
   /** Pixel, der Käfer (vorläufige Zeichnung, Blick nach oben; die endgültige Figur kommt mit Auftrag 3). */
+  /** Pixel aus core/components/pixel.js, Blick nach oben (k0 kennt nur Pfeile in Draufsicht). */
   function beetle() {
-    const g0 = svg('g', { class: 'pixel', 'aria-hidden': 'true' });
-    g0.innerHTML = '<path d="M-14 -4l-9 -5M-15 6l-9 0M-14 15l-9 5M14 -4l9 -5M15 6l9 0M14 15l9 5" stroke="#2a3033" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M-5 -20l-6 -9M5 -20l6 -9" stroke="#2a3033" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="0" cy="-15" r="8" fill="#2a3033"/>' +
-      '<ellipse cx="0" cy="6" rx="15" ry="18" fill="#2e8b57" stroke="#1d5c39" stroke-width="2.5"/>' +
-      '<path d="M0 -11v35" stroke="#1d5c39" stroke-width="2.5"/>' +
-      '<circle cx="-7" cy="4" r="3.2" fill="#1d5c39"/><circle cx="7" cy="12" r="3.2" fill="#1d5c39"/>' +
-      '<circle cx="-3.2" cy="-17" r="1.8" fill="#fff"/><circle cx="3.2" cy="-17" r="1.8" fill="#fff"/>';
+    const g0 = svg('g', { class: 'pixel', 'aria-hidden': 'true', transform: 'scale(' + (C / 110 * 0.95).toFixed(3) + ')' });
+    g0.innerHTML = LA.Pixel.inner('ruhig');
     return g0;
   }
   function star(x, y) {
