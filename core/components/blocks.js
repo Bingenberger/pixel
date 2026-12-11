@@ -454,6 +454,10 @@
       this.el.addEventListener('click', this._klick);
       this.el.addEventListener('keydown', this._taste);
       this.el.addEventListener('pointerdown', this._runter);
+      // Safari auf iPad/iPhone kennt touch-action nur teilweise: Liegt der Finger auf einem Block, darf die Seite nicht rollen,
+      // sonst bricht der Browser das Ziehen ab (pointercancel). Nicht passiv, damit preventDefault wirkt.
+      this._touch = e => { if (this.zug && this.zug.touch) e.preventDefault(); };
+      this.el.addEventListener('touchmove', this._touch, { passive: false });
     }
 
     /* --- Darstellung --- */
@@ -707,7 +711,7 @@
         if (!ist || ist.fest) return;
       }
       if (el.classList.contains('bl-vorlage') && this.m.voll()) return;
-      this.zug = { el, id: e.pointerId, x: e.clientX, y: e.clientY, an: false };
+      this.zug = { el, id: e.pointerId, x: e.clientX, y: e.clientY, an: false, touch: e.pointerType === 'touch' };
       this._zieh = ev => this.zieh(ev);
       this._los = ev => this.los(ev);
       g.addEventListener('pointermove', this._zieh, true);
@@ -943,6 +947,7 @@
       this.el.removeEventListener('click', this._klick);
       this.el.removeEventListener('keydown', this._taste);
       this.el.removeEventListener('pointerdown', this._runter);
+      this.el.removeEventListener('touchmove', this._touch);
       this.el.remove();
     }
   }

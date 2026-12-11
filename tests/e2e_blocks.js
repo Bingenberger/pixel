@@ -106,6 +106,35 @@ async function run(browser, name, tmp) {
     eq(vs, a.loesung.length, a.name + ': Einrast-Vorschau bei jedem Ablegen');
   }
 
+  section('Ziehen mit dem Finger (Touch-Ereignisse, nur Chromium: Tablet)');
+  if (name === 'Chromium') {
+    const cdp = await ctxT.newCDPSession(touch);
+    const tp = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    /** Finger auf „von“, kurz anziehen, dann zum (neu gemessenen) Ziel und loslassen – wie auf dem iPad. */
+    const finger = async (von, nach, quer) => {
+      const [x0, y0] = await mitte(touch, von);
+      await tp('touchStart', x0, y0);
+      for (let i = 1; i <= 4; i++) await tp('touchMove', x0 + (quer ? i * 4 : i), y0 + (quer ? 0 : i * 4));     // quer: waagerecht anziehen
+      const [x1, y1] = await mitte(touch, nach);
+      const xa = x0 + (quer ? 16 : 4), ya = y0 + (quer ? 0 : 16);
+      for (let i = 1; i <= 8; i++) await tp('touchMove', xa + (x1 - xa) * i / 8, ya + (y1 - ya) * i / 8);
+      await tp('touchEnd');
+    };
+    await touch.evaluate(() => { document.body.style.minHeight = '3000px'; });       // die Seite könnte rollen: der Finger soll trotzdem ziehen
+    for (const karten of [false, true]) {
+      await starte(touch, null, { layout: 'streifen', palette: SICHT, karten });
+      for (const i of [1, 0, 0]) await finger(`.bl-vorlage[data-v="${i}"]`, letzteStelle);
+      eq((await prog(touch)).skripte[0].tue, [SICHT[1], SICHT[0], SICHT[0]], (karten ? 'Karten' : 'Blöcke') + ': mit dem Finger aus der Palette gezogen');
+      eq(await touch.evaluate(() => scrollY), 0, (karten ? 'Karten' : 'Blöcke') + ': die Seite ist dabei nicht gerollt');
+      await finger('.bl-block[data-pfad="0.tue.0"]', '.bl-liste > .bl-stelle:last-child', true);           // waagerecht ans Ende ziehen
+      eq((await prog(touch)).skripte[0].tue, [SICHT[0], SICHT[0], SICHT[1]], (karten ? 'Karten' : 'Blöcke') + ': gelegte Karte mit dem Finger waagerecht umgestellt');
+      await finger('.bl-block[data-pfad="0.tue.2"]', '.bl-palette');
+      eq((await prog(touch)).skripte[0].tue.length, 2, (karten ? 'Karten' : 'Blöcke') + ': mit dem Finger in die Palette gezogen = weggeworfen');
+    }
+    await touch.evaluate(() => { document.body.style.minHeight = ''; scrollTo(0, 0); });
+    await cdp.detach();
+  }
+
   section('Stapel: Klammerblock, Umstellen und Felder, beide Wege');
   {
     // Ziel: wiederhole 4-mal [gehe 2, drehe rechts] – Quadrat mit Malspur
