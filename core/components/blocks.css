@@ -107,6 +107,16 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-streifen.is-karten.is-readonly .bl-skript{ flex-wrap:wrap; width:auto; }
 .bl-streifen.is-karten.is-readonly .bl-liste{ display:contents; }
 .bl-streifen .bl-innen{ border-left:0; border-top:.6rem solid var(--k); padding:.25rem; }
+/* Kartenansicht mit Wiederholung: die Klammer liegt waagerecht in der Zeile – Kopfkarte „⟳ 3“, dahinter die Karten im Rahmen, rechts der Abschluss */
+.bl-streifen.is-karten .bl-klammer{ display:flex; align-items:stretch; flex-shrink:0; }
+.bl-streifen.is-karten .bl-klammer > .bl-kopf{ flex-direction:column; flex-wrap:nowrap; justify-content:center; gap:.1rem; min-width:3.2rem; min-height:4.3rem; padding:.25rem .35rem; border-radius:.4rem 0 0 .4rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-kopf .bl-sym svg{ width:2rem; height:2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-innen{ display:flex; align-items:stretch; min-height:0; border-top:.3rem solid var(--k); border-bottom:.3rem solid var(--k); padding:.2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-innen > .bl-liste{ display:flex; flex:1 0 auto; flex-wrap:nowrap; gap:.2rem; }
+.bl-streifen.is-karten .bl-klammer > .bl-fuss{ width:.65rem; height:auto; border-radius:0 .4rem .4rem 0; }
+.bl-streifen.is-karten.is-readonly .bl-klammer{ flex-shrink:1; max-width:100%; }                      /* nur lesen: die Karten in der Klammer umbrechen, wenn die Zeile nicht reicht */
+.bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen{ min-width:0; }
+.bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex:1 1 auto; flex-wrap:wrap; }
 
 /* Ziehen */
 .bl-zieh{ position:fixed; z-index:60; margin:0; pointer-events:none; opacity:.92; box-shadow:0 .5rem 1.2rem rgba(0,0,0,.3); }

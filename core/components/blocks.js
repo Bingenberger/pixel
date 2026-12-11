@@ -549,13 +549,14 @@
         Reicht auch das nicht, rollt die Zeile. Nicht, während ein Block in der Hand ist: Die Ziele sollen nicht unter dem Finger wandern. */
     passe() {
       if (!this.o.karten || this.o.readonly || this.hand || !this.prog.isConnected) return;
-      const p = this.prog, bl = p.querySelectorAll('.bl-block'), sk = p.querySelector('.bl-skript');
+      const p = this.prog, sk = p.querySelector('.bl-skript');
+      const bl = [...p.querySelectorAll('.bl-block')].filter(b => !b.classList.contains('bl-klammer'));   // Karten; eine Klammer wächst mit ihren Karten
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, gross = 4.3 * rem, min = this.o.zahlen ? 48 + 0.5 * rem : 48;
       if (!bl.length || !sk || !p.clientWidth) { this.el.style.removeProperty('--karte'); this.el.classList.remove('is-schmal'); return; }
       const cs = getComputedStyle(p), innen = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const ende = sk.querySelector(':scope > .bl-liste > :last-child') || sk.lastElementChild;
       const noetig = ende.getBoundingClientRect().right - sk.getBoundingClientRect().left;
-      const w = Math.max(min, Math.min(gross, Math.floor(bl[0].getBoundingClientRect().width + (innen - noetig) / bl.length)));
+      const w = Math.max(min, Math.min(gross, Math.floor(bl[0].querySelector('.bl-kopf').getBoundingClientRect().width + (innen - noetig) / bl.length)));
       this.el.style.setProperty('--karte', w + 'px');
       this.el.classList.toggle('is-schmal', w < 3.8 * rem);
     }
