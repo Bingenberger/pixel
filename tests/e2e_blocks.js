@@ -317,6 +317,23 @@ async function run(browser, name, tmp) {
     await touch.tap('.bl-vorlage[data-v="0"]');
     await touch.evaluate(() => { document.activeElement.blur(); document.querySelector('.bl-programm').scrollLeft = 0; ED.ablegen([0, 'tue', 14]); });   // ohne Fokus (z. B. nach Ziehen mit der Maus)
     eq((await lage(14)).sicht, true, 'neu gelegte Karte am Ende ist zu sehen');
+    // automatisch verkleinern: breiter Streifen, 10 Karten passen in eine Zeile (nur Symbol); 2 Karten bleiben groß
+    await touch.evaluate(() => { document.getElementById('m').style.width = '900px'; });
+    const zehn = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: lang.skripte[0].tue.slice(0, 10) }] };
+    await starte(touch, zehn, { layout: 'streifen', palette: SICHT, karten: true });
+    const form = () => touch.evaluate(() => { const p = document.querySelector('.bl-programm'), b = document.querySelector('.bl-programm .bl-block');
+      return { rollt: p.scrollWidth > p.clientWidth + 1, schmal: document.querySelector('.bl').classList.contains('is-schmal'), b: Math.round(b.getBoundingClientRect().width), wert: !!b.querySelector('.bl-feld').offsetParent }; });
+    const f10 = await form();
+    eq([f10.rollt, f10.schmal, f10.b >= 48, f10.wert], [false, true, true, false], '10 Karten: schmaler, nur Symbol, passen in eine Zeile');
+    await starte(touch, { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: lang.skripte[0].tue.slice(0, 2) }] }, { layout: 'streifen', palette: SICHT, karten: true });
+    const f2 = await form();
+    eq([f2.rollt, f2.schmal, f2.wert], [false, false, true], '2 Karten: groß, mit Wert');
+    await touch.evaluate(() => { document.getElementById('m').style.width = '600px'; });
+    await touch.waitForTimeout(100);
+    await starte(touch, zehn, { layout: 'streifen', palette: SICHT, karten: true });
+    await touch.evaluate(() => { document.getElementById('m').style.width = '900px'; });
+    await touch.waitForTimeout(150);
+    eq((await form()).rollt, false, 'nach Vergrößern des Fensters neu eingepasst');
     await starte(touch, lang, { layout: 'streifen', karten: true, readonly: true });
     eq((await lage(13)).rollt, false, 'nur lesen: umbrochen wie Textzeilen, nichts zu rollen');
     await touch.evaluate(() => { document.getElementById('m').style.width = ''; });

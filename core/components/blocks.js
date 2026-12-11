@@ -13,7 +13,7 @@
        rueckgaengig(), wiederholen(), offen(), anzahl(), destroy() }
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
          readonly, bedingungen ([bed]), onChange(programm),
-         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile, die seitlich rollt; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
+         karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -447,6 +447,7 @@
       host.append(this.el);
       this.baueP();
       this.render();
+      if (this.o.karten && !this.o.readonly && typeof ResizeObserver === 'function') { this._ro = new ResizeObserver(() => this.passe()); this._ro.observe(this.prog); }
       this._klick = e => this.klick(e);
       this._taste = e => this.taste(e);
       this._runter = e => this.runter(e);
@@ -536,6 +537,21 @@
         return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
       }));
       this.zustand();
+      this.passe();
+    }
+    /** Kartenansicht: Karten so schmal machen, dass das Programm in eine Zeile passt (bis 48 px; schmale Karten zeigen nur das Symbol).
+        Reicht auch das nicht, rollt die Zeile. Nicht, während ein Block in der Hand ist: Die Ziele sollen nicht unter dem Finger wandern. */
+    passe() {
+      if (!this.o.karten || this.o.readonly || this.hand || !this.prog.isConnected) return;
+      const p = this.prog, bl = p.querySelectorAll('.bl-block'), sk = p.querySelector('.bl-skript');
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, gross = 4.3 * rem;
+      if (!bl.length || !sk || !p.clientWidth) { this.el.style.removeProperty('--karte'); this.el.classList.remove('is-schmal'); return; }
+      const cs = getComputedStyle(p), innen = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const ende = sk.querySelector(':scope > .bl-liste > :last-child') || sk.lastElementChild;
+      const noetig = ende.getBoundingClientRect().right - sk.getBoundingClientRect().left;
+      const w = Math.max(48, Math.min(gross, Math.floor(bl[0].getBoundingClientRect().width + (innen - noetig) / bl.length)));
+      this.el.style.setProperty('--karte', w + 'px');
+      this.el.classList.toggle('is-schmal', w < 3.8 * rem);
     }
     /** Klassen und Knöpfe passend zu Hand, Marke, Verlauf, Höchstzahl. */
     zustand() {
@@ -921,6 +937,7 @@
       if (pfad) { const b = this.blockAn(pfad); if (b) { b.classList.add('is-stelle'); this.zeige(b); } }
     }
     destroy() {
+      if (this._ro) this._ro.disconnect();
       if (this.offenerDialog) this.offenerDialog.zu();
       if (this.zug) this.los({ pointerId: this.zug.id, type: 'pointercancel' });
       this.el.removeEventListener('click', this._klick);
