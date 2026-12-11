@@ -14,6 +14,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
 | Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3) |
+| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel` |
 
 ## Bauen und testen
 
@@ -35,10 +36,12 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Standards, Fehlercodes | `python3 tests/standards_test.py` | Kataloge gegen CODING_LERNAPPS.md 4.1/4.3, Build-Abbruch bei Kompetenz ohne Standard, unbekanntem Kürzel oder Fehlercode, Tabellen im Handbuch |
 | Programmformat, Interpreter | `node tests/interp.test.js` | jeder Block der Stufen 1–5 gegen eine Test-Welt (`tests/lib/testwelt.js`), Reihum mit zwei Skripten, Endlosschutz, unbekannte Blöcke, Wiederholbarkeit, 1000 Zufallsprogramme |
 | Rasterwelt | `node tests/grid.test.js` | Welt als Daten, `simulate` (Wände, Rand, Ziele, Dinge, Malspur, Abfragen), `simulate` = Schritt-Lauf, Figur-Dateien aktuell |
+| Blockeditor | `node tests/blocks.test.js` | Datenmodell (Einfügen, Verschieben, Entfernen, Felder, Rückgängig, Palette, Höchstzahl, feste Blöcke, Lückenprogramm, Einfügestellen), Blocktexte und Vorlesen, verbotene Wörter |
+| Browser, Blockeditor | `node tests/e2e_blocks.js [--webkit] [--shots]` | Aufgaben wie in `r1_wege` nur durch Antippen (Touch) und nur durch Ziehen gelöst, Tastatur, Rückgängig, Papierkorb mit Rückfrage, Lückenprogramm, Aufleuchten im Takt, Layout in vier Formaten (Ziele ≥ 44 px, Schrift ≥ 20 px) |
 | Browser, Rasterwelt | `node tests/e2e_grid.js [--webkit] [--shots]` | animierter Lauf = `simulate`, Tempo, Bewegung reduzieren, Geisterfigur, Sicht-Pfeile, Layout in vier Formaten, Schrift ≥ 20 px |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
-| Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
+| Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js`, `e2e_blocks.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
 | QR-Encoder | `python3 tests/qr_vergleich.py` | `core/qr.js` Modul für Modul gegen die Python-Bibliothek `qrcode` |
 
 **Test-Regal** (`tests/regal_fixture.js`): Die Kern-Tests bauen vier Abwandlungen von `k0_demo` (verschiedene Klassen und Bereiche,
@@ -48,7 +51,7 @@ So hängen sie nicht davon ab, welche Apps es gerade gibt. Das echte `dist/` ble
 ## Aufbau
 
 - `core/` – Kernbibliothek (Namensraum `LA`): `base`, `rng`, `speech`, `storage`, `profiles`, `log`, `engine`, `feedback`, `numpad`, `inputs`, `embed`, `preset`, `scorm`, `learningview`, `hefte`, `teacher`, `lvui`, `qr`, `link`, `shell`, dazu `core.css`, `texts.json`, `template.html`, `index_template.html` (Regal), `baukasten/`.
-  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch), `programm` (Programmformat und Blockvorrat), `interp` (Ausführung; braucht `programm`), `pixel` (die Figur), `grid` (Rasterwelt; im Manifest `"components": ["programm", "interp", "pixel", "grid"]`). Noch offen: `blocks`, `buehne` (Aufträge 4 und 11).
+  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch), `programm` (Programmformat und Blockvorrat), `interp` (Ausführung; braucht `programm`), `pixel` (die Figur), `grid` (Rasterwelt), `blocks` (Blockeditor; braucht `programm`; im Manifest `"components": ["programm", "interp", "pixel", "grid", "blocks"]`). Noch offen: `buehne` (Auftrag 11).
 - `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `handbuch.md`, `README.md`.
 - `assets/svg/pixel/` – Pixel als 16 SVG-Dateien (4 Zustände × 4 Richtungen) für Heft und Handbuch, erzeugt mit `node tools/pixel_svg.js` aus `core/components/pixel.js`.
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL), Eulen und Fuchs als Begleiter der Lernwege, Symbole der Bedienung.
@@ -161,4 +164,37 @@ Neu in Auftrag 3:
 - **Schrift im Spielfeld** (Sicht-Pfeile „vorn/links/rechts“, Sprechblase) ist bei jeder Größe mindestens 20 px groß. Bei kleinen Feldern ragt sie dafür über Nachbarfelder.
 - **Pixel ist mindestens 32 px groß**, wenn das Spielfeld höchstens 10 Spalten hat (auch auf dem Handy). Das Studio mit 16 × 12 Feldern ist davon ausgenommen.
 - **Größe:** Das Spielfeld nimmt die volle Breite und höchstens 70 % der Bildschirmhöhe ein.
+
+Neu in Auftrag 4:
+
+- **Blockeditor** `LA.Blocks.editor(host, programm, opts)`. Das Datenmodell (`LA.Blocks.modell`) ist ohne DOM in Node testbar, die Ansicht baut darauf auf. Ein Format für beide Layouts: `streifen` (Befehlskarten wie die Karten im Heft, Module 0 bis 2) und `stapel` (Klammerblöcke). Im breiten `stapel` steht die Palette links vom Programm, sonst darüber.
+- **Kategorie = Farbe + Symbol + Form:**
+
+  | Kategorie | Farbe | Form |
+  |---|---|---|
+  | Bewegung | blau | Kante |
+  | Aussehen und Klang | lila | Pille |
+  | Wiederholung | orange | Klammer |
+  | Ereignis | gelb | Hut |
+  | Bühne | magenta | Fahne |
+  | Entscheidung | türkis | Spitze an beiden Enden |
+  | Zähler | braun | abgeschrägte Ecken |
+
+  Jeder Block hat ein eigenes Symbol, Pfeile zeigen ihre Richtung. Unbekannte Blöcke sind grau gestrichelt.
+- **Paletten-Einträge** sind Blocknamen oder Vorlagen mit festen Werten (z. B. vier Pfeilkarten `{ b: "gehenach", r: "oben" }`). So lassen sich die Aufgaben der Module 0 bis 2 ganz ohne Felder lösen. `"falls_sonst"` ist „falls … sonst“.
+- **Antippen:** Block antippen, dann Einfügestelle antippen. Wer erneut tippt, legt den Block zurück. Tippen auf die Palette, während ein Programmblock in der Hand ist, wirft ihn weg.
+- **Ziehen:** Ab 8 px Bewegung wird gezogen, die nächste Einfügestelle leuchtet als Einrast-Vorschau. Ablegen auf Palette oder Papierkorb wirft weg, Ablegen im Leeren ändert nichts. Blöcke haben `touch-action: none`, das Programm rollt man über freie Flächen.
+- **Tastatur:** Pfeiltasten bewegen eine Marke durch Palette und Programm in Lesereihenfolge (Blöcke, Felder, bei Block in der Hand auch Einfügestellen). Die Eingabetaste nimmt auf und setzt ab. Ein Block aus der Palette springt dabei ans Ende des Programms bzw. zur ersten Lücke. Entf wirft weg, Escape legt zurück, Strg+Z/Strg+Y.
+- **Felder:**
+  - Zahlen über den Ziffernblock des Kerns im Dialog (auch mit den Zifferntasten).
+  - Auswahlen als große Knöpfe mit Symbol.
+  - Text (≤ 40 Zeichen) und Namen (≤ 20) über die Gerätetastatur.
+  - Bedingungen als Ganzes aus großen Knöpfen (`opts.bedingungen`; Voreinstellung: Feld vorn/links/rechts frei, Rand berührt, Münze).
+  - Wert-Chips (Zähler, Zufall) und Zähler-Bedingungen werden angezeigt. Bearbeiten kommt mit Auftrag 10, neue Skripte mit Ereignisblöcken mit dem Studio (Auftrag 11).
+- **Papierkorb:** Der Knopf wirft den Block in der Hand weg, sonst das ganze Programm außer festen Blöcken. Ab drei Blöcken kommt eine Rückfrage („3 Blöcke wegwerfen?“), darunter nicht. Rückgängig geht bis zu 50 Schritte zurück.
+- **Vorlesen:** Der Lautsprecher-Knopf liest den Block in der Hand vor (auch aus der Palette), sonst das ganze Programm („Wenn Start gedrückt: gehe 2 Schritte. …“).
+- **Feste Blöcke** (`fest`) lassen sich nicht verschieben oder löschen und tragen ein Schloss, ihre Werte bleiben änderbar.
+- **Lückenprogramm** (`luecken`): Die Blöcke an diesen Pfaden werden zu Lücken. Alles andere ist fest, auch die Werte. Eine gefüllte Lücke lässt sich mit einem anderen Block aus der Palette tauschen. `programm()` lässt offene Lücken weg, `offen()` zählt sie (die App startet erst, wenn alle gefüllt sind).
+- **Höchstzahl** (`maxBloecke`): Anzeige „3 von 8 Blöcken“. Bei voller Zahl wird die Palette grau, und beim Antippen erscheint „Mehr Blöcke passen nicht.“
+- **Aufleuchten:** `aktiv(pfade)` nimmt die Pfade aus `onSchritt` des Interpreters, `markiere(pfad)` zeigt die Stelle für Hilfe 1.
 
