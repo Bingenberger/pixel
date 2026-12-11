@@ -21,7 +21,7 @@ const pos = z => [z.figur.x, z.figur.y, z.figur.r];
 test('Welt als reine Daten: Grundform, Kopie, JSON', () => {
   const d = welt({ ziele: [[3, 3]], dinge: [{ x: 2, y: 2 }] });
   const n = G.normalisiere(d);
-  assert.deepStrictEqual(n, { b: 5, h: 5, waende: [], figur: { x: 1, y: 1, r: 'oben' }, ziele: [[3, 3]], dinge: [{ x: 2, y: 2, art: 'blatt' }], spur: [], malen: false, sichtbar: true, sagt: '', gesammelt: [] });
+  assert.deepStrictEqual(n, { b: 5, h: 5, waende: [], figur: { x: 1, y: 1, r: 'oben' }, ziele: [[3, 3]], dinge: [{ x: 2, y: 2, art: 'blatt' }], spur: [], vorlage: [], malen: false, sichtbar: true, sagt: '', gesammelt: [] });
   assert.deepStrictEqual(JSON.parse(JSON.stringify(n)), n);
   n.figur.x = 4;
   assert.strictEqual(d.figur.x, 1, 'normalisiere kopiert');
@@ -107,6 +107,18 @@ test('Malspur: nur mit malen, je Schritt eine Strecke', () => {
   assert.deepStrictEqual(pos(mit.zustand), [1, 1, 'oben']);
   const sprung = G.simulate(welt({ malen: true }), prog(B('gehezu', { x: 3, y: 3 })));
   assert.deepStrictEqual(sprung.zustand.spur, [], 'Springen malt nicht');
+});
+
+test('Vorlage: vorgezeichnetes Bild (Striche zwischen Nachbarfeldern), ohne Wirkung auf den Lauf', () => {
+  const v = [[1, 1, 1, 2], [1, 2, 2, 2]];
+  const d = welt({ vorlage: v, malen: true });
+  assert.deepStrictEqual(G.normalisiere(d).vorlage, v);
+  assert.deepStrictEqual(G.pruefe(d), []);
+  assert.deepStrictEqual(G.pruefe(welt({ vorlage: [[1, 1, 3, 1]] })), ['Strich 1 der Vorlage liegt nicht zwischen zwei Nachbarfeldern.']);
+  assert.deepStrictEqual(G.pruefe(welt({ vorlage: [[5, 5, 6, 5]] })), ['Strich 1 der Vorlage liegt nicht zwischen zwei Nachbarfeldern.']);
+  const r = G.simulate(d, prog(B('gehe', { n: 1 })));
+  assert.deepStrictEqual(r.zustand.vorlage, v, 'bleibt im Zustand');
+  assert.deepStrictEqual(r.zustand.spur, [[1, 1, 1, 2]]);
 });
 
 test('Abfragen: Feld vorn/links/rechts frei (aus Sicht der Figur), Rand berühren', () => {

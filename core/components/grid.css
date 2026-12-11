@@ -9,6 +9,7 @@ svg.gr{ display:block; width:100%; height:auto; max-height:min(70vh, 44rem); mar
 .gr-ziel{ fill:#f6c945; stroke:#a97d10; stroke-width:4; stroke-linejoin:round; }
 .gr-ziel.is-erreicht{ fill:#ffe48a; stroke-width:6; }
 .gr-ding.is-weg{ opacity:.35; }
+.gr-vorlage-linie{ stroke:#8d969c; stroke-width:16; stroke-linecap:round; stroke-dasharray:22 14; opacity:.75; }   /* vorgezeichnetes Bild: grau gestrichelt, breiter als die Malspur */
 .gr-spur-linie{ stroke:#3d6fb6; stroke-width:10; stroke-linecap:round; }
 .gr-geist{ pointer-events:none; }
 .gr-geist-weg{ fill:none; stroke:#5a6470; stroke-width:6; stroke-dasharray:14 12; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }

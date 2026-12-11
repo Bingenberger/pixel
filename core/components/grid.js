@@ -3,7 +3,8 @@
 
    Welt als reine Daten, gezählt ab 1 von links unten:
      { b, h, waende: [[x1,y1,x2,y2]] (zwischen Nachbarfeldern), figur: { x, y, r }, ziele: [[x,y]], dinge: [{ x, y, art }],
-       spur: [[x1,y1,x2,y2]], malen, sichtbar, sagt, gesammelt }          r: oben | rechts | unten | links
+       spur: [[x1,y1,x2,y2]], vorlage: [[x1,y1,x2,y2]], malen, sichtbar, sagt, gesammelt }          r: oben | rechts | unten | links
+       vorlage: vorgezeichnetes Bild (gestrichelt, unter der Malspur), ohne Wirkung auf den Lauf („Male dieses Bild“)
    LA.Grid.normalisiere(daten), LA.Grid.pruefe(daten) → [Probleme]
    LA.Grid.welt(daten, { onEreignis }) → Welt für LA.Interp (tue, frage) mit zustand() und verlauf
    LA.Grid.simulate(daten, programm, { seed, maxSchritte }) → { zustand, verlauf, ende, takte, amZiel, alleZiele, alleDinge, weg }
@@ -39,6 +40,7 @@
       ziele: liste(d.ziele).filter(Array.isArray).map(z => [z[0], z[1]]),
       dinge: liste(d.dinge).filter(t => t && typeof t === 'object').map(t => ({ x: t.x, y: t.y, art: DINGE.includes(t.art) ? t.art : 'blatt' })),
       spur: liste(d.spur).filter(Array.isArray).map(s => s.slice(0, 4)),
+      vorlage: liste(d.vorlage).filter(Array.isArray).map(s => s.slice(0, 4)),
       malen: !!d.malen, sichtbar: d.sichtbar !== false, sagt: typeof d.sagt === 'string' ? d.sagt : '',
       gesammelt: liste(d.gesammelt).map(kopie)
     };
@@ -60,6 +62,10 @@
     liste(d.waende).forEach((w, i) => {
       const ok = Array.isArray(w) && w.length === 4 && drauf(w[0], w[1]) && drauf(w[2], w[3]) && Math.abs(w[0] - w[2]) + Math.abs(w[1] - w[3]) === 1;
       if (!ok) out.push(`Wand ${i + 1} liegt nicht zwischen zwei Nachbarfeldern.`);
+    });
+    liste(d.vorlage).forEach((w, i) => {
+      const ok = Array.isArray(w) && w.length === 4 && drauf(w[0], w[1]) && drauf(w[2], w[3]) && Math.abs(w[0] - w[2]) + Math.abs(w[1] - w[3]) === 1;
+      if (!ok) out.push(`Strich ${i + 1} der Vorlage liegt nicht zwischen zwei Nachbarfeldern.`);
     });
     return out;
   }
@@ -195,12 +201,13 @@
       s.setAttribute('viewBox', `${-RAND} ${-RAND} ${z.b * U + 2 * RAND} ${z.h * U + 2 * RAND}`);
       s.replaceChildren();
       const L = name => { const e = el('g', { class: 'gr-' + name }); s.append(e); return e; };
-      const felder = L('felder'), wahl = L('wahl'), pfad = L('pfad'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
+      const felder = L('felder'), wahl = L('wahl'), pfad = L('pfad'), vorlage = L('vorlage'), spur = L('spur'), ziele = L('ziele'), dinge = L('dinge'), geist = L('geist'), waende = L('waende');
       for (let x = 1; x <= z.b; x++) for (let y = 1; y <= z.h; y++)
         felder.append(el('rect', { class: 'gr-feld' + ((x + y) % 2 ? ' gr-feld-b' : ''), x: (x - 1) * U, y: (z.h - y) * U, width: U, height: U }));
       felder.append(el('rect', { class: 'gr-umriss', x: 0, y: 0, width: z.b * U, height: z.h * U }));
       for (const q of z.ziele) ziele.append(el('polygon', { class: 'gr-ziel', 'data-x': q[0], 'data-y': q[1], points: stern(36, 15), transform: `translate(${this.cx(q[0])} ${this.cy(q[1])})` }));
       for (const t of z.dinge) dinge.append(el('g', { class: 'gr-ding gr-' + t.art, 'data-x': t.x, 'data-y': t.y, transform: `translate(${this.cx(t.x)} ${this.cy(t.y)})` }, DING_SVG[t.art]));
+      for (const sg of z.vorlage) vorlage.append(el('line', { class: 'gr-vorlage-linie', x1: this.cx(sg[0]), y1: this.cy(sg[1]), x2: this.cx(sg[2]), y2: this.cy(sg[3]) }));
       for (const sg of z.spur) this.strecke(spur, sg);
       for (const w of z.waende) waende.append(this.wandLinie(w));
       this.lSpur = spur; this.lGeist = geist; this.lWahl = wahl; this.lPfad = pfad;
@@ -249,6 +256,7 @@
       const teile = [t('gr.feld', { b: z.b, h: z.h }), t('gr.pixel', { x: z.figur.x, y: z.figur.y, r: t('gr.r.' + z.figur.r) })];
       for (const q of z.ziele) teile.push(t('gr.ziel', { x: q[0], y: q[1] }));
       if (z.dinge.length) teile.push(t('gr.dinge', { n: z.dinge.length }));
+      if (z.vorlage.length) teile.push(t('gr.vorlage', { n: z.vorlage.length }));
       this.svg.setAttribute('aria-label', teile.join(' '));
     }
 
