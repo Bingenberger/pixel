@@ -1,7 +1,7 @@
 /* E2E-Test der gebauten App a1_alltag (Auftrag 6): node tests/e2e_a1_alltag.js [--shots] [--webkit]
    Jede Übungsform über die Oberfläche gelöst (Antippen, Finger); Rückmeldestufen: nochmal schauen → Hilfe 1 (Stelle markiert) →
    Hilfe 2 (Lösung gezeigt bzw. vorgeführt); Fehlercodes im Protokoll; Pixel führt eine Anleitung wörtlich aus und bleibt bei
-   „daneben“ stehen; Bilder: ohne Freigabe Textkarten; Layout in vier Formaten (dazu Handy); kein Netz, keine Fehler. */
+   „daneben“ stehen; freigegebene Bilder eingebettet, Bildnachweis; Layout in vier Formaten (dazu Handy); kein Netz, keine Fehler. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -38,7 +38,11 @@ async function run(browser, name) {
     const d = await daten(page);
     ok(await page.locator('.a1-fertig').isDisabled(), 'Fertig ist aus, solange Plätze leer sind');
     eq(await page.locator('.a1-vorrat .a1-karte').count(), d.karten.length, 'alle Karten im Vorrat');
-    eq(await page.locator('.a1-karte.ohne-bild').count(), d.karten.length, 'ohne freigegebene Bilder: Textkarten');
+    eq(await page.locator('.a1-vorrat .a1-karte:not(.ohne-bild) img.sym-img').count(), d.karten.length, 'Bildkarten mit freigegebenen Bildern');
+    ok(await page.$$eval('.a1-vorrat img.sym-img', im => im.every(i => i.complete && i.naturalWidth > 0)), 'Bilder sind geladen (eingebettet)');
+    const nachweis = await page.evaluate(() => { const n = LA.shell.creditsNode(); return n ? n.textContent : ''; });
+    ok(/symbole\.urff\.app/.test(nachweis) && /CC BY 4\.0/.test(nachweis), 'Bildnachweis: symbole.urff.app, CC BY 4.0');
+    eq(await page.evaluate(() => Object.keys(LA.data.symbole).length), 45, 'alle 45 Bilder der App eingebettet');
     await page.click(`.a1-vorrat .a1-karte[data-id="${d.loesung[1]}"]`);
     eq(await page.locator('.a1-platz[data-i="0"] .a1-karte').getAttribute('data-id'), d.loesung[1], 'auf Platz 1 gelegt');
     await page.click('.a1-platz[data-i="0"] .a1-karte');

@@ -13,6 +13,7 @@ Nur Python-Standardbibliothek. Die fertige HTML-Datei läuft ohne Build-Umgebung
 Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist wichtiger).
 """
 import base64
+import urllib.parse
 import json
 import os
 import re
@@ -159,11 +160,14 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
             if len(raw) > 15 * 1024:
                 raise SystemExit(f"{app}: Symbol {sid} ist größer als 15 KB")
             total += len(raw)
-            mime = "image/svg+xml" if f.suffix == ".svg" else "image/png"
-            symbole[sid] = {"word": e["word"], "src": f"data:{mime};base64,{base64.b64encode(raw).decode()}", "changes": e.get("changes", []),
+            if f.suffix == ".svg":                           # SVG als Text (ein Drittel kleiner als Base64); <, >, ", #, % usw. maskiert
+                src = "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(" ".join(raw.decode("utf-8").split()), safe=" /=:;,.-_!*~+@[]{}")   # auch ( ) maskiert: url(#verlauf) soll nicht wie eine Adresse aussehen
+            else:
+                src = f"data:image/png;base64,{base64.b64encode(raw).decode()}"
+            symbole[sid] = {"word": e["word"], "src": src, "changes": e.get("changes", []),
                             "attribution": e.get("attribution", "symbole.urff.app"), "mirror": e.get("mirror")}
-        if total > 150 * 1024:
-            raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 150 KB")
+        if total > 200 * 1024:                              # die App bleibt so unter der Grenze von 800 KB (CODING_LERNAPPS.md)
+            raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 200 KB")
     data = {
         "manifest": manifest,
         "related": related,

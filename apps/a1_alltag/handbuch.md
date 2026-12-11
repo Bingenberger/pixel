@@ -12,7 +12,7 @@ Heftbezug: Heft 1, Modul 0 „Abläufe ordnen, Anleitungen schreiben“. Die Sei
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: richtige Schritte in falscher Reihenfolge (REIHENFOLGE), einen Schritt übersehen oder in der Anleitung vergessen (BEFEHL_FEHLT), und die Erwartung, der Computer wisse schon, was gemeint ist (COMPUTER_VERSTEHT: „Lege es daneben.“, ein Teil, das gar nicht in der Anleitung steht).
 
-Bilder: Die Bildkarten nutzen Bilder von symbole.urff.app (CC BY 4.0), sobald sie freigegeben sind. Bis dahin zeigen die Karten den Text des Schritts groß.
+Bilder: Die Bildkarten zeigen Bild und Text des Schritts. Die Bilder stammen von symbole.urff.app (CC BY 4.0, Nachweis über ⓘ im Startbildschirm).
 
 ## Übung: ordnen
 
