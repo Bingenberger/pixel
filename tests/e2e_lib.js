@@ -1,4 +1,4 @@
-/* Gemeinsame Helfer für die E2E-Tests der Lernapps (Playwright, T13.3–T13.5).
+/* Gemeinsame Helfer für die E2E-Tests der Pixel-Apps (Playwright, T13.3–T13.5).
    Umgebung: PW_PATH = Pfad zum playwright-Modul (sonst "playwright"), CHROME_PATH = Chromium (optional),
              WEBKIT_PATH = WebKit-Startskript pw_run.sh (optional, für --webkit).
    Aufruf der Tests: node tests/e2e_<app>.js [--shots] [--webkit] */
@@ -96,7 +96,7 @@ async function layoutIssues(page) {
     const btns = [...scope.querySelectorAll('button')].filter(vis);
     for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) if (!btns[i].contains(btns[j]) && !btns[j].contains(btns[i]) && hit(btns[i], btns[j])) out.push('Knöpfe überlappen: ' + name(btns[i]) + ' / ' + name(btns[j]));
     // Inhalte ragen aus ihrer Karte
-    for (const sel of ['.work', '.home-pick', '.result-card', '.tool-box', '.bubble']) for (const box of scope.querySelectorAll(sel)) {
+    for (const sel of ['.work', '.home-pick', '.result-card', '.tool-box', '.bubble', '.entry .choice']) for (const box of scope.querySelectorAll(sel)) {
       if (!vis(box)) continue;
       const b = box.getBoundingClientRect();
       for (const el of box.querySelectorAll('*')) { if (!vis(el) || el.closest('svg') && el.tagName !== 'svg') continue; const r = el.getBoundingClientRect(); if (r.right > b.right + 2 || r.bottom > b.bottom + 2 || r.left < b.left - 2 || r.top < b.top - 2) { out.push('ragt aus ' + sel + ': ' + name(el)); break; } }
@@ -125,10 +125,10 @@ async function shotAll(page, label) {
 async function main(app, run) {
   SHOTS = path.join(__dirname, 'screenshots', app);
   if (args.includes('--shots')) { fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS, { recursive: true }); }
-  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lernapps-e2e-'));
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'pixel-e2e-'));
   try {
     console.log('\n=== Chromium ===');
-    await run(await pw.chromium.launch(Object.assign({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }, process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})), 'Chromium', TMP);   // simuliertes Mikrofon (Q8)
+    await run(await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), 'Chromium', TMP);
     if (args.includes('--webkit')) {
       let browser = null;
       try { browser = await pw.webkit.launch(process.env.WEBKIT_PATH ? { executablePath: process.env.WEBKIT_PATH } : {}); }

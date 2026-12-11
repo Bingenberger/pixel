@@ -1,0 +1,25 @@
+/* k0_demo: Spielfeld und Befehlskarten. Farbe ist nie die einzige Information (Pfeil und Wort, Rahmenart bei Rückmeldung). */
+.board-wrap{ display:flex; justify-content:center; flex:1; min-height:0; }
+.board{ width:100%; max-width:24rem; max-height:100%; aspect-ratio:1; }
+.board .cells rect{ fill:#f7f9fb; stroke:#b9c2c9; stroke-width:1.5; }
+.board .sides text{ font:700 17px "Lernapps Schrift", sans-serif; fill:var(--mute); opacity:0; transition:opacity .3s; }
+.board-wrap.show-sides .sides text{ opacity:1; }
+.board .star{ fill:var(--star); stroke:#9a6f00; stroke-width:2; stroke-linejoin:round; }
+.board .fig{ transition:transform .9s ease-in-out; }
+.board .cross{ stroke:var(--hint); stroke-width:3; stroke-dasharray:6 6; }
+.board .path{ stroke:var(--accent-d); stroke-width:5; stroke-linecap:round; }
+.board .path-head{ fill:var(--accent-d); }
+.board .path-num{ font:700 15px "Lernapps Schrift", sans-serif; fill:var(--accent-d); }
+@media (prefers-reduced-motion: reduce){ .board .fig, .board .sides text{ transition:none; } }
+
+.entry .cmds{ display:flex; flex-direction:column; gap:.6rem; }
+.entry .cmds.is-single{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); }     /* zwei Spalten nur, wenn Pfeil und Wort hineinpassen */
+.entry .choice.cmd{ display:flex; justify-content:center; align-items:center; min-width:0; min-height:3.6rem; padding:.4rem .5rem; }
+.cmd-row{ display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; }
+.cmd-card{ display:inline-flex; align-items:center; gap:.3rem; padding:.2rem .45rem; border:.12rem solid #b9c2c9; border-radius:.5rem; background:#fff; }
+.cmd-arrow{ width:1.7rem; height:1.7rem; color:#2f62a3; }
+.cmd-word{ font-size:1rem; white-space:nowrap; }
+.entry .choice.cmd.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.entry .choice.cmd.fb-ok, .entry .choice.cmd.is-solution{ border-color:var(--ok); background:var(--okbg); box-shadow:0 0 0 .16rem var(--ok); }
+.entry .choice.cmd:disabled{ opacity:1; }
+.entry .choice.cmd:disabled:not(.fb-ok):not(.is-solution){ opacity:.55; }

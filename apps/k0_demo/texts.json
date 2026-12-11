@@ -1,0 +1,28 @@
+{
+  "p.1": "Pixel will zum Stern. Tippe den Befehl an.",
+  "p.n": "Pixel will zum Stern. Welches Programm passt? Tippe es an.",
+
+  "h1.1": "Schau genau hin: Liegt der Stern oben, unten, links oder rechts von Pixel?",
+  "h1.n": "Zähle die Schritte bis zum Stern: nach oben oder unten, nach links oder rechts.",
+  "h2": "So kommt Pixel zum Stern: {prog}.",
+
+  "ok.1": "Richtig. Mit dem Befehl „{prog}“ kommt Pixel zum Stern.",
+  "ok.n": "Richtig. Mit dem Programm „{prog}“ kommt Pixel zum Stern.",
+
+  "res.3": "Stark! Du findest sicher den passenden Befehl.",
+  "res.2": "Gut gemacht. Die meisten Befehle passen schon.",
+  "res.1": "Du hast geübt. Schau genau, wo der Stern liegt.",
+  "res.0": "Das war schwer. Wir üben die Befehle in Ruhe noch einmal.",
+
+  "dir.o": "nach oben",
+  "dir.u": "nach unten",
+  "dir.l": "nach links",
+  "dir.r": "nach rechts",
+  "side.o": "oben",
+  "side.u": "unten",
+  "side.l": "links",
+  "side.r": "rechts",
+  "board": "Spielfeld mit 5 mal 5 Feldern. Pixel steht in Spalte {px}, Reihe {py}. Der Stern liegt in Spalte {zx}, Reihe {zy}. Die Reihen zählen von unten.",
+  "fig.pixel": "Pixel",
+  "fig.stern": "Stern"
+}

@@ -1,0 +1,29 @@
+{
+  "index": false,
+  "id": "k0",
+  "file": "k0_demo.html",
+  "title": "Befehle",
+  "subtitle": "Demo-App für den Kern: Tippe den Befehl an",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": [],
+  "modes": [
+    {"id": "befehl", "title": "Tippe den Befehl an", "phase": 2, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Ein Befehl"},
+    {"id": 2, "title": "Zwei Befehle"},
+    {"id": 3, "title": "Drei Befehle"}
+  ],
+  "settings": {"richtungen": false},
+  "settingsInfo": {
+    "richtungen": {"label": "Richtungswörter (oben, unten, links, rechts) immer am Spielfeld zeigen"}
+  },
+  "errorCodes": {
+    "LINKS_RECHTS": "links und rechts vertauscht",
+    "ZAEHLEN±1": "ein Schritt zu viel oder zu wenig"
+  },
+  "competences": [
+    {"id": "befehl", "title": "Einem Weg den passenden Befehl oder das passende Programm zuordnen", "modes": ["befehl"], "hefte": {}}
+  ]
+}
