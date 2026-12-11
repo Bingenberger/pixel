@@ -34,6 +34,13 @@ CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine",
 
 SIZE_TARGET, SIZE_LIMIT = 400 * 1024, 800 * 1024
 
+# Bezugsrahmen und Fehlvorstellungen (CODING_LERNAPPS.md 4.1 und 4.3, K5). Jede Kompetenz nennt mindestens einen Standard.
+MANIFEST_FORMAT = 2       # 2: competences[].standards (Auftrag 1)
+STANDARDS = json.loads((CORE / "standards.json").read_text(encoding="utf-8"))
+ERRORCODES = json.loads((CORE / "errorcodes.json").read_text(encoding="utf-8"))
+STANDARD_IDS = {s["id"]: s for s in STANDARDS["standards"]}
+ERRORCODE_IDS = {c["id"]: c for c in ERRORCODES["codes"]}
+
 IMSMANIFEST = """<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier="{ident}" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
@@ -89,6 +96,9 @@ def js_json(obj) -> str:
 
 
 def check_manifest(app: str, m: dict) -> None:
+    if m.get("format") != MANIFEST_FORMAT:
+        raise SystemExit(f"{app}/manifest.json: \"format\": {MANIFEST_FORMAT} fehlt (gefunden: {m.get('format', 'nichts')}). "
+                         f"Ab Format 2 nennt jede Kompetenz ihre Standards (\"standards\": [Kürzel aus core/standards.json]), siehe README.")
     need = ["id", "file", "title", "klassen", "leitidee", "components", "modes", "levels", "settings", "errorCodes", "competences"]
     missing = [k for k in need if k not in m]
     if missing:
@@ -98,6 +108,15 @@ def check_manifest(app: str, m: dict) -> None:
         for mo in c.get("modes", []):
             if mo not in mode_ids:
                 raise SystemExit(f"{app}/manifest.json: Kompetenz {c['id']} nennt unbekannten Modus {mo}")
+        std = c.get("standards")
+        if not isinstance(std, list) or not std:
+            raise SystemExit(f"{app}/manifest.json: Kompetenz {c['id']} ist ohne Standard (\"standards\": [Kürzel aus core/standards.json])")
+        unknown = [k for k in std if k not in STANDARD_IDS]
+        if unknown:
+            raise SystemExit(f"{app}/manifest.json: Kompetenz {c['id']} nennt unbekannte Standards: {', '.join(map(str, unknown))} (core/standards.json)")
+    unknown = [k for k in m["errorCodes"] if k not in ERRORCODE_IDS]
+    if unknown:
+        raise SystemExit(f"{app}/manifest.json: unbekannte Fehlercodes: {', '.join(unknown)} (core/errorcodes.json)")
 
 
 def build_html(app: str, scorm: bool) -> tuple[dict, str]:
@@ -282,6 +301,12 @@ def heft_labels(m: dict, all_hefte: dict) -> list[str]:
     return out
 
 
+def app_standard_ids(m: dict) -> list[str]:
+    """Standard-Kürzel einer App (alle Kompetenzen, ohne Doppelte, Reihenfolge wie core/standards.json)."""
+    have = {k for c in m["competences"] for k in c["standards"]}
+    return [k for k in STANDARD_IDS if k in have]
+
+
 def link_data(m: dict) -> list[dict]:
     """Übungsformen mit Stufen und Lernwegen für den Link-Generator (nur gültige Parameter, wie engine.levels)."""
     levels = m.get("levels", [])
@@ -305,6 +330,7 @@ def build_index() -> Path:
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))
+        check_manifest(adir.name, m)
         out = DIST / m["file"]
         if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
             continue
@@ -314,7 +340,7 @@ def build_index() -> Path:
         if not out.exists():                                  # noch nicht gebaut: im Regal ausgegraut, keine Karte zum Herunterladen
             apps.append({"code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
                          "area": area_id.get(m["leitidee"], "algorithmen"), "kid": kid, "file": m["file"], "present": False,
-                         "hefte": heft_labels(m, all_hefte), "lp": [], "modes": [], "link": []})
+                         "hefte": heft_labels(m, all_hefte), "standards": app_standard_ids(m), "lp": [], "modes": [], "link": []})
             continue
         if m["leitidee"] not in area_id:
             raise SystemExit(f"{adir.name}: unbekannte Leitidee {m['leitidee']!r} (Übersichtsseite)")
@@ -328,7 +354,7 @@ def build_index() -> Path:
         apps.append({
             "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
             "area": area_id[m["leitidee"]], "kid": kid, "file": m["file"], "present": True, "size": out.stat().st_size,
-            "hefte": heft_labels(m, all_hefte), "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
+            "hefte": heft_labels(m, all_hefte), "standards": app_standard_ids(m), "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
             "link": link_data(m),
             **({"settings": {k: v for k, v in m.get("settings", {}).items() if k in m.get("settingsInfo", {})}, "settingsInfo": m["settingsInfo"],
                 "requiredSettings": m.get("requiredSettings", [])} if m.get("settingsInfo") else {}),      # Einstellungen der App für den Link-Generator
@@ -346,7 +372,9 @@ def build_index() -> Path:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
     data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps if a["present"])], "apps": apps, "bulk": bulk,
-            "kidAreas": [{"id": aid, "title": title} for aid, title in KID_AREAS], "web": WEB, "handbuch": handbuch.index_extra()}
+            "kidAreas": [{"id": aid, "title": title} for aid, title in KID_AREAS], "web": WEB, "handbuch": handbuch.index_extra(),
+            "standards": {"rahmen": [{"id": r["id"], "titel": r["titel"]} for r in STANDARDS["rahmen"]],
+                          "list": [{k: st[k] for k in ("id", "rahmen", "art", "titel", "text", "stelle") if k in st} for st in STANDARDS["standards"]]}}
     parts = {
         "__VERSION__": VERSION,
         "__DATE__": date.today().strftime("%d.%m.%Y"),

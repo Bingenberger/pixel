@@ -16,6 +16,7 @@ node tests/core.test.js | tail -1
 node tests/preset.test.js | tail -1
 node tests/baukasten.test.js | tail -1
 node tests/learningview.test.js | tail -1
+python3 tests/standards_test.py | tail -1
 node "apps/$app/tasks.test.js" | tail -1
 python3 tests/check_dist.py
 node "tests/e2e_$app.js" "${flags[@]}"

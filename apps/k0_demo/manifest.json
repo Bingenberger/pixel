@@ -1,4 +1,5 @@
 {
+  "format": 2,
   "index": false,
   "id": "k0",
   "file": "k0_demo.html",
@@ -24,6 +25,6 @@
     "ZAEHLEN±1": "ein Schritt zu viel oder zu wenig"
   },
   "competences": [
-    {"id": "befehl", "title": "Einem Weg den passenden Befehl oder das passende Programm zuordnen", "modes": ["befehl"], "hefte": {}}
+    {"id": "befehl", "title": "Einem Weg den passenden Befehl oder das passende Programm zuordnen", "modes": ["befehl"], "standards": ["GI-I2-K2", "LP-M-WEG", "MKR-6.2"], "hefte": {}}
   ]
 }

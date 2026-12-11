@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "hinweis": "Gemeinsamer Katalog der Fehlvorstellungen nach CODING_LERNAPPS.md 4.3. Das Manifest einer App nennt in errorCodes nur Codes aus dieser Datei (build.py prüft das); der Text dort darf die Fehlvorstellung für die App genauer fassen.",
+ "codes": [
+  {"id": "PERSPEKTIVE", "text": "Links und rechts aus eigener Sicht statt aus Sicht der Figur"},
+  {"id": "LINKS_RECHTS", "text": "Drehrichtung vertauscht"},
+  {"id": "DREHEN_ALS_GEHEN", "text": "Drehen wird als Schritt in die neue Richtung gedeutet"},
+  {"id": "ZAEHLEN±1", "text": "Ein Schritt zu viel oder zu wenig (Startfeld mitgezählt)"},
+  {"id": "REIHENFOLGE", "text": "Richtige Befehle, falsche Reihenfolge"},
+  {"id": "BEFEHL_FEHLT", "text": "Fehlersuche: Im Programm fehlt ein Befehl"},
+  {"id": "BEFEHL_ZUVIEL", "text": "Fehlersuche: Im Programm steht ein Befehl zu viel"},
+  {"id": "BEFEHL_FALSCH", "text": "Fehlersuche: Im Programm steht ein falscher Befehl"},
+  {"id": "SCHLEIFE_ANZAHL±1", "text": "Wiederholungszahl um eins daneben"},
+  {"id": "SCHLEIFE_NUR_LETZTER", "text": "Meint, nur der letzte Befehl werde wiederholt"},
+  {"id": "SCHLEIFE_KOERPER", "text": "Befehl steht fälschlich in oder außerhalb der Wiederholung"},
+  {"id": "EREIGNIS_FALSCH", "text": "Falsches Ereignis gewählt; meint, Programme laufen „von selbst“"},
+  {"id": "GLEICHZEITIG", "text": "Meint, zwei Programme der Figur liefen nacheinander statt nebeneinander"},
+  {"id": "BEDINGUNG_UMGEKEHRT", "text": "Falls- und Sonst-Zweig vertauscht"},
+  {"id": "BEDINGUNG_EINMAL", "text": "Meint, „falls“ prüfe dauerhaft; prüft aber nur im Moment der Ausführung"},
+  {"id": "ZAEHLER_SETZEN_AENDERN", "text": "„Setze auf“ und „ändere um“ verwechselt"},
+  {"id": "ZAEHLER_ALT", "text": "Rechnet mit dem alten Wert weiter"},
+  {"id": "COMPUTER_VERSTEHT", "text": "Erwartet, dass der Computer die Absicht errät (unvollständiges Programm)"}
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "hinweis": "Bezugsrahmen nach CODING_LERNAPPS.md 4.1. Jede Kompetenz im Manifest einer App nennt mindestens ein Kürzel aus dieser Datei (build.py prüft das). Neue Kürzel nur hier ergänzen.",
+ "rahmen": [
+  {"id": "GI", "titel": "GI-Empfehlungen „Kompetenzen für informatische Bildung im Primarbereich“ (2019)", "kurz": "GI", "quelle": "https://dl.gi.de/handle/20.500.12116/20121"},
+  {"id": "LP-SU", "titel": "Lehrplan Sachunterricht NRW (2021), Bereich „Technik, digitale Technologien und Arbeit“", "kurz": "Lehrplan Sachunterricht", "quelle": "https://lehrplannavigator.nrw.de/system/files/media/document/file/ps_lp_su_einzeldatei_2021_08_02.pdf"},
+  {"id": "MKR", "titel": "Medienkompetenzrahmen NRW, Bereich 6 „Problemlösen und Modellieren“", "kurz": "Medienkompetenzrahmen", "quelle": "https://www.schulministerium.nrw/sites/default/files/documents/Medienkompetenzrahmen_NRW.pdf"},
+  {"id": "QUER", "titel": "Querbezüge: Lehrplan Mathematik NRW und KMK-Strategie „Bildung in der digitalen Welt“", "kurz": "Querbezüge", "quelle": "https://schulentwicklung.nrw.de/materialdatenbank/material/download/11333"}
+ ],
+ "standards": [
+  {"id": "GI-I1", "rahmen": "GI", "art": "Inhaltsbereich", "titel": "Information und Daten"},
+  {"id": "GI-I2", "rahmen": "GI", "art": "Inhaltsbereich", "titel": "Algorithmen", "text": "Grundbausteine: Anweisung, Sequenz, Wiederholung, Verzweigung."},
+  {"id": "GI-I2-K2", "rahmen": "GI", "art": "Erwartung Ende Klasse 2", "oben": "GI-I2", "titel": "Algorithmen, Ende Klasse 2", "text": "Algorithmen der Lebenswelt ausführen; Grundbausteine verwenden; Algorithmen alltagssprachlich beschreiben."},
+  {"id": "GI-I2-K4", "rahmen": "GI", "art": "Erwartung Ende Klasse 4", "oben": "GI-I2", "titel": "Algorithmen, Ende Klasse 4", "text": "Algorithmen mit Grundbausteinen entwerfen, realisieren und testen; in verschiedenen formalen Darstellungen darstellen; mit Fachsprache vergleichen; ein Informatiksystem programmieren."},
+  {"id": "GI-I3", "rahmen": "GI", "art": "Inhaltsbereich", "titel": "Sprachen und Automaten"},
+  {"id": "GI-I3-K4", "rahmen": "GI", "art": "Erwartung Ende Klasse 4", "oben": "GI-I3", "titel": "Sprachen und Automaten, Ende Klasse 4", "text": "Zustände und Übergänge beschreiben; Automaten auch durch Programmieren steuern; die Notwendigkeit einer formalen Sprache erläutern."},
+  {"id": "GI-I4", "rahmen": "GI", "art": "Inhaltsbereich", "titel": "Informatiksysteme"},
+  {"id": "GI-I5", "rahmen": "GI", "art": "Inhaltsbereich", "titel": "Informatik, Mensch und Gesellschaft"},
+  {"id": "GI-P1", "rahmen": "GI", "art": "Prozessbereich", "titel": "Modellieren und Implementieren"},
+  {"id": "GI-P2", "rahmen": "GI", "art": "Prozessbereich", "titel": "Begründen und Bewerten"},
+  {"id": "GI-P3", "rahmen": "GI", "art": "Prozessbereich", "titel": "Strukturieren und Vernetzen"},
+  {"id": "GI-P4", "rahmen": "GI", "art": "Prozessbereich", "titel": "Kommunizieren und Kooperieren"},
+  {"id": "GI-P5", "rahmen": "GI", "art": "Prozessbereich", "titel": "Darstellen und Interpretieren"},
+  {"id": "LP-SU-SEQ", "rahmen": "LP-SU", "art": "Erwartung Ende Klasse 4", "titel": "Eine Sequenz programmieren", "stelle": "S. 192", "pruefen": "Seitenzahl und Spalte am Original"},
+  {"id": "LP-SU-EVA", "rahmen": "LP-SU", "art": "Erwartung Ende Klasse 4", "titel": "EVA-Prinzip", "text": "Das EVA-Prinzip (Eingabe, Verarbeitung, Ausgabe) an einem Beispiel simulieren und beschreiben.", "stelle": "S. 192", "pruefen": "Seitenzahl und Spalte am Original"},
+  {"id": "LP-SU-COD", "rahmen": "LP-SU", "art": "Bereich „Demokratie und Gesellschaft“", "titel": "Codierung und Verschlüsselung unterscheiden", "text": "Nur für eine spätere Erweiterung.", "stelle": "S. 185", "pruefen": "Seitenzahl und Spalte am Original"},
+  {"id": "MKR-6.1", "rahmen": "MKR", "art": "Teilkompetenz", "titel": "Prinzipien der digitalen Welt", "text": "Grundlegende Prinzipien und Funktionsweisen der digitalen Welt identifizieren, kennen, verstehen und bewusst nutzen."},
+  {"id": "MKR-6.2", "rahmen": "MKR", "art": "Teilkompetenz", "titel": "Algorithmen erkennen", "text": "Algorithmische Muster und Strukturen in verschiedenen Kontexten erkennen, nachvollziehen und reflektieren."},
+  {"id": "MKR-6.3", "rahmen": "MKR", "art": "Teilkompetenz", "titel": "Modellieren und Programmieren", "text": "Probleme formalisiert beschreiben, eine strukturierte, algorithmische Sequenz planen, diese durch Programmieren umsetzen und die gefundene Lösung beurteilen."},
+  {"id": "MKR-6.4", "rahmen": "MKR", "art": "Teilkompetenz", "titel": "Bedeutung von Algorithmen", "text": "Einflüsse von Algorithmen und die Auswirkung der Automatisierung von Prozessen in der digitalen Welt beschreiben und reflektieren."},
+  {"id": "LP-M-WEG", "rahmen": "QUER", "art": "Lehrplan Mathematik NRW", "titel": "Nach einem Wegeplan im Raum orientieren", "text": "Bezug zu MKR 6.2 und 6.3."},
+  {"id": "LP-M-ALG", "rahmen": "QUER", "art": "Lehrplan Mathematik NRW", "titel": "Strukturiert, auch algorithmisch vorgehen", "text": "Bezug zu MKR 6.3."},
+  {"id": "KMK-5.5", "rahmen": "QUER", "art": "KMK-Strategie „Bildung in der digitalen Welt“ (2017)", "titel": "Algorithmen erkennen und formulieren"}
+ ]
+}
