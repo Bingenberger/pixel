@@ -10,13 +10,14 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
 | `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heftseiten folgen mit Auftrag 9 |
 | `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
+| `r2_fehlersuche` Fehler suchen (Modul 2) | fertig (Auftrag 7), vier Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
 
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
 | Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3) |
-| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5) |
+| Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5); Zahlen auf Karten ändern, Befehl antippen (Auftrag 7) |
 
 ## Bauen und testen
 
@@ -45,6 +46,8 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Aufgaben `r1_wege` | `node apps/r1_wege/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt, Lösung über `LA.Grid.simulate` nachgerechnet, Länge und Befehle der Stufe, keine Wand auf dem Weg, genau eine passende Karte, Fehlercodes der Ablenker), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle für Hilfe 1, schnelle Ausführung = Rasterwelt (~1 min) |
 | Browser, `r1_wege` | `node tests/e2e_r1_wege.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Ziehen, Feld mit Pfeiltasten), Aufleuchten im Takt, Schritt, Tempo, Abbruch zählt nicht, volles Programm in einer Zeile ohne Rollen, Rückmeldestufen mit Abweichungsstelle, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
 | Aufgaben `a1_alltag` | `node apps/a1_alltag/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (Lösung angenommen, Reihenfolge unabhängig nachgerechnet, Karten nie schon richtig, höchstens zwei richtige Reihenfolgen, genau eine passende Karte, jede passende Stelle richtig, Legebild = Anleitung, Lösung aus den Bausteinen legbar), jeder Fehlercode durch einen eigenen Test, Hilfe-1-Stelle, Bilder im Manifest und in der Bibliothek |
+| Aufgaben `r2_fehlersuche` | `node apps/r2_fehlersuche/tasks.test.js` | 10 000 Aufgaben je Übungsform × Stufe × Lernweg (gültige Welt, Lösung über `LA.Grid.simulate` nachgerechnet, Länge und Befehle der Stufe, fehlerhaftes Programm verfehlt das Ziel, eingebaute Fehlerart genau nachgeprüft, alle Antworten unabhängig nachgerechnet: Ausgänge, antippbare Befehle, bei „Zwei Fehler“ reicht kein einzelner Eingriff), jeder Fehlercode durch einen eigenen Test, Abweichungsstelle für Hilfe 1 (~1,5 min; `R2_N=500` für einen schnellen Lauf) |
+| Browser, `r2_fehlersuche` | `node tests/e2e_r2_fehlersuche.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antwort antippen, Befehl antippen und mit der Tastatur wählen, Befehl wegwerfen, Zahl ändern, neu legen), Rückmeldestufen mit Weg, markierter Stelle und Vorführung, Fehlercodes im Protokoll, Beispiel im Lernweg F, Layout in vier Formaten mit vollem Programm (dazu Handy) |
 | Browser, `a1_alltag` | `node tests/e2e_a1_alltag.js [--webkit] [--shots]` | jede Übungsform über die Oberfläche (Antippen, Finger), Rückmeldestufen mit markierter Stelle, Fehlercodes im Protokoll, Pixel bleibt bei „daneben“ stehen, Rollenwechsel, Beispiel im Lernweg F, Drehen des Tablets, Layout in vier Formaten mit längster Anleitung (dazu Handy) |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
@@ -234,4 +237,16 @@ Neu in Auftrag 6 (`a1_alltag`, Einzelheiten in `apps/a1_alltag/README.md`):
 - **Fehlercodes aus abgewandelten Lösungen:** Weggelassener Satz → `BEFEHL_FEHLT`, zwei vertauschte Sätze → `REIHENFOLGE`, Teil außerhalb der Anleitung bzw. ungenaue Angabe → `COMPUTER_VERSTEHT`. Bei „Welcher Schritt fehlt?“: falsche Karte → `BEFEHL_FEHLT`, richtige Karte an falscher Stelle → `REIHENFOLGE`.
 - **Drehen des iPads:** WebKit rechnet Größen mit Container-Einheiten in tiefer liegenden Elementen nach einer Größenänderung nicht neu (das Brett behielt die Größe aus dem Hochformat). Die App hängt deshalb den Arbeitsbereich nach jeder Größenänderung einmal aus und wieder ein. Ein eigener Test prüft das in WebKit.
 - **Größe:** `a1_alltag.html` ist mit 45 Bildern (175 KB) 526 KB groß, über dem Ziel von 400 KB, unter der Grenze von 800 KB. Ohne Bilder wären es 328 KB.
+
+Neu in Auftrag 7 (`r2_fehlersuche`, Einzelheiten in `apps/r2_fehlersuche/README.md`):
+
+- **Stufen** (in 5.8 nur Vorschlag): 1 Pfeile, bis 5 Befehle · 2 Pfeile mit Zahlen („→ 3“), bis 6 Befehle · 3 gehe/drehe aus Sicht von Pixel, bis 6 Befehle · 4 dasselbe, bis 8 Befehle, Start in jeder Blickrichtung. Zahlen von 1 bis 5, damit „falsche Zahl“ als Fehlerart ab Stufe 2 vorkommt.
+- **Wände schon in Stufe 1:** Vertauschte Pfeile ändern auf freiem Feld das Ziel nicht (die Schritte addieren sich gleich). Eine oder zwei Wände machen die Fehlerart „vertauschte Reihenfolge“ sichtbar.
+- **Gültig nur, wenn Pixel das Ziel verfehlt** (Auftrag 7). Anstoßen an Wand oder Rand gilt als verfehlt, auch wenn Pixel dabei auf dem Stern steht.
+- **Begründung ohne Schreiben:** „Läuft das Programm zum Ziel?“ hat vier Antworten, die Ja/Nein und den Grund zusammen nennen („Nein, Pixel stößt an eine Wand oder an den Rand.“, „… geht über den Stern hinaus.“, „… kommt gar nicht zum Stern.“). Stimmen zwei Gründe, zählt jeder. Etwa jedes dritte Programm ist richtig.
+- **Zeigen nach dem Ergebnis (D7):** Richtig ist jeder Befehl, an dem ein einzelner Eingriff (löschen, ersetzen, mit einem anderen tauschen) Pixel zum Stern bringt. Aufgaben, bei denen das für jeden Befehl gilt, werden verworfen. Ein fehlender Befehl kommt beim Zeigen nicht vor. Hilfe 1 zeigt hier den richtigen Weg gestrichelt und lässt das fehlerhafte Programm laufen, ohne die Stelle zu markieren (sonst wäre Hilfe 1 schon die Lösung). Hilfe 2 markiert und nennt die Fehlerart.
+- **Fehlercodes:** Übersehener Fehler (Ja bei fehlerhaftem Programm, falscher Befehl beim Zeigen) → Code der eingebauten Art. Beim Reparieren aus dem Vergleich mit abgewandelten Programmen: Zahl um eins, löschen, tauschen, ersetzen, zuletzt einfügen. „Zwei Fehler“ ohne einzelnen Code.
+- **Blockeditor:** Option `zahlen` (Zahlen gelegter Karten bleiben antippbar, 48 px; Richtungen fest), Option `onTippe` (nur lesen: Befehl antippen) und Methode `waehle`. Karten mit Zahl zeigen Pfeil und Zahl ohne Richtungswort.
+- **Drehen des iPads:** derselbe Ausweg wie in `a1_alltag` (Arbeitsbereich nach einer Größenänderung aus- und wieder einhängen); ohne ihn war der Arbeitsbereich in WebKit nach dem Drehen zu groß. Nachgetragen auch in `r1_wege`: Dort schlug der WebKit-Layouttest aus demselben Grund fehl (sieben Prüfungen, Laptop und Tafel nach dem Hochformat).
+- **Größe:** `r2_fehlersuche.html` ist 434 KB groß (wie `r1_wege`, über dem Ziel, unter der Grenze).
 
