@@ -262,4 +262,4 @@ Neu in Auftrag 8 (`r3_wiederholung`, Einzelheiten in `apps/r3_wiederholung/READM
 - **„Wiederholung in der Wiederholung“:** Höchstzahl so knapp, dass die naheliegende Lösung mit nur einer Wiederholung nicht passt; 7 × 7 Felder, kleine Zahlen.
 - **Hilfe 1 in Wiederholungen:** `verfolge` ordnet jedem Ereignis der Rasterwelt Takt und Pfad des Blocks zu. Hilfe 1 lässt das Programm bis zum ersten falschen Strich (oder zum Anstoßen) laufen und markiert die Karte in der Klammer. Ist das Bild richtig, aber zu lang, sagt Hilfe 1 „Es geht kürzer“ (Protokoll: „sonst“).
 - **Rasterwelt:** `vorlage` (vorgezeichnete Striche, grau gestrichelt und breiter als die blaue Malspur). **Blockeditor:** Klammer in der Kartenansicht waagerecht; `passe` zählt nur Karten.
-- **Größe:** `r3_wiederholung.html` ist etwa 440 KB groß (wie `r1_wege` und `r2_fehlersuche`).
+- **Größe:** `r3_wiederholung.html` ist 445 KB groß (wie `r1_wege` und `r2_fehlersuche` über dem Ziel, unter der Grenze); SCORM-Paket 145 KB.
