@@ -110,6 +110,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [lv.savefail]  Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.
 [lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
 [lv.preview]  Vorschau: Es wird nichts gespeichert.
+[ip.grenze]  Pixel hat schon sehr viele Schritte gemacht. Darum hält das Programm jetzt an. Läuft eine Wiederholung immer weiter?
 
 Titel im Manifest
 -----------------

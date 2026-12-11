@@ -12,6 +12,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
+| Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
 
 ## Bauen und testen
 
@@ -31,6 +32,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Vorgaben, Baukasten, LearningView | `node tests/preset.test.js`, `baukasten.test.js`, `learningview.test.js` | Kursbaukasten-Vorgaben, ZIP und Link, LearningView-Protokoll |
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Lernweg, Lösbarkeit, Fehlercodes |
 | Standards, Fehlercodes | `python3 tests/standards_test.py` | Kataloge gegen CODING_LERNAPPS.md 4.1/4.3, Build-Abbruch bei Kompetenz ohne Standard, unbekanntem Kürzel oder Fehlercode, Tabellen im Handbuch |
+| Programmformat, Interpreter | `node tests/interp.test.js` | jeder Block der Stufen 1–5 gegen eine Test-Welt (`tests/lib/testwelt.js`), Reihum mit zwei Skripten, Endlosschutz, unbekannte Blöcke, Wiederholbarkeit, 1000 Zufallsprogramme |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
@@ -43,7 +45,7 @@ So hängen sie nicht davon ab, welche Apps es gerade gibt. Das echte `dist/` ble
 ## Aufbau
 
 - `core/` – Kernbibliothek (Namensraum `LA`): `base`, `rng`, `speech`, `storage`, `profiles`, `log`, `engine`, `feedback`, `numpad`, `inputs`, `embed`, `preset`, `scorm`, `learningview`, `hefte`, `teacher`, `lvui`, `qr`, `link`, `shell`, dazu `core.css`, `texts.json`, `template.html`, `index_template.html` (Regal), `baukasten/`.
-  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch). Neue Komponenten (`interp`, `grid`, `blocks`, `buehne`) kommen mit den Aufträgen 2 bis 4 und 11.
+  `core/components/`: `reasons` (Begründen mit Satzbausteinen), `cover` (Abdecktuch), `programm` (Programmformat und Blockvorrat), `interp` (Ausführung; braucht `programm`, im Manifest `"components": ["programm", "interp"]`). Noch offen: `grid`, `blocks`, `buehne` (Aufträge 3, 4 und 11).
 - `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `handbuch.md`, `README.md`.
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL), Eulen und Fuchs als Begleiter der Lernwege, Symbole der Bedienung.
 - `handbuch/grundlagen.md` – allgemeine Kapitel des Lehrerhandbuchs (vorläufig, vollständig mit Auftrag 19).
@@ -67,6 +69,23 @@ Die Suche findet Apps auch über Standard-Kürzel: `MKR-6.3` genau, `GI-I2` alle
 - Manifest ab **Format 2** (`"format": 2`): Jede Kompetenz nennt `"standards": [Kürzel, …]`. `errorCodes` darf nur Codes aus dem Katalog nennen, der Text dort darf die Fehlvorstellung für die App genauer fassen.
   `build.py` bricht ab bei fehlendem Format, bei einer Kompetenz ohne Standard, bei unbekanntem Kürzel und bei unbekanntem Fehlercode.
 - Das Handbuch erzeugt daraus die Kapitel „Standards“ und „Fehlercodes“ (am Ende der Grundlagen) und nennt bei jeder App ihre Standards.
+
+## Programme und Interpreter
+
+Format nach CODING_LERNAPPS.md 5.4 (`{ "v": 1, "skripte": [{ "wenn": {…}, "tue": […] }] }`), beschrieben in `core/components/programm.js`.
+
+| Stufe | Blöcke (`b`) und Felder |
+|---|---|
+| 1 | `gehe` n · `gehenach` r (oben/unten/links/rechts), n (ohne n: 1) · `drehe` r (links/rechts) · `gehezu` x, y · `sage` text · `ton` ton (c d e f g a h c2) · `warte` n (Sekunden) · `zeige` · `verstecke` |
+| 2 | `wiederhole` n, tue · `immer` tue |
+| 3 | `sende` name · `szene` name |
+| 4 | `falls` bed, tue, sonst (sonst darf fehlen) · `bis` bed, tue |
+| 5 | `setze` z, n · `aendere` z, n |
+
+Ereignisse (`wenn.typ`): `start` (1) · `angetippt`, `knopf` name, `taste` richtung, `nachricht` name, `szene` name (3).
+Bedingungen (`bed.t`): `frei` wo (vorn/links/rechts), `beruehrt` was („rand“ oder Figur), `muenze` (4) · `zaehler` z, op (= < >), n (5).
+Werte: Zahl, `{ "z": "Name" }` oder `{ "zufall": [von, bis] }`, die beiden letzten ab Stufe 5.
+`LA.Programm.pruefe(programm, { stufe })` prüft die Regeln aus 5.4 und 5.5 (für Heft-Lösungen, Aufgaben und Tests).
 
 ## Veröffentlichen über GitHub Pages
 
@@ -112,3 +131,17 @@ Neu in Auftrag 1:
 Pixel, Quelltext, Texte und Zeichnungen sind gemeinfrei gewidmet nach **CC0 1.0 Universal** (Datei `LICENSE`).
 Ausnahmen: Bilder von symbole.urff.app stehen unter **CC BY 4.0** (Namensnennung in jeder App, die sie nutzt).
 Die eingebettete Schrift, eine Teilmenge von Andika New Basic (SIL International), steht unter der **SIL Open Font License 1.1** (`assets/fonts/OFL.txt`).
+
+Neu in Auftrag 2:
+
+- **Blocknamen** sind kurze deutsche Wörter (`gehe`, `gehenach`, `drehe`, `gehezu`, `sage`, `ton`, `warte`, `zeige`, `verstecke`, `wiederhole`, `immer`, `sende`, `szene`, `falls`, `bis`, `setze`, `aendere`), passend zum Beispiel in 5.4. „falls“ und „falls … sonst“ sind ein Block, „sonst“ darf fehlen.
+- **Takt:** Jedes laufende Skript führt je Takt genau einen Block aus, die Skripte reihum in der Reihenfolge, in der sie gestartet wurden. Ein Befehl dauert so viele Takte, wie die Welt meldet (in der Rasterwelt: ein Feld je Takt). Solange er dauert, bleibt der Block hell.
+- **Klammerblöcke leuchten sichtbar:** Der Kopf von `wiederhole`, `immer`, `bis` und `falls` braucht einen eigenen Takt, zu Beginn jedes Durchlaufs oder beim Prüfen der Bedingung (D4). Das Ende einer Wiederholung mit fester Anzahl kostet keinen Takt.
+- **Anzahl der Wiederholungen** wird beim Eintritt einmal bestimmt. Ändert sich der Zähler danach, ändert das die Anzahl nicht (wie Scratch).
+- **`warte`:** 1 Sekunde = 4 Takte (`takteProSekunde`); mit der Voreinstellung 250 ms je Takt läuft das in Echtzeit.
+- **Nachrichten und Szenenwechsel** starten ihre Empfänger im nächsten Takt. Ein Empfänger, der gerade läuft, beginnt von vorn. „Start“ beendet vorher alles, was läuft. Zähler behalten ihren Wert bis zum nächsten neuen Interpreter (wichtig für ZAEHLER_ALT im Studio).
+- **Bereiche zur Laufzeit:** Schritte 0 bis 99, Wiederholungen 0 bis 999, Warten 0 bis 60 Sekunden, Zähler −9999 bis 9999, Koordinaten ab 1. Ungültige Werte zählen als 0, Texte werden nach 40 Zeichen abgeschnitten. `pruefe` ist strenger (z. B. Schritte höchstens 99, Bühne 16 × 12).
+- **Unbekanntes:** Unbekannte Blöcke und ungültige Auswahlwerte (z. B. `drehe` nach „oben“) werden ohne Takt übersprungen. Unbekannte Ereignisse starten nie, unbekannte Bedingungen gelten als „nein“. Beim Laden bleibt alles erhalten und wird mit Pfad gemeldet, so geht beim Speichern nichts verloren.
+- **Mehrere Figuren:** `LA.Interp.create` nimmt auch `[{ figur, programm }, …]`. „Wenn ich angetippt werde“ startet nur die Skripte der angetippten Figur (Vorbereitung für die Bühne, Auftrag 11).
+- **Endlosschutz:** Nach `maxSchritte` Takten (Voreinstellung 2000) endet der Lauf mit dem Kindertext `ip.grenze`. Das Studio setzt später `maxSchritte: Infinity`.
+

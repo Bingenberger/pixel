@@ -70,4 +70,4 @@ Neu statt `z0_demo`: die Demo-App `apps/k0_demo` mit `tests/e2e_k0_demo.js` (abg
 - Auftrag 1 (K5): `core/standards.json`, `core/errorcodes.json` neu. `build.py`: `MANIFEST_FORMAT = 2`, Prüfung von Standards und Fehlercodes in `check_manifest` (auch beim Bau des Regals), Standards je App in den Regal-Daten.
   `handbuch.py`: Kapitel „Standards“ und „Fehlercodes“ werden erzeugt, Standards je App. `core/index_template.html`: Ansicht „Standards“, Suche nach Kürzel, Spalte und Kartenzeile „Standards“.
   `tests/check_dist.py`: „Lehrplan Mathematik“ erlaubt. Neu: `tests/standards_test.py`.
-
+- Auftrag 2: neue Komponenten `core/components/programm.js` und `interp.js`. `core/texts.json`: Schlüssel `ip.grenze`. Neu: `tests/interp.test.js`, `tests/lib/testwelt.js`.
