@@ -113,7 +113,7 @@
 
     /* Export / Import (JSON-Datei). mode 'profiles': nur Klassenliste übernehmen, 'all': mit Arbeitsständen. */
     exportAll(withData) {
-      const out = { type: 'ggs-lernapps-export', v: LA.FORMAT_VERSION, app: LA.storage.appId, date: new Date().toISOString().slice(0, 10),
+      const out = { type: 'ggs-coding-export', v: LA.FORMAT_VERSION, app: LA.storage.appId, date: new Date().toISOString().slice(0, 10),
         profiles: profiles.root.profiles, settings: profiles.root.settings };
       if (withData) {
         out.data = {};
@@ -125,7 +125,7 @@
       return out;
     },
     importAll(obj) {
-      if (!obj || obj.type !== 'ggs-lernapps-export' || !Array.isArray(obj.profiles)) return { ok: false, added: 0, data: 0 };
+      if (!obj || obj.type !== 'ggs-coding-export' || !Array.isArray(obj.profiles)) return { ok: false, added: 0, data: 0 };
       const sameApp = obj.app === LA.storage.appId;
       let added = 0, data = 0;
       for (const p of obj.profiles) {

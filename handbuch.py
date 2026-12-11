@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lehrerhandbuch der Mathe-Lernapps: PDF, DOCX und die Texte für die Übersichtsseite.
+"""Lehrerhandbuch von Pixel: PDF, DOCX und die Texte für die Übersichtsseite.
 
     python3 build.py --handbuch     # PDF und DOCX nach dist/handbuch/, danach die Übersichtsseite
 
@@ -31,10 +31,10 @@ import build as B
 SRC = B.ROOT / "handbuch"
 OUT = B.DIST / "handbuch"
 BILDER = OUT / "bilder"
-PDF_NAME, DOCX_NAME = "mathe_lernapps_lehrerhandbuch.pdf", "mathe_lernapps_lehrerhandbuch.docx"
+PDF_NAME, DOCX_NAME = "pixel_lehrerhandbuch.pdf", "pixel_lehrerhandbuch.docx"
 SEITEN = OUT / "seiten.json"            # Seitenzahlen im PDF (für Verweise auf der Übersichtsseite)
 LP = {"F": "Kleine Schritte", "S": "Standard", "Fuchs": "Forscher"}
-WEB = "bingenberger.github.io/mathe_lernapps"
+WEB = "bingenberger.github.io/pixel"
 
 
 # ---------------------------------------------------------------- Texte lesen
@@ -138,7 +138,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
     secs = dict(sections(src))
     for need in ("Kern", "Unterricht"):
         if need not in secs:
-            raise SystemExit(f"{src.relative_to(B.ROOT)}: Abschnitt „## {need}“ fehlt")
+            raise SystemExit(f"{B.rel(src)}: Abschnitt „## {need}“ fehlt")
     stem = Path(m["file"]).stem
     modes, missing = [], []
     for mo in m["modes"]:
@@ -151,7 +151,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
                       "img": f"handbuch/bilder/{img.name}" if img.exists() else None, "_path": img})
     extra = [k[7:] for k in secs if k.startswith("Übung: ") and k[7:] not in {mo["id"] for mo in m["modes"]}]
     if missing or extra:
-        raise SystemExit(f"{src.relative_to(B.ROOT)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
+        raise SystemExit(f"{B.rel(src)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
     info = m.get("settingsInfo") or {}
     return {
         "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": klassen(m["klassen"]),
@@ -210,11 +210,11 @@ CSS = """
 @font-face{ font-family:"Lernapps Schrift"; font-weight:400; src:url(data:font/woff2;base64,__FONT400__) format("woff2"); }
 @font-face{ font-family:"Lernapps Schrift"; font-weight:700; src:url(data:font/woff2;base64,__FONT700__) format("woff2"); }
 @page{ size:A4; margin:15mm 16mm 17mm;
-  @bottom-left{ content:"Mathe-Lernapps · Lehrerhandbuch"; font:8pt "Lernapps Schrift", sans-serif; color:#5c656b; }
+  @bottom-left{ content:"Pixel · Lehrerhandbuch"; font:8pt "Lernapps Schrift", sans-serif; color:#5c656b; }
   @bottom-right{ content:counter(page); font:700 9pt "Lernapps Schrift", sans-serif; color:#2a3033; } }
 @page cover{ margin:0; @bottom-left{ content:none; } @bottom-right{ content:none; } }
 :root{ --ink:#2a3033; --mute:#5c656b; --line:#d5dade; --karo:#c9dcec;
-  --zahlen:#2f62a3; --muster:#7a5ea8; --groessen:#2e7d4a; --raum:#b4570c; --daten:#ae2f2b; }
+  --algorithmen:#2f62a3; --sprachen:#7a5ea8; --daten:#2e7d4a; --systeme:#b4570c; --gesellschaft:#ae2f2b; }
 *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 html{ font-size:10pt; }
 body{ margin:0; font-family:"Lernapps Schrift","Trebuchet MS",sans-serif; line-height:1.42; color:var(--ink); hyphens:auto; }
@@ -224,7 +224,7 @@ ul{ padding-left:1.1em; } li{ margin:.12em 0; }
 code{ font-family:inherit; font-weight:700; background:#eef1f4; padding:0 .25em; border-radius:.2em; }
 strong{ font-weight:700; }
 
-/* Titelseite: Rechenkästchen wie auf der Übersichtsseite */
+/* Titelseite: Kästchenpapier wie auf der Übersichtsseite */
 .cover{ page:cover; height:297mm; padding:32mm 22mm 24mm; display:flex; flex-direction:column; background:#fff;
   background-image:linear-gradient(var(--karo) .3mm, transparent .3mm), linear-gradient(90deg, var(--karo) .3mm, transparent .3mm);
   background-size:5mm 5mm; }
@@ -337,12 +337,12 @@ def print_html(apps: list[dict], chapters: list[dict], pages: dict) -> str:
     owl = B.svg_inline(B.ASSETS / "svg" / "eule-grau.svg").replace(' role="img" aria-label="Eule"', "")
     n_modes = sum(len(a["modes"]) for a in apps)
     cover = f'''<section class="cover"><div class="owl">{owl}</div>
-<h1>Lehrerhandbuch</h1><p class="sub">Mathe-Lernapps für die Klassen 1 bis 3</p>
+<h1>Lehrerhandbuch</h1><p class="sub">Pixel – Programmieren für die Klassen 2 bis 4</p>
 <p class="lead">{len(apps)} Apps und {n_modes} Spielvarianten, jede mit Bildschirmfoto und didaktischer Funktion. Dazu Grundlagen zu Lernprofilen, Rückmeldung, Diagnose und dem Bereich für Lehrkräfte.</p>
 <div class="dots">{"".join(f'<span style="background:var(--{aid})"></span>' for aid, _ in B.AREAS)}</div>
 <p class="foot">Stand {today} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p></section>'''
     css = CSS.replace("__FONT400__", B.b64(B.ASSETS / "fonts" / "andika-400.woff2")).replace("__FONT700__", B.b64(B.ASSETS / "fonts" / "andika-700.woff2"))
-    return f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Mathe-Lernapps</title><style>{css}</style></head><body>{cover}{"".join(toc)}{"".join(basics)}{"".join(body)}</body></html>'
+    return f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Pixel</title><style>{css}</style></head><body>{cover}{"".join(toc)}{"".join(basics)}{"".join(body)}</body></html>'
 
 
 def chrome() -> str:
@@ -391,11 +391,11 @@ def docx_html(apps: list[dict], chapters: list[dict]) -> str:
     e = html.escape
     def data_uri(p: Path) -> str:
         return "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
-    out = ['<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Mathe-Lernapps</title>',
+    out = ['<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Pixel</title>',
            '<style>body,h1,h2,h3{font-family:Arial,sans-serif} body{font-size:10pt} h1{font-size:18pt;color:#2a3033} h2{font-size:13pt} h3{font-size:11pt;margin:0}'
            ' p{margin:0 0 4pt 0} .cap{font-size:9pt;color:#5c656b;margin-bottom:8pt} td{vertical-align:top;font-size:10pt} .meta{font-size:8.5pt;color:#5c656b}</style></head><body>',
-           '<h1>Lehrerhandbuch Mathe-Lernapps</h1>',
-           f'<p>Mathe-Lernapps für die Klassen 1 bis 3: {len(apps)} Apps und {sum(len(a["modes"]) for a in apps)} Spielvarianten mit Bildschirmfoto und didaktischer Funktion.</p>',
+           '<h1>Lehrerhandbuch Pixel</h1>',
+           f'<p>Pixel für die Klassen 2 bis 4: {len(apps)} Apps und {sum(len(a["modes"]) for a in apps)} Spielvarianten mit Bildschirmfoto und didaktischer Funktion.</p>',
            f'<p>Stand {date.today().strftime("%d.%m.%Y")} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p>',
            '<h2>Inhalt</h2><p><b>Grundlagen:</b> ' + e(" · ".join(c["title"] for c in chapters)) + "</p>"]
     for aid, title in B.AREAS:
@@ -468,12 +468,12 @@ def build_handbook() -> None:
             to_pdf(src, pdf)
         shutil.move(pdf, OUT / PDF_NAME)
         SEITEN.write_text(json.dumps(pages or {}, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{(OUT / PDF_NAME).relative_to(B.ROOT)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
+        print(f"{B.rel(OUT / PDF_NAME)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
         dsrc = tmp / "lehrerhandbuch_docx.html"
         dsrc.write_text(docx_html(apps, chapters), encoding="utf-8")
         to_docx(dsrc, OUT / DOCX_NAME)
         if (OUT / DOCX_NAME).exists():
-            print(f"{(OUT / DOCX_NAME).relative_to(B.ROOT)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
+            print(f"{B.rel(OUT / DOCX_NAME)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
 
 
 def pdf_pages(pdf: Path) -> str:

@@ -7,8 +7,6 @@
   --fuchs:#e8711a; --fuchs-d:#6b3410;
   --ok:#3f9a5a; --okbg:#e6f5ea; --ok-ink:#256b3c;
   --hint:#d9822b; --hintbg:#fdf0e2; --hint-ink:#8a4b0d;
-  --tok-red:#d0312d; --tok-blue:#3f72af;
-  --pv-h:#3f9a5a; --pv-z:#d0312d; --pv-e:#3f72af;
   --star:#e6a700; --focus:#1b63c9;
   /* Profilfarben: Standard (graue Eule) */
   --accent:#5d6165; --accent-d:#3b4043; --on-accent:#ffffff; --accent-soft:#eceef0;
@@ -412,9 +410,3 @@ body.embed .top-title{ font-size:1rem; }
 .credits p{ margin:.3rem 0; }
 .t-voice ul{ margin:.3rem 0; padding-left:1.2rem; }
 .t-noread{ display:block; margin-top:.3rem; white-space:nowrap; }
-.rec-btn{ display:inline-flex; align-items:center; gap:.4rem; }
-.rec-btn svg{ width:1.6rem; height:1.6rem; }
-.rec-btn.is-rec{ background:#c0392b; border-color:#7d241b; color:#fff; animation:rec-pulse 1.2s infinite; }
-@keyframes rec-pulse{ 50%{ box-shadow:0 0 0 .4rem rgba(192,57,43,.25); } }
-@media (prefers-reduced-motion: reduce){ .rec-btn.is-rec{ animation:none; } }
-.t-rec-item audio{ height:2.2rem; }

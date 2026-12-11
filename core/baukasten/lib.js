@@ -109,7 +109,7 @@
     b64u,
     /** SCORM-Paket für eine App-Datei und eine Vorgabe */
     scormZip(html, app, preset, key) {
-      const ident = 'GGS-LERNAPP-' + String(app.id).replace(/[^A-Za-z0-9]/g, '').toUpperCase() + '-' + key;
+      const ident = 'GGS-PIXEL-' + String(app.id).replace(/[^A-Za-z0-9]/g, '').toUpperCase() + '-' + key;
       return BK.zip([{ name: 'imsmanifest.xml', data: utf8(BK.imsmanifest(ident, preset.titel || BK.title(app, preset))) },
         { name: 'index.html', data: utf8(BK.inject(html, preset, true)) }]);
     }

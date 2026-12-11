@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut die Lernapps: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
+"""Baut Pixel, die Coding-Lernumgebung: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
 
     python3 build.py z0_demo            # eine App
     python3 build.py z0_demo --scorm    # zusätzlich dist/scorm/<datei>_scorm.zip
@@ -7,11 +7,14 @@
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
     python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)
 
+Umgebung (nur für Tests): PIXEL_APPS und PIXEL_DIST ersetzen die Ordner apps/ und dist/ (Test-Regal, siehe tests/regal_fixture.js).
+
 Nur Python-Standardbibliothek. Die fertige HTML-Datei läuft ohne Build-Umgebung (Doppelklick, offline).
 Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist wichtiger).
 """
 import base64
 import json
+import os
 import re
 import sys
 import zipfile
@@ -19,13 +22,15 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CORE, APPS, ASSETS, DIST = ROOT / "core", ROOT / "apps", ROOT / "assets", ROOT / "dist"
+CORE, ASSETS = ROOT / "core", ROOT / "assets"
+APPS = Path(os.environ.get("PIXEL_APPS") or ROOT / "apps").resolve()
+DIST = Path(os.environ.get("PIXEL_DIST") or ROOT / "dist").resolve()
 VERSION = "1.0"
-WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
+WEB = "https://bingenberger.github.io/pixel/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
-                "numpad", "inputs", "embed", "preset", "scorm", "learningview", "hefte", "recorder", "teacher", "lvui", "qr", "link", "shell"]
+                "numpad", "inputs", "embed", "preset", "scorm", "learningview", "hefte", "teacher", "lvui", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 400 * 1024, 800 * 1024
 
@@ -54,6 +59,14 @@ IMSMANIFEST = """<?xml version="1.0" encoding="UTF-8"?>
   </resources>
 </manifest>
 """
+
+
+def rel(path: Path) -> str:
+    """Pfad für Meldungen: relativ zum Repository, sonst vollständig (Test-Regal in einem temporären Ordner)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def read(path: Path) -> str:
@@ -143,13 +156,13 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
     }
 
     def module(path: Path) -> str:
-        return f"/* ===== {path.relative_to(ROOT)} ===== */\n{read(path).rstrip()}\n"
+        return f"/* ===== {rel(path)} ===== */\n{read(path).rstrip()}\n"
 
     core_js = "\n".join(module(CORE / f"{name}.js") for name in CORE_MODULES)
     for comp in manifest.get("components", []):          # nur die im Manifest gelisteten Komponenten
         cpath = CORE / "components" / f"{comp}.js"
         if not cpath.exists():
-            raise SystemExit(f"{app}: Komponente {comp} fehlt ({cpath.relative_to(ROOT)})")
+            raise SystemExit(f"{app}: Komponente {comp} fehlt ({rel(cpath)})")
         core_js += "\n" + module(cpath)
 
     css = read(CORE / "core.css")
@@ -211,14 +224,14 @@ def build(app: str, scorm: bool) -> bool:
     out.write_text(html, encoding="utf-8")
     size = out.stat().st_size
     note = "" if size <= SIZE_TARGET else ("  (über dem Ziel von 400 KB)" if size <= SIZE_LIMIT else "  FEHLER: über 800 KB")
-    print(f"{out.relative_to(ROOT)}  {size / 1024:.0f} KB{note}")
-    print(f"{write_texts(app).relative_to(ROOT)}")
+    print(f"{rel(out)}  {size / 1024:.0f} KB{note}")
+    print(f"{rel(write_texts(app))}")
     if scorm:
         _, shtml = build_html(app, scorm=True)
         zdir = DIST / "scorm"
         zdir.mkdir(exist_ok=True)
         zpath = zdir / (Path(manifest["file"]).stem + "_scorm.zip")
-        ident = "GGS-LERNAPP-" + re.sub(r"[^A-Za-z0-9]", "", manifest["id"]).upper()
+        ident = "GGS-PIXEL-" + re.sub(r"[^A-Za-z0-9]", "", manifest["id"]).upper()
         title = manifest["title"].replace("&", "&amp;").replace("<", "&lt;")
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for name, content in (("imsmanifest.xml", IMSMANIFEST.format(ident=ident, title=title)), ("index.html", shtml)):
@@ -226,12 +239,13 @@ def build(app: str, scorm: bool) -> bool:
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = 0o644 << 16
                 z.writestr(info, content)
-        print(f"{zpath.relative_to(ROOT)}  {zpath.stat().st_size / 1024:.0f} KB")
+        print(f"{rel(zpath)}  {zpath.stat().st_size / 1024:.0f} KB")
     return size <= SIZE_LIMIT
 
 
-AREAS = [("zahlen", "Zahlen und Operationen"), ("muster", "Muster und Strukturen"), ("groessen", "Größen und Messen"),
-         ("raum", "Raum und Form"), ("daten", "Daten und Zufall")]
+# Lehrkraftansicht: Inhaltsbereiche der GI-Empfehlungen (Manifest-Feld „leitidee“, CODING_LERNAPPS.md 5.1)
+AREAS = [("algorithmen", "Algorithmen"), ("sprachen", "Sprachen und Automaten"), ("daten", "Information und Daten"),
+         ("systeme", "Informatiksysteme"), ("gesellschaft", "Informatik, Mensch und Gesellschaft")]
 
 
 def zip_files(zpath: Path, files: list[Path]) -> None:
@@ -245,9 +259,10 @@ def zip_files(zpath: Path, files: list[Path]) -> None:
             z.writestr(info, f.read_bytes())
 
 
-# Lernapp-Regal (Z0): Bereiche der Kinderansicht. Zuordnung nach dem Kürzel, im Manifest überschreibbar ("regal": "geo").
-KID_AREAS = [("zahl", "Zahlen"), ("rechnen", "Rechnen"), ("mal", "Mal und Geteilt"), ("geo", "Geometrie"), ("groessen", "Größen"), ("knobeln", "Knobeln")]
-KID_AREA_BY_LETTER = {"a": "zahl", "b": "rechnen", "c": "mal", "d": "knobeln", "e": "groessen", "f": "geo", "g": "knobeln"}
+# Regal: Bereiche der Kinderansicht. Zuordnung nach dem Kürzel der App, im Manifest überschreibbar ("regal": "wege").
+KID_AREAS = [("alltag", "Alltag"), ("wege", "Wege"), ("fehler", "Fehler suchen"), ("wiederholen", "Wiederholen"), ("ereignisse", "Ereignisse"),
+             ("entscheiden", "Entscheiden"), ("zaehlen", "Zählen"), ("studio", "Studio")]
+KID_AREA_BY_ID = {"a1": "alltag", "r1": "wege", "r2": "fehler", "r3": "wiederholen", "r4": "ereignisse", "r5": "entscheiden", "r6": "zaehlen", "s1": "studio"}
 LP_ALL = ["F", "S", "Fuchs"]
 
 
@@ -293,12 +308,12 @@ def build_index() -> Path:
         out = DIST / m["file"]
         if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
             continue
-        kid = m.get("regal") or KID_AREA_BY_LETTER.get(m["id"][0])
+        kid = m.get("regal") or KID_AREA_BY_ID.get(m["id"])
         if kid not in dict(KID_AREAS):
             raise SystemExit(f"{adir.name}: unbekannter Regal-Bereich {kid!r}")
         if not out.exists():                                  # noch nicht gebaut: im Regal ausgegraut, keine Karte zum Herunterladen
             apps.append({"code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
-                         "area": area_id.get(m["leitidee"], "zahlen"), "kid": kid, "file": m["file"], "present": False,
+                         "area": area_id.get(m["leitidee"], "algorithmen"), "kid": kid, "file": m["file"], "present": False,
                          "hefte": heft_labels(m, all_hefte), "lp": [], "modes": [], "link": []})
             continue
         if m["leitidee"] not in area_id:
@@ -326,7 +341,7 @@ def build_index() -> Path:
         if scorm.exists():
             zips.append(scorm)
     bulk = []
-    for name, label, files in (("mathe_lernapps_html.zip", "Alle Apps als HTML-Dateien", htmls), ("mathe_lernapps_scorm.zip", "Alle SCORM-Pakete", zips)):
+    for name, label, files in (("pixel_html.zip", "Alle Apps als HTML-Dateien", htmls), ("pixel_scorm.zip", "Alle SCORM-Pakete", zips)):
         if files:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
@@ -349,7 +364,7 @@ def build_index() -> Path:
     out.write_text(html, encoding="utf-8")
     missing = sum(1 for a in apps if a["present"] and not a["shot"])
     absent = [a["code"] for a in apps if not a["present"]]
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
+    print(f"{rel(out)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
     return out
 
 
@@ -385,7 +400,7 @@ def build_baukasten() -> Path:
     html = re.sub("|".join(map(re.escape, parts)), lambda mo: parts[mo.group(0)], read(bdir / "template.html"))
     out = DIST / "baukasten.html"
     out.write_text(html, encoding="utf-8")
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  (Kursbaukasten, {len(apps)} Apps)")
+    print(f"{rel(out)}  {out.stat().st_size / 1024:.0f} KB  (Kursbaukasten, {len(apps)} Apps)")
     return out
 
 

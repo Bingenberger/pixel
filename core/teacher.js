@@ -188,7 +188,6 @@
         h('thead', {}, h('tr', {}, ['Fehlertyp', 'Code', 'Anzahl', 'Beispiele (Aufgabe → Antwort)'].map(x => h('th', { text: x })))),
         h('tbody', {}, errs.map(e => h('tr', {}, h('td', { text: e.title }), h('td', {}, h('code', { text: e.code })), h('td', { text: String(e.n) }), h('td', { text: e.examples.join(' · ') })))))));
 
-      if (LA.recorder && !readonly) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
       // eigener Abschnitt der App (z. B. Stand der Leitner-Kartei)
       if (LA.app && LA.app.teacherView) { const sec = h('div', { class: 't-app' }); LA.app.teacherView(sec, pd, p); box.append(sec); }
     },

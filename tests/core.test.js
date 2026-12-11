@@ -55,15 +55,22 @@ test('embed: URL-Parameter', () => {
 
 const memBackend = () => { const m = {}; return { m, getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } }; };
 
+test('storage: eigenes Präfix ggs-coding (kein gemeinsamer Stand mit den Mathe-Lernapps)', () => {
+  const be = memBackend(); LA.storage.init('k0', be); LA.storage.save('profiles', { profiles: [] });
+  assert.deepStrictEqual(Object.keys(be.m), ['ggs-coding:v1:k0:profiles']);
+  be.m['ggs-coding:v1:k0:profiles'] = JSON.stringify({ v: 1, profiles: [] });
+  be.m['ggs-lernapps:v1:k0:profiles'] = JSON.stringify({ v: 1, profiles: [{ id: 'x', name: 'Fremd' }] });   // Stand der Mathe-Apps
+  assert.deepStrictEqual(LA.storage.load('profiles').profiles, []);
+});
 test('storage: Schlüssel, Version, Migration, Fallback auf Arbeitsspeicher', () => {
   const be = memBackend();
   assert.strictEqual(LA.storage.init('a1', be), true);
   LA.storage.save('profiles', { profiles: [] });
-  assert.ok('ggs-lernapps:v1:a1:profiles' in be.m);
-  assert.strictEqual(JSON.parse(be.m['ggs-lernapps:v1:a1:profiles']).v, 1);
-  be.m['ggs-lernapps:v1:a1:alt'] = JSON.stringify({ cur: { x: 2 } });           // Stand ohne Versionsfeld
+  assert.ok('ggs-coding:v1:a1:profiles' in be.m);
+  assert.strictEqual(JSON.parse(be.m['ggs-coding:v1:a1:profiles']).v, 1);
+  be.m['ggs-coding:v1:a1:alt'] = JSON.stringify({ cur: { x: 2 } });           // Stand ohne Versionsfeld
   assert.deepStrictEqual(LA.storage.load('alt'), { cur: { x: 2 }, v: 1 });
-  be.m['ggs-lernapps:v1:a1:kaputt'] = '{nicht json';
+  be.m['ggs-coding:v1:a1:kaputt'] = '{nicht json';
   assert.strictEqual(LA.storage.load('kaputt'), null);
   const broken = { getItem() { throw new Error('SecurityError'); }, setItem() { throw new Error('QuotaExceeded'); }, removeItem() {} };
   assert.strictEqual(LA.storage.init('a1', broken), false);
@@ -97,7 +104,7 @@ test('profiles: anlegen, ändern, löschen, Export/Import', () => {
   assert.strictEqual(P.roundSize('F'), 5); assert.strictEqual(P.roundSize('Fuchs'), 6);
   P.saveData(mia.id, Object.assign(P.freshData(), { stars: 7 }));
   const exp = JSON.parse(JSON.stringify(P.exportAll(true)));
-  assert.strictEqual(exp.type, 'ggs-lernapps-export'); assert.strictEqual(exp.data[mia.id].stars, 7);
+  assert.strictEqual(exp.type, 'ggs-coding-export'); assert.strictEqual(exp.data[mia.id].stars, 7);
   P.remove(mia.id); P.remove(ben.id);
   assert.strictEqual(P.list().length, 0); assert.strictEqual(LA.storage.load(mia.id), null);
   const res = P.importAll(exp);
@@ -308,8 +315,7 @@ test('Q4 Heftverweise über Themen-IDs', () => {
   assert.strictEqual(LA.hefte.label('K1.zahlen_zerlegen S. 4', true), 'K1-13F „Zahlen zerlegen und ergänzen“ S. 4');
   assert.strictEqual(LA.hefte.label('FK1.gleich_waage'), 'Fuchs K1-3 „Gleich & Waage“');
   assert.strictEqual(LA.hefte.label('K2 „Geld“ S. ?'), 'K2 „Geld“ S. ?');            // Klartext bleibt
-  const all = require('../core/hefte.json');
-  assert.ok(Object.keys(all).length >= 190 && all['K4.schriftlich_multiplizieren_einstellig'].heft === '15');
+  const all = require('../core/hefte.json');                                     // Pixel: Hefte kommen mit Auftrag 9; jede Angabe im Manifest muss hier stehen
   for (const f of require('fs').readdirSync(path.join(__dirname, '..', 'apps'))) {
     const m = require('../apps/' + f + '/manifest.json');
     for (const c of m.competences) for (const refs of Object.values(c.hefte || {})) for (const r of refs) assert.ok(all[r.split(' ')[0]], f + ': ' + r);
@@ -338,32 +344,6 @@ test('Q2/Q5 Profile: Klasse und Nichtleser-Modus', () => {
 test('Q2 Texte mit Vorlese-Fassung', () => {
   LA.data.texts = Object.assign({}, LA.data.texts, { 'x.a': { text: 'Hallo {name}!', spoken: 'Hallo {name}, tippe hier.' }, 'x.b': 'Nur Text' });
   assert.deepStrictEqual([LA.t('x.a', { name: 'Ali' }), LA.ts('x.a', { name: 'Ali' }), LA.ts('x.b')], ['Hallo Ali!', 'Hallo Ali, tippe hier.', 'Nur Text']);
-});
-
-test('Q6 Mess-Modul: Längen, Winkel, senkrecht/parallel, Raster', () => {
-  core('components/measure.js'); const M = LA.Measure;
-  const s = (ax, ay, bx, by) => ({ a: { x: ax, y: ay }, b: { x: bx, y: by } });
-  assert.strictEqual(M.dist({ x: 0, y: 0 }, { x: 30, y: 40 }), 50);
-  assert.strictEqual(Math.round(M.angle({ x: 10, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 10 })), 90);
-  assert.strictEqual(Math.round(M.angle({ x: 10, y: 0 }, { x: 0, y: 0 }, { x: -10, y: 0.0001 })), 180);
-  assert.ok(M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 20, 30)));
-  assert.ok(M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 21.2, 30)));          // 1,7° daneben: in der Toleranz von 2°
-  assert.ok(!M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 22, 30)));
-  assert.ok(M.isParallel(s(0, 0, 50, 0), s(60, 20, 0, 20.5)));
-  assert.ok(M.isParallel(s(0, 0, 10, 10), s(5, 0, 15, 10)) && !M.isParallel(s(0, 0, 10, 10), s(0, 0, 10, 0)));
-  assert.strictEqual(Math.round(M.direction(s(10, 0, 0, 0))), 0);
-  assert.strictEqual(M.distToLine({ x: 5, y: 20 }, s(0, 0, 50, 0)), 20);
-  assert.deepStrictEqual([M.fmtLen(65), M.fmtLen(60), M.fmtLen(4.6)], ['6,5 cm', '6 cm', '0,5 cm']);
-  assert.deepStrictEqual(M.snap({ x: 12.4, y: 7.6 }, 'karo', true), { x: 10, y: 10 });
-  assert.deepStrictEqual(M.snap({ x: 12.4, y: 7.6 }, 'karo', false), { x: 12, y: 8 });
-  assert.deepStrictEqual(M.snap({ x: 14, y: 6 }, 'punkt', true), { x: 10, y: 10 });
-  assert.strictEqual(M.scale.calibrated, false);
-});
-test('Q9 Taschenrechner: Rechnen und Anzeige', () => {
-  core('components/calculator.js'); const C = LA.Calculator;
-  assert.deepStrictEqual([C.compute(4805, '+', 195), C.compute(10, '−', 25), C.compute(999, '·', 1001), C.compute(7, ':', 2), C.compute(1, ':', 3), C.compute(5, ':', 0), C.compute(999999, '·', 99999)],
-    [5000, -15, 999999, 3.5, 0.3333, null, null]);
-  assert.deepStrictEqual([C.show(45000), C.show(3.5), C.show(null), C.show(-15)], ['45\u202F000', '3,5', 'Fehler', '−15']);
 });
 
 console.log(n + ' Tests bestanden (Kern).');

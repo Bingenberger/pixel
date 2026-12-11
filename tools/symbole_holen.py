@@ -21,21 +21,13 @@ OUT = ROOT / "assets" / "symbole"
 API = "https://symbole.urff.app/api/v1/lookup?q="
 MAX = 15 * 1024
 
-# Begriffe für die Erweiterung (A10 Mengen, A4 Schüttelbox, B8 Szenen, D5 Symbolrätsel, E1 Laden, F1 Körper, F4 Spiegeln, A5/A9 Bildkarten).
+# Begriffe für Pixel. Die Liste füllt sich mit den Apps, die Bilder brauchen (zuerst a1_alltag, Auftrag 6).
 # Nur Bilder mit genau einem Gegenstand; Auswahl wird über den Kontaktbogen freigegeben.
-TERMS = {
-    "obst": ["Apfel", "Birne", "Banane", "Erdbeere", "Kirsche", "Orange", "Zitrone", "Möhre", "Trauben"],
-    "spielzeug": ["Ball", "Teddy", "Puppe", "Würfel", "Kreisel", "Murmel", "Luftballon", "Drachen", "Bauklotz"],
-    "tiere": ["Hund", "Katze", "Maus", "Ente", "Vogel", "Fisch", "Hase", "Schnecke", "Marienkäfer", "Schmetterling", "Igel", "Pferd"],
-    "laden": ["Buch", "Auto", "Pinsel", "Eimer", "Muffin", "Schultüte", "Stift", "Schere", "Heft"],
-    "szene": ["Bus", "Kind", "Keks", "Teller", "Baum", "Blume", "Stern", "Herz", "Parkplatz"],
-    "koerper": ["Dose", "Schachtel", "Kerze", "Geschenk", "Tasse", "Glas", "Flasche", "Ei", "Kugel", "Würfel"],
-    "spiegeln": ["Schuh", "Schlüssel", "Kanne", "Löffel", "Hand", "Mütze", "Gießkanne", "Schaufel"],
-}
+TERMS: dict[str, list[str]] = {}
 
 
 def get(url, binary=False):
-    req = urllib.request.Request(url, headers={"User-Agent": "lernapps-build (einmalige Bildbeschaffung)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pixel-build (einmalige Bildbeschaffung)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     return data if binary else json.loads(data.decode("utf-8"))

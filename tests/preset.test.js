@@ -93,10 +93,10 @@ test('fixed: Lehrkraftbereich sperrt nur Festgelegtes', () => {
 test('Speicher: Vorgabe-Bereich lässt die normale App unberührt', () => {
   const mem = {}, backend = { setItem: (k, v) => { mem[k] = String(v); }, getItem: k => (k in mem ? mem[k] : null), removeItem: k => { delete mem[k]; } };
   LA.storage.init('b6', backend); LA.profiles.load(); LA.profiles.settings.app.verfahren = 'abziehen'; LA.profiles.save();
-  const before = mem['ggs-lernapps:v1:b6:profiles'];
+  const before = mem['ggs-coding:v1:b6:profiles'];
   const p = LA.preset.parse({ v: 1, app: 'b6', app_settings: { verfahren: 'ergaenzen' } }, M);
   LA.storage.init('b6~' + LA.preset.key(p), backend); LA.profiles.load(); LA.preset.applySettings(LA.profiles.settings, p, M); LA.profiles.save();
-  assert.strictEqual(mem['ggs-lernapps:v1:b6:profiles'], before);
+  assert.strictEqual(mem['ggs-coding:v1:b6:profiles'], before);
   assert.ok(JSON.parse(before).settings.app.verfahren === 'abziehen');
 });
 

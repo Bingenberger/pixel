@@ -1,11 +1,11 @@
 /* storage.js – Speichern/Laden mit Versionierung (T9).
-   Schlüssel: ggs-lernapps:v1:<appId>:<profilId> und ggs-lernapps:v1:<appId>:profiles
+   Schlüssel: ggs-coding:v1:<appId>:<profilId> und ggs-coding:v1:<appId>:profiles
    Schlägt localStorage fehl (privater Modus, Safari mit file://), läuft alles im Arbeitsspeicher weiter;
    storage.persistent ist dann false und der Lehrkraftbereich zeigt einen Hinweis. */
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
-  const PREFIX = 'ggs-lernapps:v1:';
+  const PREFIX = 'ggs-coding:v1:';
 
   /* Migrationen: Schlüssel = alte Version, Funktion liefert das Objekt in der nächsten Version. */
   const MIGRATIONS = {

@@ -84,9 +84,9 @@ test('zip: lesbar mit Python, Inhalte stimmen', () => {
 });
 
 test('imsmanifest: escaped und gleich aufgebaut wie build.py', () => {
-  const x = BK.imsmanifest('GGS-LERNAPP-B6-0a1b2c3d', 'A & B <C>');
+  const x = BK.imsmanifest('GGS-PIXEL-B6-0a1b2c3d', 'A & B <C>');
   assert.ok(x.includes('<title>A &amp; B &lt;C&gt;</title>'));
-  assert.ok(x.includes('identifier="GGS-LERNAPP-B6-0a1b2c3d"'));
+  assert.ok(x.includes('identifier="GGS-PIXEL-B6-0a1b2c3d"'));
   assert.ok(x.includes('adlcp:scormtype="sco" href="index.html"'));
   assert.ok(x.includes('<schemaversion>1.2</schemaversion>'));
   const py = execFileSync('python3', ['-I', '-c', 'import sys;sys.path.insert(0,sys.argv[1]);import build;print(build.IMSMANIFEST.format(ident="I",title="T"),end="")', path.join(__dirname, '..')]).toString();
