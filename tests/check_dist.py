@@ -17,7 +17,8 @@ FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b",
 MATHE = ["tokenfield", "abacus", "numberline", "dotfield", "shakebox", "numberhouse", "hundredchart", "placevalue", "openline", "groups",
          "multable", "pointfield", "plustable", "scheme", "money", "clock", "cubes", "net", "geoboard", "mirrorgrid", "towers", "calendar",
          "ruler", "balance", "tiles", "gridplan", "chart", "chance", "combi", "measure", "geodreieck", "vessel", "calculator", "recorder"]
-LEFTOVER = [(re.compile(r"mathe", re.I), "Wort „Mathe“"), (re.compile(r"ggs-lernapps"), "altes Speicher-Präfix ggs-lernapps"),
+# „Lehrplan Mathematik NRW“ ist ein Querbezug der Standards (CODING_LERNAPPS.md 4.1, core/standards.json) und bleibt erlaubt.
+LEFTOVER = [(re.compile(r"(?<!Lehrplan )mathe", re.I), "Wort „Mathe“"), (re.compile(r"ggs-lernapps"), "altes Speicher-Präfix ggs-lernapps"),
             (re.compile(r"/\* ===== core/(?:components/)?(" + "|".join(MATHE) + r")\.(?:js|css) ===== \*/"), "Mathe-Komponente")]
 fails = 0
 

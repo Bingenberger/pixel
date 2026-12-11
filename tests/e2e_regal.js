@@ -155,6 +155,60 @@ const KID_AREAS = ['alltag', 'wege', 'fehler', 'wiederholen', 'ereignisse', 'ent
   await page.locator('#reset').click();
   ok(await page.locator('#tbl-body tr .row-acts').count() === manifests.length, 'jede Zeile mit Starten und Link');
 
+  section('Standards: Tabelle und Suche nach Kürzel (K5)');
+  {
+    const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'standards.json'), 'utf8'));
+    const stdRows = () => page.$$eval('#std-body tr[data-std]:not([hidden])', t => t.map(r => r.dataset.std));
+    const cardsShown = () => page.$$eval('.app:not([hidden])', e => e.map(x => x.id).sort());
+    const appsIn = code => page.$$eval(`#std-body tr[data-std="${code}"] .std-app:not([hidden])`, e => e.map(x => x.dataset.code).sort());
+    await page.goto(FILE0 + '#ansicht=standards'); await page.reload();
+    ok(await page.locator('#std-tbl').isVisible() && await page.locator('#list').isHidden() && await page.locator('#tbl-view').isHidden(), 'Standards-Tabelle über die Adresse');
+    eq(await page.locator('#v-std').getAttribute('aria-pressed'), 'true', 'Knopf „Standards“ gedrückt');
+    eq(await page.$$eval('#std-body tr[data-std]', t => t.map(r => r.dataset.std)), CAT.standards.map(s => s.id), 'eine Zeile je Standard aus core/standards.json, in dieser Reihenfolge');
+    eq(await page.locator('#std-body tr.std-rahmen').count(), CAT.rahmen.length, 'Zwischenüberschrift je Bezugsrahmen');
+    eq(await appsIn('GI-I2-K2'), ['x1', 'x3'], 'GI-I2-K2: die Apps mit diesem Standard');
+    eq(await appsIn('GI-I3-K4'), ['x2'], 'GI-I3-K4: nur x2');
+    eq(await appsIn('MKR-6.4'), ['x4'], 'MKR-6.4: nur x4');
+    ok(/–/.test(await page.locator('#std-body tr[data-std="GI-P2"]').textContent()) && !(await appsIn('GI-P2')).length, 'Standard ohne App: Strich');
+    ok((await page.locator('#std-body tr[data-std="MKR-6.3"]').textContent()).includes('Modellieren und Programmieren'), 'Zeile nennt den Standard');
+    await page.locator('#q').fill('MKR-6.3');
+    eq(await stdRows(), ['MKR-6.3'], 'Suche nach Kürzel: genau diese Zeile');
+    ok(/ansicht=standards/.test(page.url()) && /suche=MKR-6.3/.test(page.url()), 'Ansicht und Suche in der Adresse');
+    await page.locator('#v-cards').click();
+    eq(await cardsShown(), ['x4'], 'dieselbe Suche bei den Karten: x4');
+    ok((await page.locator('#x4 .std-meta').textContent()).includes('MKR-6.3'), 'Karte nennt die Standards');
+    await page.locator('#q').fill('mkr-6');
+    eq(await cardsShown(), ['x1', 'x2', 'x3', 'x4'], '„mkr-6“ findet alle Apps mit einem Standard aus MKR 6');
+    await page.locator('#q').fill('GI-I2');
+    eq(await cardsShown(), ['x1', 'x3'], '„GI-I2“ findet GI-I2-K2, nicht GI-I3-K4');
+    await page.locator('#q').fill('gi-i2-k4');
+    eq(await cardsShown(), [], 'Kürzel ohne App: keine Karte');
+    ok(await page.locator('.empty').isVisible(), 'Hinweis „keine App“');
+    await page.locator('#v-table').click();
+    await page.locator('#q').fill('LP-SU-EVA');
+    eq(await rowsShown(), ['x2'], 'Suche nach Kürzel in der App-Tabelle');
+    ok((await page.locator('#tbl-body tr[data-code="x2"] td.std').textContent()).includes('LP-SU-EVA'), 'App-Tabelle: Spalte Standards');
+    await page.locator('#reset').click();
+    await page.locator('#v-std').click();
+    await page.locator('#f-klasse [data-k="4"]').click();
+    eq(await appsIn('GI-I2-K2'), ['x1'], 'Klasse 4: nur passende Apps in der Zeile');
+    eq(await appsIn('MKR-6.3'), ['x4'], 'Klasse 4: x4 bleibt');
+    eq((await stdRows()).length, CAT.standards.length, 'Filter Klasse blendet keine Standards aus');
+    await page.locator('#reset').click();
+    eq(await appsIn('GI-I2-K2'), ['x1', 'x3'], 'Filter zurück: alle Apps');
+    await page.locator('#std-body tr[data-std="GI-I3-K4"] .std-app[data-code="x2"]').click();
+    eq(await cardsShown(), ['x2'], 'Klick auf eine App in der Tabelle zeigt ihre Karte');
+    ok(await page.locator('#list').isVisible(), 'dafür Kartenansicht');
+    await page.locator('#reset').click();
+    await page.goto(FILE0 + '#ansicht=standards'); await page.reload();
+    for (const [w, hh] of [[390, 800], [1366, 768]]) {
+      await page.setViewportSize({ width: w, height: hh });
+      ok(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1), w + ' px: Seite nicht breiter als der Bildschirm');
+    }
+    if (SHOTS) await page.screenshot({ path: path.join(__dirname, 'screenshots', 'regal', 'standards_tabelle.png'), fullPage: true });
+    await page.setViewportSize({ width: 1366, height: 768 });
+  }
+
   section('Link-Generator: nur gültige Parameter');
   await page.locator('#v-table').click();
   let combos = 0, bad = [];

@@ -198,6 +198,19 @@ details li small{ color:var(--mute); }
 .tbl .btn{ min-height:2.5rem; white-space:nowrap; }
 .tbl .row-acts{ display:flex; gap:.4rem; }
 .meta.hefte-meta span{ background:#fff; }
+.meta.std-meta span{ background:#fff; font-size:.8rem; }
+.std-lead{ max-width:52rem; margin-bottom:.8rem; }
+.std-tbl .std-rahmen th{ position:static; background:#eef1f4; font-size:.95rem; padding-top:.7rem; }
+.std-tbl td.std-code, .tbl td.std{ font-weight:700; white-space:nowrap; }
+.tbl td.std{ font-weight:400; font-size:.85rem; white-space:normal; min-width:7rem; }
+.std-tbl small{ color:var(--mute); }
+.std-apps{ display:flex; flex-wrap:wrap; gap:.3rem; }
+.std-app{ min-height:2.5rem; padding:.2rem .6rem; border:1px solid var(--line); border-radius:.4rem; background:#fff; color:inherit; font:inherit; font-size:.9rem; cursor:pointer; text-align:left; }
+.std-app b{ color:var(--c); margin-right:.3em; }
+.std-app.is-missing{ opacity:.5; border-style:dashed; }
+.hb-body .std-tbl{ width:100%; border-collapse:collapse; font-size:.92rem; margin:.5rem 0 1rem; }
+.hb-body .std-tbl th, .hb-body .std-tbl td{ padding:.35rem .45rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.hb-body .std-tbl .std-code{ font-weight:700; white-space:nowrap; }
 .btn.link-open{ grid-column:1 / -1; }
 .btn .ico-svg svg, .btn > svg{ width:1.1em; height:1.1em; }
 
@@ -287,6 +300,7 @@ details li small{ color:var(--mute); }
     <div class="views" role="group" aria-label="Ansicht">
       <button type="button" class="chip" id="v-cards" aria-pressed="true">Karten</button>
       <button type="button" class="chip" id="v-table" aria-pressed="false">Tabelle mit Heftbezug</button>
+      <button type="button" class="chip" id="v-std" aria-pressed="false">Standards</button>
       <a class="chip" id="to-baukasten" href="baukasten.html" title="Einzelne Übungen mit fester Einstellung als Moodle-Paket, HTML-Datei oder Link">Kursbaukasten: Übungen für Moodle</a>
       <button type="button" class="chip to-kids" id="to-kids">Zur Kinderansicht</button>
     </div>
@@ -308,8 +322,14 @@ details li small{ color:var(--mute); }
 <main class="wrap" id="list"></main>
 <div class="wrap tbl-wrap" id="tbl-view" hidden>
   <table class="tbl" id="tbl"><caption class="sr-only">Alle Apps mit Klasse, Inhaltsbereich, Heftbezug und Lernwegen</caption>
-    <thead><tr><th scope="col">App</th><th scope="col">Titel</th><th scope="col">Klasse</th><th scope="col">Inhaltsbereich</th><th scope="col">Heftbezug</th><th scope="col">Lernwege</th><th scope="col"><span class="sr-only">Aktionen</span></th></tr></thead>
+    <thead><tr><th scope="col">App</th><th scope="col">Titel</th><th scope="col">Klasse</th><th scope="col">Inhaltsbereich</th><th scope="col">Heftbezug</th><th scope="col">Standards</th><th scope="col">Lernwege</th><th scope="col"><span class="sr-only">Aktionen</span></th></tr></thead>
     <tbody id="tbl-body"></tbody></table>
+</div>
+<div class="wrap tbl-wrap" id="std-view" hidden>
+  <p class="std-lead">Jede Kompetenz, die eine App auswertet, ist mindestens einem dieser Standards zugeordnet. Die Suche findet auch Kürzel, z. B. <b>MKR-6.3</b> oder <b>GI-I2</b> (alle Standards, die so beginnen).</p>
+  <table class="tbl std-tbl" id="std-tbl"><caption class="sr-only">Standards der Bezugsrahmen mit den Apps dazu</caption>
+    <thead><tr><th scope="col">Kürzel</th><th scope="col">Standard</th><th scope="col">Apps</th></tr></thead>
+    <tbody id="std-body"></tbody></table>
 </div>
 
 <dialog id="hb" aria-labelledby="hb-title">
@@ -385,7 +405,7 @@ const DATA = __DATA__;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
   const klassen = k => k.length === 1 ? 'Klasse ' + k[0] : 'Klasse ' + k[0] + ' bis ' + k[k.length - 1];
 
-  const state = { q: '', k: 0, b: new Set(), hb: '', table: false };
+  const state = { q: '', k: 0, b: new Set(), hb: '', view: 'cards' };          // view: cards, table, standards
   const list = document.getElementById('list'), q = document.getElementById('q');
   const PRESENT = DATA.apps.filter(a => a.present);
   const $ = id => document.getElementById(id);
@@ -401,7 +421,10 @@ const DATA = __DATA__;
   const heftNr = l => norm(l.split(' „')[0]).replace(/\s+/g, '');
   const heftTokens = app => new Set(app.hefte.flatMap(l => [heftNr(l), heftNr(l).replace(/f$/, '')]));
   const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w);
-  const match = (c, words) => words.every(w => isHeftWord(w) ? c.heft.has(w) : c.hay.includes(w));
+  /* Standard-Kürzel („MKR-6.3“, „GI-I2“) finden alle Standards, die so beginnen: „GI-I2“ findet GI-I2-K2 und GI-I2-K4, nicht GI-I3-K4. */
+  const isStdWord = w => /^(gi|lp|mkr|kmk)-/.test(w);
+  const stdTokens = app => (app.standards || []).map(norm);
+  const match = (c, words) => words.every(w => isHeftWord(w) ? c.heft.has(w) : isStdWord(w) ? c.std.some(s => s.startsWith(w)) : c.hay.includes(w));
 
   /* ----- Sammel-Downloads ----- */
   document.getElementById('bulk').append(...DATA.bulk.map(b => h('a', { href: b.file, download: b.file.split('/').pop(), html: ICON.down + '<span>' + b.label + ' <small>' + kb(b.size) + '</small></span>' })));
@@ -449,6 +472,7 @@ const DATA = __DATA__;
           h('p', { class: 'sub', text: app.subtitle }),
           h('p', { class: 'meta' }, h('span', { text: klassen(app.klassen) }), app.partner ? h('span', { text: 'mit Partnerspiel' }) : null),
           app.hefte.length ? h('p', { class: 'meta hefte-meta', title: app.hefte.join(' · ') }, h('span', { text: 'Hefte: ' + heftShort(app) })) : null,
+          app.standards.length ? h('p', { class: 'meta std-meta' }, h('span', { text: 'Standards: ' + app.standards.join(', ') })) : null,
           modes,
           h('div', { class: 'acts' },
             h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', 'aria-label': app.title + ' starten', html: ICON.play + '<span>Starten</span>' }),
@@ -456,7 +480,7 @@ const DATA = __DATA__;
             app.scorm ? h('a', { class: 'btn', href: app.scorm, download: app.scorm.split('/').pop(), 'aria-label': app.title + ': SCORM-Paket herunterladen, ' + kb(app.scormSize), html: ICON.down + '<span>SCORM<small>Paket, ' + kb(app.scormSize) + '</small></span>' }) : null,
             linkBtn(app))));
       grid.append(li);
-      cards.push({ app, li, hay: norm([app.code, app.title, app.subtitle, a.title, ...app.modes.map(m => m.title), ...app.hefte].join(' ')), heft: heftTokens(app) });
+      cards.push({ app, li, hay: norm([app.code, app.title, app.subtitle, a.title, ...app.modes.map(m => m.title), ...app.hefte].join(' ')), heft: heftTokens(app), std: stdTokens(app) });
     }
     list.append(sec);
     return { a, sec, n };
@@ -474,12 +498,40 @@ const DATA = __DATA__;
     const tr = h('tr', { class: app.present ? '' : 'is-missing', 'data-code': app.code.toLowerCase(), style: '--c:var(--' + app.area + ')' },
       h('td', { class: 'code-c', text: app.code }), h('td', null, h('strong', { text: app.title }), h('br'), h('small', { text: app.subtitle })),
       h('td', { text: app.klassen.join(', ') }), h('td', { text: area.title }),
-      h('td', { class: 'hefte', text: app.hefte.join(' · ') || '–' }), h('td', { text: app.lp.map(x => LP_NAME[x]).join(' · ') || '–' }), acts);
+      h('td', { class: 'hefte', text: app.hefte.join(' · ') || '–' }), h('td', { class: 'std', text: app.standards.join(', ') || '–' }),
+      h('td', { text: app.lp.map(x => LP_NAME[x]).join(' · ') || '–' }), acts);
     $('tbl-body').append(tr);
-    return { app, tr, hay: norm([app.code, app.title, app.subtitle, area.title, ...app.hefte].join(' ')), heft: heftTokens(app) };
+    return { app, tr, hay: norm([app.code, app.title, app.subtitle, area.title, ...app.hefte].join(' ')), heft: heftTokens(app), std: stdTokens(app) };
   });
-  $('v-cards').addEventListener('click', () => { state.table = false; apply(); });
-  $('v-table').addEventListener('click', () => { state.table = true; apply(); });
+
+  /* ----- Standards (core/standards.json): je Standard die Apps dazu; Klasse und Bereich filtern die Apps, die Suche die Zeilen ----- */
+  const STD = DATA.standards || { rahmen: [], list: [] };
+  const stdRows = [];
+  for (const r of STD.rahmen) {
+    const list = STD.list.filter(s => s.rahmen === r.id);
+    if (!list.length) continue;
+    $('std-body').append(h('tr', { class: 'std-rahmen' }, h('th', { colspan: 3, scope: 'rowgroup', text: r.titel })));
+    for (const s of list) {
+      const users = DATA.apps.filter(a => a.standards.includes(s.id));
+      const chips = users.map(app => {
+        const b = h('button', { type: 'button', class: 'std-app' + (app.present ? '' : ' is-missing'), 'data-code': app.code.toLowerCase(), style: '--c:var(--' + app.area + ')',
+          'aria-label': app.title + ' (' + app.code + ') in der Kartenansicht zeigen' }, h('b', { text: app.code }), app.title);
+        b.addEventListener('click', () => { state.view = 'cards'; state.k = 0; state.b.clear(); state.q = q.value = app.code; apply(); window.scrollTo(0, 0); });
+        return { app, b };
+      });
+      const none = h('span', { class: 'std-none', text: '–' });
+      const tr = h('tr', { 'data-std': s.id },
+        h('td', { class: 'std-code', text: s.id }),
+        h('td', null, h('strong', { text: s.titel }), ' ', h('small', { text: '(' + s.art + (s.stelle ? ', ' + s.stelle : '') + ')' }), s.text ? h('br') : null, s.text || null),
+        h('td', null, h('div', { class: 'std-apps' }, ...chips.map(c => c.b), none)));
+      $('std-body').append(tr);
+      stdRows.push({ s, tr, chips, none, code: norm(s.id), hay: norm([s.id, s.titel, s.art, s.text || '', r.titel, ...users.flatMap(a => [a.code, a.title])].join(' ')) });
+    }
+  }
+  const setView = v => () => { state.view = v; apply(); };
+  $('v-cards').addEventListener('click', setView('cards'));
+  $('v-table').addEventListener('click', setView('table'));
+  $('v-std').addEventListener('click', setView('standards'));
 
   function apply(skipHash) {
     const words = norm(state.q).split(/\s+/).filter(Boolean);
@@ -489,15 +541,24 @@ const DATA = __DATA__;
       c.li.hidden = !ok; if (ok) shown++;
     }
     for (const r of rows) r.tr.hidden = !((!state.k || r.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(r.app.area)) && match(r, words));
+    let stdShown = 0;
+    for (const r of stdRows) {
+      r.tr.hidden = !words.every(w => isStdWord(w) ? r.code.startsWith(w) : r.hay.includes(w));
+      if (!r.tr.hidden) stdShown++;
+      for (const c of r.chips) c.b.hidden = !((!state.k || c.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(c.app.area)));
+      r.none.hidden = r.chips.some(c => !c.b.hidden);
+    }
     for (const s of sections) { const n = cards.filter(c => c.app.area === s.a.id && !c.li.hidden).length; s.sec.hidden = !n; s.n.textContent = n === 1 ? '1 App' : n + ' Apps'; }
     kBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === state.k)));
     bBtns.forEach(b => b.setAttribute('aria-pressed', String(state.b.has(b.dataset.b))));
     const active = !!(words.length || state.k || state.b.size);
-    document.getElementById('count').textContent = active ? shown + ' von ' + cards.length + ' Apps' : cards.length + ' Apps';
+    document.getElementById('count').textContent = state.view === 'standards'
+      ? (words.length ? stdShown + ' von ' + stdRows.length + ' Standards' : stdRows.length + ' Standards')
+      : active ? shown + ' von ' + cards.length + ' Apps' : cards.length + ' Apps';
     document.getElementById('reset').hidden = !active;
     empty.hidden = shown > 0;
-    $('v-cards').setAttribute('aria-pressed', String(!state.table)); $('v-table').setAttribute('aria-pressed', String(state.table));
-    list.hidden = state.table; $('tbl-view').hidden = !state.table;
+    for (const [id, v] of [['v-cards', 'cards'], ['v-table', 'table'], ['v-std', 'standards']]) $(id).setAttribute('aria-pressed', String(state.view === v));
+    list.hidden = state.view !== 'cards'; $('tbl-view').hidden = state.view !== 'table'; $('std-view').hidden = state.view !== 'standards';
     if (!skipHash) writeHash();
   }
   function writeHash() {                               // Filter und offenes Handbuch in der Adresse merken: der Link lässt sich so weitergeben
@@ -506,7 +567,7 @@ const DATA = __DATA__;
     if (state.b.size) p.set('bereich', [...state.b].join(','));
     if (state.q.trim()) p.set('suche', state.q.trim());
     if (state.hb) p.set('handbuch', state.hb);
-    if (state.table) p.set('ansicht', 'tabelle');
+    if (state.view !== 'cards') p.set('ansicht', state.view === 'table' ? 'tabelle' : 'standards');
     const hash = p.toString();
     try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) { /* file:// in manchen Browsern */ }
   }
@@ -524,14 +585,15 @@ const DATA = __DATA__;
     document.getElementById('hb-area').textContent = app ? area.title : 'Lehrerhandbuch';
     const title = document.getElementById('hb-title');
     title.replaceChildren(...(app ? [h('span', { class: 'code', text: app.code }), h('span', { text: app.title })] : [h('span', { text: 'Grundlagen' })]));
-    document.getElementById('hb-sub').textContent = app ? app.subtitle + ' · ' + klassen(app.klassen) : 'Lernprofile, Rückmeldung, Bereich für Lehrkräfte, Diagnose und Datenschutz';
+    document.getElementById('hb-sub').textContent = app ? app.subtitle + ' · ' + klassen(app.klassen) : 'Lernwege, Rückmeldung, Bereich für Lehrkräfte, Standards und Fehlercodes';
     const links = h('div', { class: 'hb-links' });
     if (app) links.append(h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', html: ICON.play + '<span>App starten</span>' }));
     if (pdf) links.append(h('a', { class: 'btn', href: pdf.file + (app && app.hb.page ? '#page=' + app.hb.page : ''), target: '_blank', rel: 'noopener',
       html: ICON.book + '<span>' + (app && app.hb.page ? 'Im PDF ab Seite ' + app.hb.page : 'Ganzes Handbuch als PDF') + '</span>' }));
     if (links.children.length) hbBody.append(links);
     if (app) {
-      const side = h('aside', { class: 'hb-side' }, h('h3', { text: 'Stufen' }), h('ul', null, ...app.hb.stufen.map(s => h('li', { text: s }))));
+      const side = h('aside', { class: 'hb-side' }, h('h3', { text: 'Stufen' }), h('ul', null, ...app.hb.stufen.map(s => h('li', { text: s }))),
+        app.hb.standards.length ? h('h3', { text: 'Standards' }) : null, app.hb.standards.length ? h('ul', { class: 'hb-std' }, ...app.hb.standards.map(s => h('li', { text: s }))) : null);
       hbBody.append(h('div', { class: 'hb-cols' }, h('div', null, h('h3', { text: 'Didaktischer Kern' }), h('div', { html: app.hb.kern }),
         h('h3', { text: 'Im Unterricht' }), h('div', { html: app.hb.unterricht })), side));
       hbBody.append(h('h3', { text: app.hb.modes.length + ' Spielvarianten' }));
@@ -818,7 +880,7 @@ const DATA = __DATA__;
   }
   $('to-kids').addEventListener('click', () => {
     store.set(KEY_TEACHER, null, true);
-    state.q = ''; state.k = 0; state.b.clear(); state.table = false; q.value = '';
+    state.q = ''; state.k = 0; state.b.clear(); state.view = 'cards'; q.value = '';
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* Datei */ }
     showView('kids');
   });
@@ -837,7 +899,7 @@ const DATA = __DATA__;
     state.k = [1, 2, 3, 4].includes(k) ? k : 0;
     state.b = new Set((p.get('bereich') || '').split(',').filter(id => DATA.areas.some(a => a.id === id)));
     state.q = p.get('suche') || ''; q.value = state.q;
-    state.table = p.get('ansicht') === 'tabelle';
+    state.view = { tabelle: 'table', standards: 'standards' }[p.get('ansicht')] || 'cards';
     showView('teacher');
     const want = (p.get('handbuch') || '').toLowerCase();
     if (want && want !== state.hb) openHb(want);

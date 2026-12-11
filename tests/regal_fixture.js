@@ -1,7 +1,7 @@
 /* Test-Regal für die Browser-Tests von Regal, Übersicht, Kursbaukasten und LearningView.
    Die Tests sollen nicht davon abhängen, welche Apps es gerade gibt. Deshalb baut dieses Modul Abwandlungen von apps/k0_demo
    in einen temporären Ordner (build.py mit PIXEL_APPS und PIXEL_DIST) – mit verschiedenen Klassen, Bereichen, einer
-   Forscher-Übung, App-Einstellungen und einer Pflicht-Einstellung. Das echte dist/ bleibt unberührt.
+   Forscher-Übung, App-Einstellungen, einer Pflicht-Einstellung und verschiedenen Standards (x1/x3 wie k0_demo, x2, x4 eigene). Das echte dist/ bleibt unberührt.
    Nutzung: const fx = require('./regal_fixture.js').build();  → { root, apps, dist, manifests, cleanup() } */
 'use strict';
 const fs = require('fs');
@@ -18,13 +18,14 @@ const VARIANTS = [
   ['x2_forscher', { id: 'x2', file: 'x2_forscher.html', title: 'Forscherwege', subtitle: 'Test-App mit Forscher-Übung', klassen: [3, 4], regal: 'ereignisse',
     leitidee: 'Sprachen und Automaten', settings: {}, settingsInfo: {},
     modes: [BASE.modes[0], { id: 'forscher', title: 'Kürzeste Wege', phase: 4, ab: 'II', timed: false, partner: false, profiles: ['Fuchs'] }],
-    competences: [Object.assign({}, BASE.competences[0], { modes: ['befehl', 'forscher'] })] },
+    competences: [Object.assign({}, BASE.competences[0], { modes: ['befehl', 'forscher'], standards: ['GI-I3-K4', 'LP-SU-EVA', 'MKR-6.1'] })] },
     'LA.app.modes.forscher = LA.app.modes.befehl;'],
   ['x3_pflicht', { id: 'x3', file: 'x3_pflicht.html', title: 'Richtung wählen', subtitle: 'Test-App mit Pflicht-Einstellung', klassen: [1, 2], regal: 'alltag',
     settings: { richtungen: false, start: '' },
     settingsInfo: Object.assign({}, BASE.settingsInfo, { start: { label: 'Startrichtung', options: [['o', 'oben'], ['u', 'unten']] } }),
     requiredSettings: ['start'] }],
-  ['x4_studio', { id: 'x4', file: 'x4_studio.html', title: 'Kleines Studio', subtitle: 'Test-App für Klasse 4', klassen: [4], regal: 'studio' }]
+  ['x4_studio', { id: 'x4', file: 'x4_studio.html', title: 'Kleines Studio', subtitle: 'Test-App für Klasse 4', klassen: [4], regal: 'studio',
+    competences: [Object.assign({}, BASE.competences[0], { standards: ['GI-P1', 'MKR-6.3', 'MKR-6.4'] })] }]
 ];
 
 function build() {
