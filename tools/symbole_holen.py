@@ -23,7 +23,16 @@ MAX = 15 * 1024
 
 # Begriffe für Pixel. Die Liste füllt sich mit den Apps, die Bilder brauchen (zuerst a1_alltag, Auftrag 6).
 # Nur Bilder mit genau einem Gegenstand; Auswahl wird über den Kontaktbogen freigegeben.
-TERMS: dict[str, list[str]] = {}
+TERMS: dict[str, list[str]] = {
+    # a1_alltag (Auftrag 6): je Schritt eines Alltagsablaufs ein Gegenstand
+    "Körperpflege": ["Zahnpasta", "Zahnbürste", "Becher", "Handtuch", "Wasserhahn", "Seife", "Schlafanzug", "Bett", "Buch"],
+    "Küche": ["Milch", "Kakao", "Löffel", "Brot", "Butter", "Käse", "Teller", "Apfel", "Messer", "Schüssel", "Mehl", "Ei", "Backofen", "Kuchen", "Tomate", "Pizza"],
+    "Garten": ["Schaufel", "Samen", "Gießkanne", "Blume", "Erde"],
+    "Post": ["Stift", "Briefumschlag", "Briefmarke", "Briefkasten", "Brief"],
+    "Kleidung": ["Socken", "Schuhe", "Hose", "Jacke", "Mütze", "Unterhose", "Pullover"],
+    "Unterwegs": ["Ampel", "Helm", "Fahrrad", "Zebrastreifen"],
+    "Geschenk": ["Geschenk", "Geschenkpapier", "Schere", "Klebeband", "Schleife"],
+}
 
 
 def get(url, binary=False):
