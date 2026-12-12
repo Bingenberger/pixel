@@ -1,5 +1,6 @@
-/* s1_studio – Studio, Version 1 (CODING_LERNAPPS.md 5.9, Auftrag 11).
-   Ein freier Modus „studio“: Projektliste, Editor mit Bühne, Auftragskarten der Stufen 1 und 2, Export und Import,
+/* s1_studio – Studio (CODING_LERNAPPS.md 5.9), Version 1 aus Auftrag 11, Version 2 aus Auftrag 15 (Blockstufen 3 bis 6:
+   Ereignisse, Nachrichten, Szenen, Knöpfe, Textfelder, Steuerkreuz, Entscheidungen, Zähler, Frage und Antwort).
+   Ein freier Modus „studio“: Projektliste, Editor mit Bühne, Auftragskarten der Stufen 1 bis 6, Export und Import,
    Ansehen-Modus (K3). Projekte liegen im Projektspeicher des Kerns (K1, ctx.store):
      "studio" → { liste: [ids], karten: { kartenId: 1 }, n: nächste Nummer }      "p:<id>" → Projekt (Format LA.Buehne)
    Logik ohne DOM (für tasks.test.js): KARTEN, karteProjekt, pruefeKarte, freiStufen, leseIndex. */
@@ -10,7 +11,8 @@
   const t = (k, v) => LA.t(k, v);
   const kopie = x => JSON.parse(JSON.stringify(x));
   const MAX_PROJEKTE = 12;
-  const STUFEN = [1, 2];                                            // Version 1: Blockstufen 1 und 2
+  const STUFEN = [1, 2, 3, 4, 5, 6];                                // Version 2: alle Blockstufen
+  const MAX_SZENEN = 4;
 
   /* ================================================================ Auftragskarten (D3) */
   const B = (b, f, tue) => Object.assign({ b }, f, tue ? { tue } : {});
@@ -22,6 +24,34 @@
   const figurMit = (p, s, bild) => { const f = p.figuren.find(x => x.bild === bild); return f ? s.zustand.figuren[f.id] : null; };
   const enthaelt = (text, wort) => String(text || '').toLowerCase().includes(wort);
   const sprechen = (p, s) => new Set(s.verlauf.filter(e => e.t === 'sage' && e.text.trim()).map(e => e.figur)).size;
+
+  /* Stufen 3 bis 6: Figuren mit mehreren Programmteilen, Knöpfe, Textfelder. Prüfungen bekommen dazu L(ereignisse, antworten):
+     ein Lauf mit Eingaben nacheinander (Antippen, Knopf, Pfeiltaste), je Eingabe ein Abschnitt (LA.Buehne.simulate). */
+  const W = { start: { typ: 'start' }, tipp: { typ: 'angetippt' }, knopf: name => ({ typ: 'knopf', name }), taste: richtung => ({ typ: 'taste', richtung }),
+    nachricht: name => ({ typ: 'nachricht', name }), szene: name => ({ typ: 'szene', name }) };
+  const T = (wenn, tue) => ({ wenn, tue });
+  const figS = (bild, x, y, r, ...teile) => ({ bild, start: { x, y, r }, programm: { v: 1, skripte: teile } });
+  const knopfS = (name, x, y, ...teile) => ({ art: 'knopf', name, start: { x, y, r: 'rechts' }, programm: { v: 1, skripte: teile } });
+  const textS = (name, text, x, y) => ({ art: 'textfeld', name, text, start: { x, y, r: 'rechts' }, programm: { v: 1, skripte: [] } });
+  const Z = name => ({ z: name });
+  const wer = (p, x) => p.figuren.find(f => f.bild === x || f.name === x) || null;
+  const tippe = (p, x) => { const f = wer(p, x); return f ? Bu().antippen(p, f.id) : []; };
+  const oft = (n, evs) => Array.from({ length: n }, () => evs).flat();
+  const bloeckeVon = f => { const out = []; LA.Programm.jeder(f.programm, b => out.push(b)); return out; };
+  const bedingungen = p => alleBloecke(p).filter(b => b.bed).map(b => b.bed);
+  const hatEreignis = (p, typ) => p.figuren.some(f => f.programm.skripte.some(s => s.wenn.typ === typ));
+  const knoepfe = p => p.figuren.filter(f => f.art === 'knopf');
+  const textfelder = p => p.figuren.filter(f => f.art === 'textfeld');
+  /** alles, was nach dem Start passiert (Antippen eines Knopfs gibt zwei Abschnitte: angetippt und Knopf gedrückt) */
+  const nachStart = r => ({ verlauf: r.abschnitte.slice(1).flatMap(a => a.verlauf) });
+  /** je Eingabe (Liste von Ereignissen, z. B. ein Antippen) ein Stück Verlauf */
+  const jeEingabe = (r, n) => { const ab = r.abschnitte.slice(1), out = []; for (let i = 0; i < ab.length; i += n) out.push({ verlauf: ab.slice(i, i + n).flatMap(a => a.verlauf) }); return out; };
+  const sagtIn = (abschnitt, wort) => abschnitt.verlauf.some(e => e.t === 'sage' && enthaelt(e.text, wort));
+  const sagtIrgendwo = (s, wort) => s.verlauf.some(e => e.t === 'sage' && enthaelt(e.text, wort));
+  /** falls-Blöcke mit einer Bedingung, die bed(b) erfüllt, und darin (auch tiefer) ein Block namens name */
+  const fallsMit = (p, bed, name) => alleBloecke(p).some(b => b.b === 'falls' && bed(b.bed) && bloeckeVon({ programm: { v: 1, skripte: [{ wenn: W.start, tue: b.tue }] } }).some(x => x.b === name));
+  /** Antworten für ein Quiz: die Texte der Antwort-Bedingungen in Programmreihenfolge */
+  const richtigeAntworten = p => bedingungen(p).filter(b => b.t === 'antwort').map(b => b.text);
 
   /* art: ausprobieren (frage: Anzahl Antworten, richtig), verändern und erfinden (auftraege: Prüfung am Programm oder am Lauf,
      null = das Kind hakt selbst ab). Texte in texts.json unter karte.<id>.* */
@@ -74,7 +104,127 @@
         (p, s) => toene(s).length > 0] },
     { id: 's2f', stufe: 2, art: 'erfinden', hg: 'wiese', heft: true,
       figuren: [fig('hase', 3, 3, 'rechts')],
-      auftraege: [p => hat(p, 'immer'), (p, s) => s.verlauf.some(e => e.t === 'schritt') && !s.verlauf.some(e => e.t === 'rand'), null] }
+      auftraege: [p => hat(p, 'immer'), (p, s) => s.verlauf.some(e => e.t === 'schritt') && !s.verlauf.some(e => e.t === 'rand'), null] },
+
+    /* ---------- Stufe 3: Ereignisse, Nachrichten, Szenen, Knöpfe, Steuerkreuz ---------- */
+    { id: 's3a', stufe: 3, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 1 }, eingabe: true,
+      figuren: [figS('katze', 8, 5, 'rechts', T(W.tipp, [B('sage', { text: 'Miau!' }), B('ton', { ton: 'g' })]))] },
+    { id: 's3b', stufe: 3, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 1 },
+      figuren: [figS('pixel', 3, 4, 'rechts', T(W.start, [B('sage', { text: 'Los geht’s!' }), B('warte', { n: 2 }), B('sende', { name: 'los' })])),
+        figS('hund', 12, 4, 'links', T(W.nachricht('los'), [B('gehe', { n: 3 }), B('sage', { text: 'Wau!' })]))] },
+    { id: 's3c', stufe: 3, art: 'veraendern', hg: 'zimmer', beispiel: 'klick',            // Beispielprojekt Klick-Spiel
+      figuren: [figS('katze', 4, 6, 'rechts', T(W.tipp, [B('ton', { ton: 'c' })]), T(W.nachricht('singen'), [B('ton', { ton: 'g' })])),
+        figS('hund', 10, 6, 'links', T(W.tipp, [B('ton', { ton: 'e' })])),
+        knopfS('Alle', 6, 2, T(W.tipp, [B('sende', { name: 'singen' })]))],
+      auftraege: [
+        (p, s, L) => sagtIn(nachStart(L([W.start].concat(tippe(p, 'katze')))), 'miau'),
+        (p, s, L) => { const h = wer(p, 'hund'); return !!h && nachStart(L([W.start].concat(tippe(p, 'Alle')))).verlauf.some(e => e.t === 'ton' && e.figur === h.id); },
+        (p, s, L) => p.figuren.filter(f => f.art === 'bild' && nachStart(L([W.start].concat(Bu().antippen(p, f.id)))).verlauf.some(e => e.t === 'ton')).length >= 3] },
+    { id: 's3d', stufe: 3, art: 'veraendern', hg: 'wiese', steuer: true,
+      figuren: [figS('pixel', 8, 6, 'rechts', T(W.taste('rechts'), [B('gehenach', { r: 'rechts' })]), T(W.taste('links'), [B('gehenach', { r: 'links' })]))],
+      auftraege: [
+        (p, s, L) => { const f = wer(p, 'pixel'); return !!f && L([W.start, W.taste('oben')]).zustand.figuren[f.id].y > f.start.y; },
+        (p, s, L) => { const f = wer(p, 'pixel'); return !!f && L([W.start, W.taste('unten')]).zustand.figuren[f.id].y < f.start.y; },
+        (p, s, L) => { const f = wer(p, 'pixel'); if (!f) return false; const r = L([W.start, W.taste('rechts'), W.taste('oben'), W.taste('links'), W.taste('unten')]).abschnitte; return r.slice(1).every(a => a.verlauf.some(e => e.t === 'ton' && e.figur === f.id)); }] },
+    { id: 's3e', stufe: 3, art: 'erfinden', hg: 'wald', heft: true,
+      figuren: [figS('eule', 5, 7, 'rechts', T(W.start, [B('sage', { text: 'Es wird Nacht …' })]))],
+      auftraege: [
+        p => p.szenen.length >= 2,
+        (p, s) => { const i = s.verlauf.findIndex(e => e.t === 'szene'); return i >= 0 && hatEreignis(p, 'szene') && s.verlauf.slice(i + 1).some(e => e.t !== 'szene'); },
+        null] },
+    { id: 's3f', stufe: 3, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => knoepfe(p).length >= 1,
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.length > 0),
+        null] },
+
+    /* ---------- Stufe 4: Entscheidungen ---------- */
+    { id: 's4a', stufe: 4, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 2 },
+      figuren: [figS('pixel', 8, 5, 'rechts', T(W.start, [B('falls', { bed: { t: 'muenze' }, sonst: [B('sage', { text: 'Zahl!' })] }, [B('sage', { text: 'Kopf!' })])]))] },
+    { id: 's4b', stufe: 4, art: 'ausprobieren', hg: 'leer', frage: { n: 3, richtig: 1 },
+      figuren: [figS('ball', 2, 6, 'rechts', T(W.start, [B('immer', {}, [B('gehe', { n: 1 }), B('falls', { bed: { t: 'beruehrt', was: 'rand' } }, [B('drehe', { r: 'rechts' }), B('drehe', { r: 'rechts' })])])]))] },
+    { id: 's4c', stufe: 4, art: 'veraendern', hg: 'wiese', beispiel: 'fang', steuer: true,   // Beispielprojekt Fang-Spiel
+      szenen: [{ name: 'Spiel', hintergrund: 'wiese' }, { name: 'Gewonnen', hintergrund: 'nacht' }],
+      figuren: [
+        figS('pixel', 3, 3, 'rechts', ...['oben', 'rechts', 'unten', 'links'].map(r => T(W.taste(r), [B('gehenach', { r })]))),
+        figS('ball', 8, 8, 'rechts', T(W.start, [B('immer', {}, [B('gehe', { n: 1 }),
+          B('falls', { bed: { t: 'beruehrt', was: 'rand' } }, [B('drehe', { r: 'rechts' }), B('drehe', { r: 'rechts' })]),
+          B('falls', { bed: { t: 'beruehrt', was: 'f1' } }, [B('sage', { text: 'Gefangen!' })])])]))],
+      auftraege: [
+        p => fallsMit(p, b => b.t === 'beruehrt' && b.was !== 'rand', 'ton'),
+        p => alleBloecke(p).some(b => b.b === 'falls' && b.bed.t === 'beruehrt' && b.bed.was !== 'rand' && b.tue.some(x => x.b === 'szene' && x.name === p.szenen[1].name)),
+        p => { const b = wer(p, 'ball'); return !!b && bloeckeVon(b).some(x => x.b === 'immer' && x.tue.some(y => y.b === 'gehe' && typeof y.n === 'number' && y.n >= 2)); }] },
+    { id: 's4d', stufe: 4, art: 'veraendern', hg: 'wiese',
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })])]))],
+      auftraege: [
+        (p, s) => { const z = figurMit(p, s, 'pixel'); return !!z && enthaelt(z.sagt, 'geschafft'); },
+        (p, s) => { const z = figurMit(p, s, 'pixel'); return !!z && z.x === 1 && s.verlauf.some(e => e.t === 'schritt' && e.nach && e.nach[0] === 16); }] },
+    { id: 's4e', stufe: 4, art: 'erfinden', hg: 'wiese', heft: true, steuer: true,
+      figuren: [figS('pixel', 3, 3, 'rechts')],
+      auftraege: [p => hatEreignis(p, 'taste'), p => bedingungen(p).some(b => b.t === 'beruehrt' && b.was !== 'rand'), null] },
+    { id: 's4f', stufe: 4, art: 'erfinden', hg: 'wald', heft: true, figuren: [],
+      auftraege: [p => bedingungen(p).some(b => b.t === 'muenze'), p => alleBloecke(p).some(b => b.b === 'falls' && Array.isArray(b.sonst) && b.sonst.length > 0), null] },
+
+    /* ---------- Stufe 5: Zähler ---------- */
+    { id: 's5a', stufe: 5, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 2 },
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('setze', { z: 'Schritte', n: 0 }), B('wiederhole', { n: 5 }, [B('gehe', { n: 1 }), B('aendere', { z: 'Schritte', n: 1 })])]))] },
+    { id: 's5b', stufe: 5, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 0 }, eingabe: true,
+      figuren: [figS('katze', 8, 5, 'rechts', T(W.start, [B('setze', { z: 'Treffer', n: 0 })]),
+        T(W.tipp, [B('aendere', { z: 'Treffer', n: 1 }), B('falls', { bed: { t: 'zaehler', z: 'Treffer', op: '=', n: 3 } }, [B('sage', { text: 'Drei!' })])]))] },
+    { id: 's5c', stufe: 5, art: 'veraendern', hg: 'leer', beispiel: 'zaehl',               // Beispielprojekt Zähl-App
+      figuren: [knopfS('+1', 2, 3, T(W.tipp, [B('aendere', { z: 'Anzahl', n: 1 })])), knopfS('0', 6, 3, T(W.tipp, [B('setze', { z: 'Anzahl', n: 0 })])),
+        figS('pixel', 12, 6, 'links', T(W.start, [B('setze', { z: 'Anzahl', n: 0 }), B('sage', { text: 'Zähl mit mir!' })]))],
+      auftraege: [
+        (p, s, L) => { const plus = tippe(p, '+1'); return knoepfe(p).some(k => { const r = L([W.start].concat(plus, plus, Bu().antippen(p, k.id))); return r.zustand.zaehler.Anzahl === 1; }); },
+        (p, s, L) => sagtIrgendwo(L([W.start].concat(oft(12, tippe(p, '+1')))), 'zehn')] },
+    { id: 's5d', stufe: 5, art: 'veraendern', hg: 'wiese',
+      figuren: [figS('ball', 8, 6, 'rechts', T(W.tipp, [B('aendere', { z: 'Punkte', n: 1 }), B('gehezu', { x: { zufall: [1, 16] }, y: { zufall: [1, 12] } })])),
+        figS('pixel', 2, 2, 'rechts', T(W.start, [B('setze', { z: 'Punkte', n: 0 }), B('sage', { text: 'Fang den Ball!' })]))],
+      auftraege: [
+        (p, s, L) => L([W.start].concat(oft(3, tippe(p, 'ball')))).zustand.zaehler.Punkte === 6,
+        (p, s, L) => sagtIrgendwo(L([W.start].concat(oft(12, tippe(p, 'ball')))), 'gewonnen')] },
+    { id: 's5e', stufe: 5, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => hat(p, 'setze') || hat(p, 'aendere'),
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.some(e => e.t === 'zaehler')),
+        null] },
+    { id: 's5f', stufe: 5, art: 'erfinden', hg: 'wiese', heft: true, figuren: [],
+      auftraege: [
+        p => bedingungen(p).some(b => b.t === 'zaehler'),
+        p => JSON.stringify(p.figuren.map(f => f.programm)).includes('"zufall"'),
+        null] },
+
+    /* ---------- Stufe 6: App-Bausteine (Frage und Antwort, Textfelder) ---------- */
+    { id: 's6a', stufe: 6, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 0 },
+      figuren: [figS('pixel', 8, 5, 'rechts', T(W.start, [B('frage', { text: 'Wie heißt du?' }), B('sage', { text: 'Schöner Name!' })]))] },
+    { id: 's6b', stufe: 6, art: 'ausprobieren', hg: 'leer', frage: { n: 3, richtig: 2 }, eingabe: true,
+      figuren: [knopfS('Hallo', 3, 4, T(W.tipp, [B('setzetext', { feld: 'Anzeige', text: 'Hallo!' })])), textS('Anzeige', '', 8, 8)] },
+    { id: 's6c', stufe: 6, art: 'veraendern', hg: 'zimmer', beispiel: 'quiz',               // Beispielprojekt Quiz
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('setze', { z: 'Punkte', n: 0 }), B('setzetext', { feld: 'Punkte', text: Z('Punkte') }),
+        B('frage', { text: 'Wie viel ist 3 + 4?' }),
+        B('falls', { bed: { t: 'antwort', text: '7' }, sonst: [B('sage', { text: 'Leider falsch.' })] }, [B('sage', { text: 'Richtig!' }), B('aendere', { z: 'Punkte', n: 1 })]),
+        B('setzetext', { feld: 'Punkte', text: Z('Punkte') })])), textS('Punkte', '0', 10, 10)],
+      auftraege: [
+        p => alleBloecke(p).filter(b => b.b === 'frage').length >= 2,
+        (p, s, L) => (L([W.start], richtigeAntworten(p)).zustand.zaehler.Punkte || 0) >= 2,
+        (p, s, L) => { const r = L([W.start], richtigeAntworten(p)); return (r.zustand.zaehler.Punkte || 0) >= 2 && sagtIrgendwo(r, 'super'); }] },
+    { id: 's6d', stufe: 6, art: 'veraendern', hg: 'zimmer', beispiel: 'wuerfel',            // Beispielprojekt Würfel-App
+      figuren: [knopfS('Würfeln', 2, 3, T(W.tipp, [B('setze', { z: 'Würfel', n: { zufall: [1, 6] } }), B('setzetext', { feld: 'Augen', text: Z('Würfel') })])),
+        textS('Augen', '?', 8, 6), figS('pixel', 13, 3, 'links', T(W.start, [B('sage', { text: 'Drück auf „Würfeln“!' })]))],
+      auftraege: [
+        (p, s, L) => {
+          const tipp = tippe(p, 'Würfeln'), ab = jeEingabe(L([W.start].concat(oft(40, tipp))), tipp.length);
+          const sechs = a => a.verlauf.some(e => e.t === 'text' && e.text === '6'), spricht = a => a.verlauf.some(e => e.t === 'sage' && e.text.trim());
+          return ab.some(a => sechs(a) && spricht(a)) && ab.some(a => !sechs(a) && !spricht(a));
+        },
+        (p, s, L) => new Set(L([W.start].concat(oft(6, tippe(p, 'Würfeln')))).verlauf.filter(e => e.t === 'text' && /^[1-6]$/.test(e.text)).map(e => e.figur)).size >= 2] },
+    { id: 's6e', stufe: 6, art: 'erfinden', hg: 'zimmer', heft: true, figuren: [figS('eule', 4, 5, 'rechts')],
+      auftraege: [p => alleBloecke(p).filter(b => b.b === 'frage').length >= 3, p => bedingungen(p).some(b => b.t === 'antwort') && hat(p, 'aendere'), null] },
+    { id: 's6f', stufe: 6, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => knoepfe(p).length >= 1 && textfelder(p).length >= 1,
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.some(e => e.t === 'text')),
+        null] }
   ];
   const karte = id => KARTEN.find(k => k.id === id) || null;
 
@@ -84,7 +234,9 @@
     if (!k) return null;
     const p = Bu().neu(t('karte.' + id + '.titel'), k.stufe);
     p.szenen[0].hintergrund = k.hg;
+    if (k.szenen) p.szenen = kopie(k.szenen);
     k.figuren.forEach((f, i) => p.figuren.push(Object.assign({ id: 'f' + (i + 1), art: 'bild' }, kopie(f))));
+    p.zaehler = zaehlerIn(p);
     p.karte = { id, erledigt: [] };
     return p;
   }
@@ -95,12 +247,37 @@
     if (!k || !k.auftraege) return [];
     let s = null;
     const lauf = () => s || (s = sim(projekt));
+    const L = (ereignisse, antworten) => Bu().simulate(projekt, { maxSchritte: 600, ereignisse, antworten });
     return k.auftraege.map((fn, i) => {
       if (projekt.karte.erledigt.includes(i)) return true;
       if (!fn) return null;
-      try { return !!fn(projekt, lauf()); } catch (e) { return false; }
+      try { return !!fn(projekt, lauf(), L); } catch (e) { return false; }
     });
   }
+
+  /** Namen der Zähler im Projekt, in der Reihenfolge des Auftretens (Blöcke, Bedingungen, Werte) */
+  function zaehlerIn(p) {
+    const out = [];
+    const neu = n => { if (typeof n === 'string' && n.trim() && !out.includes(n)) out.push(n); };
+    const wert = v => { if (v && typeof v === 'object' && typeof v.z === 'string') neu(v.z); };
+    for (const f of p.figuren) LA.Programm.jeder(f.programm, b => {
+      if (b.b === 'setze' || b.b === 'aendere') neu(b.z);
+      if (b.bed && b.bed.t === 'zaehler') { neu(b.bed.z); wert(b.bed.n); }
+      for (const v of Object.values(b)) wert(v);
+    });
+    return out;
+  }
+  /** Namen der Nachrichten im Projekt (sende und „Wenn ich Nachricht … empfange“) */
+  function nachrichtenIn(p) {
+    const out = [];
+    for (const f of p.figuren) {
+      for (const s of f.programm.skripte) if (s.wenn.typ === 'nachricht' && !out.includes(s.wenn.name)) out.push(s.wenn.name);
+      LA.Programm.jeder(f.programm, b => { if (b.b === 'sende' && typeof b.name === 'string' && !out.includes(b.name)) out.push(b.name); });
+    }
+    return out;
+  }
+  /** Hat das Projekt Programmteile, die auf Eingaben warten (Antippen, Knopf, Pfeiltaste)? */
+  const wartetAufEingabe = p => p.figuren.some(f => f.programm.skripte.some(s => ['angetippt', 'knopf', 'taste'].includes(s.wenn.typ)));
 
   /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9). */
   function freiStufen(index) {
@@ -543,7 +720,8 @@
   }
 
   LA.app = {
-    KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN,   // für Tests
+    KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN, MAX_SZENEN,   // für Tests
+    zaehlerIn, nachrichtenIn, wartetAufEingabe,
     modes: { studio: { free: studio, review } }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -16,7 +16,13 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const B = (b, f, tue) => Object.assign({ b }, f, tue ? { tue } : {});
 const setze = (p, bild, tue) => { p.figuren.find(f => f.bild === bild).programm = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue }] }; };
-const neueFigur = (p, bild, x, y, tue) => { const f = Bu.figur(p, bild); f.start = { x, y, r: 'rechts' }; f.programm = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue }] }; };
+const neueFigur = (p, bild, x, y, tue) => { const f = Bu.figur(p, bild); f.start = { x, y, r: 'rechts' }; f.programm = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue }] }; return f; };
+const T = (wenn, tue) => ({ wenn, tue });
+const W = { start: { typ: 'start' }, tipp: { typ: 'angetippt' }, knopf: name => ({ typ: 'knopf', name }), taste: richtung => ({ typ: 'taste', richtung }), szene: name => ({ typ: 'szene', name }) };
+const wer = (p, x) => p.figuren.find(f => f.bild === x || f.name === x);
+const teile = (p, x, ...sk) => { wer(p, x).programm = { v: 1, skripte: sk }; };
+const dazu = (p, x, ...sk) => { wer(p, x).programm.skripte.push(...sk); };
+const falls = (bed, tue, sonst) => Object.assign({ b: 'falls', bed, tue }, sonst ? { sonst } : {});
 
 /* Musterlösungen der Verändern- und Erfinden-Karten (unabhängig von den Prüfungen formuliert) */
 const LOESUNG = {
@@ -27,11 +33,76 @@ const LOESUNG = {
   s2c: p => setze(p, 'pixel', [B('wiederhole', { n: 3 }, [B('ton', { ton: 'c' }), B('warte', { n: 1 }), B('ton', { ton: 'g' }), B('warte', { n: 1 })])]),
   s2d: p => setze(p, 'pixel', [B('wiederhole', { n: 5 }, [B('gehe', { n: 1 }), B('drehe', { r: 'links' }), B('gehe', { n: 1 }), B('drehe', { r: 'rechts' })]), B('sage', { text: 'Geschafft!' })]),
   s2e: p => { neueFigur(p, 'katze', 4, 4, [B('wiederhole', { n: 4 }, [B('drehe', { r: 'rechts' }), B('ton', { ton: 'e' })])]); neueFigur(p, 'hund', 10, 4, [B('immer', {}, [B('drehe', { r: 'links' })])]); },
-  s2f: p => { setze(p, 'hase', [B('immer', {}, [B('gehe', { n: 4 }), B('drehe', { r: 'links' })])]); p.karte.erledigt.push(2); }
+  s2f: p => { setze(p, 'hase', [B('immer', {}, [B('gehe', { n: 4 }), B('drehe', { r: 'links' })])]); p.karte.erledigt.push(2); },
+  // Stufe 3
+  s3c: p => {
+    dazu(p, 'katze'); wer(p, 'katze').programm.skripte[0].tue.push(B('sage', { text: 'Miau!' }));
+    dazu(p, 'hund', T({ typ: 'nachricht', name: 'singen' }, [B('ton', { ton: 'a' })]));
+    const f = Bu.figur(p, 'frosch'); f.start = { x: 13, y: 6, r: 'links' }; f.programm = { v: 1, skripte: [T(W.tipp, [B('ton', { ton: 'c2' })])] };
+  },
+  s3d: p => teile(p, 'pixel', ...['oben', 'rechts', 'unten', 'links'].map(r => T(W.taste(r), [B('gehenach', { r }), B('ton', { ton: 'e' })]))),
+  s3e: p => {
+    p.szenen.push({ name: 'Nacht', hintergrund: 'nacht' });
+    teile(p, 'eule', T(W.start, [B('sage', { text: 'Es wird Nacht …' }), B('warte', { n: 1 }), B('szene', { name: 'Nacht' })]), T(W.szene('Nacht'), [B('sage', { text: 'Uhu!' })]));
+    p.karte.erledigt.push(2);
+  },
+  s3f: p => { const k = Bu.knopf(p, 'Musik'); k.programm = { v: 1, skripte: [T(W.tipp, [B('ton', { ton: 'c' }), B('ton', { ton: 'e' })])] }; p.karte.erledigt.push(2); },
+  // Stufe 4
+  s4c: p => {
+    const ball = wer(p, 'ball'), immer = ball.programm.skripte[0].tue[0];
+    immer.tue[0].n = 2;
+    immer.tue[2].tue.push(B('ton', { ton: 'c' }), B('szene', { name: 'Gewonnen' }));
+  },
+  s4d: p => setze(p, 'pixel', [B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })]), B('sage', { text: 'Geschafft!' }),
+    B('drehe', { r: 'rechts' }), B('drehe', { r: 'rechts' }), B('gehe', { n: 1 }), B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })])]),
+  s4e: p => {
+    teile(p, 'pixel', ...['oben', 'unten'].map(r => T(W.taste(r), [B('gehenach', { r })])));
+    neueFigur(p, 'maus', 10, 3, [B('immer', {}, [B('gehe', { n: 1 }), falls({ t: 'beruehrt', was: 'f1' }, [B('sage', { text: 'Hab dich!' })])])]);
+    p.karte.erledigt.push(2);
+  },
+  s4f: p => { neueFigur(p, 'fuchs', 5, 5, [falls({ t: 'muenze' }, [B('sage', { text: 'Ich finde einen Schatz!' })], [B('sage', { text: 'Oh, nur Steine.' })])]); p.karte.erledigt.push(2); },
+  // Stufe 5
+  s5c: p => {
+    const k = Bu.knopf(p, '−1'); k.programm = { v: 1, skripte: [T(W.tipp, [B('aendere', { z: 'Anzahl', n: -1 })])] };
+    dazu(p, 'pixel', T(W.knopf('+1'), [falls({ t: 'zaehler', z: 'Anzahl', op: '=', n: 10 }, [B('sage', { text: 'Zehn!' })])]));
+  },
+  s5d: p => {
+    const sk = wer(p, 'ball').programm.skripte[0];
+    sk.tue[0].n = 2;
+    sk.tue.push(falls({ t: 'zaehler', z: 'Punkte', op: '>', n: 9 }, [B('sage', { text: 'Gewonnen!' })]));
+  },
+  s5e: p => { const k = Bu.knopf(p, 'Tor!'); k.programm = { v: 1, skripte: [T(W.tipp, [B('aendere', { z: 'Tore', n: 1 })])] }; p.karte.erledigt.push(2); },
+  s5f: p => {
+    neueFigur(p, 'frosch', 3, 3, [B('setze', { z: 'Sprünge', n: { zufall: [1, 5] } }), falls({ t: 'zaehler', z: 'Sprünge', op: '>', n: 3 }, [B('sage', { text: 'Weit!' })])]);
+    p.karte.erledigt.push(2);
+  },
+  // Stufe 6
+  s6c: p => {
+    const tue = wer(p, 'pixel').programm.skripte[0].tue;
+    tue.splice(4, 0, B('frage', { text: 'Wie viel ist 5 + 5?' }),
+      falls({ t: 'antwort', text: '10' }, [B('aendere', { z: 'Punkte', n: 1 })], [B('sage', { text: 'Leider falsch.' })]),
+      falls({ t: 'zaehler', z: 'Punkte', op: '=', n: 2 }, [B('sage', { text: 'Super!' })]));
+  },
+  s6d: p => {
+    dazu(p, 'pixel', T(W.knopf('Würfeln'), [B('warte', { n: 1 }), falls({ t: 'zaehler', z: 'Würfel', op: '=', n: 6 }, [B('sage', { text: 'Juhu, eine 6!' })], [B('sage', { text: '' })])]));
+    const zwei = Bu.textfeld(p, 'Augen 2', '?'); zwei.start = { x: 8, y: 9, r: 'rechts' };
+    wer(p, 'Würfeln').programm.skripte[0].tue.push(B('setze', { z: 'Zweiter', n: { zufall: [1, 6] } }), B('setzetext', { feld: 'Augen 2', text: { z: 'Zweiter' } }));
+  },
+  s6e: p => {
+    setze(p, 'eule', [B('setze', { z: 'Punkte', n: 0 }), ...[['Wie viele Beine hat eine Spinne?', '8'], ['Wie heißt unsere Schule?', 'GGS Niederkassel'], ['Was ist 2 + 2?', '4']]
+      .flatMap(([f, a]) => [B('frage', { text: f }), falls({ t: 'antwort', text: a }, [B('aendere', { z: 'Punkte', n: 1 })])])]);
+    p.karte.erledigt.push(2);
+  },
+  s6f: p => {
+    Bu.textfeld(p, 'Gruß', '');
+    const k = Bu.knopf(p, 'Morgen'); k.start = { x: 2, y: 8, r: 'rechts' };
+    k.programm = { v: 1, skripte: [T(W.tipp, [B('setzetext', { feld: 'Gruß', text: 'Guten Morgen!' })])] };
+    p.karte.erledigt.push(2);
+  }
 };
 
 test('Auftragskarten: je Stufe mindestens sechs, alle drei Arten, eindeutige ids, Texte vollständig', () => {
-  assert.deepStrictEqual(A.STUFEN, [1, 2]);
+  assert.deepStrictEqual(A.STUFEN, [1, 2, 3, 4, 5, 6]);
   for (const s of A.STUFEN) {
     const k = A.KARTEN.filter(x => x.stufe === s);
     assert.ok(k.length >= 6, 'Stufe ' + s);
@@ -68,6 +139,25 @@ test('Ausprobieren: die richtige Vorhersage stimmt mit dem Lauf überein', () =>
   s = sim('s2b');
   assert.strictEqual(s.ende.grund, 'grenze', 's2b: hört nicht von selbst auf');
   assert.ok(!s.verlauf.some(e => e.t === 'rand'), 's2b: stößt nie an den Rand');
+  // Stufen 3 bis 6: der Lauf mit den Eingaben, die die Karte nennt
+  const L = (id, ereignisse, antworten) => { const p = A.karteProjekt(id); return [p, Bu.simulate(p, { maxSchritte: 2000, ereignisse: typeof ereignisse === 'function' ? ereignisse(p) : ereignisse, antworten })]; };
+  let [p3, r] = L('s3a', p => [W.start, ...Bu.antippen(p, 'f1')]);
+  assert.ok(!r.abschnitte[0].verlauf.length && r.abschnitte[1].verlauf.some(e => e.t === 'sage' && e.text === 'Miau!'), 's3a: erst beim Antippen');
+  [p3, r] = L('s3b', [W.start]);
+  const los = r.verlauf.findIndex(e => e.t === 'schritt' && e.figur === 'f2'), sagt = r.verlauf.findIndex(e => e.t === 'sage' && e.figur === 'f1');
+  assert.ok(los > sagt && sagt >= 0, 's3b: der Hund läuft nach der Nachricht');
+  const muenze = new Set(Array.from({ length: 12 }, (_, i) => Bu.simulate(A.karteProjekt('s4a'), { seed: i + 1 }).zustand.figuren.f1.sagt));
+  assert.deepStrictEqual([...muenze].sort(), ['Kopf!', 'Zahl!'], 's4a: mal Kopf, mal Zahl (Startwert je Lauf)');
+  [p3, r] = L('s4b', [W.start]);
+  assert.ok(r.verlauf.some(e => e.t === 'drehe') && !r.verlauf.some(e => e.t === 'rand'), 's4b: kehrt am Rand um, stößt nie an');
+  [p3, r] = L('s5a', [W.start]);
+  assert.strictEqual(r.zustand.zaehler.Schritte, 5, 's5a');
+  [p3, r] = L('s5b', p => [W.start, ...[1, 2, 3, 4].flatMap(() => Bu.antippen(p, 'f1'))]);
+  assert.deepStrictEqual(r.abschnitte.map(a => a.verlauf.some(e => e.t === 'sage')), [false, false, false, true, false], 's5b: beim dritten Antippen');
+  [p3, r] = L('s6a', [W.start], ['Mia']);
+  assert.strictEqual(r.zustand.figuren.f1.sagt, 'Schöner Name!', 's6a');
+  [p3, r] = L('s6b', p => [W.start, ...Bu.antippen(p, 'f1')]);
+  assert.strictEqual(r.zustand.figuren.f2.text, 'Hallo!', 's6b');
   const ri = A.KARTEN.filter(x => x.frage).map(k => k.frage.richtig);
   assert.ok(new Set(ri).size > 1, 'die richtige Antwort steht nicht immer an derselben Stelle');
   assert.strictEqual(texts['karte.s1a.a' + A.karte('s1a').frage.richtig], 'nach rechts');
@@ -104,6 +194,31 @@ test('Andere Lösungswege zählen auch; geschaffte Aufträge bleiben abgehakt', 
   assert.strictEqual(A.pruefeKarte(q)[0], true, 'Treppe mit gehe nach');
 });
 
+test('Beispielprojekte Quiz, Klick-Spiel, Fang-Spiel, Würfel-App und Zähl-App liegen als Karten vor und laufen', () => {
+  const bsp = A.KARTEN.filter(k => k.beispiel);
+  assert.deepStrictEqual(bsp.map(k => k.beispiel).sort(), ['fang', 'klick', 'quiz', 'wuerfel', 'zaehl']);
+  for (const k of bsp) {
+    const p = A.karteProjekt(k.id);
+    const tipps = p.figuren.flatMap(f => Bu.antippen(p, f.id));
+    const r = Bu.simulate(p, { maxSchritte: 300, ereignisse: [W.start, ...tipps, W.taste('oben'), W.taste('rechts')], antworten: ['7'] });
+    assert.ok(r.verlauf.length >= 3, k.id + ': es passiert etwas (' + r.verlauf.length + ')');
+    assert.ok(r.abschnitte.every(a => a.ende.grund !== 'fehler'), k.id);
+  }
+  const quiz = Bu.simulate(A.karteProjekt('s6c'), { antworten: ['7'] });
+  assert.deepStrictEqual([quiz.zustand.zaehler.Punkte, quiz.zustand.figuren.f2.text], [1, '1'], 'Quiz: Punkt und Anzeige');
+  const zp = A.karteProjekt('s5c'), plus = Bu.antippen(zp, 'f1');
+  assert.strictEqual(Bu.simulate(zp, { ereignisse: [W.start, ...plus, ...plus, ...plus] }).zustand.zaehler.Anzahl, 3, 'Zähl-App zählt');
+  const wp = A.karteProjekt('s6d'), wuerfe = Bu.simulate(wp, { ereignisse: [W.start, ...Array.from({ length: 30 }, () => Bu.antippen(wp, 'f1')).flat()] });
+  assert.deepStrictEqual([...new Set(wuerfe.verlauf.filter(e => e.t === 'text').map(e => e.text))].sort(), ['1', '2', '3', '4', '5', '6'], 'Würfel-App: alle Augen');
+});
+
+test('Hilfen: Zähler und Nachrichten im Projekt, wartet auf Eingaben', () => {
+  assert.deepStrictEqual(A.zaehlerIn(A.karteProjekt('s6d')), ['Würfel']);
+  assert.deepStrictEqual(A.karteProjekt('s6c').zaehler, ['Punkte']);
+  assert.deepStrictEqual(A.nachrichtenIn(A.karteProjekt('s3c')), ['singen']);
+  assert.deepStrictEqual(['s1a', 's3a', 's3d', 's6a', 's6b'].map(id => A.wartetAufEingabe(A.karteProjekt(id))), [false, true, true, false, true]);
+});
+
 test('Freischaltung: Stufe 2 erst, wenn alle Karten der Stufe 1 geschafft sind', () => {
   const idx = A.leseIndex(null);
   assert.deepStrictEqual(A.freiStufen(idx), [1]);
@@ -113,6 +228,10 @@ test('Freischaltung: Stufe 2 erst, wenn alle Karten der Stufe 1 geschafft sind',
   idx.karten[s1[s1.length - 1].id] = 1;
   assert.deepStrictEqual(A.freiStufen(idx), [1, 2]);
   assert.strictEqual(A.anteil(idx), s1.length / A.KARTEN.length);
+  for (const k of A.KARTEN.filter(x => x.stufe <= 4)) idx.karten[k.id] = 1;
+  assert.deepStrictEqual(A.freiStufen(idx), [1, 2, 3, 4, 5], 'Stufe für Stufe');
+  for (const k of A.KARTEN) idx.karten[k.id] = 1;
+  assert.deepStrictEqual(A.freiStufen(idx), [1, 2, 3, 4, 5, 6]);
 });
 
 test('Inhaltsverzeichnis: robust gegen fremde Daten, höchstens 12 Projekte', () => {
