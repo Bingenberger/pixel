@@ -1,4 +1,4 @@
-/* k0_demo – Demo-App für den Kern. Ein Modus „Tippe den Befehl an“ (ohne Rasterwelt):
+/* k0_demo – Demo-App für den Kern. Modus „Tippe den Befehl an“ (ohne Rasterwelt) und freier Modus „Mein Weg“ (K1 bis K4):
    Ein kleines Spielfeld zeigt Pixel und einen Stern. Das Kind tippt den Befehl (Stufe 1) oder das Programm (Stufen 2 und 3) an,
    mit dem Pixel zum Stern kommt. Befehle in Draufsicht (nach oben, unten, links, rechts; D8). Geprüft wird das Ergebnis (D7).
    Das Spielfeld ist nur ein Bild; die Rasterwelt mit Wänden und Animation kommt mit Auftrag 3 (core/components/grid). */
@@ -124,10 +124,34 @@
     return s;
   }
 
+  /** Weg mit nummerierten Pfeilen in die Ebene help zeichnen; gibt das Ende zurück. */
+  function drawPath(help, start, prog) {
+    help.replaceChildren();
+    let p = start;
+    prog.forEach((c, i) => {
+      const q = walk(p, [c]);
+      const mx = (cx(p[0]) + cx(q[0])) / 2, my = (cy(p[1]) + cy(q[1])) / 2, rot = { o: 0, r: 90, u: 180, l: 270 }[c];
+      help.append(svg('line', { class: 'path', x1: cx(p[0]), y1: cy(p[1]), x2: cx(q[0]), y2: cy(q[1]) }),
+        svg('path', { class: 'path-head', d: 'M0 -9 9 4H-9z', transform: 'translate(' + mx + ' ' + my + ') rotate(' + rot + ')' }));
+      const num = svg('text', { class: 'path-num', x: mx + (c === 'o' || c === 'u' ? 14 : 0), y: my + (c === 'l' || c === 'r' ? -12 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+      num.textContent = String(i + 1);
+      help.append(num);
+      p = q;
+    });
+    return p;
+  }
+
   function render(stage, task, ctx) {
     const { start, ziel } = task.data;
-    const board = svg('svg', { class: 'board', viewBox: '0 0 ' + W + ' ' + W, role: 'img',
-      'aria-label': LA.t('board', { px: start[0], py: start[1], zx: ziel[0], zy: ziel[1] }) });
+    const board = makeBoard(start, ziel, LA.t('board', { px: start[0], py: start[1], zx: ziel[0], zy: ziel[1] }));
+    const wrap = h('div', { class: 'board-wrap' + (ctx.settings.richtungen ? ' show-sides' : '') });
+    wrap.append(board);
+    stage.append(wrap);
+  }
+
+  /** Spielfeld: Felder, Richtungswörter am Rand, Ebene für Hilfen und Wege, Stern (falls ziel), Pixel auf start. */
+  function makeBoard(start, ziel, label) {
+    const board = svg('svg', { class: 'board', viewBox: '0 0 ' + W + ' ' + W, role: 'img', 'aria-label': label });
     const grid = svg('g', { class: 'cells' });
     for (let x = 1; x <= SIZE; x++) for (let y = 1; y <= SIZE; y++)
       grid.append(svg('rect', { x: M + (x - 1) * C, y: M + (SIZE - y) * C, width: C, height: C }));
@@ -140,10 +164,68 @@
     }
     const help = svg('g', { class: 'help' });
     const fig = svg('g', { class: 'fig', transform: 'translate(' + cx(start[0]) + ' ' + cy(start[1]) + ')' }, [beetle()]);
-    board.append(grid, sides, help, star(ziel[0], ziel[1]), fig);
-    const wrap = h('div', { class: 'board-wrap' + (ctx.settings.richtungen ? ' show-sides' : '') });
+    board.append(grid, sides, help);
+    if (ziel) board.append(star(ziel[0], ziel[1]));
+    board.append(fig);
+    return board;
+  }
+
+  /* ---------- Freier Modus „Mein Weg“ (Erprobung von K1 bis K4, Auftrag 10) ----------
+     Das Kind legt mit Pfeilen einen Weg für Pixel. Der Weg liegt im Projektspeicher (ctx.store, Schlüssel „weg“) und übersteht
+     Neuladen und Gerätewechsel mit Datei-Export. „Ich bin fertig“ meldet fertig (ctx.done). Die Lehrkraft sieht den Weg im Ansehen-Modus. */
+  const WEG_START = [1, 1], WEG_MAX = 12;
+  const wegLesen = daten => { const w = daten && daten.weg; return w && Array.isArray(w.prog) ? w.prog.filter(c => c in STEP) : []; };
+  /** Weg gültig, wenn er im Spielfeld bleibt und höchstens WEG_MAX Befehle hat. */
+  function wegOk(prog) {
+    if (prog.length > WEG_MAX) return false;
+    let p = WEG_START;
+    for (const c of prog) { p = walk(p, [c]); if (!inside(p)) return false; }
+    return true;
+  }
+  function wegBoard(prog) {
+    const board = makeBoard(WEG_START, null, LA.t('weg.board', { n: prog.length }));
+    const end = drawPath(board.querySelector('.help'), WEG_START, prog);
+    board.querySelector('.fig').setAttribute('transform', 'translate(' + cx(end[0]) + ' ' + cy(end[1]) + ')');
+    const wrap = h('div', { class: 'board-wrap show-sides' });
     wrap.append(board);
-    stage.append(wrap);
+    return wrap;
+  }
+  function weg(box, ctx) {
+    let prog = wegLesen({ weg: ctx.store.get('weg') });
+    const stage = h('div', { class: 'stage weg-stage' }), info = h('p', { class: 'prompt weg-info', 'aria-live': 'polite' });
+    const fertig = h('button', { type: 'button', class: 'btn btn-primary weg-fertig', text: LA.t('weg.fertig') });
+    const pfeile = DIRS.map(d => {
+      const b = h('button', { type: 'button', class: 'btn cmd weg-pfeil', 'data-dir': d, 'aria-label': LA.t('dir.' + d) }, h('span', { class: 'cmd-card cmd-' + d }, arrowIcon(d), h('span', { class: 'cmd-word', text: LA.t('side.' + d) })));
+      b.addEventListener('click', () => setze(prog.concat(d)));
+      return b;
+    });
+    const zurueck = h('button', { type: 'button', class: 'btn weg-zurueck', text: LA.t('weg.zurueck'), onclick: () => setze(prog.slice(0, -1)) });
+    const neu = h('button', { type: 'button', class: 'btn weg-neu', text: LA.t('weg.neu'), onclick: () => setze([]) });
+    function zeige(text) {
+      stage.replaceChildren(wegBoard(prog));
+      info.textContent = text || (prog.length ? LA.t(prog.length === 1 ? 'weg.info1' : 'weg.info', { n: prog.length }) : LA.t('weg.leer'));
+      pfeile.forEach(b => { b.disabled = !wegOk(prog.concat(b.dataset.dir)); });
+      zurueck.disabled = neu.disabled = !prog.length;
+      fertig.disabled = !prog.length;
+    }
+    function setze(neuProg) {
+      if (!wegOk(neuProg)) return;
+      const r = ctx.store.set('weg', { prog: neuProg });
+      if (!r.ok) return zeige(LA.t('weg.nichtGespeichert'));
+      prog = neuProg;
+      zeige();
+    }
+    fertig.addEventListener('click', () => { ctx.done({ anteil: 1 }); zeige(LA.t('weg.gemeldet')); LA.feedback.tone(); });
+    box.append(h('div', { class: 'weg' },
+      h('div', { class: 'weg-feld' }, h('div', { class: 'prompt-row' }, h('p', { class: 'prompt', text: LA.t('weg.auftrag') }), LA.speech.button(() => LA.t('weg.auftrag'))), stage),
+      h('div', { class: 'weg-steuer' }, info, h('div', { class: 'weg-pfeile' }, pfeile), h('div', { class: 'weg-knoepfe' }, zurueck, neu, fertig))));
+    zeige();
+  }
+  /** K3: Ansehen-Modus – derselbe Weg, nichts ist änderbar. */
+  function wegReview(box, daten) {
+    const prog = wegLesen(daten);
+    if (!prog.length) return box.append(h('p', { text: LA.t('weg.review.leer') }));
+    box.append(wegBoard(prog), h('p', { text: LA.t(prog.length === 1 ? 'weg.review1' : 'weg.review', { n: prog.length, prog: words(prog) }) }));
   }
 
   function applyHint(hint, task, ctx) {
@@ -158,18 +240,7 @@
         svg('line', { class: 'cross', y1: M, y2: W - M, x1: cx(start[0]), x2: cx(start[0]) }));
     }
     if (show === 'weg') {                                             // Hilfe 2: Weg mit Pfeilen, Pixel geht zum Stern
-      help.replaceChildren();
-      let p = start;
-      task.data.prog.forEach((c, i) => {
-        const q = walk(p, [c]);
-        const mx = (cx(p[0]) + cx(q[0])) / 2, my = (cy(p[1]) + cy(q[1])) / 2, rot = { o: 0, r: 90, u: 180, l: 270 }[c];
-        help.append(svg('line', { class: 'path', x1: cx(p[0]), y1: cy(p[1]), x2: cx(q[0]), y2: cy(q[1]) }),
-          svg('path', { class: 'path-head', d: 'M0 -9 9 4H-9z', transform: 'translate(' + mx + ' ' + my + ') rotate(' + rot + ')' }));
-        const num = svg('text', { class: 'path-num', x: mx + (c === 'o' || c === 'u' ? 14 : 0), y: my + (c === 'l' || c === 'r' ? -12 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
-        num.textContent = String(i + 1);
-        help.append(num);
-        p = q;
-      });
+      const p = drawPath(help, start, task.data.prog);
       const fig = board.querySelector('.fig');
       fig.classList.add('is-moving');
       fig.setAttribute('transform', 'translate(' + cx(p[0]) + ' ' + cy(p[1]) + ')');
@@ -198,8 +269,9 @@
 
   const side = c => LA.t('side.' + c);
   LA.app = {
-    walk, parse,                                                      // für Tests
+    walk, parse, wegOk, wegLesen,                                     // für Tests
     modes: {
+      weg: { free: weg, review: wegReview },
       befehl: {
         generate, check, render, applyHint, input,
         solve: task => task.solution,                                   // für Browser-Tests: Runde automatisch lösen

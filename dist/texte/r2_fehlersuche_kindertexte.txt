@@ -235,6 +235,11 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.kat.buehne]  Bühne
 [bl.kat.entscheidung]  Entscheidung
 [bl.kat.zaehler]  Zähler
+[store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
+[store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
+[store.scorm.titel]  Deine Projekte
+[store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
+[store.scorm.ok]  Verstanden
 
 Titel im Manifest
 -----------------

@@ -23,3 +23,19 @@
 .entry .choice.cmd.fb-ok, .entry .choice.cmd.is-solution{ border-color:var(--ok); background:var(--okbg); box-shadow:0 0 0 .16rem var(--ok); }
 .entry .choice.cmd:disabled{ opacity:1; }
 .entry .choice.cmd:disabled:not(.fb-ok):not(.is-solution){ opacity:.55; }
+
+/* Freier Modus „Mein Weg“: Spielfeld links, Pfeile und Knöpfe rechts; hochkant untereinander */
+.weg{ flex:1; align-self:stretch; display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(15rem, 1fr); gap:1.5rem; min-height:0; }
+.weg-feld{ display:flex; flex-direction:column; gap:.6rem; min-height:0; }
+.weg-stage{ flex:1; display:flex; min-height:14rem; }
+.weg-steuer{ display:flex; flex-direction:column; justify-content:center; gap:1rem; }
+.weg-info{ margin:0; }
+.weg-pfeile{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.6rem; }
+.weg-pfeil{ display:flex; justify-content:center; align-items:center; min-height:3.6rem; padding:.4rem; }
+.weg-pfeil:disabled{ opacity:.45; }
+.weg-knoepfe{ display:flex; flex-wrap:wrap; gap:.6rem; }
+.weg-knoepfe .btn{ flex:1 1 auto; }
+.weg-fertig{ flex-basis:100% !important; }
+@media (orientation: portrait), (max-width: 700px){ .weg{ grid-template-columns:1fr; } .weg-stage{ min-height:12rem; } }
+.t-review .board-wrap{ justify-content:flex-start; }
+.t-review .board{ max-width:16rem; }

@@ -9,7 +9,8 @@
   "leitidee": "Algorithmen",
   "components": ["pixel"],
   "modes": [
-    {"id": "befehl", "title": "Tippe den Befehl an", "phase": 2, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+    {"id": "befehl", "title": "Tippe den Befehl an", "phase": 2, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "weg", "title": "Mein Weg", "phase": 4, "ab": "III", "free": true, "projekte": true, "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"], "levels": [1]}
   ],
   "levels": [
     {"id": 1, "title": "Ein Befehl"},

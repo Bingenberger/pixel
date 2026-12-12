@@ -132,6 +132,33 @@ async function playRound(frame) {
   await page.waitForTimeout(800);
   eq((await stored('k0_demo', '2') || {}).lp, 'S', 'Stand des zweiten Kindes');
 
+  console.log('• Freier Modus mit Projekt (K1), Fertig-Meldung (K2), Ansehen-Modus (K3)');
+  await clearLog();
+  fr = await open('app=k0_demo&mode=student&sid=4');
+  await fr.locator('.lp-tile[data-lp="S"]').click();
+  await fr.locator('.mode-tile', { hasText: 'Mein Weg' }).click();
+  await fr.locator('.btn-go').click();
+  await fr.locator('.weg-stage').waitFor();
+  for (const d of ['o', 'r', 'r']) await fr.locator('.weg-pfeil[data-dir="' + d + '"]').click();
+  await page.waitForTimeout(900);
+  eq((await stored('k0_demo', '4') || { pdata: {} }).pdata.app, { weg: { prog: ['o', 'r', 'r'] } }, 'K1: Projekt im LearningView-Stand');
+  eq((await hostLog()).filter(e => e.type === 'result').length, 0, 'K2: vor „Ich bin fertig“ kein Ergebnis');
+  await fr.locator('.weg-fertig').click();
+  await page.waitForTimeout(900);
+  eq((await hostLog()).filter(e => e.type === 'result').map(e => e.d.result.score.scaled), [1], 'K2: Ergebnis 1 (100 %) erst mit „Ich bin fertig“');
+  eq(((await stored('k0_demo', '4') || { pdata: {} }).pdata.fertig || {}).weg && 1, 1, 'K2: Fertig-Meldung im Stand');
+  fr = await open('app=k0_demo&mode=student&sid=4');
+  await fr.locator('.mode-tile', { hasText: 'Mein Weg' }).click();
+  await fr.locator('.btn-go').click();
+  await fr.locator('.weg-stage').waitFor();
+  eq(await fr.locator('.weg-stage .path').count(), 3, 'K1: Projekt nach erneutem Öffnen wieder da');
+  fr = await open('app=k0_demo&mode=studentReview&sid=4');
+  await fr.waitForSelector('.lv-view .t-review');
+  eq(await fr.locator('.lv-view .t-review .path').count(), 3, 'K3: Ansehen-Modus zeigt das Projekt');
+  ok(/Fertig gemeldet/.test(await fr.locator('.lv-view').textContent()), 'K3: Fertig-Meldung genannt');
+  await page.waitForTimeout(500);
+  eq((await hostLog()).filter(e => e.type === 'saveAnswerData' && e.sid === '4').length > 0, true, 'gespeichert wurde nur beim Üben');
+
   console.log('• Vorschau: üben ohne Speichern');
   await clearLog();
   fr = await open('app=k0_demo&mode=preview&sid=7');

@@ -25,6 +25,19 @@ App-Texte (apps/k0_demo/texts.json)
 [board]  Spielfeld mit 5 mal 5 Feldern. Pixel steht in Spalte {px}, Reihe {py}. Der Stern liegt in Spalte {zx}, Reihe {zy}. Die Reihen zählen von unten.
 [fig.pixel]  Pixel
 [fig.stern]  Stern
+[weg.auftrag]  Lege einen Weg für Pixel. Tippe die Pfeile an.
+[weg.leer]  Noch kein Befehl. Pixel steht unten links.
+[weg.info]  Dein Weg hat {n} Befehle. Er ist gespeichert.
+[weg.info1]  Dein Weg hat 1 Befehl. Er ist gespeichert.
+[weg.zurueck]  Letzten Befehl weg
+[weg.neu]  Neu anfangen
+[weg.fertig]  Ich bin fertig
+[weg.gemeldet]  Super! Du hast deinen Weg fertig gemeldet.
+[weg.nichtGespeichert]  Das ging nicht zu speichern.
+[weg.board]  Spielfeld mit 5 mal 5 Feldern. Pixel startet unten links. Der Weg hat {n} Befehle.
+[weg.review]  Weg mit {n} Befehlen: {prog}.
+[weg.review1]  Weg mit 1 Befehl: {prog}.
+[weg.review.leer]  Noch kein Weg gelegt.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -206,12 +219,18 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.kat.buehne]  Bühne
 [bl.kat.entscheidung]  Entscheidung
 [bl.kat.zaehler]  Zähler
+[store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
+[store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
+[store.scorm.titel]  Deine Projekte
+[store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
+[store.scorm.ok]  Verstanden
 
 Titel im Manifest
 -----------------
 [title]  Befehle
 [subtitle]  Demo-App für den Kern: Tippe den Befehl an
 [modus befehl]  Tippe den Befehl an
+[modus weg]  Mein Weg
 [stufe 1]  Ein Befehl
 [stufe 2]  Zwei Befehle
 [stufe 3]  Drei Befehle

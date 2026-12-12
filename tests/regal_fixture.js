@@ -40,6 +40,8 @@ function build() {
     fs.writeFileSync(path.join(d, 'app.js'), fs.readFileSync(path.join(SRC, 'app.js'), 'utf8') + (extraJs ? '\n' + extraJs + '\n' : ''));
     const m = Object.assign({}, BASE, change, { index: true });
     fs.writeFileSync(path.join(d, 'manifest.json'), JSON.stringify(m, null, 1));
+    const hb = path.join(d, 'handbuch.md'), ids = m.modes.map(mo => mo.id);           // Abschnitte zu Übungsformen, die die Test-App nicht hat, entfallen
+    fs.writeFileSync(hb, fs.readFileSync(hb, 'utf8').split(/\n(?=## )/).filter(t => !/^## Übung: (\S+)/.test(t) || ids.includes(/^## Übung: (\S+)/.exec(t)[1])).join('\n'));
     if (m.modes.some(mo => mo.id === 'forscher')) fs.appendFileSync(path.join(d, 'handbuch.md'), '\n## Übung: forscher\n\nWie die erste Übung, nur für Forscher.\n');
     manifests.push(m);
   }

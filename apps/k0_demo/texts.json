@@ -24,5 +24,19 @@
   "side.r": "rechts",
   "board": "Spielfeld mit 5 mal 5 Feldern. Pixel steht in Spalte {px}, Reihe {py}. Der Stern liegt in Spalte {zx}, Reihe {zy}. Die Reihen zählen von unten.",
   "fig.pixel": "Pixel",
-  "fig.stern": "Stern"
+  "fig.stern": "Stern",
+
+  "weg.auftrag": "Lege einen Weg für Pixel. Tippe die Pfeile an.",
+  "weg.leer": "Noch kein Befehl. Pixel steht unten links.",
+  "weg.info": "Dein Weg hat {n} Befehle. Er ist gespeichert.",
+  "weg.info1": "Dein Weg hat 1 Befehl. Er ist gespeichert.",
+  "weg.zurueck": "Letzten Befehl weg",
+  "weg.neu": "Neu anfangen",
+  "weg.fertig": "Ich bin fertig",
+  "weg.gemeldet": "Super! Du hast deinen Weg fertig gemeldet.",
+  "weg.nichtGespeichert": "Das ging nicht zu speichern.",
+  "weg.board": "Spielfeld mit 5 mal 5 Feldern. Pixel startet unten links. Der Weg hat {n} Befehle.",
+  "weg.review": "Weg mit {n} Befehlen: {prog}.",
+  "weg.review1": "Weg mit 1 Befehl: {prog}.",
+  "weg.review.leer": "Noch kein Weg gelegt."
 }

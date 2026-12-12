@@ -448,6 +448,22 @@ body.embed .top-title{ font-size:1rem; }
 .entry .choice.cmd.fb-ok, .entry .choice.cmd.is-solution{ border-color:var(--ok); background:var(--okbg); box-shadow:0 0 0 .16rem var(--ok); }
 .entry .choice.cmd:disabled{ opacity:1; }
 .entry .choice.cmd:disabled:not(.fb-ok):not(.is-solution){ opacity:.55; }
+
+/* Freier Modus „Mein Weg“: Spielfeld links, Pfeile und Knöpfe rechts; hochkant untereinander */
+.weg{ flex:1; align-self:stretch; display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(15rem, 1fr); gap:1.5rem; min-height:0; }
+.weg-feld{ display:flex; flex-direction:column; gap:.6rem; min-height:0; }
+.weg-stage{ flex:1; display:flex; min-height:14rem; }
+.weg-steuer{ display:flex; flex-direction:column; justify-content:center; gap:1rem; }
+.weg-info{ margin:0; }
+.weg-pfeile{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.6rem; }
+.weg-pfeil{ display:flex; justify-content:center; align-items:center; min-height:3.6rem; padding:.4rem; }
+.weg-pfeil:disabled{ opacity:.45; }
+.weg-knoepfe{ display:flex; flex-wrap:wrap; gap:.6rem; }
+.weg-knoepfe .btn{ flex:1 1 auto; }
+.weg-fertig{ flex-basis:100% !important; }
+@media (orientation: portrait), (max-width: 700px){ .weg{ grid-template-columns:1fr; } .weg-stage{ min-height:12rem; } }
+.t-review .board-wrap{ justify-content:flex-start; }
+.t-review .board{ max-width:16rem; }
 </style>
 </head>
 <body data-lp="S">
@@ -482,6 +498,24 @@ var LA_DATA = {
      "F",
      "S",
      "Fuchs"
+    ]
+   },
+   {
+    "id": "weg",
+    "title": "Mein Weg",
+    "phase": 4,
+    "ab": "III",
+    "free": true,
+    "projekte": true,
+    "timed": false,
+    "partner": false,
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ],
+    "levels": [
+     1
     ]
    }
   ],
@@ -717,6 +751,11 @@ var LA_DATA = {
   "bl.kat.buehne": "Bühne",
   "bl.kat.entscheidung": "Entscheidung",
   "bl.kat.zaehler": "Zähler",
+  "store.warn": "Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.",
+  "store.voll": "Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.",
+  "store.scorm.titel": "Deine Projekte",
+  "store.scorm": "Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.",
+  "store.scorm.ok": "Verstanden",
   "p.1": "Pixel will zum Stern. Tippe den Befehl an.",
   "p.n": "Pixel will zum Stern. Welches Programm passt? Tippe es an.",
   "h1.1": "Schau genau hin: Liegt der Stern oben, unten, links oder rechts von Pixel?",
@@ -738,7 +777,20 @@ var LA_DATA = {
   "side.r": "rechts",
   "board": "Spielfeld mit 5 mal 5 Feldern. Pixel steht in Spalte {px}, Reihe {py}. Der Stern liegt in Spalte {zx}, Reihe {zy}. Die Reihen zählen von unten.",
   "fig.pixel": "Pixel",
-  "fig.stern": "Stern"
+  "fig.stern": "Stern",
+  "weg.auftrag": "Lege einen Weg für Pixel. Tippe die Pfeile an.",
+  "weg.leer": "Noch kein Befehl. Pixel steht unten links.",
+  "weg.info": "Dein Weg hat {n} Befehle. Er ist gespeichert.",
+  "weg.info1": "Dein Weg hat 1 Befehl. Er ist gespeichert.",
+  "weg.zurueck": "Letzten Befehl weg",
+  "weg.neu": "Neu anfangen",
+  "weg.fertig": "Ich bin fertig",
+  "weg.gemeldet": "Super! Du hast deinen Weg fertig gemeldet.",
+  "weg.nichtGespeichert": "Das ging nicht zu speichern.",
+  "weg.board": "Spielfeld mit 5 mal 5 Feldern. Pixel startet unten links. Der Weg hat {n} Befehle.",
+  "weg.review": "Weg mit {n} Befehlen: {prog}.",
+  "weg.review1": "Weg mit 1 Befehl: {prog}.",
+  "weg.review.leer": "Noch kein Weg gelegt."
  },
  "assets": {
   "mascots": {
@@ -1241,7 +1293,7 @@ var LA_DATA = {
     roundSize(lp) { const s = profiles.settings; return lp === 'F' ? s.roundF : lp === 'Fuchs' ? s.roundFuchs : s.roundS; },
 
     /* Arbeitsstand eines Kindes */
-    freshData: () => ({ cur: {}, stars: 0, rounds: 0, log: [], agg: {}, upReady: {} }),
+    freshData: () => ({ cur: {}, stars: 0, rounds: 0, log: [], agg: {}, upReady: {}, app: {} }),      // app: Projektspeicher (K1, core/store.js)
     loadData(pid) { return Object.assign(profiles.freshData(), LA.storage.load(pid) || {}); },
     saveData(pid, data) { return LA.storage.save(pid, data); },
     resetData(pid) { LA.storage.remove(pid); },
@@ -1961,6 +2013,13 @@ var LA_DATA = {
       return { type: 'ggs-lernapp-result', version: 1, app: summary.app, mode: summary.mode, level: summary.level,
         correct: summary.correct, total: summary.total, withHelp: summary.withHelp, errors: summary.errors, durationMs: summary.durationMs };
     },
+    /** K2: Fertig-Meldung eines freien Modus */
+    postDone(app, mode, anteil) {
+      const msg = { type: 'ggs-lernapp-done', version: 1, app, mode, anteil };
+      embed.lastMessage = msg;
+      if (!embed.inFrame) return false;
+      try { g.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+    },
     post(summary) {
       const msg = embed.message(summary);
       embed.lastMessage = msg;
@@ -2108,6 +2167,7 @@ var LA_DATA = {
   }
 
   const scorm = {
+    MAX_SUSPEND,
     active: false,
     api: null,
     count: 0,
@@ -2190,6 +2250,27 @@ var LA_DATA = {
       scorm.set('cmi.core.score.raw', Math.round(summary.pct * 100));
       const need = (LA.preset && LA.preset.active && LA.preset.active.abschluss) || 1;           // Kursbaukasten: abgeschlossen nach n Runden
       scorm.set('cmi.core.lesson_status', (pdata.rounds || 0) >= need ? 'completed' : 'incomplete');
+      scorm.saveState(pdata, lp, manifest);
+    },
+    storedLength() { return scorm.active ? scorm.get('cmi.suspend_data').length : 0; },
+    /** Echt-Test (Auftrag 10): Probe genau n Zeichen lang in cmi.suspend_data; { ok, error, back } – back = Länge beim Zurücklesen. */
+    probe(n) {
+      if (!scorm.active) return { ok: false, error: 'keine Lernplattform', back: 0 };
+      const leer = JSON.stringify({ v: 1, probe: '' }).length;
+      const s = JSON.stringify({ v: 1, probe: 'x'.repeat(Math.max(0, n - leer)) });
+      const ok = scorm.set('cmi.suspend_data', s);
+      let error = '';
+      if (!ok) { try { error = String(scorm.api.LMSGetLastError()) + ' ' + String(scorm.api.LMSGetErrorString(scorm.api.LMSGetLastError())); } catch (e) { error = '?'; } }
+      scorm.commit();
+      return { ok, error: error.trim(), back: scorm.get('cmi.suspend_data').length };
+    },
+    /** K2: Fertig-Meldung eines freien Modus – abgeschlossen, Punkte = Anteil (Projekte bleiben im Gerätespeicher, K4). */
+    done(anteil, pdata, lp, manifest) {
+      if (!scorm.active) return;
+      scorm.set('cmi.core.score.min', 0);
+      scorm.set('cmi.core.score.max', 100);
+      scorm.set('cmi.core.score.raw', Math.round(anteil * 100));
+      scorm.set('cmi.core.lesson_status', 'completed');
       scorm.saveState(pdata, lp, manifest);
     },
     finish() {
@@ -2285,7 +2366,7 @@ var LA_DATA = {
       if (!o || o.version !== 1 || o.app !== appId || !o.pdata || typeof o.pdata !== 'object') return null;
       const pd = Object.assign(LA.profiles.freshData(), o.pdata);
       if (!Array.isArray(pd.log)) pd.log = [];
-      for (const k of ['cur', 'agg', 'upReady']) if (!pd[k] || typeof pd[k] !== 'object') pd[k] = {};
+      for (const k of ['cur', 'agg', 'upReady', 'app']) if (!pd[k] || typeof pd[k] !== 'object') pd[k] = {};
       return { lp: LPS.includes(o.lp) ? o.lp : null, pdata: pd };
     },
     load(cb, timeoutMs) {
@@ -2401,6 +2482,73 @@ var LA_DATA = {
   LA.lv = lv;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ===== core/store.js ===== */
+/* store.js – Projektspeicher (K1) und Fertig-Meldung (K2), CODING_LERNAPPS.md 5.10.
+   ctx.store.get(key) · ctx.store.set(key, wert) · ctx.store.size() · ctx.store.keys(): Daten einer App je Profil in pdata.app
+   (Einzeldatei und SCORM-Paket: Gerätespeicher; LearningView: im Speicherstand { version, app, lp, pdata }; Datei-Export: mit).
+   Werte sind JSON und werden kopiert. Die Grenze lässt im LearningView-Stand (1 MiB) Platz für den übrigen Stand;
+   das Protokoll kürzt learningview.js, Projekte nie. Ab 800 KB meldet set eine Warnung, über der Grenze lehnt es ab.
+   ctx.done({ anteil }): LearningView-Ergebnis (jede Meldung schließt die Aufgabe ab, nur 1 = 100 % gilt als erledigt),
+   SCORM completed mit Punkten, Nachricht „ggs-lernapp-done“ ans Elternfenster, pdata.fertig[modus] = { anteil, t }. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+
+  const bytes = s => (typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(s).byteLength : unescape(encodeURIComponent(s)).length);
+  /** JSON-Kopie; null, wenn der Wert kein reines JSON ist (Funktionen, NaN, Zyklen …). */
+  function kopie(v) {
+    if (v === undefined) return { v: undefined };
+    let s;
+    try { s = JSON.stringify(v, (k, x) => { if (typeof x === 'function' || typeof x === 'symbol' || (typeof x === 'number' && !isFinite(x))) throw new Error('kein JSON'); return x; }); } catch (e) { return null; }
+    return { v: JSON.parse(s) };
+  }
+
+  const store = {
+    WARN_BYTES: 800000,
+    MAX_BYTES: 1048576 - 65536,          // 960 KiB: Rest des LearningView-Stands (Stufen, Zähler, gekürztes Protokoll) passt dazu
+    bytes,
+
+    /** Speicher über pdata.app. opts: { save(), readonly, onWarn(size), onFull() } */
+    make(pdata, opts) {
+      opts = opts || {};
+      if (!pdata.app || typeof pdata.app !== 'object') pdata.app = {};
+      const size = () => bytes(JSON.stringify(pdata.app));
+      return {
+        readonly: !!opts.readonly,
+        get(key) { const c = kopie(pdata.app[key]); return c ? c.v : undefined; },
+        keys: () => Object.keys(pdata.app),
+        size,
+        set(key, wert) {
+          if (opts.readonly) return { ok: false, grund: 'nurLesen' };
+          if (typeof key !== 'string' || !key) return { ok: false, grund: 'schluessel' };
+          const c = kopie(wert);
+          if (!c) return { ok: false, grund: 'wert' };
+          const neu = Object.assign({}, pdata.app);
+          if (c.v === undefined) delete neu[key]; else neu[key] = c.v;
+          const n = bytes(JSON.stringify(neu));
+          if (n > store.MAX_BYTES) { if (opts.onFull) opts.onFull(n); return { ok: false, grund: 'voll', size: n }; }
+          pdata.app = neu;
+          if (opts.save) opts.save();
+          const warn = n >= store.WARN_BYTES;
+          if (warn && opts.onWarn) opts.onWarn(n);
+          return { ok: true, size: n, warn };
+        }
+      };
+    },
+
+    /** Fertig-Meldung eines (freien) Modus. Gibt { anteil } zurück. */
+    done({ pdata, modeId, lp, manifest, anteil, now }) {
+      const a = Math.max(0, Math.min(1, anteil == null || !isFinite(Number(anteil)) ? 1 : Number(anteil)));
+      pdata.fertig = Object.assign({}, pdata.fertig, { [modeId]: { anteil: a, t: Math.floor((now != null ? now : Date.now()) / 1000) } });
+      if (LA.lv) LA.lv.score(a);
+      if (LA.scorm) LA.scorm.done(a, pdata, lp, manifest);
+      if (LA.embed) LA.embed.postDone(manifest.id, modeId, a);
+      return { anteil: a };
+    }
+  };
+  LA.store = store;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ===== core/hefte.js ===== */
 /* hefte.js – Heftverweise (Q4). Manifeste nennen stabile Themen-IDs, z. B. „K1.zahlen_zerlegen S. 4“ oder „P1.m1 S. 11“ (Pixel-Heft 1, Modul 1);
    die aktuellen Heftnummern stehen in core/hefte.json (vom Build eingebettet: LA.data.hefte, nur die genutzten Themen).
@@ -2430,7 +2578,7 @@ var LA_DATA = {
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
-  const h = (...a) => LA.h(...a);
+  const h = (...a) => LA.h(...a), t = (...a) => LA.t(...a);
   const HOLD_MS = 3000;
 
   const teacher = {
@@ -2588,7 +2736,22 @@ var LA_DATA = {
         teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
     childSummary(p, pd) {
-      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') });
+      const fertig = Object.entries(pd.fertig || {}).map(([id, f]) => (((LA.data.manifest.modes || []).find(x => x.id === id) || {}).title || id) + ' (' + Math.round(f.anteil * 100) + ' %)');
+      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') +
+        (fertig.length ? ' · fertig gemeldet: ' + fertig.join(', ') : '') });
+    },
+    /** K3: Ansehen-Modus der freien Modi (mode.review(box, daten, ctx)): Projekte des Kindes, nichts ist änderbar. */
+    reviews(box, pd) {
+      const m = LA.data.manifest, app = LA.app || { modes: {} };
+      for (const meta of (m.modes || []).filter(x => x.free && app.modes[x.id] && app.modes[x.id].review)) {
+        const f = (pd.fertig || {})[meta.id], rb = h('div', { class: 't-review', 'data-mode': meta.id });
+        box.append(h('h3', { text: meta.title }), h('p', { class: 't-mute', text: f ? 'Fertig gemeldet am ' + new Date(f.t * 1000).toLocaleDateString('de-DE') + ' (' + Math.round(f.anteil * 100) + ' %).' : 'Noch nicht fertig gemeldet.' }), rb);
+        const kopie = JSON.parse(JSON.stringify(pd));
+        try {
+          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null,
+            store: LA.store.make(kopie, { readonly: true }), onLeave: () => {} });
+        } catch (e) { rb.append(h('p', { class: 't-warn', text: 'Die Ansicht konnte nicht aufgebaut werden.' })); }
+      }
     },
     /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
     childReport(box, p, pd, readonly) {
@@ -2607,6 +2770,7 @@ var LA_DATA = {
       }
       box.append(h('p', { class: 't-mute', text: 'Einstufung wie in den Diagnosetests: sicher ab 80 % ohne Hilfe (mindestens 10 Aufgaben), teilweise sicher 50–79 %, Förderbedarf unter 50 %. Grundlage sind die letzten 20 Aufgaben je Kompetenz.' }));
 
+      teacher.reviews(box, pd);
       box.append(h('h3', { text: 'Fehlertypen' }));
       const errs = LA.log.errorStats(pd, m);
       if (!errs.length) box.append(h('p', { text: 'Bisher keine Fehler protokolliert.' }));
@@ -2678,6 +2842,15 @@ var LA_DATA = {
     },
 
     /* ---------- Daten: Export, Import, Zurücksetzen ---------- */
+    /** Echt-Test (Auftrag 10, docs/echttest.md): Wie viel Zwischenstand nimmt die Lernplattform an? Schreibt eine Probe in cmi.suspend_data.
+        Danach den Kurs schließen, wieder öffnen und hier die gespeicherte Länge ablesen. Die nächste Runde schreibt wieder den normalen Stand. */
+    scormTest(box) {
+      const out = h('p', { class: 't-mute', role: 'status', text: 'Zurzeit in der Lernplattform gespeichert: ' + LA.scorm.storedLength() + ' Zeichen.' });
+      const probe = n => () => { const r = LA.scorm.probe(n); out.textContent = (r.ok ? 'Geschrieben: ' + n + ' Zeichen. Zurückgelesen: ' + r.back + ' Zeichen.' : 'Die Lernplattform hat ' + n + ' Zeichen abgelehnt (' + r.error + '). Zurückgelesen: ' + r.back + ' Zeichen.') + ' Jetzt den Kurs schließen, wieder öffnen und die Länge hier ablesen.'; };
+      box.append(h('h3', { text: 'Speichertest für die Lernplattform' }),
+        h('p', { text: 'Nur für den Test der Lernplattform (Prüfprotokoll): Schreibt einen Probe-Zwischenstand. Der Lernstand dieses Kindes in der Lernplattform wird dabei überschrieben, die Daten auf dem Gerät bleiben.' }),
+        h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn', text: '3 000 Zeichen schreiben', onclick: probe(3000) }), h('button', { type: 'button', class: 'btn', text: '20 000 Zeichen schreiben', onclick: probe(20000) })), out);
+    },
     tab_daten(box) {
       const P = LA.profiles, m = LA.data.manifest, id = m.id, day = new Date().toISOString().slice(0, 10);
       box.append(h('p', { class: 't-privacy', text: 'Alle Daten bleiben auf diesem Gerät. Die App überträgt nichts ins Netz. Gespeichert werden nur Vorname oder Spitzname, Tiersymbol und Arbeitsergebnisse.' }));
@@ -2709,6 +2882,7 @@ var LA_DATA = {
         h('button', { type: 'button', class: 'btn', text: 'Alles löschen (Profile, Ergebnisse, Einstellungen)', onclick: () =>
           teacher.confirm('Wirklich alles löschen?', 'Alle Profile, Ergebnisse und Einstellungen dieser App werden auf diesem Gerät gelöscht.', 'Alles löschen', () => {
             teacher.children().forEach(p => P.resetData(p.id)); LA.storage.remove('profiles'); P.load(); teacher.show('daten'); }) })));
+      if (LA.scorm.active) teacher.scormTest(box);
       const cr = LA.shell.creditsNode();
       if (cr) box.append(h('h3', { text: 'Bildnachweis' }), cr);
       box.append(h('p', { class: 't-mute', text: 'Version: ' + (LA.data.build.version || '') + ' · gebaut am ' + (LA.data.build.date || '') + (LA.data.build.scorm ? ' · SCORM-Paket' + (LA.scorm.active ? ' (mit Lernplattform verbunden)' : ' (keine Lernplattform gefunden, Speicherung lokal)') : '') }));
@@ -3380,8 +3554,26 @@ var LA_DATA = {
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
+      const modeId = (extra && extra.mode && extra.mode.id) || (shell.round && shell.round.modeId) || null;
       return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
-        level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn) }, extra);
+        level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn),
+        store: shell.store(), done: opts => shell.done(modeId, opts) }, extra);
+    },
+    /** K1: Projektspeicher des aktiven Kindes (core/store.js); Warnung und „voll“ einmal je Sitzung bzw. jedes Mal als Hinweis. */
+    store() {
+      const s = shell.session;
+      if (!s) return null;
+      return LA.store.make(s.pdata, { save: () => shell.save(),
+        onWarn: () => { if (!s.storeWarned) { s.storeWarned = true; shell.toast(t('store.warn')); } },
+        onFull: () => shell.toast(t('store.voll')) });
+    },
+    /** K2: Fertig-Meldung (LearningView, SCORM, Elternfenster); opts: { anteil } von 0 bis 1 */
+    done(modeId, opts) {
+      const s = shell.session;
+      if (!s || !modeId) return null;
+      const r = LA.store.done({ pdata: s.pdata, modeId, lp: s.lp, manifest: shell.manifest, anteil: (opts || {}).anteil });
+      shell.save();
+      return r;
     },
 
     /* ---------- Kopfzeile ---------- */
@@ -3681,6 +3873,10 @@ var LA_DATA = {
       shell.setScreen('free', h('section', { class: 'screen tool' }, box), leave ? { back: leave } : {});
       shell.coach = null;
       mode.free(box, shell.ctx({ level, mode: meta }));
+      if (meta.projekte && LA.scorm.active && !s.pdata.scormHinweis) {                 // K4: Projekte liegen im SCORM-Paket nur auf dem Gerät
+        s.pdata.scormHinweis = 1; shell.save();
+        shell.dialog({ title: t('store.scorm.titel'), text: t('store.scorm'), actions: [{ label: t('store.scorm.ok'), primary: true, esc: true }] });
+      }
     },
 
     /** F-Profil: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */
@@ -3974,7 +4170,7 @@ var LA_DATA = {
 </script>
 <script>
 /* ===== apps/k0_demo/app.js ===== */
-/* k0_demo – Demo-App für den Kern. Ein Modus „Tippe den Befehl an“ (ohne Rasterwelt):
+/* k0_demo – Demo-App für den Kern. Modus „Tippe den Befehl an“ (ohne Rasterwelt) und freier Modus „Mein Weg“ (K1 bis K4):
    Ein kleines Spielfeld zeigt Pixel und einen Stern. Das Kind tippt den Befehl (Stufe 1) oder das Programm (Stufen 2 und 3) an,
    mit dem Pixel zum Stern kommt. Befehle in Draufsicht (nach oben, unten, links, rechts; D8). Geprüft wird das Ergebnis (D7).
    Das Spielfeld ist nur ein Bild; die Rasterwelt mit Wänden und Animation kommt mit Auftrag 3 (core/components/grid). */
@@ -4100,10 +4296,34 @@ var LA_DATA = {
     return s;
   }
 
+  /** Weg mit nummerierten Pfeilen in die Ebene help zeichnen; gibt das Ende zurück. */
+  function drawPath(help, start, prog) {
+    help.replaceChildren();
+    let p = start;
+    prog.forEach((c, i) => {
+      const q = walk(p, [c]);
+      const mx = (cx(p[0]) + cx(q[0])) / 2, my = (cy(p[1]) + cy(q[1])) / 2, rot = { o: 0, r: 90, u: 180, l: 270 }[c];
+      help.append(svg('line', { class: 'path', x1: cx(p[0]), y1: cy(p[1]), x2: cx(q[0]), y2: cy(q[1]) }),
+        svg('path', { class: 'path-head', d: 'M0 -9 9 4H-9z', transform: 'translate(' + mx + ' ' + my + ') rotate(' + rot + ')' }));
+      const num = svg('text', { class: 'path-num', x: mx + (c === 'o' || c === 'u' ? 14 : 0), y: my + (c === 'l' || c === 'r' ? -12 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+      num.textContent = String(i + 1);
+      help.append(num);
+      p = q;
+    });
+    return p;
+  }
+
   function render(stage, task, ctx) {
     const { start, ziel } = task.data;
-    const board = svg('svg', { class: 'board', viewBox: '0 0 ' + W + ' ' + W, role: 'img',
-      'aria-label': LA.t('board', { px: start[0], py: start[1], zx: ziel[0], zy: ziel[1] }) });
+    const board = makeBoard(start, ziel, LA.t('board', { px: start[0], py: start[1], zx: ziel[0], zy: ziel[1] }));
+    const wrap = h('div', { class: 'board-wrap' + (ctx.settings.richtungen ? ' show-sides' : '') });
+    wrap.append(board);
+    stage.append(wrap);
+  }
+
+  /** Spielfeld: Felder, Richtungswörter am Rand, Ebene für Hilfen und Wege, Stern (falls ziel), Pixel auf start. */
+  function makeBoard(start, ziel, label) {
+    const board = svg('svg', { class: 'board', viewBox: '0 0 ' + W + ' ' + W, role: 'img', 'aria-label': label });
     const grid = svg('g', { class: 'cells' });
     for (let x = 1; x <= SIZE; x++) for (let y = 1; y <= SIZE; y++)
       grid.append(svg('rect', { x: M + (x - 1) * C, y: M + (SIZE - y) * C, width: C, height: C }));
@@ -4116,10 +4336,68 @@ var LA_DATA = {
     }
     const help = svg('g', { class: 'help' });
     const fig = svg('g', { class: 'fig', transform: 'translate(' + cx(start[0]) + ' ' + cy(start[1]) + ')' }, [beetle()]);
-    board.append(grid, sides, help, star(ziel[0], ziel[1]), fig);
-    const wrap = h('div', { class: 'board-wrap' + (ctx.settings.richtungen ? ' show-sides' : '') });
+    board.append(grid, sides, help);
+    if (ziel) board.append(star(ziel[0], ziel[1]));
+    board.append(fig);
+    return board;
+  }
+
+  /* ---------- Freier Modus „Mein Weg“ (Erprobung von K1 bis K4, Auftrag 10) ----------
+     Das Kind legt mit Pfeilen einen Weg für Pixel. Der Weg liegt im Projektspeicher (ctx.store, Schlüssel „weg“) und übersteht
+     Neuladen und Gerätewechsel mit Datei-Export. „Ich bin fertig“ meldet fertig (ctx.done). Die Lehrkraft sieht den Weg im Ansehen-Modus. */
+  const WEG_START = [1, 1], WEG_MAX = 12;
+  const wegLesen = daten => { const w = daten && daten.weg; return w && Array.isArray(w.prog) ? w.prog.filter(c => c in STEP) : []; };
+  /** Weg gültig, wenn er im Spielfeld bleibt und höchstens WEG_MAX Befehle hat. */
+  function wegOk(prog) {
+    if (prog.length > WEG_MAX) return false;
+    let p = WEG_START;
+    for (const c of prog) { p = walk(p, [c]); if (!inside(p)) return false; }
+    return true;
+  }
+  function wegBoard(prog) {
+    const board = makeBoard(WEG_START, null, LA.t('weg.board', { n: prog.length }));
+    const end = drawPath(board.querySelector('.help'), WEG_START, prog);
+    board.querySelector('.fig').setAttribute('transform', 'translate(' + cx(end[0]) + ' ' + cy(end[1]) + ')');
+    const wrap = h('div', { class: 'board-wrap show-sides' });
     wrap.append(board);
-    stage.append(wrap);
+    return wrap;
+  }
+  function weg(box, ctx) {
+    let prog = wegLesen({ weg: ctx.store.get('weg') });
+    const stage = h('div', { class: 'stage weg-stage' }), info = h('p', { class: 'prompt weg-info', 'aria-live': 'polite' });
+    const fertig = h('button', { type: 'button', class: 'btn btn-primary weg-fertig', text: LA.t('weg.fertig') });
+    const pfeile = DIRS.map(d => {
+      const b = h('button', { type: 'button', class: 'btn cmd weg-pfeil', 'data-dir': d, 'aria-label': LA.t('dir.' + d) }, h('span', { class: 'cmd-card cmd-' + d }, arrowIcon(d), h('span', { class: 'cmd-word', text: LA.t('side.' + d) })));
+      b.addEventListener('click', () => setze(prog.concat(d)));
+      return b;
+    });
+    const zurueck = h('button', { type: 'button', class: 'btn weg-zurueck', text: LA.t('weg.zurueck'), onclick: () => setze(prog.slice(0, -1)) });
+    const neu = h('button', { type: 'button', class: 'btn weg-neu', text: LA.t('weg.neu'), onclick: () => setze([]) });
+    function zeige(text) {
+      stage.replaceChildren(wegBoard(prog));
+      info.textContent = text || (prog.length ? LA.t(prog.length === 1 ? 'weg.info1' : 'weg.info', { n: prog.length }) : LA.t('weg.leer'));
+      pfeile.forEach(b => { b.disabled = !wegOk(prog.concat(b.dataset.dir)); });
+      zurueck.disabled = neu.disabled = !prog.length;
+      fertig.disabled = !prog.length;
+    }
+    function setze(neuProg) {
+      if (!wegOk(neuProg)) return;
+      const r = ctx.store.set('weg', { prog: neuProg });
+      if (!r.ok) return zeige(LA.t('weg.nichtGespeichert'));
+      prog = neuProg;
+      zeige();
+    }
+    fertig.addEventListener('click', () => { ctx.done({ anteil: 1 }); zeige(LA.t('weg.gemeldet')); LA.feedback.tone(); });
+    box.append(h('div', { class: 'weg' },
+      h('div', { class: 'weg-feld' }, h('div', { class: 'prompt-row' }, h('p', { class: 'prompt', text: LA.t('weg.auftrag') }), LA.speech.button(() => LA.t('weg.auftrag'))), stage),
+      h('div', { class: 'weg-steuer' }, info, h('div', { class: 'weg-pfeile' }, pfeile), h('div', { class: 'weg-knoepfe' }, zurueck, neu, fertig))));
+    zeige();
+  }
+  /** K3: Ansehen-Modus – derselbe Weg, nichts ist änderbar. */
+  function wegReview(box, daten) {
+    const prog = wegLesen(daten);
+    if (!prog.length) return box.append(h('p', { text: LA.t('weg.review.leer') }));
+    box.append(wegBoard(prog), h('p', { text: LA.t(prog.length === 1 ? 'weg.review1' : 'weg.review', { n: prog.length, prog: words(prog) }) }));
   }
 
   function applyHint(hint, task, ctx) {
@@ -4134,18 +4412,7 @@ var LA_DATA = {
         svg('line', { class: 'cross', y1: M, y2: W - M, x1: cx(start[0]), x2: cx(start[0]) }));
     }
     if (show === 'weg') {                                             // Hilfe 2: Weg mit Pfeilen, Pixel geht zum Stern
-      help.replaceChildren();
-      let p = start;
-      task.data.prog.forEach((c, i) => {
-        const q = walk(p, [c]);
-        const mx = (cx(p[0]) + cx(q[0])) / 2, my = (cy(p[1]) + cy(q[1])) / 2, rot = { o: 0, r: 90, u: 180, l: 270 }[c];
-        help.append(svg('line', { class: 'path', x1: cx(p[0]), y1: cy(p[1]), x2: cx(q[0]), y2: cy(q[1]) }),
-          svg('path', { class: 'path-head', d: 'M0 -9 9 4H-9z', transform: 'translate(' + mx + ' ' + my + ') rotate(' + rot + ')' }));
-        const num = svg('text', { class: 'path-num', x: mx + (c === 'o' || c === 'u' ? 14 : 0), y: my + (c === 'l' || c === 'r' ? -12 : 0), 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
-        num.textContent = String(i + 1);
-        help.append(num);
-        p = q;
-      });
+      const p = drawPath(help, start, task.data.prog);
       const fig = board.querySelector('.fig');
       fig.classList.add('is-moving');
       fig.setAttribute('transform', 'translate(' + cx(p[0]) + ' ' + cy(p[1]) + ')');
@@ -4174,8 +4441,9 @@ var LA_DATA = {
 
   const side = c => LA.t('side.' + c);
   LA.app = {
-    walk, parse,                                                      // für Tests
+    walk, parse, wegOk, wegLesen,                                     // für Tests
     modes: {
+      weg: { free: weg, review: wegReview },
       befehl: {
         generate, check, render, applyHint, input,
         solve: task => task.solution,                                   // für Browser-Tests: Runde automatisch lösen

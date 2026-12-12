@@ -25,7 +25,7 @@ const inside = ([x, y]) => x >= 1 && x <= 5 && y >= 1 && y <= 5;
 const progOf = v => (v ? v.split(',') : []);
 const CHOICES = { F: [2, 2, 2], S: [4, 3, 3], Fuchs: [4, 4, 4] };       // Auswahl je Lernweg und Stufe 1, 2, 3
 
-for (const modeMeta of manifest.modes) {
+for (const modeMeta of manifest.modes.filter(m => !m.free)) {            // freie Modi haben keinen Generator
   const mode = LA.app.modes[modeMeta.id];
   for (const level of manifest.levels) {
     for (const lp of modeMeta.profiles) {
@@ -114,6 +114,18 @@ test('Texte: Wortspeicher – keine Wörter aus der Verbotsliste (CODING_LERNAPP
   const all = JSON.stringify(require('./texts.json')) + JSON.stringify(manifest.modes) + JSON.stringify(manifest.levels) + manifest.title + manifest.subtitle;
   for (const w of ['Code', 'Bug', 'Sprite', 'Loop', 'Script']) assert.ok(!new RegExp('\\b' + w + '\\b', 'i').test(all), 'verbotenes Wort: ' + w);
   assert.ok(!/\b(er|sie)\b/.test(require('./texts.json')['h2'] + require('./texts.json')['ok.1']), 'Pixel ist geschlechtsneutral');
+});
+
+test('Freier Modus „Mein Weg“: Weg bleibt im Spielfeld, höchstens 12 Befehle, kaputte Stände werden bereinigt', () => {
+  const { wegOk, wegLesen } = LA.app;
+  assert.ok(wegOk([]) && wegOk(['o', 'o', 'o', 'o', 'r', 'r', 'r', 'r']));
+  assert.ok(!wegOk(['l']) && !wegOk(['u']) && !wegOk(['o', 'o', 'o', 'o', 'o']));
+  assert.ok(wegOk(Array(6).fill(['o', 'u']).flat()) && !wegOk(Array(13).fill('r').map((c, i) => (i % 2 ? 'l' : 'r'))));
+  assert.deepStrictEqual(wegLesen({ weg: { prog: ['o', 'x', 'r'] } }), ['o', 'r']);
+  assert.deepStrictEqual(wegLesen({}), []);
+  assert.deepStrictEqual(wegLesen({ weg: 'kaputt' }), []);
+  assert.ok(typeof LA.app.modes.weg.free === 'function' && typeof LA.app.modes.weg.review === 'function');
+  assert.ok(manifest.modes.find(m => m.id === 'weg').free, 'im Manifest als freier Modus');
 });
 
 console.log(n + ' Tests bestanden (k0_demo).');
