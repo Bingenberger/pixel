@@ -610,6 +610,16 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-np .numpad{ width:100%; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
 
+/* Palette nach Kategorie (Option kategorien, Studio): Reiter zeigen Farbe, Symbol und Form, der Name steht darunter */
+.bl-reiter{ display:flex; flex-wrap:wrap; gap:.35rem; width:100%; }
+.bl-reiter-k{ width:52px; height:52px; display:grid; place-items:center; padding:0; border:3px solid transparent; border-radius:.7rem; background:var(--k); color:var(--kt); cursor:pointer; }
+.bl-reiter-k[data-form="pille"]{ border-radius:26px; }
+.bl-reiter-k[data-form="klammer"]{ border-radius:.7rem .2rem .2rem .7rem; }
+.bl-reiter-k svg{ width:28px; height:28px; }
+.bl-reiter-k[aria-pressed="true"]{ border-color:var(--ink,#2f3437); box-shadow:0 0 0 3px #fff inset; }
+.bl-kat-name{ margin:0; width:100%; font-weight:700; }
+.bl-vorlage[hidden]{ display:none; }
+
 /* ===== apps/r1_wege/app.css ===== */
 /* r1_wege. Der Arbeitsbereich ist ein Größen-Container: Das Spielfeld richtet sich nach seiner Höhe. */
 .stage:has(> .r1){ container-type:size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
@@ -1059,6 +1069,33 @@ var LA_DATA = {
   "store.scorm.titel": "Deine Projekte",
   "store.scorm": "Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.",
   "store.scorm.ok": "Verstanden",
+  "bu.titel": "Mein Projekt",
+  "bu.szene": "Szene {n}",
+  "bu.aria": "Bühne mit 16 mal 12 Feldern.",
+  "bu.aria.figur": "{name} in Spalte {x}, Reihe {y}.",
+  "bu.aria.leer": "Noch keine Figur.",
+  "bu.bild.pixel": "Pixel",
+  "bu.bild.katze": "Katze",
+  "bu.bild.hund": "Hund",
+  "bu.bild.hase": "Hase",
+  "bu.bild.baer": "Bär",
+  "bu.bild.maus": "Maus",
+  "bu.bild.frosch": "Frosch",
+  "bu.bild.pinguin": "Pinguin",
+  "bu.bild.loewe": "Löwe",
+  "bu.bild.eule": "Eule",
+  "bu.bild.fuchs": "Fuchs",
+  "bu.bild.ball": "Ball",
+  "bu.bild.stern": "Stern",
+  "bu.bild.blume": "Blume",
+  "bu.bild.haus": "Haus",
+  "bu.hg.leer": "Leer",
+  "bu.hg.wiese": "Wiese",
+  "bu.hg.nacht": "Nacht",
+  "bu.hg.wasser": "Wasser",
+  "bu.hg.zimmer": "Zimmer",
+  "bu.hg.wald": "Wald",
+  "bl.kategorien": "Kategorien",
   "p.ankommen": "Wo kommt Pixel an? Lies das Programm und tippe auf das Feld.",
   "p.welches": "Pixel soll diesen Weg gehen. Welches Programm passt? Tippe es an.",
   "p.legen": "Pixel will zum Stern. Lege das Programm und tippe auf Start.",
@@ -5474,6 +5511,8 @@ var LA_DATA = {
          readonly, bedingungen ([bed]), onChange(programm),
          karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title),
          zahlen (mit karten: Zahlen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
+         kategorien (Palette nach Kategorie: Reiter mit Farbe, Symbol und Form; sichtbar sind nur die Blöcke einer Kategorie),
+         ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
@@ -5945,6 +5984,7 @@ var LA_DATA = {
     }
     baueP() {
       this.pal.replaceChildren();
+      const kats = {};
       (this.o.palette || []).forEach((x, i) => {
         const b = vorlage(x);
         if (!b) return;
@@ -5954,7 +5994,28 @@ var LA_DATA = {
         Object.assign(el.dataset, { v: i, key: 'v:' + i });
         el.setAttribute('role', 'button'); el.tabIndex = -1;
         this.pal.append(el);
+        if (!kats[el.dataset.kat]) kats[el.dataset.kat] = b;
       });
+      // Palette nach Kategorie (Studio): Reiter mit Farbe, Symbol und Form, darunter nur die Blöcke der gewählten Kategorie
+      const liste = Object.keys(kats);
+      if (!this.o.kategorien || liste.length < 2) return;
+      if (!liste.includes(this.katAktiv)) this.katAktiv = liste[0];
+      const reiter = h('div', { class: 'bl-reiter', role: 'group', 'aria-label': t('bl.kategorien') });
+      for (const k of liste) {
+        const K = KATEGORIEN[k] || {};
+        const r = h('button', { type: 'button', class: 'bl-reiter-k', 'data-kat': k, 'data-form': K.form || 'kante', 'aria-label': t('bl.kat.' + k), title: t('bl.kat.' + k),
+          style: K.farbe ? `--k:${K.farbe};--kt:${K.tinte}` : null, html: symbol(kats[k]) });
+        r.addEventListener('click', e => { e.stopPropagation(); this.katAktiv = k; this.zeigeKat(); });
+        reiter.append(r);
+      }
+      this.katName = h('p', { class: 'bl-kat-name' });
+      this.pal.prepend(reiter, this.katName);
+      this.zeigeKat();
+    }
+    zeigeKat() {
+      for (const v of this.pal.querySelectorAll('.bl-vorlage')) v.hidden = v.dataset.kat !== this.katAktiv;
+      for (const r of this.pal.querySelectorAll('.bl-reiter-k')) r.setAttribute('aria-pressed', r.dataset.kat === this.katAktiv ? 'true' : 'false');
+      if (this.katName) this.katName.textContent = t('bl.kat.' + this.katAktiv);
     }
     render() {
       const m = this.m, frei = !this.o.readonly;
@@ -6048,7 +6109,7 @@ var LA_DATA = {
     /* --- Tastatur-Marke (roving tabindex) --- */
     stopps() {
       const sel = '.bl-vorlage, .bl-programm .bl-block, .bl-programm button.bl-feld, .bl-luecke' + (this.hand ? ', .bl-stelle' : '');
-      return [...this.el.querySelectorAll(sel)].filter(e => !e.closest('.is-gehalten .bl-innen') && !(e.classList.contains('bl-stelle') && e.closest('.is-gehalten')));
+      return [...this.el.querySelectorAll(sel)].filter(e => !e.hidden && !e.closest('.is-gehalten .bl-innen') && !(e.classList.contains('bl-stelle') && e.closest('.is-gehalten')));
     }
     roving() {
       const st = this.stopps();
@@ -6347,6 +6408,14 @@ var LA_DATA = {
       const def = P().BLOECKE[b.b].felder[feld], v = b[feld], zurueck = btn.dataset.key;
       const setze = w => { zu(); if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); };
       let zu;
+      if (b.b === 'gehezu' && this.o.ortWahl) {                 // Ziel auf der Bühne antippen (Studio); Abbrechen lässt die Werte
+        this.o.ortWahl({ x: b.x, y: b.y }, ort => {
+          if (!ort) return this.setzeMarke(zurueck, true);
+          const a = this.m.setze(pfad, 'x', ort.x), c = this.m.setze(pfad, 'y', ort.y);
+          if (a || c) this.geaendert(zurueck); else this.setzeMarke(zurueck, true);
+        });
+        return;
+      }
       if (def.art === 'wert') {
         const box = h('div', { class: 'bl-np' });
         zu = this.dialog(t('bl.f.zahl', { von: Math.max(def.von, 0), bis: def.bis }), box, zurueck);

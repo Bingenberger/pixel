@@ -1,0 +1,298 @@
+/* E2E-Test der gebauten App s1_studio (Auftrag 11): node tests/e2e_s1_studio.js [--shots] [--webkit]
+   Abnahme: Ein Kind baut mit zwei Figuren eine kleine Geschichte (nur durch Antippen), das Projekt übersteht Neuladen
+   (Einzeldatei hier, SCORM nach K4 hier, LearningView in tests/e2e_learningview.js); Export als .codingprojekt und Import;
+   kaputte und zu große Dateien werden freundlich abgewiesen; Auftragskarten (Vorhersage, automatische Haken, Freischaltung
+   der Stufe 2); „gehe zu“ durch Antippen der Bühne; Ansehen-Modus im Lehrkraftbereich; Layout; kein Netz, keine Fehler. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const { ROOT, ok, eq, section, newContext, newPage, openTeacher, tab, shotAll, main } = require('./e2e_lib.js');
+const FILE = path.join(ROOT, 'dist', 's1_studio.html');
+const URL0 = 'file://' + FILE + '?profil=S&modus=studio';
+let TMP = '';
+
+/* ---------- Helfer ---------- */
+const KEY = 'ggs-coding:v1:s1:';
+const stored = (page, s) => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY + (s || 'gast'));
+const gast = async page => { await page.locator('.profile-tile', { hasText: 'Gast' }).click(); await page.locator('.st').waitFor(); };
+const figur = (page, name) => page.locator('.st-figuren .st-fig', { hasText: name });
+/** Block aus der Palette antippen, dann die Einfügestelle (nur Antippen, D14). */
+const KAT = { gehe: 'bewegung', gehenach: 'bewegung', drehe: 'bewegung', gehezu: 'bewegung', sage: 'aussehen', ton: 'aussehen', warte: 'aussehen', zeige: 'aussehen', verstecke: 'aussehen', wiederhole: 'wiederholung', immer: 'wiederholung' };
+async function lege(page, b, stelle) {
+  await page.locator(`.st-editor .bl-reiter-k[data-kat="${KAT[b]}"]`).click();
+  await page.locator(`.st-editor .bl-palette .bl-vorlage[data-b="${b}"]`).click();
+  await page.locator(`.st-editor .bl-stelle[data-stelle="${stelle}"]`).click();
+}
+async function text(page, pfad, wert) {
+  await page.locator(`.st-editor [data-key="f:${pfad}:text"]`).click();
+  await page.locator('.bl-overlay .bl-eingabe').fill(wert);
+  await page.keyboard.press('Enter');
+}
+async function zahl(page, pfad, feld, n) {
+  await page.locator(`.st-editor [data-key="f:${pfad}:${feld}"]`).click();
+  for (const z of String(n)) await page.locator(`.bl-overlay .np-key >> text="${z}"`).click();
+  await page.locator('.bl-overlay .np-key >> text="OK"').click();
+}
+/** Mitte eines Bühnenfelds (Spalte x, Reihe y ab 1 von links unten) antippen */
+async function feld(page, x, y) {
+  const b = await page.locator('.st-buehne-feld .bu').boundingBox();
+  await page.mouse.click(b.x + (x - 0.5) * b.width / 16, b.y + (12 - y + 0.5) * b.height / 12);
+}
+const laufEnde = page => page.waitForFunction(() => { const s = document.querySelector('.st-stopp'); return s && s.disabled; }, null, { timeout: 30000 });
+const blasen = page => page.$$eval('.bu-blase[visibility="visible"] text', l => l.map(x => x.textContent));
+const datei = (name, inhalt) => { const f = path.join(TMP, name); fs.writeFileSync(f, inhalt); return f; };
+async function importiere(page, f) {
+  await page.locator('.st-datei').setInputFiles(f);
+  await page.locator('.st-import-dlg').waitFor();
+  const t = await page.locator('.st-import-dlg').textContent();
+  await page.locator('.st-import-dlg .btn').click();
+  return t;
+}
+
+async function run(browser, name, tmp) {
+  TMP = tmp;
+  const full = name === 'Chromium';
+  let ctx = await newContext(browser, { reducedMotion: 'reduce' });
+  let page = await newPage(ctx);
+
+  section('Geschichte mit zwei Figuren, nur durch Antippen gebaut');
+  await page.goto(URL0);
+  await gast(page);
+  ok((await page.locator('.st-liste').textContent()).includes('0 von 12 Projekten'), 'leere Projektliste');
+  await page.locator('.st-neu').click();
+  await page.locator('.st-werk').waitFor();
+  eq(await page.locator('.st-figuren .st-fig').count(), 1, 'neues Projekt beginnt mit Pixel');
+  eq(await page.$$eval('.st-werk h2, .st-werk h3', l => l.map(x => x.textContent.split(':')[0])).then(l => ['Programm', 'Ausgabe', 'Eingabe'].every(w => l.includes(w))), true, 'D13: Bereiche Programm, Ausgabe: Bühne, Eingabe');
+  eq(await page.locator('.st-editor .bl-palette .bl-vorlage').count(), 9, 'Stufe 1: neun Blöcke in der Palette');
+  eq(await page.locator('.st-editor .bl-reiter-k').count(), 2, 'Palette nach Kategorie: Bewegung, Aussehen und Klang');
+  eq(await page.locator('.st-editor .bl-vorlage:visible').count(), 4, 'sichtbar sind nur die Blöcke einer Kategorie');
+  eq(await page.locator('.st-editor .bl-vorlage[data-b="wiederhole"]').count(), 0, 'Stufe 1: keine Wiederholung');
+  // Pixel: sage, gehe 3, sage
+  await lege(page, 'sage', '0.tue.0');
+  await text(page, '0.tue.0', 'Hallo, Katze!');
+  await lege(page, 'gehe', '0.tue.1');
+  await zahl(page, '0.tue.1', 'n', 3);
+  await lege(page, 'sage', '0.tue.2');
+  await text(page, '0.tue.2', 'Komm mit!');
+  // zweite Figur: Katze
+  await page.locator('.st-fig-neu').click();
+  await page.locator('.st-bild[data-bild="katze"]').click();
+  eq(await page.locator('.st-figuren .st-fig').count(), 2, 'zweite Figur auf der Bühne');
+  eq(await figur(page, 'Katze').getAttribute('aria-pressed'), 'true', 'die neue Figur ist gewählt');
+  await feld(page, 12, 6);
+  ok((await page.locator('.st-info').textContent()).includes('Spalte 12, Reihe 6'), 'Startplatz durch Antippen der Bühne');
+  await page.locator('.st-drehen').click(); await page.locator('.st-drehen').click();
+  await lege(page, 'warte', '0.tue.0');
+  await lege(page, 'sage', '0.tue.1');
+  await text(page, '0.tue.1', 'Gern!');
+  await lege(page, 'gehe', '0.tue.2');
+  let st = await stored(page);
+  const p1 = st.app['p:1'];
+  eq([p1.figuren.length, p1.figuren[1].bild, p1.figuren[1].start], [2, 'katze', { x: 12, y: 6, r: 'links' }], 'Projekt gespeichert: Katze in Spalte 12, Reihe 6, Blick nach links');
+  eq(p1.figuren[0].programm.skripte[0].tue.map(b => b.b + (b.text || b.n || '')), ['sageHallo, Katze!', 'gehe3', 'sageKomm mit!'], 'Programm von Pixel');
+  // Lauf
+  await page.locator('.st-start').click();
+  await page.waitForFunction(() => document.querySelector('.st-editor .is-aktiv'), null, { timeout: 5000 });
+  ok(true, 'D4: aktiver Block leuchtet beim Lauf');
+  ok((await blasen(page)).includes('Hallo, Katze!'), 'Pixel spricht zuerst');
+  await laufEnde(page);
+  eq((await blasen(page)).sort(), ['Gern!', 'Komm mit!'], 'am Ende sprechen beide Figuren');
+  const pos = await page.$$eval('.bu-figur', l => l.map(g => g.getAttribute('transform')));
+  eq(pos, ['translate(450 650)', 'translate(1050 650)'], 'Pixel steht in Spalte 5, die Katze in Spalte 11 (beide liefen gleichzeitig)');
+  await page.locator('.st-anfang').click();
+  eq(await page.$$eval('.bu-figur', l => l.map(g => g.getAttribute('transform'))), ['translate(150 650)', 'translate(1150 650)'], 'Zurück auf Anfang');
+  if (full) await shotAll(page, 'geschichte');
+
+  section('„gehe zu“: Zielfeld auf der Bühne antippen');
+  await figur(page, 'Pixel').click();
+  await lege(page, 'gehezu', '0.tue.3');
+  await page.locator('.st-editor [data-key="f:0.tue.3:x"]').click();
+  ok(await page.locator('.bu-wrap.is-wahl').count() === 1 && (await page.locator('.st-info').textContent()).includes('Tippe auf das Feld'), 'Bühne wartet auf das Zielfeld');
+  await feld(page, 15, 11);
+  st = await stored(page);
+  eq(st.app['p:1'].figuren[0].programm.skripte[0].tue[3], { b: 'gehezu', x: 15, y: 11 }, 'gehe zu Spalte 15, Reihe 11');
+  eq(await page.locator('.bu-wrap.is-wahl').count(), 0, 'Auswahl beendet');
+
+  section('Projekt übersteht Neuladen (Einzeldatei)');
+  await page.locator('.st-titel-k').click();
+  await page.locator('.st-titel-in').fill('Im Park');
+  await page.keyboard.press('Enter');
+  await page.reload();
+  await gast(page);
+  ok((await page.locator('.st-projekt').first().textContent()).includes('Im Park'), 'Projekt in der Liste, mit neuem Titel');
+  eq(await page.locator('.st-projekt .st-vorschau svg').count(), 1, 'Vorschaubild aus dem Ausgangszustand');
+  await page.locator('.st-oeffnen').first().click();
+  eq(await page.locator('.st-figuren .st-fig').count(), 2, 'beide Figuren wieder da');
+  eq(await page.locator('.st-editor .bl-programm .bl-block').count(), 4, 'Programm von Pixel wieder da');
+
+  section('Export und Import');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.st-kopf .st-export').click()]);
+  ok(['Im Park.codingprojekt', 'Im_Park.codingprojekt'].includes(dl.suggestedFilename()), 'Dateiname <Titel>.codingprojekt (WebKit schlägt Unterstriche statt Leerzeichen vor): ' + dl.suggestedFilename());
+  const exp = path.join(TMP, 'export.codingprojekt');
+  await dl.saveAs(exp);
+  const ex = JSON.parse(fs.readFileSync(exp, 'utf8'));
+  eq([ex.v, ex.titel, ex.figuren.length], [1, 'Im Park', 2], 'Export ist das Projekt im Format Version 1');
+  await page.locator('.st-kopf .st-zurueck').click();
+  ok((await importiere(page, exp)).includes('Im Park'), 'Import meldet das geladene Projekt');
+  eq(await page.locator('.st-projekt').count(), 2, 'zweites Projekt in der Liste');
+  ok((await importiere(page, datei('kaputt.codingprojekt', '{kaputt'))).includes('kann ich nicht öffnen'), 'kaputte Datei: freundlicher Hinweis');
+  ok((await importiere(page, datei('fremd.json', JSON.stringify({ hallo: 1 })))).includes('kann ich nicht öffnen'), 'fremde JSON-Datei: freundlicher Hinweis');
+  ok((await importiere(page, datei('gross.codingprojekt', JSON.stringify(Object.assign({}, ex, { titel: 'x'.repeat(220 * 1024) }))))).includes('zu groß'), 'zu große Datei: freundlicher Hinweis');
+  const viele = Object.assign({}, ex, { figuren: [Object.assign({}, ex.figuren[0], { programm: { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: Array.from({ length: 201 }, () => ({ b: 'gehe', n: 1 })) }] } })] });
+  ok((await importiere(page, datei('viele.codingprojekt', JSON.stringify(viele)))).includes('zu viele Blöcke'), 'mehr als 200 Blöcke: freundlicher Hinweis');
+  const fremd = Object.assign({}, ex, { titel: 'Fremd', geheim: '<img src=x onerror=alert(1)>', figuren: ex.figuren.concat([{ id: 'f9', bild: 'drache' }]) });
+  ok((await importiere(page, datei('fremd.codingprojekt', JSON.stringify(fremd)))).includes('Fremd'), 'Datei mit Unbekanntem wird geladen');
+  st = await stored(page);
+  const imp = st.app['p:' + st.app.studio.liste[0]];
+  eq([imp.titel, imp.figuren.length, imp.geheim], ['Fremd', 2, undefined], 'Unbekanntes verworfen (Feld und Figur mit unbekanntem Bild)');
+  eq(st.app.studio.liste.length, 3, 'drei Projekte im Inhaltsverzeichnis');
+  await page.locator('.st-projekt').first().locator('.st-loeschen').click();
+  await page.locator('.dialog .btn-primary').click();
+  eq(await page.locator('.st-projekt').count(), 2, 'Löschen mit Rückfrage');
+  eq(Object.keys((await stored(page)).app).filter(k => k.startsWith('p:')).length, 2, 'gelöschtes Projekt ist auch aus dem Speicher weg');
+
+  section('Auftragskarten: Ausprobieren mit Vorhersage');
+  await page.locator('.st-karten-k').click();
+  eq(await page.locator('.st-karte').count(), 12, 'zwölf Karten (je Stufe sechs)');
+  eq(await page.locator('.st-karte:disabled').count(), 6, 'Stufe 2 ist noch gesperrt');
+  ok((await page.locator('.st-kartenliste').textContent()).includes('Schaffe zuerst alle Karten von Stufe 1'), 'Hinweis zur Freischaltung');
+  if (full) await shotAll(page, 'karten');
+  await page.locator('.st-karte[data-karte="s1a"]').click();
+  ok((await page.locator('.st-auftrag').textContent()).includes('Hallo, Pixel!'), 'Karte über dem Programm');
+  await page.locator('.st-start').click();
+  await page.locator('.st-frage-dlg').waitFor();
+  eq(await page.locator('.st-frage-dlg h2').textContent(), 'Wohin geht Pixel?', 'vor dem Start: Vorhersage-Frage');
+  await page.locator('.st-antwort', { hasText: 'nach oben' }).click();
+  await laufEnde(page);
+  ok((await page.locator('.st-auftrag').textContent()).includes('Schau noch einmal genau hin: nach rechts'), 'Rückmeldung ohne „falsch“ (D5)');
+  eq((await stored(page)).app.studio.karten, { s1a: 1 }, 'Karte geschafft');
+  eq(await page.evaluate(() => LA.embed.lastMessage), { type: 'ggs-lernapp-done', version: 1, app: 's1', mode: 'studio', anteil: 1 / 12 }, 'K2: Fertig-Meldung mit Anteil der Karten');
+
+  section('Auftragskarten: Verändern prüft das Ergebnis');
+  await page.locator('.st-kopf .st-zurueck').click();
+  await page.locator('.st-karten-k').click();
+  await page.locator('.st-karte[data-karte="s1c"]').click();
+  eq(await page.locator('.st-a.is-ok').count(), 0, 'am Anfang nichts abgehakt');
+  await zahl(page, '0.tue.0', 'n', 6);
+  eq(await page.locator('.st-a.is-ok').count(), 1, '„doppelt so weit“ abgehakt, ohne Start');
+  await text(page, '0.tue.1', 'Juhu!');
+  await lege(page, 'ton', '0.tue.2');
+  eq((await stored(page)).app['p:' + (await stored(page)).app.studio.liste[0]].karte.erledigt.sort(), [0, 1, 2], 'alle Aufträge abgehakt');
+  ok(await page.locator('.st-auftrag.is-zu').count() === 1 && (await page.locator('.st-auftrag').textContent()).includes('Karte geschafft'), 'Karte geschafft, Auftrag klappt sich ein');
+  await page.locator('.st-auf-k').click();
+  ok((await page.locator('.st-auftrag').textContent()).includes('Diese Karte hast du geschafft'), 'aufgeklappt: Karte geschafft');
+  await page.locator('.st-auf-k').click();
+  if (full) await shotAll(page, 'karte_veraendern');
+
+  section('Freischaltung der Stufe 2');
+  await page.evaluate(() => { const a = LA.shell.session.pdata.app; ['s1b', 's1d', 's1e'].forEach(k => { a.studio.karten[k] = 1; }); LA.shell.save(); });
+  await page.reload(); await gast(page);
+  await page.locator('.st-karten-k').click();
+  await page.locator('.st-karte[data-karte="s1f"]').click();
+  await page.locator('.st-fig-neu').click();
+  await page.locator('.st-bild[data-bild="maus"]').click();
+  for (const [i, b] of ['verstecke', 'gehezu', 'zeige', 'sage'].entries()) {
+    await lege(page, b, '0.tue.' + i);
+  }
+  await page.locator('.st-selbst').click();
+  await page.waitForFunction(() => /Stufe 2/.test((document.querySelector('.toast') || {}).textContent || ''), null, { timeout: 5000 }).catch(() => {});
+  eq(Object.keys((await stored(page)).app.studio.karten).length, 6, 'alle sechs Karten der Stufe 1 geschafft');
+  await page.locator('.st-kopf .st-zurueck').click();
+  await page.locator('.st-karten-k').click();
+  eq(await page.locator('.st-karte:disabled').count(), 0, 'Stufe 2 freigeschaltet');
+  await page.locator('.st-karte[data-karte="s2a"]').click();
+  eq(await page.locator('.st-editor .bl-vorlage[data-b="wiederhole"]').count(), 1, 'Stufe 2: Wiederholung in der Palette');
+  eq(await page.locator('.st-stufe-k').count(), 2, 'Stufe lässt sich wählen');
+  await page.locator('.st-kopf .st-zurueck').click();
+  await page.locator('.st-neu').click();
+  eq(await page.locator('.st-stufe-w').count(), 2, 'neues Projekt: Wahl aus den freigeschalteten Stufen');
+  await page.locator('.st-stufe-w[data-stufe="2"]').click();
+  eq(await page.locator('.st-editor .bl-palette .bl-vorlage').count(), 11, 'Stufe 2: elf Blöcke');
+  eq(await page.locator('.st-editor .bl-reiter-k').count(), 3, 'Stufe 2: drei Kategorien');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+
+  section('Ansehen-Modus im Lehrkraftbereich (K3)');
+  await openTeacher(page);
+  await tab(page, 'Auswertung');
+  await page.locator('.t-body select').first().selectOption({ label: 'Gast' });
+  const rv = page.locator('.t-review[data-mode="studio"]');
+  await rv.waitFor();
+  ok((await rv.textContent()).includes('6 von 12 Auftragskarten geschafft'), 'Zahl der geschafften Karten');
+  ok((await rv.locator('.st-r-p').count()) >= 5, 'alle Projekte mit Vorschaubild');
+  await rv.locator('.st-r-p', { hasText: 'Im Park' }).first().click();
+  eq(await rv.locator('.bl-palette').count(), 0, 'keine Palette: nichts zum Ändern');
+  ok(await rv.locator('.bl.is-readonly').count() === 1 && await rv.locator('.bl-programm .bl-block').count() === 4, 'Blöcke der Figur sind sichtbar');
+  await rv.locator('.st-start').click();
+  await page.waitForFunction(() => document.querySelector('.t-review .bu-blase[visibility="visible"]'), null, { timeout: 5000 });
+  ok(true, 'Projekt läuft im Ansehen-Modus');
+  await rv.locator('.st-fig', { hasText: 'Katze' }).click();
+  ok((await rv.locator('.bl-programm').textContent()).includes('Gern!'), 'Blöcke der zweiten Figur');
+  await page.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; });
+  if (full) await shotAll(page, 'lehrkraft_ansehen');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
+  section('Ohne reduzierte Bewegung: Figuren laufen Schritt für Schritt');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await page.goto(URL0);
+  await gast(page);
+  await page.locator('.st-karten-k').click();
+  await page.locator('.st-karte[data-karte="s1b"]').click();
+  await page.locator('.st-schritt').click();
+  await page.locator('.st-antwort').first().click();
+  for (let i = 0; i < 3; i++) await page.locator('.st-schritt').click();
+  eq(await page.locator('.st-editor .is-aktiv').count(), 1, 'Schritt: ein Block leuchtet');
+  await page.locator('.st-stopp').click();
+  ok(await page.locator('.st-start').isEnabled(), 'Stopp beendet den Lauf');
+  if (full) {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    const [b, e] = await Promise.all([page.locator('.st-ausgabe').boundingBox(), page.locator('.st-prog').boundingBox()]);
+    ok(b.y < e.y, 'Hochformat: Bühne oben');
+  }
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
+  section('SCORM-Paket: Projekte bleiben auf dem Gerät (K4)');
+  const sdir = path.join(TMP, 'scorm');
+  fs.rmSync(sdir, { recursive: true, force: true });
+  fs.mkdirSync(sdir);
+  execFileSync('unzip', ['-q', path.join(ROOT, 'dist', 'scorm', 's1_studio_scorm.zip'), '-d', sdir]);
+  const lmsMock = () => {
+    const K = '__lms', d = JSON.parse(localStorage.getItem(K) || '{}');
+    const data = Object.assign({ 'cmi.core.student_name': 'Muster, Mia', 'cmi.core.student_id': '42', 'cmi.core.lesson_status': 'not attempted', 'cmi.interactions._count': '0' }, d);
+    const persist = () => localStorage.setItem(K, JSON.stringify(data));
+    window.lmsData = data;
+    window.API = { LMSInitialize: () => 'true', LMSFinish: () => { persist(); return 'true'; }, LMSCommit: () => { persist(); return 'true'; },
+      LMSGetValue: k => data[k] ?? '', LMSGetLastError: () => '0', LMSGetErrorString: () => '', LMSGetDiagnostic: () => '',
+      LMSSetValue: (k, v) => { if (k === 'cmi.suspend_data' && v.length > 4000) return 'false'; data[k] = String(v); return 'true'; } };
+  };
+  ctx = await newContext(browser, { reducedMotion: 'reduce' }); page = await newPage(ctx);
+  await page.addInitScript(lmsMock);
+  await page.goto('file://' + path.join(sdir, 'index.html') + '?modus=studio');
+  await page.locator('.dialog').waitFor();
+  ok((await page.locator('.dialog').textContent()).includes('Deine Projekte bleiben auf diesem Gerät'), 'Hinweis beim ersten Öffnen');
+  await page.locator('.dialog .btn').click();
+  await page.locator('.st-karten-k').click();
+  await page.locator('.st-karte[data-karte="s1a"]').click();
+  await lege(page, 'ton', '0.tue.3');
+  await page.locator('.st-start').click();
+  await page.locator('.st-antwort', { hasText: 'nach rechts' }).click();
+  await laufEnde(page);
+  ok((await page.locator('.st-auftrag').textContent()).includes('Genau so war es'), 'Vorhersage stimmt');
+  const lms = await page.evaluate(() => lmsData);
+  ok(lms['cmi.suspend_data'].length <= 4000 && !lms['cmi.suspend_data'].includes('skripte'), 'suspend_data ohne Projekt, höchstens 4000 Zeichen (' + lms['cmi.suspend_data'].length + ')');
+  eq([lms['cmi.core.score.raw'], lms['cmi.core.lesson_status']], ['8', 'completed'], 'K2: Punkte = Anteil der geschafften Karten (1 von 12)');
+  await page.reload();
+  await page.locator('.st').waitFor();
+  eq(await page.locator('.dialog').count(), 0, 'Hinweis nur einmal');
+  eq(await page.locator('.st-projekt').count(), 1, 'Projekt nach Neuladen wieder da (auf dem Gerät)');
+  await page.locator('.st-oeffnen').click();
+  eq(await page.locator('.st-editor .bl-programm .bl-block').count(), 4, 'mit seinem Programm (drei Blöcke der Karte und der neue Ton)');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+}
+
+main('s1_studio', run);

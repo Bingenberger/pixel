@@ -233,6 +233,33 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [store.scorm.titel]  Deine Projekte
 [store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
 [store.scorm.ok]  Verstanden
+[bu.titel]  Mein Projekt
+[bu.szene]  Szene {n}
+[bu.aria]  Bühne mit 16 mal 12 Feldern.
+[bu.aria.figur]  {name} in Spalte {x}, Reihe {y}.
+[bu.aria.leer]  Noch keine Figur.
+[bu.bild.pixel]  Pixel
+[bu.bild.katze]  Katze
+[bu.bild.hund]  Hund
+[bu.bild.hase]  Hase
+[bu.bild.baer]  Bär
+[bu.bild.maus]  Maus
+[bu.bild.frosch]  Frosch
+[bu.bild.pinguin]  Pinguin
+[bu.bild.loewe]  Löwe
+[bu.bild.eule]  Eule
+[bu.bild.fuchs]  Fuchs
+[bu.bild.ball]  Ball
+[bu.bild.stern]  Stern
+[bu.bild.blume]  Blume
+[bu.bild.haus]  Haus
+[bu.hg.leer]  Leer
+[bu.hg.wiese]  Wiese
+[bu.hg.nacht]  Nacht
+[bu.hg.wasser]  Wasser
+[bu.hg.zimmer]  Zimmer
+[bu.hg.wald]  Wald
+[bl.kategorien]  Kategorien
 
 Titel im Manifest
 -----------------

@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "id": "s1",
+  "file": "s1_studio.html",
+  "title": "Studio",
+  "subtitle": "Eigene Geschichten, Musik und Spiele mit Figuren auf der Bühne bauen",
+  "klassen": [2, 3, 4],
+  "leitidee": "Algorithmen",
+  "components": ["programm", "interp", "pixel", "blocks", "buehne"],
+  "related": ["r1", "r3"],
+  "modes": [
+    {"id": "studio", "title": "Studio", "phase": 4, "ab": "III", "free": true, "projekte": true, "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"], "levels": [1], "icon": "star"}
+  ],
+  "levels": [
+    {"id": 1, "title": "Studio"}
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {},
+  "competences": [
+    {"id": "gestalten", "title": "Eigene Programme mit Figuren, Start-Ereignis und Wiederholung gestalten und testen", "modes": ["studio"], "standards": ["GI-I2-K4", "LP-SU-SEQ", "LP-SU-EVA", "MKR-6.3"], "hefte": {}}
+  ]
+}

@@ -1,0 +1,116 @@
+/* s1_studio: Projektliste, Auftragskarten und Arbeitsplatz. Bereiche heißen Programm, Ausgabe: Bühne und Eingabe (D13).
+   Quer: Programm links, Bühne rechts. Hochkant: Bühne oben (5.9). Ziele mindestens 44 px (D14). */
+.free-box:has(.st){ align-items:stretch; justify-content:flex-start; }
+.st{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1rem; }
+.st .btn{ min-height:2.75rem; }
+.st-h{ font-size:1.35rem; margin:0; }
+.st-listenkopf{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; }
+.st-zahl{ margin:0; color:var(--mute); }
+.st-aktionen{ display:flex; flex-wrap:wrap; gap:.6rem; flex-basis:100%; }
+.st-projekte, .st-karten, .st-r-liste{ display:grid; grid-template-columns:repeat(auto-fill, minmax(10rem, 1fr)); gap:.7rem; margin-top:.6rem; }
+.st-liste{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.st-liste .st-projekte{ flex:1; min-height:0; overflow:auto; align-content:start; padding:.2rem; }
+.st-karten{ grid-template-columns:repeat(auto-fill, minmax(9.5rem, 1fr)); margin-top:.3rem; }
+.st-projekt{ display:flex; flex-direction:column; gap:.4rem; padding:.5rem; border:.12rem solid #d5dbe0; border-radius:.9rem; background:#fff; }
+.st-oeffnen{ display:flex; flex-direction:column; gap:.35rem; padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.st-vorschau{ display:block; border-radius:.6rem; overflow:hidden; border:.1rem solid #d5dbe0; }
+.st-vorschau svg{ display:block; width:100%; height:auto; }
+.st-titel{ font-weight:700; overflow-wrap:anywhere; }
+.st-karte-chip{ align-self:flex-start; padding:.1rem .5rem; border-radius:1rem; background:#eef0f2; }
+.st-pknoepfe{ display:flex; gap:.4rem; flex-wrap:wrap; }
+.st-pknoepfe .btn{ flex:1 1 auto; padding-left:.5rem; padding-right:.5rem; }
+.st-leer{ color:var(--mute); }
+
+/* Auftragskarten: Art als Wort und Randform (Farbe nie allein) */
+.st-stufe-h{ margin:.6rem 0 0; font-size:1.1rem; }
+.st-gesperrt{ margin:.3rem 0 0; color:var(--mute); }
+.st-karte{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:.2rem; min-height:4.2rem; padding:.45rem .6rem; border:.15rem solid #b9c2c9; border-radius:.9rem; background:#fff; font:inherit; text-align:left; cursor:pointer; }
+.st-karte:disabled{ opacity:.5; cursor:default; }
+.st-karte.art-ausprobieren{ border-color:#2a62b8; }
+.st-karte.art-veraendern{ border-color:#a85508; border-style:dashed; }
+.st-karte.art-erfinden{ border-color:#0f7a7a; border-style:double; border-width:.3rem; }
+.st-karte.is-erledigt{ background:var(--okbg); }
+.st-art{ display:inline-block; padding:0 .5rem; border-radius:1rem; background:#eef0f2; font-weight:700; }
+.st-ktitel{ font-weight:700; font-size:1.05rem; }
+.st-haken{ position:absolute; top:.4rem; right:.6rem; font-size:1.4rem; color:var(--ok); }
+
+/* Arbeitsplatz: füllt die Höhe; nur Palette und Programm rollen bei langen Programmen in sich */
+.free-box:has(.st-werk){ padding:.6rem; }
+.st:has(.st-werk){ min-height:0; }
+.st-werk{ flex:1; min-height:0; display:flex; flex-direction:column; gap:.5rem; min-width:0; }
+.st-kopf{ display:flex; align-items:center; gap:.4rem; min-width:0; }
+.st-kopf > .btn{ flex:none; }
+.st-kopf > .st-titel-k{ flex:0 1 auto; min-width:3rem; }
+.st-titel-k{ font-weight:700; max-width:16rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.st-stufen{ display:flex; gap:.3rem; }
+.st-stufe-k[aria-pressed="true"], .st-fig[aria-pressed="true"], .st-hgbild[aria-pressed="true"], .st-r-p[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .15rem var(--accent-d); }
+.st-kopf .st-export{ margin-left:auto; }
+.st-auftrag{ padding:.35rem .7rem; border-radius:.8rem; background:#fff8dc; border:.12rem solid #e6cf7a; }
+.st-auftrag-t{ margin:0; flex:1 1 auto; }
+.st-auftrag-zeile{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
+.st-auftrag.is-zu{ padding-top:.25rem; padding-bottom:.25rem; }
+.st-auftrag-titel{ flex:0 1 auto; }
+.st-stand{ color:var(--ok-ink); font-weight:700; }
+.st-auf-k{ margin-left:auto; flex:none; display:grid; place-items:center; width:2.6rem; padding:0; }
+.st-auftrag-zeile .st-auftrag-t{ flex:1 1 0; min-width:0; }
+.st-haken-liste{ list-style:none; margin:.2rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.1rem 1.2rem; }
+.st-a{ display:flex; align-items:center; gap:.4rem; min-height:2.4rem; }
+.st-a label{ display:flex; align-items:center; gap:.4rem; min-height:2.4rem; cursor:pointer; }
+.st-box{ display:inline-grid; place-items:center; flex:none; width:1.5rem; height:1.5rem; border:.15rem solid #6b7378; border-radius:.35rem; background:#fff; font-weight:700; color:var(--ok-ink); }
+.st-a.is-ok .st-box{ border-color:var(--ok); }
+.st-selbst{ width:1.5rem; height:1.5rem; }
+.st-selbst-t{ color:var(--mute); }
+.st-vorhersage, .st-rueck, .st-heft{ margin:.15rem 0 0; }
+.st-rueck{ font-weight:700; }
+.st-haupt{ flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:.8rem; }
+.st-prog, .st-ausgabe{ display:flex; flex-direction:column; gap:.35rem; min-width:0; min-height:0; }
+.st-kopfzeile{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .8rem; }
+.st-bh{ font-size:1.1rem; margin:0; }
+.st-eh{ font-size:1rem; margin:0; }
+.st-info{ margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; color:var(--mute); }
+.st-editor{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.st-editor .bl{ flex:1; min-height:0; display:flex; flex-direction:column; }
+.st-editor .bl-raster{ flex:1; min-height:0; grid-template-columns:minmax(0, 11.5rem) minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); grid-template-areas:"leiste leiste" "palette programm"; align-items:stretch; }
+.st-editor .bl-palette{ flex-direction:column; flex-wrap:nowrap; align-items:flex-start; overflow:auto; min-height:0; }
+.st-editor .bl-programm{ min-height:0; }
+.st-editor .bl-kat-name{ display:none; }
+.st-editor .bl-palette{ gap:.3rem; }
+.st-editor .bl-palette .bl-kopf{ min-height:44px; }
+.st-editor .bl-programm button.bl-feld{ min-width:48px; min-height:48px; }
+.st-buehne-feld{ flex:1; min-height:6rem; display:flex; justify-content:center; align-items:flex-start; }
+.st-buehne-feld .bu-wrap{ width:auto; height:auto; max-width:100%; max-height:100%; aspect-ratio:4 / 3; }
+.st-ausgabe .st-buehne-feld .bu-wrap{ height:100%; }
+.st-eingabe{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.st-eingabe .btn{ flex:1 1 auto; padding-left:.6rem; padding-right:.6rem; }
+.st-figuren, .st-figtools{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.st-fig, .st-fig-neu{ display:flex; align-items:center; gap:.3rem; padding:.2rem .5rem; }
+.st-figbild{ display:inline-block; flex:none; width:2rem; height:2rem; }
+.st-figbild svg{ width:100%; height:100%; }
+.st-dlg{ width:min(40rem, 100%); }
+.st-bilder{ display:grid; grid-template-columns:repeat(auto-fill, minmax(6.5rem, 1fr)); gap:.5rem; }
+.st-bild, .st-hgbild{ display:flex; flex-direction:column; align-items:center; gap:.25rem; padding:.4rem; }
+.st-bild .st-figbild{ width:3rem; height:3rem; }
+.st-hgvorschau{ display:block; width:100%; }
+.st-hgvorschau svg{ display:block; width:100%; height:auto; border-radius:.4rem; }
+.st-wahl{ display:flex; flex-direction:column; gap:.5rem; }
+.st-titel-in{ font:inherit; font-size:1.2rem; padding:.5rem; border:.12rem solid #b9c2c9; border-radius:.5rem; }
+.st-figleiste{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.st-kartenliste{ flex:1; min-height:0; overflow:auto; }
+/* Hochformat: Bühne oben, Eingabe und Figuren daneben; darunter Auftrag und Programm */
+@media (orientation: portrait), (max-width: 760px){
+  .st-haupt{ grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); }
+  .st-ausgabe{ order:-1; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas:"titel titel" "buehne eingabe" "buehne figs"; align-items:start; gap:.4rem .7rem; }
+  .st-ausgabe > .st-bh{ grid-area:titel; }
+  .st-ausgabe .st-buehne-feld{ grid-area:buehne; flex:none; }
+  .st-ausgabe .st-buehne-feld .bu-wrap{ width:100%; height:auto; }
+  .st-ausgabe .st-eingabe{ grid-area:eingabe; }
+  .st-ausgabe .st-figleiste{ grid-area:figs; }
+}
+
+/* Ansehen-Modus (Lehrkraft, LearningView-Einzelansicht) */
+.st-r-p{ display:flex; flex-direction:column; align-items:stretch; gap:.3rem; text-align:left; }
+.st-r-info{ color:var(--mute); }
+.st-r-werk{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:1rem; margin-top:1rem; align-items:start; }
+.st-r-buehne{ display:flex; flex-direction:column; gap:.5rem; }
+.st-r-prog{ display:flex; flex-direction:column; gap:.5rem; min-width:0; }
+@media (max-width: 760px){ .st-r-werk{ grid-template-columns:minmax(0, 1fr); } }

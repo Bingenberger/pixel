@@ -15,7 +15,7 @@ let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log('  ✘ ' + msg); } };
 const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ' (erhalten: ' + JSON.stringify(a) + ', erwartet: ' + JSON.stringify(b) + ')');
 const FX = require('./regal_fixture.js').build();
-const FILES = { k0_demo: path.join(DIST, 'k0_demo.html'), x3: path.join(FX.dist, 'x3_pflicht.html') };
+const FILES = { k0_demo: path.join(DIST, 'k0_demo.html'), s1_studio: path.join(DIST, 's1_studio.html'), x3: path.join(FX.dist, 'x3_pflicht.html') };
 
 const HOST = `<!doctype html><html><head><meta charset="utf-8"><title>LV</title></head><body style="margin:0">
 <iframe id="f" sandbox="allow-scripts" style="width:1180px;height:760px;border:0"></iframe>
@@ -158,6 +158,27 @@ async function playRound(frame) {
   ok(/Fertig gemeldet/.test(await fr.locator('.lv-view').textContent()), 'K3: Fertig-Meldung genannt');
   await page.waitForTimeout(500);
   eq((await hostLog()).filter(e => e.type === 'saveAnswerData' && e.sid === '4').length > 0, true, 'gespeichert wurde nur beim Üben');
+
+  console.log('• Studio: Projekt im LearningView-Stand, nach erneutem Öffnen wieder da, Ansehen-Modus (Auftrag 11)');
+  await clearLog();
+  fr = await open('app=s1_studio&mode=student&sid=5');
+  await fr.locator('.lp-tile[data-lp="S"]').click();
+  if (await fr.locator('.btn-go').count()) await fr.locator('.btn-go').click();
+  await fr.locator('.st-neu').click();
+  await fr.locator('.st-editor .bl-reiter-k[data-kat="aussehen"]').click();
+  await fr.locator('.st-editor .bl-vorlage[data-b="sage"]').click();
+  await fr.locator('.st-editor .bl-stelle[data-stelle="0.tue.0"]').click();
+  await page.waitForTimeout(900);
+  const sapp = ((await stored('s1_studio', '5')) || { pdata: {} }).pdata.app || {};
+  eq([(sapp.studio || {}).liste, ((sapp['p:1'] || { figuren: [{}] }).figuren[0].programm || { skripte: [{ tue: [] }] }).skripte[0].tue.map(b => b.b)], [['1'], ['sage']], 'K1: Studio-Projekt im LearningView-Stand');
+  fr = await open('app=s1_studio&mode=student&sid=5');
+  if (await fr.locator('.btn-go').count()) await fr.locator('.btn-go').click();
+  await fr.locator('.st-projekt').waitFor();
+  await fr.locator('.st-oeffnen').click();
+  eq(await fr.locator('.st-editor .bl-programm .bl-block').count(), 1, 'Projekt nach erneutem Öffnen wieder da');
+  fr = await open('app=s1_studio&mode=studentReview&sid=5');
+  await fr.waitForSelector('.lv-view .t-review[data-mode="studio"] .st-r-p');
+  eq([await fr.locator('.lv-view .st-r-p').count(), await fr.locator('.lv-view .bl-palette').count()], [1, 0], 'K3: Projekt im Ansehen-Modus, ohne Palette');
 
   console.log('• Vorschau: üben ohne Speichern');
   await clearLog();

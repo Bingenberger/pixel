@@ -1,0 +1,368 @@
+Kindertexte der App s1_studio – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/s1_studio/texts.json)
+-------------------------------------
+[st.projekte]  Meine Projekte
+[st.projekte.sprich]  Hier sind deine Projekte. Tippe auf ein Projekt, um weiterzubauen. Oder fang ein neues an.
+[st.anzahl]  {n} von {max} Projekten
+[st.neu]  Neues Projekt
+[st.karten]  Auftragskarten
+[st.karten.sprich]  Wähle eine Auftragskarte. Ausprobieren: Schau, was passiert. Verändern: Ändere ein fertiges Projekt. Erfinden: Baue etwas Eigenes.
+[st.import]  Projekt laden
+[st.oeffnen]  Projekt {titel} öffnen
+[st.export]  Speichern als Datei
+[st.loeschen]  Löschen
+[st.loeschen.aria]  Projekt {titel} löschen
+[st.loeschen.frage]  {titel} wirklich löschen?
+[st.loeschen.ja]  Ja, löschen
+[st.loeschen.nein]  Nein, behalten
+[st.leer]  Du hast noch kein Projekt. Fang ein neues an oder nimm eine Auftragskarte.
+[st.titel.neu]  Projekt {n}
+[st.stufe]  Stufe
+[st.stufe.kurz]  Stufe {s}
+[st.stufe.frage]  Mit welchen Blöcken möchtest du bauen?
+[st.stufe.1]  Stufe 1: Befehle
+[st.stufe.2]  Stufe 2: Befehle und Wiederholung
+[st.gesperrt]  Schaffe zuerst alle Karten von Stufe {s}.
+[st.freigeschaltet]  Super! Jetzt kannst du mit Stufe {s} bauen.
+[st.karte.geschafft]  Karte geschafft!
+[st.karte.fertig]  Diese Karte hast du geschafft. Du kannst gern weiterbauen.
+[st.erledigt]  geschafft
+[st.offen]  noch offen
+[st.abbrechen]  Abbrechen
+[st.ok]  OK
+[st.zurListe]  Meine Projekte
+[st.max]  Du hast schon {n} Projekte. Lösche zuerst eins.
+[st.voll]  Der Speicher ist voll. Lösche ein Projekt, das du nicht mehr brauchst.
+[st.nichtGespeichert]  Das konnte ich nicht speichern.
+[st.import.titel]  Projekt laden
+[st.import.ok]  Das Projekt „{titel}“ ist jetzt in deiner Liste.
+[st.import.kaputt]  Diese Datei kann ich nicht öffnen. Nimm eine Datei, die mit „.codingprojekt“ endet.
+[st.import.gross]  Diese Datei ist zu groß. Ein Projekt darf höchstens 200 KB groß sein.
+[st.import.grenze]  Dieses Projekt hat zu viele Blöcke. Erlaubt sind 200.
+[st.umbenennen]  Namen ändern
+[st.programm]  Programm: {name}
+[st.programm.leer]  Programm
+[st.keineFigur]  Hole zuerst eine Figur auf die Bühne.
+[st.ausgabe]  Ausgabe: Bühne
+[st.eingabe]  Eingabe
+[st.figuren]  Figuren
+[st.figur]  Figur
+[st.figur.neu]  Neue Figur
+[st.figur.wahl]  Welche Figur soll auf die Bühne?
+[st.figur.weg]  Entfernen
+[st.figur.weg.frage]  {name} mit allen Blöcken entfernen?
+[st.drehen]  Drehen
+[st.platz.tipp]  Tippe auf die Bühne, um die Figur dort hinzustellen.
+[st.platz]  {name} startet jetzt in Spalte {x}, Reihe {y}.
+[st.ort]  Tippe auf das Feld, zu dem die Figur gehen soll.
+[st.hintergrund]  Hintergrund
+[st.hintergrund.wahl]  Wähle einen Hintergrund.
+[st.grenze]  Das Programm läuft sehr lange. Ich habe es angehalten.
+[st.vorhersage]  Tippe auf Start. Vorher sagst du, was du glaubst.
+[st.deine]  Deine Vermutung: {a}
+[st.vorhersage.ja]  Genau so war es: {a}.
+[st.vorhersage.nein]  Schau noch einmal genau hin: {a}.
+[st.selbst]  (selbst abhaken)
+[st.heft]  Plane deine Idee zuerst auf dem Planungsbogen im Heft.
+[st.r.zahl]  {n} Projekte · {k} von {alle} Auftragskarten geschafft · Stufe {s} freigeschaltet
+[st.r.info]  {f} Figuren, {b} Blöcke, Stufe {s}
+[k.start]  Start
+[k.stopp]  Stopp
+[k.schritt]  Schritt
+[k.anfang]  Zurück auf Anfang
+[k.tempo]  Tempo
+[k.tempo.0]  langsam
+[k.tempo.1]  mittel
+[k.tempo.2]  schnell
+[art.ausprobieren]  Ausprobieren
+[art.veraendern]  Verändern
+[art.erfinden]  Erfinden
+[karte.s1a.titel]  Hallo, Pixel!
+[karte.s1a.text]  Schau dir das Programm an. Was passiert gleich?
+[karte.s1a.frage]  Wohin geht Pixel?
+[karte.s1a.a0]  nach oben
+[karte.s1a.a1]  nach rechts
+[karte.s1a.a2]  nach links
+[karte.s1b.titel]  Zwei Freunde
+[karte.s1b.text]  Katze und Hund haben jeder ein eigenes Programm. Beide starten gleichzeitig.
+[karte.s1b.frage]  Wer sagt zuerst etwas?
+[karte.s1b.a0]  die Katze
+[karte.s1b.a1]  der Hund
+[karte.s1b.a2]  beide gleichzeitig
+[karte.s1c.titel]  Weiter gehen
+[karte.s1c.text]  Verändere das Programm von Pixel.
+[karte.s1c.0]  Pixel geht doppelt so weit.
+[karte.s1c.1]  Pixel sagt am Ende „Juhu!“.
+[karte.s1c.2]  Zum Schluss spielt Pixel einen Ton.
+[karte.s1d.titel]  Tonleiter
+[karte.s1d.text]  Pixel spielt drei Töne. Mach daraus ein kleines Lied.
+[karte.s1d.0]  Nach c, d und e kommen noch f und g.
+[karte.s1d.1]  Zwischen zwei Tönen wartet Pixel.
+[karte.s1e.titel]  Unsere Geschichte
+[karte.s1e.text]  Erfinde eine Geschichte mit zwei Figuren, die miteinander sprechen.
+[karte.s1e.0]  Auf der Bühne sind zwei Figuren.
+[karte.s1e.1]  Beide Figuren sagen etwas.
+[karte.s1e.2]  Die Geschichte hat einen Anfang und ein Ende.
+[karte.s1f.titel]  Verstecken
+[karte.s1f.text]  Eine Figur versteckt sich und taucht woanders wieder auf.
+[karte.s1f.0]  Eine Figur versteckt sich.
+[karte.s1f.1]  Die Figur taucht an einem anderen Ort wieder auf.
+[karte.s1f.2]  Die Figur sagt etwas, wenn sie wieder da ist.
+[karte.s2a.titel]  Viermal dasselbe
+[karte.s2a.text]  In der Wiederholung stehen zwei Blöcke. Sie laufen viermal hintereinander.
+[karte.s2a.frage]  Wo steht Pixel am Ende?
+[karte.s2a.a0]  oben rechts
+[karte.s2a.a1]  ganz oben
+[karte.s2a.a2]  wieder am Start
+[karte.s2b.titel]  Immer weiter
+[karte.s2b.text]  Der Ball hat eine Wiederholung ohne Ende.
+[karte.s2b.frage]  Wann hört der Ball auf?
+[karte.s2b.a0]  nach einer Runde
+[karte.s2b.a1]  erst wenn ich auf Stopp tippe
+[karte.s2b.a2]  wenn der Ball am Rand ist
+[karte.s2c.titel]  Trommel
+[karte.s2c.text]  Pixel trommelt mit einer Wiederholung. Verändere das Programm.
+[karte.s2c.0]  Der Ton klingt 6-mal.
+[karte.s2c.1]  Pixel spielt abwechselnd c und g.
+[karte.s2d.titel]  Treppe
+[karte.s2d.text]  Pixel steigt eine Treppe hoch. Verändere das Programm.
+[karte.s2d.0]  Pixel geht 5 Stufen hoch.
+[karte.s2d.1]  Oben sagt Pixel „Geschafft!“.
+[karte.s2d.2]  Im Programm ist nur ein Wiederhole-Block.
+[karte.s2e.titel]  Tanz in der Nacht
+[karte.s2e.text]  Zwei Figuren tanzen gleichzeitig zu Musik.
+[karte.s2e.0]  Auf der Bühne sind zwei Figuren.
+[karte.s2e.1]  Beide Figuren tanzen mit einer Wiederholung.
+[karte.s2e.2]  Es gibt Musik.
+[karte.s2f.titel]  Runde im Park
+[karte.s2f.text]  Ein Hase hüpft immer im Kreis über die Wiese.
+[karte.s2f.0]  Der Hase benutzt „wiederhole immer“.
+[karte.s2f.1]  Der Hase bleibt auf der Bühne.
+[karte.s2f.2]  Eine zweite Figur schaut zu und sagt etwas.
+[st.drehen.aria]  Startrichtung der Figur drehen
+[st.figur.weg.aria]  {name} von der Bühne entfernen
+[st.stand]  {n} von {alle} geschafft
+[st.auftrag.auf]  Auftrag zeigen
+[st.auftrag.zu]  Auftrag ausblenden
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[prof.me]  Ich
+[lv.loading]  Einen Moment …
+[lv.savefail]  Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.
+[lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
+[lv.preview]  Vorschau: Es wird nichts gespeichert.
+[ip.grenze]  Pixel hat schon sehr viele Schritte gemacht. Darum hält das Programm jetzt an. Läuft eine Wiederholung immer weiter?
+[gr.feld]  Spielfeld mit {b} Spalten und {h} Reihen.
+[gr.pixel]  Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.
+[gr.ziel]  Ein Ziel ist in Spalte {x}, Reihe {y}.
+[gr.dinge]  Dinge zum Einsammeln: {n}.
+[gr.vorlage]  Ein Bild aus {n} Strichen ist vorgezeichnet.
+[gr.r.oben]  oben
+[gr.r.rechts]  rechts
+[gr.r.unten]  unten
+[gr.r.links]  links
+[gr.vorn]  vorn
+[gr.links]  links
+[gr.rechts]  rechts
+[gr.marke]  Gewähltes Feld: Spalte {x}, Reihe {y}.
+[bl.palette]  Blöcke
+[bl.programm]  Programm
+[bl.rueck]  Rückgängig
+[bl.wieder]  Wiederholen
+[bl.vorlesen]  Vorlesen
+[bl.weg]  Papierkorb
+[bl.weg.frage]  {n} Blöcke wegwerfen?
+[bl.weg.ja]  Ja, wegwerfen
+[bl.weg.nein]  Nein, behalten
+[bl.zahl]  {n} von {max} Blöcken
+[bl.voll]  Mehr Blöcke passen nicht.
+[bl.leer]  Lege hier Blöcke hin.
+[bl.luecke]  Lücke
+[bl.hier]  Hier einfügen
+[bl.hand]  Tippe auf eine Stelle im Programm.
+[bl.ok]  OK
+[bl.f.zahl]  Wähle eine Zahl von {von} bis {bis}.
+[bl.f.wahl]  Wähle aus.
+[bl.f.text]  Schreibe einen Text.
+[bl.f.name]  Schreibe einen Namen.
+[bl.f.bed]  Wähle eine Bedingung.
+[bl.gehe]  gehe {n} {n:Schritt|Schritte}
+[bl.gehenach]  gehe nach {r}
+[bl.gehenach.n]  gehe {n} {n:Schritt|Schritte} nach {r}
+[bl.drehe]  drehe dich nach {r}
+[bl.gehezu]  gehe zu Spalte {x}, Reihe {y}
+[bl.sage]  sage {text}
+[bl.ton]  spiele Ton {ton}
+[bl.warte]  warte {n} {n:Sekunde|Sekunden}
+[bl.zeige]  zeige dich
+[bl.verstecke]  verstecke dich
+[bl.wiederhole]  wiederhole {n}-mal
+[bl.immer]  wiederhole immer
+[bl.sende]  sende Nachricht {name}
+[bl.szene]  wechsle zu Szene {name}
+[bl.falls]  falls {bed}
+[bl.bis]  wiederhole bis {bed}
+[bl.setze]  setze {z} auf {n}
+[bl.aendere]  ändere {z} um {n}
+[bl.unbekannt]  unbekannter Block
+[bl.sonst]  sonst
+[bl.ende.wiederholung]  Ende der Wiederholung
+[bl.ende.falls]  Ende von falls
+[bl.bd.frei]  das Feld {wo} frei ist
+[bl.bd.beruehrt]  ich {was} berühre
+[bl.bd.muenze]  die Münze Kopf zeigt
+[bl.bd.zaehler]  {z} {op} {n} ist
+[bl.ev.start]  Wenn Start gedrückt
+[bl.ev.angetippt]  Wenn ich angetippt werde
+[bl.ev.knopf]  Wenn Knopf {name} gedrückt
+[bl.ev.taste]  Wenn Pfeiltaste {richtung} gedrückt
+[bl.ev.nachricht]  Wenn ich Nachricht {name} empfange
+[bl.ev.szene]  Wenn Szene {name} beginnt
+[bl.w.oben]  oben
+[bl.w.unten]  unten
+[bl.w.links]  links
+[bl.w.rechts]  rechts
+[bl.w.vorn]  vorn
+[bl.w.rand]  den Rand
+[bl.op.gleich]  gleich
+[bl.op.kleiner]  kleiner als
+[bl.op.groesser]  größer als
+[bl.ton.c]  C
+[bl.ton.d]  D
+[bl.ton.e]  E
+[bl.ton.f]  F
+[bl.ton.g]  G
+[bl.ton.a]  A
+[bl.ton.h]  H
+[bl.ton.c2]  hohes C
+[bl.zufall]  Zufall {von} bis {bis}
+[bl.vorgabe.sage]  Hallo!
+[bl.vorgabe.nachricht]  los
+[bl.vorgabe.szene]  Szene 1
+[bl.vorgabe.zaehler]  Punkte
+[bl.kat.bewegung]  Bewegung
+[bl.kat.aussehen]  Aussehen und Klang
+[bl.kat.wiederholung]  Wiederholung
+[bl.kat.ereignis]  Ereignis
+[bl.kat.buehne]  Bühne
+[bl.kat.entscheidung]  Entscheidung
+[bl.kat.zaehler]  Zähler
+[store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
+[store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
+[store.scorm.titel]  Deine Projekte
+[store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
+[store.scorm.ok]  Verstanden
+[bu.titel]  Mein Projekt
+[bu.szene]  Szene {n}
+[bu.aria]  Bühne mit 16 mal 12 Feldern.
+[bu.aria.figur]  {name} in Spalte {x}, Reihe {y}.
+[bu.aria.leer]  Noch keine Figur.
+[bu.bild.pixel]  Pixel
+[bu.bild.katze]  Katze
+[bu.bild.hund]  Hund
+[bu.bild.hase]  Hase
+[bu.bild.baer]  Bär
+[bu.bild.maus]  Maus
+[bu.bild.frosch]  Frosch
+[bu.bild.pinguin]  Pinguin
+[bu.bild.loewe]  Löwe
+[bu.bild.eule]  Eule
+[bu.bild.fuchs]  Fuchs
+[bu.bild.ball]  Ball
+[bu.bild.stern]  Stern
+[bu.bild.blume]  Blume
+[bu.bild.haus]  Haus
+[bu.hg.leer]  Leer
+[bu.hg.wiese]  Wiese
+[bu.hg.nacht]  Nacht
+[bu.hg.wasser]  Wasser
+[bu.hg.zimmer]  Zimmer
+[bu.hg.wald]  Wald
+[bl.kategorien]  Kategorien
+
+Titel im Manifest
+-----------------
+[title]  Studio
+[subtitle]  Eigene Geschichten, Musik und Spiele mit Figuren auf der Bühne bauen
+[modus studio]  Studio
+[stufe 1]  Studio
