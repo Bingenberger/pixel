@@ -1,5 +1,5 @@
 /* buehne.css – Bühne des Studios (core/components/buehne.js). Seitenverhältnis 16 : 12, Figuren bewegen sich über transform. */
-.bu-wrap{ position:relative; width:100%; aspect-ratio:4 / 3; border-radius:.8rem; overflow:hidden; border:.15rem solid #b9c2c9; background:#f7f9fb; }
+.bu-wrap{ position:relative; width:100%; aspect-ratio:var(--bu-seite, 4 / 3); border-radius:.8rem; overflow:hidden; border:.15rem solid #b9c2c9; background:#f7f9fb; }
 .bu{ display:block; width:100%; height:100%; touch-action:manipulation; }
 .bu-figur{ transition:transform .35s ease-in-out, opacity .2s; }
 .bu-dreh{ transform-box:fill-box; transform-origin:center; }
@@ -11,3 +11,7 @@
 .bu-stoss{ animation:bu-stoss .3s ease-in-out; }
 @keyframes bu-stoss{ 30%{ opacity:.5; } }
 @media (prefers-reduced-motion: reduce){ .bu-figur, .bu-dreh{ transition:none !important; } .bu-stoss{ animation:none; } }
+/* Buchstaben auf Feldern (Auftrag 12, „Wo ist …?“) */
+.bu-zeichen-feld rect{ fill:none; stroke:#1d2a33; stroke-width:5; stroke-dasharray:14 9; }
+.bu-zeichen-feld circle{ fill:#fff; stroke:#1d2a33; stroke-width:4; }
+.bu-zeichen-feld text{ fill:#1d2a33; font-weight:700; font-family:inherit; }

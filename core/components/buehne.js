@@ -7,11 +7,18 @@
    LA.Buehne.pruefe(roh) → { projekt | null, probleme: [Texte für Lehrkräfte], grund }   für Import und Laden: prüft Format, Größe
        (≤ 200 KB) und Grenzen (8 Figuren, 4 Szenen, 200 Blöcke) und verwirft alles Unbekannte (fremde Felder, unbekannte Bilder).
    LA.Buehne.neu(titel, stufe), LA.Buehne.figur(projekt, bild) → neue Figur (oder null, wenn voll)
-   LA.Buehne.welt(projekt, { onEreignis }) → Welt für LA.Interp (tue, frage) mit zustand() und verlauf
-   LA.Buehne.simulate(projekt, { seed, maxSchritte }) → { zustand, verlauf, ende, takte }   ohne Darstellung (Auftragskarten, Tests)
-   LA.Buehne.ansicht(host, projekt, { tempo, ton, onFeld }) → SVG-Bühne: set(projekt), ereignis(e), takt(), tempo(ms), waehleFeld(an)
+   LA.Buehne.welt(projekt, { onEreignis, b, h }) → Welt für LA.Interp (tue, frage) mit zustand() und verlauf
+   LA.Buehne.simulate(projekt, { seed, maxSchritte, b, h, ereignisse }) → { zustand, verlauf, ende, takte, abschnitte }
+       ohne Darstellung (Auftragskarten, Lernapps, Tests). ereignisse: Liste wie [{ typ: "start" }, { typ: "angetippt", figur },
+       { typ: "knopf", name }], nacheinander, jedes läuft bis zum Ende (Voreinstellung: nur Start); abschnitte: je Ereignis
+       { ereignis, verlauf, zustand, takte, ende }.
+   LA.Buehne.ansicht(host, projekt, { tempo, ton, onFeld, onFigur, b, h }) → SVG-Bühne: set(projekt), ereignis(e), takt(), tempo(ms),
+       waehleFeld(an), zeichen([{ x, y, text }]) (Buchstaben auf Feldern, z. B. Antworten „Wo ist …?“).
+       onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld).
    LA.Buehne.lauf(ansicht, projekt, opts) → Interpreter mit Zeitgeber; jede Figur mit eigenem Programm, alle starten gleichzeitig
-   LA.Buehne.vorschau(projekt) → SVG-Text des Ausgangszustands (Vorschaubild der Projektliste, kein Bildschirmfoto)
+       (opts.start === false: noch nichts starten, Ereignisse mit ip.start(ereignis))
+   LA.Buehne.vorschau(projekt, { b, h }) → SVG-Text des Ausgangszustands (Vorschaubild der Projektliste, kein Bildschirmfoto)
+   Größe: Voreinstellung 16 × 12 (Studio); b und h (Auftrag 12) verkleinern die Bühne für die Lernapps, das Projektformat bleibt gleich.
    Namen für Kinder in core/texts.json (bu.bild.*, bu.hg.*). LA.Buehne.BILDER, HINTERGRUENDE: Bibliothek (eigene Zeichnungen, Tiere wie in der Profilwahl, Pixel, Eulen und Fuchs).
    Verlauf: schritt {figur, nach, r} · rand {figur, bei} · drehe {figur, nach} · springe {figur, nach} · sage {figur, text}
             · ton {figur, ton} · sichtbar {figur, wert} · szene {nr}.
@@ -128,13 +135,15 @@
   const bloeckeIn = p => p.figuren.reduce((n, f) => n + LA.Programm.zaehle(f.programm), 0);
 
   /* ---------------------------------------------------------------- Welt für den Interpreter */
-  function startZustand(p) {
-    const figuren = {};
-    for (const f of p.figuren) figuren[f.id] = { x: f.start.x, y: f.start.y, r: f.start.r, sichtbar: true, sagt: '' };
+  /** Größe der Bühne aus den Optionen (Lernapps), sonst 16 × 12 */
+  const masse = o => ({ b: o && istInt(o.b) && o.b >= 1 && o.b <= B ? o.b : B, h: o && istInt(o.h) && o.h >= 1 && o.h <= H ? o.h : H });
+  function startZustand(p, m) {
+    const figuren = {}, mb = (m || masse()).b, mh = (m || masse()).h;
+    for (const f of p.figuren) figuren[f.id] = { x: Math.min(mb, f.start.x), y: Math.min(mh, f.start.y), r: f.start.r, sichtbar: true, sagt: '' };
     return { szene: 0, figuren };
   }
   function welt(projekt, opts) {
-    const p = projekt, z = startZustand(p);
+    const p = projekt, m = masse(opts), z = startZustand(p, m), B = m.b, H = m.h;
     const on = opts && typeof opts.onEreignis === 'function' ? opts.onEreignis : null;
     const verlauf = [];
     const emit = e => { verlauf.push(e); if (on) on(kopie(e)); };
@@ -182,12 +191,18 @@
   const akteure = p => p.figuren.map(f => ({ figur: f.id, programm: f.programm }));
 
   function simulate(projekt, opts) {
-    const w = welt(projekt);
-    let ende = null, takte = 0;
-    const ip = LA.Interp.create(akteure(projekt), w, Object.assign({}, opts, { automatisch: false, onSchritt: () => { takte++; }, onEnde: e => { ende = e; }, onFehler: null }));
-    ip.start({ typ: 'start' });
-    ip.bisZumEnde();
-    return { zustand: w.zustand(), verlauf: w.verlauf.slice(), ende, takte };
+    const o = Object.assign({}, opts), w = welt(projekt, { b: o.b, h: o.h });
+    let ende = null, takte = 0, t0 = 0;
+    const ip = LA.Interp.create(akteure(projekt), w, Object.assign({}, o, { automatisch: false, onSchritt: () => { takte++; }, onEnde: e => { ende = e; }, onFehler: null }));
+    const abschnitte = [];
+    for (const ev of Array.isArray(o.ereignisse) ? o.ereignisse : [{ typ: 'start' }]) {
+      const v0 = w.verlauf.length;
+      ende = null; t0 = takte;
+      ip.start(ev);
+      ip.bisZumEnde();
+      abschnitte.push({ ereignis: kopie(ev), verlauf: w.verlauf.slice(v0), zustand: w.zustand(), takte: takte - t0, ende: ende || { grund: 'fertig' } });
+    }
+    return { zustand: w.zustand(), verlauf: w.verlauf.slice(), ende, takte, abschnitte };
   }
 
   /* ---------------------------------------------------------------- Darstellung */
@@ -198,8 +213,9 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const W = B * U, HH = H * U;
 
-  function hintergrundSvg(id) {
-    const raster = () => { let s = ''; for (let x = 1; x < B; x++) s += `<line x1="${x * U}" y1="0" x2="${x * U}" y2="${HH}"/>`; for (let y = 1; y < H; y++) s += `<line x1="0" y1="${y * U}" x2="${W}" y2="${y * U}"/>`; return s; };
+  function hintergrundSvg(id, opts) {
+    const m = masse(opts), mw = m.b * U, mh = m.h * U;
+    const raster = () => { let s = ''; for (let x = 1; x < m.b; x++) s += `<line x1="${x * U}" y1="0" x2="${x * U}" y2="${mh}"/>`; for (let y = 1; y < m.h; y++) s += `<line x1="0" y1="${y * U}" x2="${mw}" y2="${y * U}"/>`; return s; };
     const sterne = () => [[150, 120], [420, 260], [700, 90], [980, 210], [1250, 140], [1480, 300], [300, 420], [1120, 420]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#fff8c4"/>`).join('');
     const baum = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="0" width="28" height="90" fill="#7a5233"/><circle cx="0" cy="-20" r="70" fill="#3f8f4a"/><circle cx="-40" cy="10" r="45" fill="#4c9f57"/><circle cx="40" cy="10" r="45" fill="#4c9f57"/></g>`;
     const bilder = {
@@ -210,7 +226,8 @@
       zimmer: `<rect width="${W}" height="${HH}" fill="#f4e3c1"/><rect y="${HH * 0.7}" width="${W}" height="${HH * 0.3}" fill="#c9965f"/><rect x="200" y="180" width="320" height="260" fill="#cfe8fb" stroke="#8a5a2b" stroke-width="16"/><line x1="360" y1="180" x2="360" y2="440" stroke="#8a5a2b" stroke-width="10"/>`,
       wald: `<rect width="${W}" height="${HH}" fill="#d8efd0"/><rect y="${HH * 0.7}" width="${W}" height="${HH * 0.3}" fill="#8cc47a"/>${baum(150, 760, 1.4)}${baum(520, 700, 1)}${baum(1050, 740, 1.2)}${baum(1450, 690, 1.5)}`
     };
-    return (bilder[id] || bilder.leer) + `<g class="bu-raster" stroke="#1a1a1a" stroke-opacity=".10" stroke-width="2">${raster()}</g>`;
+    const bild = bilder[id] || bilder.leer;
+    return (m.b === B && m.h === H ? bild : `<g transform="scale(${m.b / B} ${m.h / H})">${bild}</g>`) + `<g class="bu-raster" stroke="#1a1a1a" stroke-opacity=".10" stroke-width="2">${raster()}</g>`;
   }
   function figurInnen(f, zustand) {
     const b = BILDER[f.bild] || BILDER.ball;
@@ -223,13 +240,13 @@
   const RICHTPFEIL = '<g class="bu-richtung"><circle r="15" fill="#fff" stroke="#3b4043" stroke-width="3"/><path d="M0 -9 8 4H-8z" fill="#3b4043"/></g>';
 
   /** Vorschaubild als SVG-Text (Ausgangszustand, erste Szene) */
-  function vorschau(projekt) {
-    const p = projekt, sz = p.szenen[0] || { hintergrund: 'leer' };
+  function vorschau(projekt, opts) {
+    const p = projekt, sz = p.szenen[0] || { hintergrund: 'leer' }, m = masse(opts), W = m.b * U, HH = m.h * U, z = startZustand(p, m).figuren;
     const fig = p.figuren.map(f => {
-      const b = BILDER[f.bild] || {}, x = (f.start.x - 0.5) * U, y = (H - f.start.y + 0.5) * U;
+      const b = BILDER[f.bild] || {}, x = (z[f.id].x - 0.5) * U, y = (m.h - z[f.id].y + 0.5) * U;
       return `<g transform="translate(${x} ${y})"><g transform="rotate(${b.dreht ? WINKEL[f.start.r] : 0})">${figurInnen(f)}</g></g>`;
     }).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${esc(p.titel)}">${hintergrundSvg(sz.hintergrund)}${fig}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${esc(p.titel)}">${hintergrundSvg(sz.hintergrund, m)}${fig}</svg>`;
   }
 
   function el(tag, attrs, html) {
@@ -243,9 +260,12 @@
   class Ansicht {
     constructor(host, projekt, opts) {
       this.o = Object.assign({ tempo: 400, ton: true }, opts);
+      const m = masse(this.o);
+      this.B = m.b; this.H = m.h; this.W = m.b * U; this.HH = m.h * U;
       this.wrap = g.document.createElement('div');
       this.wrap.className = 'bu-wrap';
-      this.svg = el('svg', { class: 'bu', viewBox: `0 0 ${W} ${HH}`, role: 'img', preserveAspectRatio: 'xMidYMid meet' });
+      this.wrap.style.setProperty('--bu-seite', `${m.b} / ${m.h}`);
+      this.svg = el('svg', { class: 'bu', viewBox: `0 0 ${this.W} ${this.HH}`, role: 'img', preserveAspectRatio: 'xMidYMid meet' });
       this.wrap.append(this.svg);
       host.append(this.wrap);
       this.svg.addEventListener('click', e => this.klick(e));
@@ -253,18 +273,19 @@
     }
     tempo(ms) { if (ms != null) this.o.tempo = ms; return this.o.tempo; }
     cx(x) { return (x - 0.5) * U; }
-    cy(y) { return (H - y + 0.5) * U; }
+    cy(y) { return (this.H - y + 0.5) * U; }
     /** Ausgangszustand zeigen (bricht laufende Animationen ab) */
     set(projekt) {
       this.p = projekt;
-      this.z = startZustand(projekt);
+      this.z = startZustand(projekt, { b: this.B, h: this.H });
       this.q = {};
       this.svg.replaceChildren();
       this.lHg = el('g', { class: 'bu-hg' });
       this.lFig = el('g', { class: 'bu-figuren' });
       this.lBlasen = el('g', { class: 'bu-blasen' });
       this.lMarke = el('g', { class: 'bu-marke' });
-      this.svg.append(this.lHg, this.lFig, this.lBlasen, this.lMarke);
+      this.lZeichen = el('g', { class: 'bu-zeichen' });
+      this.svg.append(this.lHg, this.lFig, this.lZeichen, this.lBlasen, this.lMarke);
       this.zeigeSzene(0);
       this.figEl = {};
       for (const f of projekt.figuren) {
@@ -285,7 +306,7 @@
     zeigeSzene(i) {
       const s = this.p.szenen[i] || this.p.szenen[0] || { hintergrund: 'leer' };
       this.z.szene = i;
-      this.lHg.innerHTML = hintergrundSvg(s.hintergrund);
+      this.lHg.innerHTML = hintergrundSvg(s.hintergrund, { b: this.B, h: this.H });
     }
     zeichne(id, sofort) {
       const e = this.figEl[id], s = this.z.figuren[id];
@@ -315,7 +336,7 @@
       const t = e.blase.querySelector('text'), r = e.blase.querySelector('rect'), fs = 44;
       t.textContent = text;
       t.setAttribute('font-size', fs);
-      const w = Math.min(W - 20, Math.max(120, text.length * fs * 0.55 + 40)), hh = fs + 30;
+      const W = this.W, w = Math.min(W - 20, Math.max(120, text.length * fs * 0.55 + 40)), hh = fs + 30;
       let x = this.cx(s.x), y = this.cy(s.y) - 60 - hh / 2;
       x = Math.min(W - w / 2 - 10, Math.max(w / 2 + 10, x)); if (y - hh / 2 < 8) y = this.cy(s.y) + 60 + hh / 2;
       r.setAttribute('x', x - w / 2); r.setAttribute('y', y - hh / 2); r.setAttribute('width', w); r.setAttribute('height', hh);
@@ -367,19 +388,54 @@
       if (!pt || !this.svg.getScreenCTM()) return null;
       pt.x = e.clientX; pt.y = e.clientY;
       const q = pt.matrixTransform(this.svg.getScreenCTM().inverse());
-      const x = Math.floor(q.x / U) + 1, y = H - Math.floor(q.y / U);
-      return x >= 1 && x <= B && y >= 1 && y <= H ? { x, y } : null;
+      const x = Math.floor(q.x / U) + 1, y = this.H - Math.floor(q.y / U);
+      return x >= 1 && x <= this.B && y >= 1 && y <= this.H ? { x, y } : null;
+    }
+    /** sichtbare Figur auf dem Feld (die zuletzt gezeichnete liegt oben) */
+    figurBei(ort) {
+      const ids = this.p.figuren.map(f => f.id).filter(id => { const s = this.z.figuren[id]; return s && s.sichtbar && s.x === ort.x && s.y === ort.y; });
+      return ids.length ? ids[ids.length - 1] : null;
+    }
+    /** Figur nahe beim Tippen: auf ihrem Feld oder höchstens 26 px (Bildschirm) neben der Mitte, damit die Tippfläche
+        auch auf einer kleinen Bühne mindestens 48 px misst (D14) */
+    figurNahe(e) {
+      const pt = this.svg.createSVGPoint ? this.svg.createSVGPoint() : null, m = this.svg.getScreenCTM();
+      if (!pt || !m) return null;
+      pt.x = e.clientX; pt.y = e.clientY;
+      const q = pt.matrixTransform(m.inverse()), r = Math.max(U * 0.5, 26 / (m.a || 1));
+      let best = null, bd = Infinity;
+      for (const f of this.p.figuren) {
+        const s = this.z.figuren[f.id];
+        if (!s || !s.sichtbar) continue;
+        const d = Math.max(Math.abs(q.x - this.cx(s.x)), Math.abs(q.y - this.cy(s.y)));
+        if (d <= r && d <= bd) { best = f.id; bd = d; }
+      }
+      return best;
     }
     klick(e) {
+      if (this.o.onFigur) { const id = this.figurNahe(e); if (id != null) { this.o.onFigur(id); return; } }
       const ort = this.feldBei(e);
-      if (!ort || !this.o.onFeld) return;
+      if (!ort) return;
+      if (!this.o.onFeld) return;
       this.marke(ort);
       this.o.onFeld(ort);
     }
     marke(ort) {
       this.lMarke.replaceChildren();
       if (!ort) return;
-      this.lMarke.append(el('rect', { class: 'bu-markiert', x: (ort.x - 1) * U + 4, y: (H - ort.y) * U + 4, width: U - 8, height: U - 8, rx: 12 }));
+      this.lMarke.append(el('rect', { class: 'bu-markiert', x: (ort.x - 1) * U + 4, y: (this.H - ort.y) * U + 4, width: U - 8, height: U - 8, rx: 12 }));
+    }
+    /** Buchstaben auf Feldern, z. B. die Antworten bei „Wo ist …?“: gestrichelter Rahmen, Buchstabe in der Ecke (über den Figuren,
+        damit er auch auf einem besetzten Feld zu sehen ist); [] oder null räumt sie weg */
+    zeichen(liste) {
+      this.lZeichen.replaceChildren();
+      for (const z of liste || []) {
+        const gz = el('g', { class: 'bu-zeichen-feld', 'data-text': z.text, transform: `translate(${this.cx(z.x)} ${this.cy(z.y)})` });
+        gz.append(el('rect', { x: -U / 2 + 5, y: -U / 2 + 5, width: U - 10, height: U - 10, rx: 14 }), el('circle', { cx: -U / 2 + 22, cy: -U / 2 + 22, r: 20 }),
+          el('text', { 'text-anchor': 'middle', x: -U / 2 + 22, y: -U / 2 + 33, 'font-size': 32 }));
+        gz.lastChild.textContent = z.text;
+        this.lZeichen.append(gz);
+      }
     }
   }
   function ansicht(host, projekt, opts) { return new Ansicht(host, projekt, opts); }
@@ -387,7 +443,7 @@
   function lauf(a, projekt, opts) {
     a.set(projekt);
     const o = Object.assign({}, opts);
-    const w = welt(projekt, { onEreignis: e => a.ereignis(e) });
+    const w = welt(projekt, { onEreignis: e => a.ereignis(e), b: a.B, h: a.H });
     const schritt = o.onSchritt;
     const ip = LA.Interp.create(akteure(projekt), w, Object.assign({ taktMs: () => a.tempo() }, o, {
       onSchritt: s => { a.takt(); if (schritt) schritt(s); },

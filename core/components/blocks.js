@@ -17,7 +17,9 @@
          zahlen (mit karten: Zahlen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
          kategorien (Palette nach Kategorie: Reiter mit Farbe, Symbol und Form; sichtbar sind nur die Blöcke einer Kategorie),
          ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
-         onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“)
+         onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“),
+         ereignisWahl ([wenn]: Kopf jedes Skripts antippen und das Ereignis aus dieser Liste wählen; Modell: setzeEreignis(i, wenn)),
+         verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -186,6 +188,8 @@
     return zerlege(t('bl.ev.' + w.typ), P().EREIGNISSE[w.typ].felder, w);
   }
   function ereignisText(w) { return verbinde(ereignisTeile(w)); }
+  /** Kurzform für die Kartenansicht: „Wenn Knopf A“ (Texte bl.evk.*; nur sichtbar, wo eine App sie zeigt) */
+  function ereignisKurz(w) { return P().ereignisUnbekannt(w) ? t('bl.unbekannt') : verbinde(zerlege(t('bl.evk.' + w.typ), P().EREIGNISSE[w.typ].felder, w)); }
   /** Ganzes Programm als Vorlesetext: „Wenn Start gedrückt: gehe 2 Schritte. wiederhole 2-mal: … Ende der Wiederholung.“ */
   function vorlesen(programm) {
     const liste = l => (Array.isArray(l) ? l : []).filter(b => !(istObj(b) && b.b === LUECKE)).map(satz).join(' ');
@@ -283,6 +287,13 @@
       if (this.rueck.length > MAX_RUECK) this.rueck.shift();
       this.vor = [];
       return r;
+    }
+    /** Ereignis des Skripts i ändern (mit ereignisWahl nur eines aus der Liste). */
+    setzeEreignis(i, wenn) {
+      const s = this.p.skripte[i];
+      if (!s || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
+      if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
+      return this.aendere(() => { s.wenn = kopie(wenn); return true; });
     }
     verlauf() { return this.rueck.length; }
     kannRueck() { return this.rueck.length > 0; }
@@ -560,10 +571,14 @@
         if (frei && !m.lueckenModus) box.append(stelle(l.length));
         return box;
       };
+      const wahl = Array.isArray(this.o.ereignisWahl) && !this.o.readonly, verdeckt = !!this.o.verdeckt;
       this.prog.replaceChildren(...m.p.skripte.map((s, i) => {
-        const kopf = h('div', { class: 'bl-ereignis', 'data-kat': 'ereignis', 'data-form': 'hut', style: `--k:${KATEGORIEN.ereignis.farbe};--kt:${KATEGORIEN.ereignis.tinte}` },
-          h('span', { class: 'bl-sym', html: ereignisSymbol(s.wenn) }), h('span', { class: 'bl-t', text: ereignisText(s.wenn) }));
-        if (this.o.karten) Object.assign(kopf, { title: ereignisText(s.wenn) }), kopf.setAttribute('role', 'img'), kopf.setAttribute('aria-label', ereignisText(s.wenn));
+        const txt = verdeckt ? t('bl.ev.verdeckt') : ereignisText(s.wenn);
+        const kopf = h(wahl ? 'button' : 'div', { class: 'bl-ereignis' + (wahl ? ' is-wahl-ereignis' : '') + (verdeckt ? ' is-verdeckt' : ''), 'data-kat': 'ereignis', 'data-form': 'hut', style: `--k:${KATEGORIEN.ereignis.farbe};--kt:${KATEGORIEN.ereignis.tinte}` },
+          h('span', { class: 'bl-sym', html: verdeckt ? SYM.unbekannt : ereignisSymbol(s.wenn) }), h('span', { class: 'bl-t', text: txt }),
+          h('span', { class: 'bl-tk', 'aria-hidden': 'true', text: verdeckt ? txt : ereignisKurz(s.wenn) }));
+        if (wahl) Object.assign(kopf, { type: 'button' }), kopf.dataset.skript = i, kopf.dataset.key = 'e:' + i, kopf.setAttribute('aria-label', txt + ' – ' + t('bl.ev.wahl'));
+        if (this.o.karten) Object.assign(kopf, { title: txt }), kopf.setAttribute('role', wahl ? 'button' : 'img'), wahl || kopf.setAttribute('aria-label', txt);
         return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
       }));
       this.zustand();
@@ -699,6 +714,8 @@
       if (e.target.closest('.bl-leiste')) return;
       const feld = e.target.closest('.bl-programm button.bl-feld');
       if (feld) { this.lass(); this.marke = feld.dataset.key; this.feldOeffnen(feld); return; }
+      const ev = e.target.closest('.bl-programm button.is-wahl-ereignis');
+      if (ev) { this.lass(); this.ereignisOeffnen(+ev.dataset.skript); return; }
       if (this.o.readonly) {
         const b = e.target.closest('.bl-programm .bl-block');
         if (b && this.o.onTippe) { this.marke = b.dataset.key; this.o.onTippe(keyPfad(b.dataset.pfad)); }
@@ -904,6 +921,22 @@
         h('button', { type: 'button', class: 'bl-w bl-ja', text: t('bl.weg.ja'), onclick: () => { zu(); ja(); } }));
       knoepfe.firstChild.focus();
     }
+    /** Ereignis eines Skripts wählen (ereignisWahl): große Auswahlknöpfe mit Symbol und Text */
+    ereignisOeffnen(i) {
+      if (this.offenerDialog || !this.m.p.skripte[i]) return;
+      const box = h('div', { class: 'bl-wahl is-ereignisse' }), alt = JSON.stringify(this.m.p.skripte[i].wenn), zurueck = 'e:' + i;
+      const zu = this.dialog(t('bl.ev.wahl'), box, null);
+      for (const w of this.o.ereignisWahl) {
+        const k = h('button', { type: 'button', class: 'bl-w', 'aria-pressed': JSON.stringify(w) === alt ? 'true' : 'false', 'data-wert': JSON.stringify(w),
+          onclick: () => { zu(); if (this.m.setzeEreignis(i, w)) this.geaendert(); this.fokusEreignis(zurueck); } });
+        k.innerHTML = ereignisSymbol(w);
+        k.append(h('span', { text: ereignisText(w) }));
+        box.append(k);
+      }
+      const an = box.querySelector('[aria-pressed="true"]') || box.firstChild;
+      if (an) an.focus();
+    }
+    fokusEreignis(key) { const k = this.prog.querySelector(`[data-key="${key}"]`); if (k) k.focus(); }
     feldOeffnen(btn) {
       if (this.offenerDialog) return;
       const [, pfS, feld] = btn.dataset.key.split(':');
@@ -999,5 +1032,5 @@
   }
   function editor(host, programm, opts) { return new Editor(host, programm, opts); }
 
-  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisTeile, bedText, vorlesen, symbol, modell, editor, SYM };
+  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, bedText, vorlesen, symbol, modell, editor, SYM };
 })(typeof window !== 'undefined' ? window : globalThis);

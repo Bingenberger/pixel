@@ -45,6 +45,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-sonst-marke{ padding:0 .6rem .2rem; background:var(--k); border-radius:0 0 .4rem .4rem; width:max-content; font-weight:700; }
 .bl-ereignis{ display:inline-flex; align-items:center; gap:.4rem; min-height:48px; padding:.3rem .9rem; background:var(--k); color:var(--kt); font-weight:700; }
 .bl-ereignis .bl-sym svg{ width:1.35em; height:1.35em; }
+.bl-ereignis .bl-tk{ display:none; }   /* Kurzform „Wenn Knopf A“ für die Kartenansicht; Apps blenden sie bei Bedarf ein (r4_ereignisse) */
 
 /* Zustände: in der Hand, gehalten, leuchtet (D4), Fehlerstelle (Hilfe 1), gesperrt */
 .bl-block.is-hand{ outline:.22rem dashed var(--focus,#1b63c9); outline-offset:.15rem; }

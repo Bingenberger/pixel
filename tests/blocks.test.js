@@ -215,6 +215,29 @@ test('Jeder Block der Stufen 1 bis 5 hat Text, Symbol und Kategorie', () => {
   assert.ok(formen.size >= 4, 'Kategorien unterscheiden sich auch in der Form');
 });
 
+test('Ereignis eines Skripts wählen (Auftrag 12): nur aus der Liste, mit Rückgängig, nicht beim Lesen', () => {
+  const zwei = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: [B('sage', { text: 'Hallo' })] }, { wenn: { typ: 'start' }, tue: [] }] };
+  const wahl = [{ typ: 'start' }, { typ: 'angetippt' }, { typ: 'knopf', name: 'A' }, { typ: 'knopf', name: 'B' }];
+  const m = BL.modell(zwei, { ereignisWahl: wahl });
+  assert.ok(m.setzeEreignis(0, { typ: 'knopf', name: 'B' }));
+  assert.deepStrictEqual(m.programm().skripte[0], { wenn: { typ: 'knopf', name: 'B' }, tue: [B('sage', { text: 'Hallo' })] });
+  assert.strictEqual(m.setzeEreignis(1, { typ: 'knopf', name: 'C' }), false, 'nicht in der Liste');
+  assert.strictEqual(m.setzeEreignis(1, { typ: 'taste', richtung: 'oben' }), false, 'nicht in der Liste');
+  assert.strictEqual(m.setzeEreignis(5, { typ: 'start' }), false, 'kein Skript 5');
+  assert.strictEqual(m.setzeEreignis(1, { typ: 'start' }), false, 'unverändert');
+  assert.ok(m.rueckgaengig());
+  assert.deepStrictEqual(m.programm(), zwei);
+  const frei = BL.modell(zwei);
+  assert.ok(frei.setzeEreignis(1, { typ: 'nachricht', name: 'los' }), 'ohne Liste: jedes gültige Ereignis');
+  assert.strictEqual(frei.setzeEreignis(1, { typ: 'gibtsnicht' }), false);
+  assert.strictEqual(frei.setzeEreignis(1, { typ: 'knopf' }), false, 'Name fehlt');
+  assert.strictEqual(BL.modell(zwei, { readonly: true }).setzeEreignis(0, { typ: 'angetippt' }), false);
+  assert.strictEqual(BL.ereignisText({ typ: 'knopf', name: 'A' }), 'Wenn Knopf A gedrückt');
+  assert.strictEqual(BL.ereignisKurz({ typ: 'knopf', name: 'A' }), 'Wenn Knopf A');
+  for (const typ of Object.keys(LA.Programm.EREIGNISSE)) assert.ok(LA.t('bl.evk.' + typ) !== 'bl.evk.' + typ, 'Kurzform ' + typ);
+  assert.ok(LA.t('bl.ev.verdeckt') !== 'bl.ev.verdeckt' && LA.t('bl.ev.wahl') !== 'bl.ev.wahl');
+});
+
 let n = 0;
 for (const [name, fn] of tests) {
   try { fn(); n++; console.log('  ✔ ' + name); } catch (e) { console.log('  ✘ ' + name + '\n' + (e.stack || e)); process.exitCode = 1; }
