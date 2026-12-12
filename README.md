@@ -8,10 +8,15 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | App | Stand |
 |---|---|
 | `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
-| `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heftseiten folgen mit Auftrag 9 |
-| `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
-| `r2_fehlersuche` Fehler suchen (Modul 2) | fertig (Auftrag 7), vier Übungsformen, vier Stufen; Heftseiten folgen mit Auftrag 9 |
-| `r3_wiederholung` Wiederholung (Modul 3) | fertig (Auftrag 8), fünf Übungsformen mit Malspur, vier Stufen; Heftseiten folgen mit Auftrag 9 |
+| `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heft 1 Modul 0 (Auftrag 9) |
+| `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heft 1 Modul 1 (Auftrag 9) |
+| `r2_fehlersuche` Fehler suchen (Modul 2) | fertig (Auftrag 7), vier Übungsformen, vier Stufen; Heft 1 Modul 2 (Auftrag 9) |
+| `r3_wiederholung` Wiederholung (Modul 3) | fertig (Auftrag 8), fünf Übungsformen mit Malspur, vier Stufen; Heft 1 Modul 3 (Auftrag 9) |
+
+| Hefte und Material | Stand |
+|---|---|
+| Heft 1 (Module 0–3, 30 Seiten) und Lösungsheft 1 (15 Seiten) | fertig (Auftrag 9): Quellen `heft/heft1/*.ablatt`, mit abgen gesetzt nach `dist/hefte/heft1.pdf` und `loesungsheft1.pdf` |
+| Unplugged-Material | fertig (Auftrag 9): `dist/material/` Befehlskarten, Bodenraster, Rollenkarten, Tafelkarten, Wortspeicher-Plakat |
 
 | Kern | Stand |
 |---|---|
@@ -27,7 +32,12 @@ python3 build.py k0_demo --scorm     # dist/k0_demo.html, dist/scorm/k0_demo_sco
 python3 build.py --all --scorm       # alle Apps, Regal (dist/index.html), Kursbaukasten, Sammel-ZIPs
 ./test.sh k0_demo --webkit --kern    # bauen + alle Tests in Chromium und WebKit, mit den Kern-Tests
 ./test.sh r1_wege --webkit          # dasselbe für eine App
+python3 build.py --heftbilder        # Heftaufgaben nachrechnen, Heftbilder aus dist/ zeichnen (heft/bilder/)
+python3 build.py --hefte --material  # dazu .ablatt-Dateien, Heftverweise, Satz mit abgen (dist/hefte/), Material (dist/material/)
 ```
+
+Die Hefte brauchen abgen (Ordner `~/abgen` oder Umgebungsvariable `ABGEN_PATH`, darin `apps/web/dist-html/abgen.html`) und Playwright.
+Ändern sich dabei Heftverweise in den Manifesten, meldet der Build „Heftverweise neu“; dann die Apps neu bauen (`python3 build.py --all`).
 
 Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht:
 `PW_PATH` = Pfad zum playwright-Modul, `CHROME_PATH` = Chromium, `WEBKIT_PATH` = WebKit-Startskript (`pw_run.sh`).
@@ -55,6 +65,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe, keine Mathe-Reste in `dist/` |
 | Browser, App | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, SCORM, Einbettung, Layout in 4 Formaten |
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js`, `e2e_blocks.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster, Link und QR-Code – gegen das Test-Regal |
+| Hefte | `node tests/heft.test.js` | alle Lösungen aus `heft/aufgaben.json` nachgerechnet (und eine falsche erkannt), 30 Seiten ohne Layoutproblem, Heftbilder vollständig und mit Prüfsumme, Block- und Weltbilder = neu aus `dist/` gezeichnet, QR-Ziele (App, Modus, Adresse), `core/hefte.json` ↔ `seiten.js` ↔ Manifeste in beiden Richtungen, Standards bekannt, Kindertexte (verbotene Wörter, kein „er“/„sie“ für Pixel), `.ablatt` aktuell und von abgen angenommen, PDF in `dist/` |
 | QR-Encoder | `python3 tests/qr_vergleich.py` | `core/qr.js` Modul für Modul gegen die Python-Bibliothek `qrcode` |
 
 **Test-Regal** (`tests/regal_fixture.js`): Die Kern-Tests bauen vier Abwandlungen von `k0_demo` (verschiedene Klassen und Bereiche,
@@ -69,6 +80,8 @@ So hängen sie nicht davon ab, welche Apps es gerade gibt. Das echte `dist/` ble
 - `assets/svg/pixel/` – Pixel als 16 SVG-Dateien (4 Zustände × 4 Richtungen) für Heft und Handbuch, erzeugt mit `node tools/pixel_svg.js` aus `core/components/pixel.js`.
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL), Eulen und Fuchs als Begleiter der Lernwege, Symbole der Bedienung.
 - `handbuch/grundlagen.md` – allgemeine Kapitel des Lehrerhandbuchs (vorläufig, vollständig mit Auftrag 19).
+- `heft/` – Hefte: `aufgaben.json` (Aufgaben mit Welt, Programm, Lösung), `bilder/` (erzeugt), `grafik/` (eigene Grafiken), `heft1/` (`seiten.js` Seitenbau, `texts.json` Kindertexte, erzeugte `.ablatt`-Dateien und `loesung/`), `material/texts.json`.
+  `tools/heft/`: `pruefen.js` (Lösungen nachrechnen), `heft.js` (Bilder, `.ablatt`, Verweise, Satz mit abgen), `layout.js` (Seitenelemente im abgen-Format), `kern.js` (Kern in Node), `material.js`, `messen.js` (Hilfe: zu kleine Textfelder in abgen finden).
 - `dist/` – fertige Dateien (eingecheckt, für GitHub Pages). `tests/` – Tests.
 
 So meldet sich eine App beim Kern: wie in den Mathe-Lernapps (`LA.app = { modes: { <id>: { generate, check, render, applyHint, praise, variant, example, label, resultText, input?, brief?, solve? } } }`).
@@ -133,7 +146,7 @@ Neu in Pixel (Auftrag 0):
 - **Befehlskarten** sind eine eigene Eingabe (`mode.input`) mit Pfeilen als SVG, weil die eingebettete Schrift keine Pfeilzeichen enthält. Stufe 1 zeigt Pfeil und Wort, ab Stufe 2 nur Pfeilkarten (Vorlesetext und `aria-label` mit Worten).
 - **Falsche Karten bleiben wählbar.** Sie werden orange gestrichelt markiert, aber nicht gesperrt, damit die Rückmeldestufen des Kerns (nochmal, Hilfe 1, Hilfe 2) gleich bleiben.
 - **Pixel-Zeichnung:** `k0_demo` nutzt seit Auftrag 3 die Figur aus `core/components/pixel.js` (Komponente `pixel`, ohne Rasterwelt).
-- **Hefte:** `core/hefte.json` ist leer. Format und Heftsuche im Regal werden mit Auftrag 9 an die Pixel-Hefte angepasst.
+- **Hefte:** `core/hefte.json` ist leer. Format und Heftsuche im Regal werden mit Auftrag 9 an die Pixel-Hefte angepasst (erledigt, siehe Auftrag 9).
 - **Handbuch:** `handbuch/grundlagen.md` ist eine vorläufige Kurzfassung. PDF/DOCX und Vorschaubilder kommen mit Auftrag 19.
 
 Neu in Auftrag 1:
@@ -263,3 +276,19 @@ Neu in Auftrag 8 (`r3_wiederholung`, Einzelheiten in `apps/r3_wiederholung/READM
 - **Hilfe 1 in Wiederholungen:** `verfolge` ordnet jedem Ereignis der Rasterwelt Takt und Pfad des Blocks zu. Hilfe 1 lässt das Programm bis zum ersten falschen Strich (oder zum Anstoßen) laufen und markiert die Karte in der Klammer. Ist das Bild richtig, aber zu lang, sagt Hilfe 1 „Es geht kürzer“ (Protokoll: „sonst“).
 - **Rasterwelt:** `vorlage` (vorgezeichnete Striche, grau gestrichelt und breiter als die blaue Malspur). **Blockeditor:** Klammer in der Kartenansicht waagerecht; `passe` zählt nur Karten.
 - **Größe:** `r3_wiederholung.html` ist 445 KB groß (wie `r1_wege` und `r2_fehlersuche` über dem Ziel, unter der Grenze); SCORM-Paket 145 KB.
+
+Neu in Auftrag 9 (Heft 1, Lösungsheft 1, Unplugged-Material):
+
+- **Seitenplan** wie freigegeben: DIN A4 hoch, 30 Seiten, Grundschrift, Rahmen mit Name/Datum, Kopf mit Modul und „Ich kann …“. Vorspann (Deckblatt, So arbeitest du, Pixel und die Befehle), je Modul Einstieg im Raum, Entdecken, Üben in drei Niveaus (lila Eule, graue Eule, Fuchs), Am Tablet, Knobelseite, Rückblick; Wortspeicher auf S. 30.
+- **Quelle ist `heft/heft1/seiten.js`, nicht die `.ablatt`-Datei.** Die `.ablatt`-Dateien (eine je Modul, eine für Vorspann und Wortspeicher) werden daraus erzeugt und mit abgen geprüft (`parseIncomingDocument`). Wer eine Seite in abgen von Hand ändert, trägt die Änderung in `seiten.js` nach, sonst geht sie beim nächsten Build verloren. `tests/heft.test.js` meldet abweichende `.ablatt`-Dateien.
+- **Lösungsheft als eigene Fassung:** abgen kennt Lösungsfelder (`solutionText`), aber keine Bilder nur für die Lösung. Darum gibt es eine zweite `.ablatt`-Fassung (`heft/heft1/loesung/`) mit Lösungsbildern (Weg nach dem Lauf, gemaltes Bild, Lösungsprogramm), gedruckt mit „Nur Lösungsblatt“. Ins Lösungsheft kommen nur Seiten mit etwas zum Eintragen (15 von 30).
+- **Satz durch den Build:** `build.py --hefte` steuert die HTML-Fassung von abgen in Chromium (Datei einlesen, Drucken, „Nur Arbeitsblatt“ bzw. „Nur Lösungsblatt“) und schreibt jedes Heft in eine PDF. Meldet abgen vor dem Druck „Inhalt wird möglicherweise abgeschnitten“, bricht der Build ab. Die Höhe der Textfelder schätzt `layout.js` aus der Textlänge (an abgen gemessen).
+- **Bilder:** Rasterwelten und QR-Codes als SVG, Blockbilder als PNG (vierfache Auflösung), alle gezeichnet von der gebauten App `dist/r3_wiederholung.html`. So sehen Heft und App gleich aus. Die Wiederholungsklammer zum Ausfüllen zeichnet das Heft selbst (Formen in abgen) mit dem Schleifensymbol aus dem Blockeditor.
+- **Lösungen nachgerechnet:** `tools/heft/pruefen.js` rechnet jede Aufgabe mit `LA.Grid.simulate` nach (Wege, Malspur, Anstoßen, kürzester Weg), Abläufe mit den Daten von `a1_alltag`. Außerdem prüft es, dass nur Befehle des Moduls vorkommen. Bei einem Fehler bricht `--heftbilder` ab.
+- **Lösungsfelder:** Rahmen `underline` bzw. `box` (die Formatbeschreibung nennt `line`, abgen erwartet `underline`). Leere Ankreuzkästchen sind Formen, nur das richtige ist ein Lösungsfeld.
+- **„Auch richtig“:** Wo eine andere Reihenfolge ebenso stimmt (Zähneputzen), nennt das Lösungsheft sie. Bei Wegen steht „Andere Wege sind auch richtig, wenn Pixel ans Ziel kommt.“
+- **QR-Codes** kommen aus dem Link-Generator des Kerns mit `WEB` aus `build.py`. Tablet-Aufgaben für den Fuchs öffnen die App mit `profil=Fuchs`.
+- **Heftverweise:** Themen `P1.m0` bis `P1.m3` in `core/hefte.json` (Reihe „Pixel“, Nummer „Heft 1“, je Seite Typ, „Ich kann …“, Standards, Apps). Die Manifeste nennen sie als `"standard": ["P1.m1 S. 11", …]` bei der Kompetenz, zu der der Modus gehört. `build.py --hefte` schreibt sie, der Test vergleicht beide Richtungen. Die Apps bekommen nur Titel und Nummer, keine Seitendetails.
+- **Kindertexte** stehen in `heft/heft1/texts.json` und `heft/material/texts.json`. Statt „Code“ (verbotenes Wort) heißt es „QR-Bild“. Die Rollen heißen wie im Heft Programmier-Kind, Roboter-Kind, Prüf-Kind.
+- **Unplugged-Material** entsteht über Chromium aus denselben Kartenbildern wie im Heft: Befehlskarten (Start, Pfeile, vor, drehen, Stern, Pixel), Zahlkarten und Klammern zum Hineinlegen, Bodenraster 5 × 5 mit Schild „oben“, Rollenkarten, Tafelkarten (A4 quer), Wortspeicher-Plakat (A3).
+- **Gegenlesen:** `heft/heft1/texts.json` (Heft und Lösungsheft) und `heft/material/texts.json` (Material). Die Ablauftexte im Heft kommen aus `apps/a1_alltag/texts.json`.
