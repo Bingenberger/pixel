@@ -185,6 +185,85 @@ test('Vorschaubild: SVG aus dem Ausgangszustand, Titel maskiert', () => {
   assert.ok(Bu.vorschau(p, { b: 8, h: 6 }).includes('viewBox="0 0 800 600"'), 'kleinere Bühne');
 });
 
+/* ---------- Auftrag 15: Knöpfe, Textfelder, Frage und Antwort, Zähler ---------- */
+test('Knopf und Textfeld: anlegen, Namen, Breite, Grenze 8 Figuren, Prüfung beim Laden', () => {
+  const p = Bu.neu('App', 6);
+  const k = Bu.knopf(p, 'Los'), tf = Bu.textfeld(p, 'Anzeige', 'Hallo');
+  assert.deepStrictEqual([k.art, k.name, k.bild, tf.art, tf.name, tf.text], ['knopf', 'Los', undefined, 'textfeld', 'Anzeige', 'Hallo']);
+  assert.strictEqual(Bu.knopf(p, 'Los').name, 'Los 2', 'Namen bleiben eindeutig');
+  assert.deepStrictEqual([Bu.breite(k), Bu.breite(tf), Bu.breite(p.figuren.find(f => f.art === 'bild') || { art: 'bild' })], [3, 5, 1]);
+  assert.strictEqual(Bu.figurName(p, k), 'Knopf „Los“');
+  assert.strictEqual(Bu.figurName(p, tf), 'Textfeld „Anzeige“');
+  assert.ok(k.start.x + Bu.breite(k) - 1 <= Bu.B && tf.start.x + Bu.breite(tf) - 1 <= Bu.B, 'ganz auf der Bühne');
+  while (p.figuren.length < 8) Bu.figur(p, 'ball');
+  assert.strictEqual(Bu.knopf(p, 'X'), null, 'Knöpfe zählen als Figuren');
+  const roh = JSON.parse(JSON.stringify(p));
+  roh.figuren[0].start.x = 16;                                           // ragt hinaus: wird zurechtgerückt
+  roh.figuren[1].text = 'x'.repeat(60); roh.figuren[1].bild = 'katze';
+  roh.figuren.push({ id: 'k9', art: 'knopf', name: '  ', start: { x: 1, y: 1 } });
+  const r = Bu.pruefe(JSON.stringify(roh)).projekt;
+  assert.strictEqual(r.figuren.length, 8);
+  assert.strictEqual(r.figuren[0].start.x, 14, 'Knopf (3 breit) endet am Rand');
+  assert.strictEqual(r.figuren[1].text.length, 40);
+  assert.strictEqual(r.figuren[1].bild, undefined, 'Textfeld ohne Bild');
+  assert.deepStrictEqual(Bu.pruefe(r).projekt, r, 'geprüftes Projekt bleibt gleich');
+  const ohneName = Bu.pruefe({ v: 1, figuren: [{ art: 'knopf', start: { x: 1, y: 1 } }, { art: 'zauber', start: { x: 1, y: 1 } }] }).projekt;
+  assert.deepStrictEqual(ohneName.figuren.map(f => [f.art, f.name]), [['knopf', 'Knopf']], 'Name ergänzt, unbekannte Art verworfen');
+});
+
+test('setze Text von Textfeld, Zähler und Frage mit vorbereiteten Antworten (Simulation)', () => {
+  const p = Bu.neu('Quiz', 6);
+  const pixel = Bu.figur(p, 'pixel'), tf = Bu.textfeld(p, 'Punkte', '0');
+  pixel.programm = prog({ b: 'setze', z: 'Punkte', n: 0 },
+    { b: 'frage', text: 'Wie viel ist 2 + 3?' },
+    { b: 'falls', bed: { t: 'antwort', text: '5' }, tue: [{ b: 'aendere', z: 'Punkte', n: 1 }, { b: 'sage', text: 'Richtig!' }], sonst: [{ b: 'sage', text: 'Schade.' }] },
+    { b: 'setzetext', feld: 'Punkte', text: { z: 'Punkte' } }, { b: 'setzetext', feld: 'Gibtsnicht', text: 'x' });
+  const s = Bu.simulate(p, { antworten: ['5'] });
+  assert.strictEqual(s.zustand.figuren[tf.id].text, '1');
+  assert.strictEqual(s.zustand.figuren[pixel.id].sagt, 'Richtig!');
+  assert.deepStrictEqual(s.zustand.zaehler, { Punkte: 1 });
+  assert.deepStrictEqual(s.verlauf.filter(e => ['frage', 'text', 'zaehler'].includes(e.t)),
+    [{ t: 'zaehler', name: 'Punkte', wert: 0 }, { t: 'frage', figur: pixel.id, text: 'Wie viel ist 2 + 3?' }, { t: 'zaehler', name: 'Punkte', wert: 1 }, { t: 'text', figur: tf.id, text: '1' }]);
+  assert.strictEqual(Bu.simulate(p, { antworten: ['4'] }).zustand.figuren[pixel.id].sagt, 'Schade.');
+  assert.strictEqual(Bu.simulate(p).zustand.figuren[pixel.id].sagt, 'Schade.', 'ohne Antworten: leere Antwort, kein Hängen');
+});
+
+test('Berühren: Rand, eine bestimmte Figur, irgendeine Figur; Knöpfe und Textfelder zählen nicht', () => {
+  const p = Bu.neu();
+  const a = Bu.figur(p, 'ball'), b = Bu.figur(p, 'stern'), k = Bu.knopf(p, 'Los');
+  a.start = { x: 5, y: 5, r: 'rechts' }; b.start = { x: 6, y: 5, r: 'oben' }; k.start = { x: 5, y: 6, r: 'rechts' };
+  const frag = (bed, schritte) => {
+    a.programm = prog({ b: 'gehe', n: schritte }, { b: 'falls', bed, tue: [{ b: 'sage', text: 'ja' }], sonst: [{ b: 'sage', text: 'nein' }] });
+    return Bu.simulate(p).zustand.figuren[a.id].sagt;
+  };
+  assert.strictEqual(frag({ t: 'beruehrt', was: b.id }, 1), 'ja');
+  assert.strictEqual(frag({ t: 'beruehrt', was: 'figur' }, 1), 'ja');
+  assert.strictEqual(frag({ t: 'beruehrt', was: 'figur' }, 0), 'nein');
+  assert.strictEqual(frag({ t: 'beruehrt', was: b.id }, 2), 'nein');
+  a.start = { x: 5, y: 6, r: 'rechts' };                                  // auf dem Knopf
+  assert.strictEqual(frag({ t: 'beruehrt', was: 'figur' }, 0), 'nein', 'Knopf ist keine Figur zum Berühren');
+});
+
+test('Knopf drücken: „Wenn Knopf … gedrückt“ bei allen Figuren und „Wenn ich angetippt werde“ beim Knopf', () => {
+  const p = Bu.neu('Klick', 3);
+  const a = Bu.figur(p, 'katze'), k = Bu.knopf(p, 'Los');
+  a.programm = { v: 1, skripte: [{ wenn: { typ: 'knopf', name: 'Los' }, tue: [{ b: 'gehe', n: 1 }] }] };
+  k.programm = { v: 1, skripte: [{ wenn: { typ: 'angetippt' }, tue: [{ b: 'ton', ton: 'g' }] }] };
+  const s = Bu.simulate(p, { ereignisse: Bu.antippen(p, k.id) });
+  assert.deepStrictEqual(Bu.antippen(p, k.id), [{ typ: 'angetippt', figur: k.id }, { typ: 'knopf', name: 'Los' }]);
+  assert.deepStrictEqual(Bu.antippen(p, a.id), [{ typ: 'angetippt', figur: a.id }]);
+  assert.strictEqual(s.zustand.figuren[a.id].x, a.start.x + 1);
+  assert.ok(s.verlauf.some(e => e.t === 'ton' && e.figur === k.id));
+});
+
+test('Vorschaubild zeigt Knöpfe und Textfelder mit ihrer Aufschrift (maskiert)', () => {
+  const p = Bu.neu('A');
+  Bu.knopf(p, '<Los>'); Bu.textfeld(p, 'Anzeige', 'a & b');
+  const v = Bu.vorschau(p);
+  assert.ok(v.includes('&lt;Los&gt;') && v.includes('a &amp; b'));
+  assert.ok(!/<script|on\w+=/i.test(v));
+});
+
 (async () => {
   let n = 0;
   for (const [name, fn] of tests) {

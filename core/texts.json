@@ -205,6 +205,10 @@
   "store.scorm.ok": "Verstanden",
 
   "bu.titel": "Mein Projekt",
+  "bu.knopf": "Knopf",
+  "bu.textfeld": "Textfeld",
+  "bu.knopf.name": "Knopf „{name}“",
+  "bu.textfeld.name": "Textfeld „{name}“",
   "bu.szene": "Szene {n}",
   "bu.aria": "Bühne mit 16 mal 12 Feldern.",
   "bu.aria.figur": "{name} in Spalte {x}, Reihe {y}.",

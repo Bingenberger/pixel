@@ -3,6 +3,10 @@
 
    Projekt als reine Daten (5.9):
      { v: 1, titel, stufe, szenen: [{ name, hintergrund }], figuren: [{ id, art: "bild", bild, start: { x, y, r }, programm }], zaehler: [], karte? }
+     Auftrag 15: Figuren auch { id, art: "knopf", name, start, programm } (3 Felder breit, Aufschrift = Name) und
+     { id, art: "textfeld", name, text, start, programm } (5 Felder breit). Beide zählen zu den 8 Figuren, werden nicht „berührt“
+     und liegen ab start.x nach rechts. LA.Buehne.knopf(projekt, name), textfeld(projekt, name, text), breite(figur),
+     antippen(projekt, id) → Ereignisse beim Antippen (Knopf: dazu „Wenn Knopf … gedrückt“).
      Bühne 16 × 12 Felder, gezählt ab 1 von links unten; r: oben | rechts | unten | links (nur Vierteldrehungen).
    LA.Buehne.pruefe(roh) → { projekt | null, probleme: [Texte für Lehrkräfte], grund }   für Import und Laden: prüft Format, Größe
        (≤ 200 KB) und Grenzen (8 Figuren, 4 Szenen, 200 Blöcke) und verwirft alles Unbekannte (fremde Felder, unbekannte Bilder).
@@ -16,12 +20,15 @@
        waehleFeld(an), zeichen([{ x, y, text }]) (Buchstaben auf Feldern, z. B. Antworten „Wo ist …?“).
        onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld).
    LA.Buehne.lauf(ansicht, projekt, opts) → Interpreter mit Zeitgeber; jede Figur mit eigenem Programm, alle starten gleichzeitig
+     (opts.onFrage(e): eine Figur fragt; die Antwort geht mit ip.antwort(text) zurück)
        (opts.start === false: noch nichts starten, Ereignisse mit ip.start(ereignis))
    LA.Buehne.vorschau(projekt, { b, h }) → SVG-Text des Ausgangszustands (Vorschaubild der Projektliste, kein Bildschirmfoto)
    Größe: Voreinstellung 16 × 12 (Studio); b und h (Auftrag 12) verkleinern die Bühne für die Lernapps, das Projektformat bleibt gleich.
    Namen für Kinder in core/texts.json (bu.bild.*, bu.hg.*). LA.Buehne.BILDER, HINTERGRUENDE: Bibliothek (eigene Zeichnungen, Tiere wie in der Profilwahl, Pixel, Eulen und Fuchs).
    Verlauf: schritt {figur, nach, r} · rand {figur, bei} · drehe {figur, nach} · springe {figur, nach} · sage {figur, text}
-            · ton {figur, ton} · sichtbar {figur, wert} · szene {nr}.
+            · ton {figur, ton} · sichtbar {figur, wert} · szene {nr} · text {figur, text} (Textfeld) · frage {figur, text}
+            · zaehler {name, wert}.
+   Frage (Stufe 6): simulate antwortet mit opts.antworten der Reihe nach (dann leer); im Lauf wartet das Skript auf ip.antwort(text).
    Takt (D4): „gehe 3“ dauert 3 Takte; die Ansicht zeigt je Takt einen Schritt jeder Figur, im selben Takt leuchtet der Block.
    Am Rand bleibt die Figur stehen (Ereignis „rand“), der Lauf geht weiter: Auf der Bühne ist der Rand kein Fehler. */
 (function (g) {
@@ -69,6 +76,35 @@
   };
 
   /* ---------------------------------------------------------------- Projekt prüfen */
+  const BREITE = { bild: 1, knopf: 3, textfeld: 5 };
+  const breite = f => BREITE[f && f.art] || 1;
+  const NAME_MAX = 20, TEXT_MAX = 40;
+  /** freier Name: „Los“, sonst „Los 2“, „Los 3“ … (je Art eindeutig) */
+  function freierName(projekt, art, name, ohne) {
+    const basis = String(name || '').trim().slice(0, NAME_MAX - 3) || t('bu.' + art);
+    const belegt = new Set(projekt.figuren.filter(f => f.art === art && f !== ohne).map(f => f.name));
+    if (!belegt.has(basis)) return basis;
+    let n = 2;
+    while (belegt.has(basis + ' ' + n)) n++;
+    return basis + ' ' + n;
+  }
+  function neuesElement(projekt, art, name, extra) {
+    if (projekt.figuren.length >= GRENZEN.figuren) return null;
+    let n = 1;
+    while (projekt.figuren.some(f => f.id === 'f' + n)) n++;
+    const w = BREITE[art], y = 1 + ((projekt.figuren.length * 2) % H);
+    const f = Object.assign({ id: 'f' + n, art, name: freierName(projekt, art, name) }, extra, { start: { x: Math.max(1, Math.min(B - w + 1, 2)), y, r: 'rechts' }, programm: LA.Programm.leer() });
+    projekt.figuren.push(f);
+    return f;
+  }
+  const knopf = (projekt, name) => neuesElement(projekt, 'knopf', name);
+  const textfeld = (projekt, name, text) => neuesElement(projekt, 'textfeld', name, { text: String(text == null ? '' : text).slice(0, TEXT_MAX) });
+  /** Ereignisse beim Antippen einer Figur: „Wenn ich angetippt werde“, beim Knopf dazu „Wenn Knopf … gedrückt“ */
+  function antippen(projekt, id) {
+    const f = projekt.figuren.find(x => x.id === id);
+    if (!f) return [];
+    return [{ typ: 'angetippt', figur: id }].concat(f.art === 'knopf' ? [{ typ: 'knopf', name: f.name }] : []);
+  }
   function neu(titel, stufe) {
     return { v: 1, titel: String(titel || t('bu.titel')).slice(0, GRENZEN.titel), stufe: istInt(stufe) ? stufe : 1,
       szenen: [{ name: t('bu.szene', { n: 1 }), hintergrund: 'wiese' }], figuren: [], zaehler: [] };
@@ -85,8 +121,9 @@
     return f;
   }
   const bildName = id => (BILDER[id] ? t('bu.bild.' + id) : '?');
-  /** Name zum Anzeigen: „Katze“, bei mehreren „Katze 2“ */
+  /** Name zum Anzeigen: „Katze“, bei mehreren „Katze 2“; Knopf „Los“, Textfeld „Anzeige“ */
   function figurName(projekt, f) {
+    if (f.art === 'knopf' || f.art === 'textfeld') return t('bu.' + f.art + '.name', { name: f.name });
     const gleiche = projekt.figuren.filter(x => x.bild === f.bild);
     const base = bildName(f.bild);
     return gleiche.length > 1 ? base + ' ' + (gleiche.indexOf(f) + 1) : base;
@@ -114,7 +151,9 @@
     const ids = new Set();
     for (const f of o.figuren) {
       if (p.figuren.length >= GRENZEN.figuren) { probleme.push('Mehr als 8 Figuren: der Rest wurde weggelassen.'); break; }
-      if (!istObj(f) || !BILDER[f.bild]) { probleme.push('Eine Figur mit unbekanntem Bild wurde weggelassen.'); continue; }
+      const art = istObj(f) && (f.art === 'knopf' || f.art === 'textfeld') ? f.art : 'bild';
+      if (!istObj(f) || (f.art !== undefined && !BREITE[f.art])) { probleme.push('Eine Figur unbekannter Art wurde weggelassen.'); continue; }
+      if (art === 'bild' && !BILDER[f.bild]) { probleme.push('Eine Figur mit unbekanntem Bild wurde weggelassen.'); continue; }
       let id = typeof f.id === 'string' && /^[a-z0-9]{1,8}$/.test(f.id) && !ids.has(f.id) ? f.id : null;
       if (!id) { let n = 1; while (ids.has('f' + n)) n++; id = 'f' + n; }
       ids.add(id);
@@ -124,9 +163,12 @@
       if (bloecke + n > GRENZEN.bloecke) return nein('grenze', 'Das Projekt hat mehr als 200 Blöcke.');
       bloecke += n;
       if (geladen.unbekannt.length) probleme.push('Unbekannte Blöcke werden grau gezeigt und übersprungen.');
-      p.figuren.push({ id, art: 'bild', bild: f.bild,
-        start: { x: istInt(st.x) && st.x >= 1 && st.x <= B ? st.x : 1, y: istInt(st.y) && st.y >= 1 && st.y <= H ? st.y : 1, r: RICHTUNGEN.includes(st.r) ? st.r : 'rechts' },
-        programm: geladen.programm });
+      const xMax = B - BREITE[art] + 1;
+      const start = { x: istInt(st.x) && st.x >= 1 ? Math.min(st.x, xMax) : 1, y: istInt(st.y) && st.y >= 1 && st.y <= H ? st.y : 1, r: RICHTUNGEN.includes(st.r) ? st.r : 'rechts' };
+      if (art === 'bild') { if (istInt(st.x) && st.x > B) start.x = 1; p.figuren.push({ id, art, bild: f.bild, start, programm: geladen.programm }); continue; }
+      const neuF = { id, art, name: freierName(p, art, typeof f.name === 'string' ? f.name : '') };
+      if (art === 'textfeld') neuF.text = typeof f.text === 'string' ? f.text.slice(0, TEXT_MAX) : '';
+      p.figuren.push(Object.assign(neuF, { start, programm: geladen.programm }));
     }
     for (const z of Array.isArray(o.zaehler) ? o.zaehler : []) if (typeof z === 'string' && z.trim() && p.zaehler.length < GRENZEN.zaehler) p.zaehler.push(z.trim().slice(0, 20));
     if (istObj(o.karte) && typeof o.karte.id === 'string') p.karte = { id: o.karte.id.slice(0, 40), erledigt: Array.isArray(o.karte.erledigt) ? o.karte.erledigt.filter(istInt).slice(0, 10) : [] };
@@ -139,8 +181,11 @@
   const masse = o => ({ b: o && istInt(o.b) && o.b >= 1 && o.b <= B ? o.b : B, h: o && istInt(o.h) && o.h >= 1 && o.h <= H ? o.h : H });
   function startZustand(p, m) {
     const figuren = {}, mb = (m || masse()).b, mh = (m || masse()).h;
-    for (const f of p.figuren) figuren[f.id] = { x: Math.min(mb, f.start.x), y: Math.min(mh, f.start.y), r: f.start.r, sichtbar: true, sagt: '' };
-    return { szene: 0, figuren };
+    for (const f of p.figuren) {
+      figuren[f.id] = { x: Math.max(1, Math.min(mb - breite(f) + 1, f.start.x)), y: Math.min(mh, f.start.y), r: f.start.r, sichtbar: true, sagt: '' };
+      if (f.art === 'textfeld') figuren[f.id].text = f.text || '';
+    }
+    return { szene: 0, figuren, zaehler: {} };
   }
   function welt(projekt, opts) {
     const p = projekt, m = masse(opts), z = startZustand(p, m), B = m.b, H = m.h;
@@ -158,8 +203,12 @@
       return { takte: Math.max(1, n) };
     };
     const drehen = (id, nach) => { const f = z.figuren[id]; if (f.r !== nach) { f.r = nach; emit({ t: 'drehe', figur: id, nach }); } };
+    const art = {};
+    for (const f of p.figuren) art[f.id] = f.art || 'bild';
+    const antworten = opts && Array.isArray(opts.antworten) ? opts.antworten.slice() : null;   // simulate: vorbereitete Antworten
     return {
       verlauf,
+      zaehler(name, wert) { z.zaehler[name] = wert; emit({ t: 'zaehler', name, wert }); },
       zustand: () => kopie(z),
       tue(name, a, ctx) {
         const id = ctx && ctx.figur, f = z.figuren[id];
@@ -173,6 +222,15 @@
           case 'ton': emit({ t: 'ton', figur: id, ton: a.ton }); return;
           case 'zeige': case 'verstecke': f.sichtbar = name === 'zeige'; emit({ t: 'sichtbar', figur: id, wert: f.sichtbar }); return;
           case 'szene': { const i = p.szenen.findIndex(s => s.name === a.name); if (i >= 0 && i !== z.szene) { z.szene = i; emit({ t: 'szene', nr: i }); } return; }
+          case 'setzetext': {
+            const tf = p.figuren.find(x => x.art === 'textfeld' && x.name === a.feld);
+            if (tf) { z.figuren[tf.id].text = String(a.text); emit({ t: 'text', figur: tf.id, text: z.figuren[tf.id].text }); }
+            return;
+          }
+          case 'frage':
+            emit({ t: 'frage', figur: id, text: String(a.text) });
+            if (antworten) return { antwort: antworten.length ? String(antworten.shift()) : '' };
+            return { frage: true };
           default: return;
         }
       },
@@ -181,7 +239,8 @@
         if (!f) return false;
         if (t === 'beruehrt') {
           if (a.was === 'rand') return f.x === 1 || f.y === 1 || f.x === B || f.y === H;
-          return Object.entries(z.figuren).some(([id, o]) => id !== ctx.figur && o.sichtbar && o.x === f.x && o.y === f.y);
+          // eine bestimmte Figur (id) oder irgendeine („figur“); Knöpfe und Textfelder berührt man nicht
+          return Object.entries(z.figuren).some(([id, o]) => id !== ctx.figur && art[id] === 'bild' && (a.was === id || !art[a.was]) && o.sichtbar && o.x === f.x && o.y === f.y);
         }
         if (t === 'frei') { const [dx, dy] = DELTA[RICHTUNGEN[(RICHTUNGEN.indexOf(f.r) + { vorn: 0, rechts: 1, links: 3 }[a.wo]) % 4]]; return drauf(f.x + dx, f.y + dy); }
         return false;
@@ -191,7 +250,7 @@
   const akteure = p => p.figuren.map(f => ({ figur: f.id, programm: f.programm }));
 
   function simulate(projekt, opts) {
-    const o = Object.assign({}, opts), w = welt(projekt, { b: o.b, h: o.h });
+    const o = Object.assign({}, opts), w = welt(projekt, { b: o.b, h: o.h, antworten: Array.isArray(o.antworten) ? o.antworten : [] });
     let ende = null, takte = 0, t0 = 0;
     const ip = LA.Interp.create(akteure(projekt), w, Object.assign({}, o, { automatisch: false, onSchritt: () => { takte++; }, onEnde: e => { ende = e; }, onFehler: null }));
     const abschnitte = [];
@@ -237,13 +296,24 @@
     const [x0, y0, w, h] = (vb ? vb[1] : '0 0 48 48').split(/[\s,]+/).map(Number), s = 84 / Math.max(w, h);
     return `<g transform="scale(${s.toFixed(4)}) translate(${-x0 - w / 2} ${-y0 - h / 2})">${inner}</g>`;
   }
+  /** Knopf und Textfeld (Mitte 0,0, so breit wie ihre Felder): Knopf rund mit Aufschrift, Textfeld weiß mit Rahmen */
+  function elementSvg(f, text) {
+    const w = breite(f) * U - 14, hh = U - 18, inhalt = esc(String(text == null ? '' : text));
+    const fs = Math.max(26, Math.min(46, Math.floor((w - 24) / Math.max(1, String(text || '').length) / 0.56)));
+    if (f.art === 'knopf') return `<rect x="${-w / 2}" y="${-hh / 2 + 4}" width="${w}" height="${hh}" rx="${hh / 2}" fill="#1b4f8a"/><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="${hh / 2}" fill="#2f7fd1" stroke="#1b4f8a" stroke-width="4"/>`
+      + `<text x="0" y="${fs * 0.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">${inhalt}</text>`;
+    return `<rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="10" fill="#fff" stroke="#3b4043" stroke-width="4"/>`
+      + `<text class="bu-tf-text" x="0" y="${fs * 0.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#2f3437">${inhalt}</text>`;
+  }
+  const mitte = f => (breite(f) - 1) / 2;                                 // Knopf/Textfeld: Mitte liegt rechts vom Startfeld
   const RICHTPFEIL = '<g class="bu-richtung"><circle r="15" fill="#fff" stroke="#3b4043" stroke-width="3"/><path d="M0 -9 8 4H-8z" fill="#3b4043"/></g>';
 
   /** Vorschaubild als SVG-Text (Ausgangszustand, erste Szene) */
   function vorschau(projekt, opts) {
     const p = projekt, sz = p.szenen[0] || { hintergrund: 'leer' }, m = masse(opts), W = m.b * U, HH = m.h * U, z = startZustand(p, m).figuren;
     const fig = p.figuren.map(f => {
-      const b = BILDER[f.bild] || {}, x = (z[f.id].x - 0.5) * U, y = (m.h - z[f.id].y + 0.5) * U;
+      const b = BILDER[f.bild] || {}, x = (z[f.id].x - 0.5 + mitte(f)) * U, y = (m.h - z[f.id].y + 0.5) * U;
+      if (f.art === 'knopf' || f.art === 'textfeld') return `<g transform="translate(${x} ${y})">${elementSvg(f, f.art === 'knopf' ? f.name : f.text)}</g>`;
       return `<g transform="translate(${x} ${y})"><g transform="rotate(${b.dreht ? WINKEL[f.start.r] : 0})">${figurInnen(f)}</g></g>`;
     }).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${esc(p.titel)}">${hintergrundSvg(sz.hintergrund, m)}${fig}</svg>`;
@@ -289,10 +359,11 @@
       this.zeigeSzene(0);
       this.figEl = {};
       for (const f of projekt.figuren) {
-        const gF = el('g', { class: 'bu-figur', 'data-id': f.id });
-        const dreh = el('g', { class: 'bu-dreh' }, figurInnen(f, 'ruhig'));
+        const gF = el('g', { class: 'bu-figur' + (f.art !== 'bild' ? ' bu-' + f.art : ''), 'data-id': f.id });
+        const element = f.art === 'knopf' || f.art === 'textfeld';
+        const dreh = el('g', { class: 'bu-dreh' }, element ? elementSvg(f, f.art === 'knopf' ? f.name : this.z.figuren[f.id].text) : figurInnen(f, 'ruhig'));
         gF.append(dreh);
-        if (!(BILDER[f.bild] || {}).dreht) gF.append(el('g', { class: 'bu-pfeil', transform: 'translate(34 34)' }, RICHTPFEIL));
+        if (!element && !(BILDER[f.bild] || {}).dreht) gF.append(el('g', { class: 'bu-pfeil', transform: 'translate(34 34)' }, RICHTPFEIL));
         const blase = el('g', { class: 'bu-blase', visibility: 'hidden' });
         blase.append(el('rect', { rx: 16 }), el('text', { 'text-anchor': 'middle' }));
         this.lBlasen.append(blase);
@@ -313,9 +384,10 @@
       if (!e) return;
       const dauer = sofort || reduziert() ? 0 : Math.min(this.o.tempo * 0.9, 600);
       for (const n of [e.g, e.dreh]) n.style.transition = dauer ? `transform ${dauer}ms ease-in-out, opacity 200ms` : 'none';
-      e.g.style.transform = `translate(${this.cx(s.x)}px, ${this.cy(s.y)}px)`;
-      e.g.setAttribute('transform', `translate(${this.cx(s.x)} ${this.cy(s.y)})`);
-      const dreht = (BILDER[e.f.bild] || {}).dreht;
+      const mx = this.cx(s.x) + mitte(e.f) * U;
+      e.g.style.transform = `translate(${mx}px, ${this.cy(s.y)}px)`;
+      e.g.setAttribute('transform', `translate(${mx} ${this.cy(s.y)})`);
+      const dreht = e.f.art === 'bild' && (BILDER[e.f.bild] || {}).dreht;
       e.dreh.style.transform = dreht ? `rotate(${this.winkel(id, s.r)}deg)` : '';
       const pf = e.g.querySelector('.bu-pfeil .bu-richtung');
       if (pf) pf.setAttribute('transform', `rotate(${WINKEL[s.r]})`);
@@ -337,7 +409,7 @@
       t.textContent = text;
       t.setAttribute('font-size', fs);
       const W = this.W, w = Math.min(W - 20, Math.max(120, text.length * fs * 0.55 + 40)), hh = fs + 30;
-      let x = this.cx(s.x), y = this.cy(s.y) - 60 - hh / 2;
+      let x = this.cx(s.x) + mitte(e.f) * U, y = this.cy(s.y) - 60 - hh / 2;
       x = Math.min(W - w / 2 - 10, Math.max(w / 2 + 10, x)); if (y - hh / 2 < 8) y = this.cy(s.y) + 60 + hh / 2;
       r.setAttribute('x', x - w / 2); r.setAttribute('y', y - hh / 2); r.setAttribute('width', w); r.setAttribute('height', hh);
       t.setAttribute('x', x); t.setAttribute('y', y + fs * 0.35);
@@ -349,6 +421,9 @@
       const s = e.figur != null ? this.z.figuren[e.figur] : null;
       if (e.t === 'drehe' && s) { this.q[e.figur].push(e); return; }
       if (e.t === 'sage' && s) { s.sagt = e.text; this.blase(e.figur); }
+      if (e.t === 'frage' && s) { s.sagt = e.text; this.blase(e.figur); }               // die Frage steht in der Sprechblase
+      if (e.t === 'text' && s && this.figEl[e.figur]) { s.text = e.text; this.figEl[e.figur].dreh.innerHTML = elementSvg(this.figEl[e.figur].f, e.text); }
+      if (e.t === 'zaehler') { this.z.zaehler = this.z.zaehler || {}; this.z.zaehler[e.name] = e.wert; if (this.o.onZaehler) this.o.onZaehler(e.name, e.wert); }
       if (e.t === 'sichtbar' && s) { s.sichtbar = e.wert; this.zeichne(e.figur); }
       if (e.t === 'ton') this.spiele(e.ton);
       if (e.t === 'szene') this.zeigeSzene(e.nr);
@@ -393,7 +468,7 @@
     }
     /** sichtbare Figur auf dem Feld (die zuletzt gezeichnete liegt oben) */
     figurBei(ort) {
-      const ids = this.p.figuren.map(f => f.id).filter(id => { const s = this.z.figuren[id]; return s && s.sichtbar && s.x === ort.x && s.y === ort.y; });
+      const ids = this.p.figuren.filter(f => { const s = this.z.figuren[f.id]; return s && s.sichtbar && s.y === ort.y && ort.x >= s.x && ort.x < s.x + breite(f); }).map(f => f.id);
       return ids.length ? ids[ids.length - 1] : null;
     }
     /** Figur nahe beim Tippen: auf ihrem Feld oder höchstens 26 px (Bildschirm) neben der Mitte, damit die Tippfläche
@@ -407,7 +482,8 @@
       for (const f of this.p.figuren) {
         const s = this.z.figuren[f.id];
         if (!s || !s.sichtbar) continue;
-        const d = Math.max(Math.abs(q.x - this.cx(s.x)), Math.abs(q.y - this.cy(s.y)));
+        const halb = mitte(f) * U, dx = Math.max(0, Math.abs(q.x - (this.cx(s.x) + halb)) - halb);   // breite Elemente: ganze Fläche
+        const d = Math.max(dx, Math.abs(q.y - this.cy(s.y)));
         if (d <= r && d <= bd) { best = f.id; bd = d; }
       }
       return best;
@@ -443,7 +519,7 @@
   function lauf(a, projekt, opts) {
     a.set(projekt);
     const o = Object.assign({}, opts);
-    const w = welt(projekt, { onEreignis: e => a.ereignis(e), b: a.B, h: a.H });
+    const w = welt(projekt, { onEreignis: e => { a.ereignis(e); if (e.t === 'frage' && o.onFrage) o.onFrage(e); }, b: a.B, h: a.H });   // onFrage: Eingabe zeigen, dann ip.antwort
     const schritt = o.onSchritt;
     const ip = LA.Interp.create(akteure(projekt), w, Object.assign({ taktMs: () => a.tempo() }, o, {
       onSchritt: s => { a.takt(); if (schritt) schritt(s); },
@@ -454,5 +530,6 @@
     return ip;
   }
 
-  LA.Buehne = { B, H, GRENZEN, RICHTUNGEN, BILDER, HINTERGRUENDE, neu, figur, figurName, bildName, figurInnen, pruefe, bloeckeIn, welt, simulate, ansicht, lauf, vorschau, hintergrundSvg };
+  LA.Buehne = { B, H, GRENZEN, RICHTUNGEN, BILDER, HINTERGRUENDE, BREITE, neu, figur, knopf, textfeld, breite, antippen, figurName, bildName, figurInnen, elementSvg,
+    pruefe, bloeckeIn, welt, simulate, ansicht, lauf, vorschau, hintergrundSvg };
 })(typeof window !== 'undefined' ? window : globalThis);
