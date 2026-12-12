@@ -145,8 +145,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0; }
 .bl-chip{ min-height:48px; padding:.2rem .8rem; }
 .bl-oder{ margin:.3rem 0; font-size:1rem; color:#5b6368; }
-.bl-skript{ position:relative; }
-.bl-skript-weg{ position:absolute; top:0; right:0; }
+.bl-skript-weg{ display:flex; margin:.2rem 0 0 auto; }
 .bl-skript-neu{ display:block; min-height:52px; margin:.6rem 0 .2rem; padding:.2rem 1rem; border:3px dashed #b39221; border-radius:1.5rem 1.5rem .3rem .3rem; background:#fff8dd; color:#2f2600; font:inherit; font-weight:700; cursor:pointer; }
 .bl-skript-neu:disabled{ opacity:.6; cursor:default; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }

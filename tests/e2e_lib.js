@@ -78,7 +78,11 @@ async function layoutIssues(page) {
     for (const el of scope.querySelectorAll('button, input, select, a')) {
       if (!vis(el)) continue;
       const r = el.getBoundingClientRect();
-      if (r.left < -1 || r.top < -1 || r.right > vw + 1 || r.bottom > vh + 1) { if (!adult(el)) out.push('abgeschnitten: ' + name(el)); }
+      // außerhalb des Bildschirms; ausgenommen: in einem rollbaren Bereich, der selbst ganz sichtbar ist (lange Programme im Studio)
+      const rollbar = (() => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const st = getComputedStyle(a);
+        if (/(auto|scroll)/.test(st.overflowY + st.overflowX) && (a.scrollHeight > a.clientHeight + 1 || a.scrollWidth > a.clientWidth + 1)) { const c = a.getBoundingClientRect();
+          if (c.left >= -1 && c.top >= -1 && c.right <= vw + 1 && c.bottom <= vh + 1 && (r.bottom <= c.top + 1 || r.top >= c.bottom - 1 || r.right <= c.left + 1 || r.left >= c.right - 1 || r.top < c.top || r.bottom > c.bottom)) return true; } } return false; })();
+      if ((r.left < -1 || r.top < -1 || r.right > vw + 1 || r.bottom > vh + 1) && !rollbar) { if (!adult(el)) out.push('abgeschnitten: ' + name(el)); }
       if (el.tagName === 'BUTTON' && !adult(el) && (r.width < 47.5 || r.height < 47.5)) out.push('Tippfläche < 48 px: ' + name(el) + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
       if (el.classList.contains('np-key') && (r.width < 63.5 || r.height < 63.5)) out.push('Zifferntaste < 64 px: ' + name(el) + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
     }
@@ -93,8 +97,14 @@ async function layoutIssues(page) {
     const hit = (a, b) => { const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1; };
     const groups = [['.top-left', '.top-right'], ['.work', '.entry'], ['.progress', '.work'], ['.stage', '.coach'], ['.prompt-row', '.stage'], ['.wordcard', '.helpzone'], ['.home .coach', '.home-pick'], ['.result-card', '.result .coach'], ['.tool-out', '.tool-in'], ['.np-display', '.np-keys']];
     for (const [a, b] of groups.concat(extra || [])) { const x = scope.querySelector(a), y = scope.querySelector(b); if (x && y && vis(x) && vis(y) && hit(x, y)) out.push('Überlappung: ' + a + ' / ' + b); }
-    const btns = [...scope.querySelectorAll('button')].filter(vis);
-    for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) if (!btns[i].contains(btns[j]) && !btns[j].contains(btns[i]) && hit(btns[i], btns[j])) out.push('Knöpfe überlappen: ' + name(btns[i]) + ' / ' + name(btns[j]));
+    // Knöpfe: nur der sichtbare Teil zählt (in rollbaren Bereichen beschnitten, z. B. ein langes Programm im Studio)
+    const offen = el => { const q = el.getBoundingClientRect(); let r = { left: q.left, top: q.top, right: q.right, bottom: q.bottom };
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const st = getComputedStyle(a); if (!/(auto|scroll|hidden)/.test(st.overflowX + st.overflowY)) continue;
+        const c = a.getBoundingClientRect(); r = { left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom) }; }
+      return r.right - r.left > 1 && r.bottom - r.top > 1 ? r : null; };
+    const hitR = (x, y) => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
+    const btns = [...scope.querySelectorAll('button')].filter(vis).map(b => [b, offen(b)]).filter(x => x[1]);
+    for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) if (!btns[i][0].contains(btns[j][0]) && !btns[j][0].contains(btns[i][0]) && hitR(btns[i][1], btns[j][1])) out.push('Knöpfe überlappen: ' + name(btns[i][0]) + ' / ' + name(btns[j][0]));
     // Inhalte ragen aus ihrer Karte
     for (const sel of ['.work', '.home-pick', '.result-card', '.tool-box', '.bubble', '.entry .choice']) for (const box of scope.querySelectorAll(sel)) {
       if (!vis(box)) continue;

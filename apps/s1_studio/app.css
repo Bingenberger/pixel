@@ -23,6 +23,10 @@
 
 /* Auftragskarten: Art als Wort und Randform (Farbe nie allein) */
 .st-stufe-h{ margin:.6rem 0 0; font-size:1.1rem; }
+.st-stufen-reiter{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; flex-basis:100%; }
+.st-stufe-r{ min-width:3rem; }
+.st-stufe-r[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .15rem var(--accent-d); }
+.st-stufe-r.is-gesperrt{ border-style:dashed; color:var(--mute); }
 .st-gesperrt{ margin:.3rem 0 0; color:var(--mute); }
 .st-karte{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:.2rem; min-height:4.2rem; padding:.45rem .6rem; border:.15rem solid #b9c2c9; border-radius:.9rem; background:#fff; font:inherit; text-align:left; cursor:pointer; }
 .st-karte:disabled{ opacity:.5; cursor:default; }
@@ -45,6 +49,10 @@
 .st-stufen{ display:flex; gap:.3rem; }
 .st-stufe-k[aria-pressed="true"], .st-fig[aria-pressed="true"], .st-hgbild[aria-pressed="true"], .st-r-p[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .15rem var(--accent-d); }
 .st-kopf .st-export{ margin-left:auto; }
+.st-stufe-wahl{ white-space:nowrap; }
+/* enger Kopf (Hochformat): Rückweg und Speichern dürfen zweizeilig werden, der Titel behält seinen Platz */
+.st-kopf > .st-zurueck, .st-kopf > .st-export{ flex:0 1 auto; min-width:0; line-height:1.15; }
+.st-kopf > .st-titel-k{ flex:0 0 auto; max-width:min(16rem, 34vw); }
 .st-auftrag{ padding:.35rem .7rem; border-radius:.8rem; background:#fff8dc; border:.12rem solid #e6cf7a; }
 .st-auftrag-t{ margin:0; flex:1 1 auto; }
 .st-auftrag-zeile{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
@@ -96,10 +104,34 @@
 .st-titel-in{ font:inherit; font-size:1.2rem; padding:.5rem; border:.12rem solid #b9c2c9; border-radius:.5rem; }
 .st-figleiste{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
 .st-kartenliste{ flex:1; min-height:0; overflow:auto; }
+/* Auftrag 15: Steuerkreuz, Antwortfeld, Zähler, Knöpfe und Textfelder, Szenen, Stufen */
+.st-steuer{ display:flex; gap:.3rem; flex:none; }
+.st-steuer[hidden]{ display:none; }
+.st-eingabe .st-steuer .btn.st-pfeil{ flex:none; width:3rem; min-height:3rem; padding:0; display:grid; place-items:center; }
+.st-frage-box{ display:flex; flex-direction:column; gap:.3rem; padding:.4rem .6rem; border-radius:.8rem; background:#eef6ff; border:.15rem solid #2a62b8; }
+.st-frage-box[hidden]{ display:none; }
+.st-frage-t{ margin:0; font-weight:700; }
+.st-antwort-zeile{ display:flex; gap:.4rem; }
+.st-antwort-in{ flex:1; min-width:0; min-height:3rem; padding:.2rem .6rem; font:inherit; font-size:1.2rem; border:.12rem solid #8a9399; border-radius:.5rem; }
+.st-zaehler{ display:flex; flex-wrap:wrap; gap:.3rem .5rem; }
+.st-zaehler[hidden]{ display:none; }
+.st-z{ display:inline-flex; align-items:baseline; gap:.4rem; padding:.1rem .6rem; border-radius:.4rem; background:#7a4f24; color:#fff; }
+.st-z-wert{ min-width:1.6em; padding:0 .3rem; border-radius:.3rem; background:#fff; color:#2f3437; text-align:center; }
+.st-fig.is-knopf .st-figbild, .st-fig.is-textfeld .st-figbild{ width:3rem; }
+.st-stufen{ align-items:center; }
+.st-stufe-l{ font-weight:700; margin-right:.1rem; }
+.st-stufen .st-stufe-k{ min-width:2.75rem; padding-left:.4rem; padding-right:.4rem; }
+.st-szenen{ display:flex; flex-direction:column; gap:.5rem; }
+.st-szene{ display:grid; grid-template-columns:5rem minmax(0, 1fr) auto auto; align-items:center; gap:.5rem; }
+.st-szene-bild svg{ border-radius:.3rem; }
+.st-szene-name{ font-weight:700; text-align:left; }
+
 /* Hochformat: Bühne oben, Eingabe und Figuren daneben; darunter Auftrag und Programm */
 @media (orientation: portrait), (max-width: 760px){
   .st-haupt{ grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); }
-  .st-ausgabe{ order:-1; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas:"titel titel" "buehne eingabe" "buehne figs"; align-items:start; gap:.4rem .7rem; }
+  .st-ausgabe{ order:-1; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas:"titel titel" "buehne eingabe" "buehne figs" "antwort antwort" "zaehler zaehler"; align-items:start; gap:.4rem .7rem; }
+  .st-ausgabe .st-frage-box{ grid-area:antwort; }
+  .st-ausgabe .st-zaehler{ grid-area:zaehler; }
   .st-ausgabe > .st-bh{ grid-area:titel; }
   .st-ausgabe .st-buehne-feld{ grid-area:buehne; flex:none; }
   .st-ausgabe .st-buehne-feld .bu-wrap{ width:100%; height:auto; }

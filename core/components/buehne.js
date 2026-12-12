@@ -18,7 +18,7 @@
        { ereignis, verlauf, zustand, takte, ende }.
    LA.Buehne.ansicht(host, projekt, { tempo, ton, onFeld, onFigur, b, h }) → SVG-Bühne: set(projekt), ereignis(e), takt(), tempo(ms),
        waehleFeld(an), zeichen([{ x, y, text }]) (Buchstaben auf Feldern, z. B. Antworten „Wo ist …?“).
-       onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld).
+       onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld; gibt onFigur false zurück, doch onFeld). onZaehler(name, wert).
    LA.Buehne.lauf(ansicht, projekt, opts) → Interpreter mit Zeitgeber; jede Figur mit eigenem Programm, alle starten gleichzeitig
      (opts.onFrage(e): eine Figur fragt; die Antwort geht mit ip.antwort(text) zurück)
        (opts.start === false: noch nichts starten, Ereignisse mit ip.start(ereignis))
@@ -489,7 +489,7 @@
       return best;
     }
     klick(e) {
-      if (this.o.onFigur) { const id = this.figurNahe(e); if (id != null) { this.o.onFigur(id); return; } }
+      if (this.o.onFigur) { const id = this.figurNahe(e); if (id != null && this.o.onFigur(id) !== false) return; }   // false: wie ein Feld behandeln
       const ort = this.feldBei(e);
       if (!ort) return;
       if (!this.o.onFeld) return;

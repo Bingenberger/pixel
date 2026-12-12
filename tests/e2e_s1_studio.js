@@ -18,7 +18,8 @@ const stored = (page, s) => page.evaluate(k => JSON.parse(localStorage.getItem(k
 const gast = async page => { await page.locator('.profile-tile', { hasText: 'Gast' }).click(); await page.locator('.st').waitFor(); };
 const figur = (page, name) => page.locator('.st-figuren .st-fig', { hasText: name });
 /** Block aus der Palette antippen, dann die Einfügestelle (nur Antippen, D14). */
-const KAT = { gehe: 'bewegung', gehenach: 'bewegung', drehe: 'bewegung', gehezu: 'bewegung', sage: 'aussehen', ton: 'aussehen', warte: 'aussehen', zeige: 'aussehen', verstecke: 'aussehen', wiederhole: 'wiederholung', immer: 'wiederholung' };
+const KAT = { gehe: 'bewegung', gehenach: 'bewegung', drehe: 'bewegung', gehezu: 'bewegung', sage: 'aussehen', ton: 'aussehen', warte: 'aussehen', zeige: 'aussehen', verstecke: 'aussehen', wiederhole: 'wiederholung', immer: 'wiederholung',
+  sende: 'ereignis', szene: 'buehne', falls: 'entscheidung', bis: 'entscheidung', setze: 'zaehler', aendere: 'zaehler', frage: 'app', setzetext: 'app' };
 async function lege(page, b, stelle) {
   await page.locator(`.st-editor .bl-reiter-k[data-kat="${KAT[b]}"]`).click();
   await page.locator(`.st-editor .bl-palette .bl-vorlage[data-b="${b}"]`).click();
@@ -154,9 +155,13 @@ async function run(browser, name, tmp) {
 
   section('Auftragskarten: Ausprobieren mit Vorhersage');
   await page.locator('.st-karten-k').click();
-  eq(await page.locator('.st-karte').count(), 12, 'zwölf Karten (je Stufe sechs)');
-  eq(await page.locator('.st-karte:disabled').count(), 6, 'Stufe 2 ist noch gesperrt');
-  ok((await page.locator('.st-kartenliste').textContent()).includes('Schaffe zuerst alle Karten von Stufe 1'), 'Hinweis zur Freischaltung');
+  eq(await page.locator('.st-stufe-r').count(), 6, 'Reiter für sechs Stufen');
+  eq(await page.locator('.st-karte').count(), 6, 'sechs Karten der Stufe 1');
+  eq(await page.locator('.st-stufe-r.is-gesperrt').count(), 5, 'Stufen 2 bis 6 noch gesperrt');
+  await page.locator('.st-stufe-r[data-stufe="2"]').click();
+  eq(await page.locator('.st-karte:disabled').count(), 6, 'Stufe 2: Karten gesperrt');
+  ok((await page.locator('.st-gesperrt').textContent()).includes('Schaffe zuerst alle Karten von Stufe 1'), 'Hinweis zur Freischaltung');
+  await page.locator('.st-stufe-r[data-stufe="1"]').click();
   if (full) await shotAll(page, 'karten');
   await page.locator('.st-karte[data-karte="s1a"]').click();
   ok((await page.locator('.st-auftrag').textContent()).includes('Hallo, Pixel!'), 'Karte über dem Programm');
@@ -167,7 +172,7 @@ async function run(browser, name, tmp) {
   await laufEnde(page);
   ok((await page.locator('.st-auftrag').textContent()).includes('Schau noch einmal genau hin: nach rechts'), 'Rückmeldung ohne „falsch“ (D5)');
   eq((await stored(page)).app.studio.karten, { s1a: 1 }, 'Karte geschafft');
-  eq(await page.evaluate(() => LA.embed.lastMessage), { type: 'ggs-lernapp-done', version: 1, app: 's1', mode: 'studio', anteil: 1 / 12 }, 'K2: Fertig-Meldung mit Anteil der Karten');
+  eq(await page.evaluate(() => LA.embed.lastMessage), { type: 'ggs-lernapp-done', version: 1, app: 's1', mode: 'studio', anteil: 1 / 36 }, 'K2: Fertig-Meldung mit Anteil der Karten');
 
   section('Auftragskarten: Verändern prüft das Ergebnis');
   await page.locator('.st-kopf .st-zurueck').click();
@@ -200,10 +205,13 @@ async function run(browser, name, tmp) {
   eq(Object.keys((await stored(page)).app.studio.karten).length, 6, 'alle sechs Karten der Stufe 1 geschafft');
   await page.locator('.st-kopf .st-zurueck').click();
   await page.locator('.st-karten-k').click();
+  eq(await page.locator('.st-stufe-r[aria-pressed="true"]').getAttribute('data-stufe'), '2', 'Karten zeigen die neue Stufe 2');
   eq(await page.locator('.st-karte:disabled').count(), 0, 'Stufe 2 freigeschaltet');
   await page.locator('.st-karte[data-karte="s2a"]').click();
   eq(await page.locator('.st-editor .bl-vorlage[data-b="wiederhole"]').count(), 1, 'Stufe 2: Wiederholung in der Palette');
+  await page.locator('.st-stufe-wahl').click();
   eq(await page.locator('.st-stufe-k').count(), 2, 'Stufe lässt sich wählen');
+  await page.locator('.dialog .btn', { hasText: 'Abbrechen' }).click();
   await page.locator('.st-kopf .st-zurueck').click();
   await page.locator('.st-neu').click();
   eq(await page.locator('.st-stufe-w').count(), 2, 'neues Projekt: Wahl aus den freigeschalteten Stufen');
@@ -219,7 +227,7 @@ async function run(browser, name, tmp) {
   await page.locator('.t-body select').first().selectOption({ label: 'Gast' });
   const rv = page.locator('.t-review[data-mode="studio"]');
   await rv.waitFor();
-  ok((await rv.textContent()).includes('6 von 12 Auftragskarten geschafft'), 'Zahl der geschafften Karten');
+  ok((await rv.textContent()).includes('6 von 36 Auftragskarten geschafft'), 'Zahl der geschafften Karten');
   ok((await rv.locator('.st-r-p').count()) >= 5, 'alle Projekte mit Vorschaubild');
   await rv.locator('.st-r-p', { hasText: 'Im Park' }).first().click();
   eq(await rv.locator('.bl-palette').count(), 0, 'keine Palette: nichts zum Ändern');
@@ -232,6 +240,145 @@ async function run(browser, name, tmp) {
   await page.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; });
   if (full) await shotAll(page, 'lehrkraft_ansehen');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
+  section('Version 2 (Auftrag 15): Stufen 3 bis 6, Beispielprojekte laufen');
+  ctx = await newContext(browser, { reducedMotion: 'reduce' }); page = await newPage(ctx);
+  await page.goto(URL0);
+  await gast(page);
+  await page.evaluate(() => { const a = LA.shell.session.pdata.app; a.studio = a.studio || { liste: [], karten: {}, n: 1 }; a.studio.karten = a.studio.karten || {};
+    for (const k of LA.app.KARTEN) if (k.stufe <= 5) a.studio.karten[k.id] = 1; LA.shell.save(); });
+  await page.reload(); await gast(page);
+  const bu = (sel, fn) => page.$eval(sel, fn);
+  const figurPos = id => page.$eval(`.st-buehne-feld .bu-figur[data-id="${id}"]`, g => g.getAttribute('transform'));
+  const karteAuf = async id => {
+    if (await page.locator('.st-kopf .st-zurueck').count()) await page.locator('.st-kopf .st-zurueck').click();
+    if (!(await page.locator('.st-kartenliste').count())) await page.locator('.st-karten-k').click();
+    await page.locator(`.st-stufe-r[data-stufe="${id[1]}"]`).click();
+    await page.locator(`.st-karte[data-karte="${id}"]`).click();
+    await page.locator('.st-werk').waitFor();
+  };
+  const warteText = (sel, re) => page.waitForFunction(([s, r]) => { const e = document.querySelector(s); return e && new RegExp(r).test(e.textContent); }, [sel, re], { timeout: 10000 });
+  await page.locator('.st-karten-k').click();
+  eq(await page.locator('.st-stufe-r.is-gesperrt').count(), 0, 'alle sechs Stufen freigeschaltet');
+  eq(await page.locator('.st-stufe-r[aria-pressed="true"]').getAttribute('data-stufe'), '6', 'zuerst die Stufe mit offenen Karten');
+
+  // Klick-Spiel (Stufe 3): Programmteil „Wenn ich angetippt werde“, Antippen während des Laufs
+  await karteAuf('s3c');
+  ok(await page.locator('.st-editor .bl-skript-neu').isVisible(), 'Stufe 3: Knopf „Neuer Programmteil“');
+  eq(await page.locator('.st-editor .bl-skript .bl-ereignis').allTextContents().then(l => l.map(x => x.replace(/Wenn [^:]*$/, '').trim() || x)).then(l => l.length), 2, 'Katze: zwei Programmteile');
+  await lege(page, 'sage', '0.tue.1');
+  await text(page, '0.tue.1', 'Miau!');
+  await page.locator('.st-start').click();
+  await warteText('.st-info', 'wartet');
+  ok(await page.locator('.st-stopp').isEnabled(), 'Klick-Spiel wartet auf Eingaben (Stopp bleibt an)');
+  await feld(page, 4, 6);
+  await page.waitForFunction(() => [...document.querySelectorAll('.bu-blase[visibility="visible"] text')].some(t => t.textContent === 'Miau!'), null, { timeout: 10000 });
+  ok(true, 'Katze antippen: „Miau!“');
+  const s3c = await stored(page);
+  ok(Object.values(s3c.app).some(x => x && x.karte && x.karte.id === 's3c' && x.karte.erledigt.includes(0)), 'Auftrag „Miau“ abgehakt (gespeichert)');
+  await feld(page, 7, 2);                                                                     // Knopf „Alle“ (6 bis 8)
+  ok(true, 'Knopf „Alle“ gedrückt');
+  await page.locator('.st-stopp').click();
+  ok(await page.locator('.st-start').isEnabled(), 'Stopp beendet das Klick-Spiel');
+
+  // Fang-Spiel (Stufe 4): Steuerkreuz und Pfeiltasten bewegen Pixel
+  await karteAuf('s4c');
+  ok(await page.locator('.st-steuer').isHidden(), 'Steuerkreuz erst beim Lauf');
+  const vorher = await figurPos('f1');
+  await page.locator('.st-start').click();
+  ok(await page.locator('.st-steuer').isVisible(), 'Steuerkreuz sichtbar, solange das Spiel läuft');
+  await page.locator('.st-pfeil[data-r="oben"]').click();
+  await page.waitForFunction(v => document.querySelector('.st-buehne-feld .bu-figur[data-id="f1"]').getAttribute('transform') !== v, vorher, { timeout: 10000 });
+  ok(true, 'Pfeil auf dem Bildschirm: Pixel geht');
+  const mitte = await figurPos('f1');
+  await page.locator('.st-buehne-feld').click({ position: { x: 2, y: 2 } }).catch(() => {});
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(v => document.querySelector('.st-buehne-feld .bu-figur[data-id="f1"]').getAttribute('transform') !== v, mitte, { timeout: 10000 });
+  ok(true, 'Pfeiltaste der Tastatur: Pixel geht');
+  if (full) await shotAll(page, 'fang_spiel');
+  await page.locator('.st-stopp').click();
+
+  // Zähl-App (Stufe 5): Knöpfe ändern den Zähler, die Anzeige zeigt ihn
+  await karteAuf('s5c');
+  ok((await page.locator('.st-zaehler').textContent()).includes('Anzahl'), 'Zähleranzeige mit „Anzahl“');
+  await page.locator('.st-start').click();
+  await warteText('.st-info', 'wartet');
+  for (let i = 0; i < 3; i++) { await feld(page, 3, 3); await warteText('.st-z[data-z="Anzahl"] .st-z-wert', '^' + (i + 1) + '$'); }
+  ok(true, '„+1“ dreimal: Zähler 3');
+  await feld(page, 7, 3);
+  await warteText('.st-z[data-z="Anzahl"] .st-z-wert', '^0$');
+  ok(true, '„0“: Zähler wieder 0');
+  await page.locator('.st-stopp').click();
+
+  // Würfel-App (Stufe 6): Knopf, Zufall, Textfeld
+  await karteAuf('s6d');
+  await page.locator('.st-fig-neu').click();
+  ok(await page.locator('.st-textfeld-neu').isVisible() && await page.locator('.st-knopf-neu').isVisible(), 'Stufe 6: Knopf und Textfeld im Figurendialog');
+  await page.locator('.dialog .btn', { hasText: 'Abbrechen' }).click();
+  await page.locator('.st-start').click();
+  await warteText('.st-info', 'wartet');
+  await feld(page, 3, 3);
+  await page.waitForFunction(() => /^[1-6]$/.test((document.querySelector('.st-buehne-feld .bu-tf-text') || {}).textContent || ''), null, { timeout: 10000 });
+  ok(true, 'Würfeln: das Textfeld zeigt 1 bis 6');
+  await page.locator('.st-stopp').click();
+
+  // Quiz (Stufe 6): Frage, Antwort, Punkte im Textfeld
+  await karteAuf('s6c');
+  await page.locator('.st-start').click();
+  await page.locator('.st-frage-box').waitFor({ state: 'visible', timeout: 10000 });
+  ok((await page.locator('.st-frage-t').textContent()).includes('3 + 4'), 'Quiz: die Frage steht unter der Bühne');
+  if (full) await shotAll(page, 'quiz_frage');
+  await page.locator('.st-antwort-in').fill(' 7 ');
+  await page.locator('.st-antwort-ok').click();
+  await page.waitForFunction(() => [...document.querySelectorAll('.bu-blase[visibility="visible"] text')].some(t => t.textContent === 'Richtig!'), null, { timeout: 10000 });
+  await laufEnde(page);
+  eq(await page.locator('.st-buehne-feld .bu-tf-text').textContent(), '1', 'Quiz: Textfeld zeigt 1 Punkt');
+  ok(await page.locator('.st-frage-box').isHidden(), 'Antwortfeld wieder zu');
+
+  // Selbst bauen (Stufe 3): Knopf anlegen, neuer Programmteil „Wenn Knopf … gedrückt“, Szene anlegen
+  await page.locator('.st-kopf .st-zurueck').click();
+  await page.locator('.st-neu').click();
+  await page.locator('.st-stufe-w[data-stufe="3"]').click();
+  await page.locator('.st-fig-neu').click();
+  await page.locator('.st-knopf-neu').click();
+  await page.locator('.st-name-in').fill('Los');
+  await page.keyboard.press('Enter');
+  eq(await page.locator('.st-fig.is-knopf').count(), 1, 'Knopf „Los“ angelegt');
+  await feld(page, 2, 2);
+  await figur(page, 'Pixel').click();
+  await page.locator('.st-editor .bl-skript-neu').click();
+  await page.locator('.bl-overlay .bl-w', { hasText: 'Wenn Knopf Los gedrückt' }).click();
+  await lege(page, 'gehe', '1.tue.0');
+  const st15 = await stored(page);
+  const pNeu = st15.app['p:' + st15.app.studio.liste[0]];
+  eq(pNeu.figuren[0].programm.skripte[1], { wenn: { typ: 'knopf', name: 'Los' }, tue: [{ b: 'gehe', n: 1 }] }, 'Programmteil gespeichert');
+  eq(pNeu.figuren[1].start, { x: 2, y: 2, r: 'rechts' }, 'Knopf versetzt');
+  const vorP = await figurPos(pNeu.figuren[0].id);
+  await page.locator('.st-start').click();
+  await warteText('.st-info', 'wartet');
+  await feld(page, 3, 2);
+  await page.waitForFunction(([id, v]) => document.querySelector(`.st-buehne-feld .bu-figur[data-id="${id}"]`).getAttribute('transform') !== v, [pNeu.figuren[0].id, vorP], { timeout: 10000 });
+  ok(true, 'eigener Knopf bewegt Pixel');
+  await page.locator('.st-stopp').click();
+  await page.locator('.st-szenen-k').click();
+  await page.locator('.st-szene-neu').click();
+  eq(await page.locator('.st-szene').count(), 2, 'zweite Szene');
+  await page.locator('.st-szene[data-i="1"] .st-szene-name').click();
+  await page.locator('.st-name-in').fill('Wald');
+  await page.keyboard.press('Enter');
+  await page.locator('.st-szene[data-i="1"] .st-szene-hg').click();
+  await page.locator('.st-hgbild[data-hg="wald"]').click();
+  eq((await stored(page)).app['p:' + st15.app.studio.liste[0]].szenen, [{ name: 'Szene 1', hintergrund: 'wiese' }, { name: 'Wald', hintergrund: 'wald' }], 'Szene „Wald“ mit Hintergrund');
+  await page.locator('.st-szenen-dlg .btn-primary').click();
+  await lege(page, 'szene', '0.tue.0').catch(async () => { await page.locator('.st-editor .bl-reiter-k[data-kat="buehne"]').click(); await page.locator('.st-editor .bl-vorlage[data-b="szene"]').click(); await page.locator('.st-editor .bl-stelle[data-stelle="0.tue.0"]').click(); });
+  await page.locator('.st-editor [data-key="f:0.tue.0:name"]').click();
+  ok((await page.locator('.bl-overlay .bl-chip').allTextContents()).includes('Wald'), 'Name der Szene zur Wahl');
+  await page.locator('.bl-overlay .bl-chip', { hasText: 'Wald' }).click();
+  eq((await stored(page)).app['p:' + st15.app.studio.liste[0]].figuren[0].programm.skripte[0].tue[0], { b: 'szene', name: 'Wald' }, '„wechsle zu Szene Wald“');
+  if (full) await shotAll(page, 'stufe3_eigenes');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
   section('Ohne reduzierte Bewegung: Figuren laufen Schritt für Schritt');

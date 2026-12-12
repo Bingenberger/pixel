@@ -636,8 +636,9 @@
         if (wahl) Object.assign(kopf, { type: 'button' }), kopf.dataset.skript = i, kopf.dataset.key = 'e:' + i, kopf.setAttribute('aria-label', txt + ' – ' + t('bl.ev.wahl'));
         if (this.o.karten) Object.assign(kopf, { title: txt }), kopf.setAttribute('role', wahl ? 'button' : 'img'), wahl || kopf.setAttribute('aria-label', txt);
         const sk = h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
-        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1)
-          kopf.after(h('button', { type: 'button', class: 'bl-knopf bl-skript-weg', 'data-skript-weg': i, 'aria-label': t('bl.skript.weg', { name: txt }), title: t('bl.skript.weg', { name: txt }), html: SYM.weg }));
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1) sk.classList.add('has-weg');
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1)                // Papierkorb am Ende des Teils: überdeckt nie den Kopf
+          sk.append(h('button', { type: 'button', class: 'bl-knopf bl-skript-weg', 'data-skript-weg': i, 'aria-label': t('bl.skript.weg', { name: txt }), title: t('bl.skript.weg', { name: txt }), html: SYM.weg }));
         return sk;
       }));
       if (wahl && this.o.skriptNeu) {
