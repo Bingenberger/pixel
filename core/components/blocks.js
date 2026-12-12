@@ -42,7 +42,8 @@
     ereignis:     { farbe: '#f2c94c', tinte: '#2f2600', form: 'hut' },
     buehne:       { farbe: '#b0336f', tinte: '#ffffff', form: 'fahne' },
     entscheidung: { farbe: '#0f7a7a', tinte: '#ffffff', form: 'spitz' },
-    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' }
+    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' },
+    app:          { farbe: '#37474f', tinte: '#ffffff', form: 'tafel' }
   };
 
   /* ---------- Symbole (24 × 24, Strich in Schriftfarbe) ---------- */
@@ -66,6 +67,8 @@
     bis: S('<path d="M12 3l9 9-9 9-9-9z"/><path d="M9 12h6"/><path d="M12.5 9.5L15 12l-2.5 2.5"/>'),
     setze: S('<path d="M9 3L7 21"/><path d="M17 3l-2 18"/><path d="M4 9h17"/><path d="M3 15h17"/>'),
     aendere: S('<path d="M12 4v10"/><path d="M7 9h10"/><path d="M7 19h10"/>'),
+    frage: S('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12"/><circle cx="12" cy="14" r=".5" fill="currentColor"/>'),
+    setzetext: S('<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 9.5h8"/><path d="M12 9.5v6"/>'),
     unbekannt: S('<path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7V15"/><circle cx="12" cy="19" r=".7" fill="currentColor"/>'),
     start: S('<path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5" fill="currentColor"/>'),
     angetippt: S('<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/>'),
@@ -110,6 +113,8 @@
       case 'bis': return { bed: VORGABE_BED(), tue: [] };
       case 'setze': return { z: t('bl.vorgabe.zaehler'), n: 0 };
       case 'aendere': return { z: t('bl.vorgabe.zaehler'), n: 1 };
+      case 'frage': return { text: t('bl.vorgabe.frage') };
+      case 'setzetext': return { feld: t('bl.vorgabe.textfeld'), text: t('bl.vorgabe.text') };
       default: return {};
     }
   }
@@ -138,6 +143,7 @@
     if (!def) return v == null ? '?' : String(v);
     if (def.art === 'wert') return wertText(v);
     if (def.art === 'text') return '„' + (v == null ? '' : String(v)) + '“';
+    if (def.art === 'textwert') return istObj(v) && v.z != null ? String(v.z) : '„' + (v == null ? '' : String(v)) + '“';   // Text oder Zähler
     if (def.art === 'bed') return bedText(v);
     if (def.art === 'name') return k === 'was' && v === 'rand' ? t('bl.w.rand') : String(v == null ? '?' : v);
     if (def.art === 'wahl') {
@@ -1004,13 +1010,13 @@
         return;
       }
       // Text und Namen über die Gerätetastatur
-      const max = def.art === 'text' ? P().GRENZEN.text : P().GRENZEN.name;
-      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name') });
+      const istText = def.art === 'text' || def.art === 'textwert', max = istText ? P().GRENZEN.text : P().GRENZEN.name;
+      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null || istObj(v) ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(istText ? 'bl.f.text' : 'bl.f.name') });
       const ok = h('button', { type: 'button', class: 'bl-w bl-ja', text: t('bl.ok') });
       const fertig = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
       ok.addEventListener('click', fertig);
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } });
-      zu = this.dialog(t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name'), h('div', { class: 'bl-textfeld' }, inp, ok), zurueck);
+      zu = this.dialog(t(istText ? 'bl.f.text' : 'bl.f.name'), h('div', { class: 'bl-textfeld' }, inp, ok), zurueck);
       inp.focus(); inp.select();
     }
 

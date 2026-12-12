@@ -32,6 +32,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-block[data-form="kante"]{ border-radius:.3rem; }
 .bl-block[data-form="hut"], .bl-ereignis{ border-radius:1.5rem 1.5rem .3rem .3rem; }
 .bl-block[data-form="fahne"]{ border-radius:.3rem 1.5rem .3rem 1.5rem; }
+.bl-block[data-form="tafel"]{ border-radius:.3rem; box-shadow:inset .45rem 0 0 rgba(255,255,255,.45); }   /* App-Bausteine: Tafel mit hellem Rand links */
 .bl-block[data-form="ecke"] .bl-kopf{ border-radius:0; clip-path:polygon(.7rem 0,calc(100% - .7rem) 0,100% .7rem,100% calc(100% - .7rem),calc(100% - .7rem) 100%,.7rem 100%,0 calc(100% - .7rem),0 .7rem); padding-inline:.9rem; }
 .bl-block[data-form="spitz"] > .bl-kopf{ border-radius:0; clip-path:polygon(1rem 0,calc(100% - 1rem) 0,100% 50%,calc(100% - 1rem) 100%,1rem 100%,0 50%); padding-inline:1.3rem; }
 .bl-block[data-kat="unbekannt"]{ --k:#c3c7cb; --kt:#2f3437; }

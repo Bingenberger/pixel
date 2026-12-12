@@ -56,14 +56,15 @@ test('Format: Beispiel aus der Spezifikation ist gültig', () => {
   assert.strictEqual(LA.Programm.knoten(BEISPIEL, [0, 'tue', 9]), null);
 });
 
-test('Format: Katalog umfasst die Blöcke der Stufen 1 bis 5 aus 5.5', () => {
+test('Format: Katalog umfasst die Blöcke der Stufen 1 bis 6 aus 5.5', () => {
   const st = id => LA.Programm.BLOECKE[id].stufe;
   assert.deepStrictEqual(Object.keys(LA.Programm.BLOECKE).sort(),
-    ['aendere', 'bis', 'drehe', 'falls', 'gehe', 'gehenach', 'gehezu', 'immer', 'sage', 'sende', 'setze', 'szene', 'ton', 'verstecke', 'warte', 'wiederhole', 'zeige']);
+    ['aendere', 'bis', 'drehe', 'falls', 'frage', 'gehe', 'gehenach', 'gehezu', 'immer', 'sage', 'sende', 'setze', 'setzetext', 'szene', 'ton', 'verstecke', 'warte', 'wiederhole', 'zeige']);
   assert.deepStrictEqual(['gehe', 'gehenach', 'drehe', 'gehezu', 'sage', 'ton', 'warte', 'zeige', 'verstecke'].map(st), [1, 1, 1, 1, 1, 1, 1, 1, 1]);
-  assert.deepStrictEqual(['wiederhole', 'immer', 'sende', 'szene', 'falls', 'bis', 'setze', 'aendere'].map(st), [2, 2, 3, 3, 4, 4, 5, 5]);
+  assert.deepStrictEqual(['wiederhole', 'immer', 'sende', 'szene', 'falls', 'bis', 'setze', 'aendere', 'frage', 'setzetext'].map(st), [2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
   assert.deepStrictEqual(Object.keys(LA.Programm.EREIGNISSE).sort(), ['angetippt', 'knopf', 'nachricht', 'start', 'szene', 'taste']);
-  assert.deepStrictEqual(Object.keys(LA.Programm.BEDINGUNGEN).sort(), ['beruehrt', 'frei', 'muenze', 'zaehler']);
+  assert.deepStrictEqual(Object.keys(LA.Programm.BEDINGUNGEN).sort(), ['antwort', 'beruehrt', 'frei', 'muenze', 'zaehler']);
+  assert.strictEqual(LA.Programm.BEDINGUNGEN.antwort.stufe, 6);
   for (const [id, d] of Object.entries(LA.Programm.BLOECKE)) assert.ok(d.kat && d.felder, id);
 });
 
@@ -382,6 +383,63 @@ test('Werte: Zähler und Zufall in Zahlenfeldern; Zähler bleiben ganzzahlig und
   assert.notStrictEqual(f(3), f(4));
 });
 
+/* ---------- Stufe 6: App-Bausteine ---------- */
+test('Format: frage, Antwort-Bedingung und setze Text gültig; Text des Textfelds ist ein Text oder ein Zähler', () => {
+  const ok = prog(skript([B('frage', { text: 'Wie heißt du?' }), B('falls', { bed: { t: 'antwort', text: 'Pixel' } }, [B('sage', { text: 'Hallo!' })]),
+    B('setzetext', { feld: 'Anzeige', text: 'Hallo' }), B('setze', { z: 'Punkte', n: 3 }), B('setzetext', { feld: 'Anzeige', text: { z: 'Punkte' } })]));
+  assert.deepStrictEqual(LA.Programm.pruefe(ok), []);
+  assert.deepStrictEqual(LA.Programm.pruefe(ok, { stufe: 6 }), []);
+  assert.ok(LA.Programm.pruefe(ok, { stufe: 5 }).some(x => /frage/.test(x) && /Stufe 6/.test(x)));
+  assert.ok(LA.Programm.pruefe(ok, { stufe: 5 }).some(x => /antwort/.test(x) && /Stufe 6/.test(x)));
+  const probleme = p => LA.Programm.pruefe(p);
+  assert.ok(probleme(prog(skript([B('setzetext', { feld: 'Anzeige', text: { zufall: [1, 6] } })]))).some(x => /Text/.test(x)), 'Zufall nur über einen Zähler');
+  assert.ok(probleme(prog(skript([B('setzetext', { feld: '', text: 'x' })]))).some(x => /Namen/.test(x)));
+  assert.ok(probleme(prog(skript([B('frage', { text: 'x'.repeat(41) })]))).some(x => /40 Zeichen/.test(x)));
+  assert.ok(probleme(prog(skript([B('setze', { z: 'a', n: 1 }), B('setzetext', { feld: 'A', text: { z: 'b' } }), B('setzetext', { feld: 'A', text: { z: 'c' } }), B('setzetext', { feld: 'A', text: { z: 'd' } })]))).some(x => /4 Zähler/.test(x)), 'Zähler im Text zählen mit');
+  assert.ok(probleme(prog(skript([B('falls', { bed: { t: 'antwort', text: 5 } }, [])]))).some(x => /Text/.test(x)));
+});
+
+test('frage: das Skript wartet auf die Antwort, andere laufen weiter; ohne Antwort zählt kein Takt', () => {
+  const welt = Welt.create();
+  const ablauf = [], ende = [];
+  const ip = LA.Interp.create(prog(skript([B('frage', { text: 'Wie viel ist 3 + 4?' }),
+    B('falls', { bed: { t: 'antwort', text: '7' } }, [B('sage', { text: 'richtig' })], [B('sage', { text: 'falsch' })])]),
+  skript([B('gehe', { n: 1 }), B('gehe', { n: 1 })])), welt, { automatisch: false, maxSchritte: 20,
+    onSchritt: s => ablauf.push(s.aktiv.map(a => (a.wartet ? '~' : '') + a.pfad.join('.'))), onEnde: e => ende.push(e) });
+  ip.start({ typ: 'start' });
+  ip.bisZumEnde();
+  assert.deepStrictEqual(welt.log.filter(l => l[1] === 'frage').map(l => l[2].text), ['Wie viel ist 3 + 4?'], 'die Welt stellt die Frage');
+  assert.deepStrictEqual(ablauf, [['0.tue.0', '1.tue.0'], ['~0.tue.0', '1.tue.1']], 'das zweite Skript läuft weiter');
+  assert.deepStrictEqual([ip.zustand().status, ip.zustand().fragt, ende.length], ['laeuft', true, 0], 'wartet, ohne zu enden');
+  for (let i = 0; i < 50; i++) ip.schritt();
+  assert.strictEqual(ende.length, 0, 'Warten auf die Antwort zählt nicht gegen maxSchritte');
+  assert.strictEqual(ablauf.length, 2, 'beim Warten ohne andere Skripte kein Takt');
+  ip.antwort('  7 ');
+  ip.bisZumEnde();
+  assert.strictEqual(welt.figuren.pixel.sagt, 'richtig');
+  assert.deepStrictEqual([ip.zustand().antwort, ip.zustand().fragt, ende.map(e => e.grund)], ['  7 ', false, ['fertig']]);
+  BENUTZT.b.add('frage'); BENUTZT.bed.add('antwort');
+});
+
+test('Antwort vergleichen: ohne Groß/klein und Leerzeichen am Rand; Welt kann gleich antworten (Simulation)', () => {
+  const p = prog(skript([B('frage', { text: 'Name?' }), B('falls', { bed: { t: 'antwort', text: 'Pixel Käfer' } }, [B('sage', { text: 'ja' })], [B('sage', { text: 'nein' })])]));
+  const mit = a => lauf(p, { antworten: [a] }).fig.sagt;
+  assert.strictEqual(mit('pixel   käfer'), 'ja');
+  assert.strictEqual(mit(' PIXEL KÄFER '), 'ja');
+  assert.strictEqual(mit('Pixel'), 'nein');
+  assert.strictEqual(lauf(prog(skript([B('falls', { bed: { t: 'antwort', text: '' } }, [B('sage', { text: 'leer' })])]))).fig.sagt, 'leer', 'vor der ersten Frage ist die Antwort leer');
+});
+
+test('setze Text von Textfeld: Text oder Wert eines Zählers', () => {
+  const r = lauf(prog(skript([B('setzetext', { feld: 'Anzeige', text: 'Los!' }), B('setze', { z: 'Würfel', n: { zufall: [1, 6] } }),
+    B('setzetext', { feld: 'Anzeige', text: { z: 'Würfel' } }), B('setzetext', { feld: 'Anzeige', text: { z: 'Neu' } })])));
+  const texte = r.welt.log.filter(l => l[1] === 'setzetext').map(l => l[2]);
+  assert.deepStrictEqual(texte[0], { feld: 'Anzeige', text: 'Los!' });
+  assert.ok(/^[1-6]$/.test(texte[1].text) && texte[1].text === String(r.ip.zustand().zaehler['Würfel']), 'Zähler als Text');
+  assert.strictEqual(texte[2].text, '0', 'unbekannter Zähler: 0');
+  BENUTZT.b.add('setzetext');
+});
+
 /* ---------- Unbekannte Blöcke, Fehler der Welt ---------- */
 test('unbekannte Blöcke werden übersprungen (ohne Takt), unbekannte Ereignisse starten nie', () => {
   const p = prog(skript([B('fliege', { n: 2 }), B('gehe', { n: 1 }), B('drehe', { r: 'oben' }), B('wiederhole', { n: 2 }, [B('zaubere'), B('drehe', { r: 'rechts' })])]),
@@ -542,7 +600,7 @@ test('1000 zufällige Programme (auch kaputte) laufen ohne Ausnahme und sind wie
   assert.ok(gestoppt > 10, 'einige laufen gegen eine Wand (' + gestoppt + ')');
 });
 
-test('Abdeckung: jeder Block der Stufen 1–5, jede Bedingung und jedes Ereignis ist getestet', () => {
+test('Abdeckung: jeder Block der Stufen 1–6, jede Bedingung und jedes Ereignis ist getestet', () => {
   for (const id of Object.keys(LA.Programm.BLOECKE)) assert.ok(BENUTZT.b.has(id), 'Block ohne Test: ' + id);
   for (const id of ['frei', 'beruehrt']) BENUTZT.bed.add(id);                     // in den Tests oben über die Test-Welt geprüft
   for (const id of Object.keys(LA.Programm.BEDINGUNGEN)) assert.ok(BENUTZT.bed.has(id), 'Bedingung ohne Test: ' + id);

@@ -2,6 +2,7 @@
    zwischen Feldern und einer oder mehreren Figuren. Erfüllt die Welt-Schnittstelle von core/components/interp.js:
      tue(name, args, ctx)  → undefined | { takte, stopp }      (Befehle der Figur)
      frage(t, args, ctx)   → true/false                       (Abfragen in Bedingungen)
+   opts.antworten: Antworten auf „frage“ der Reihe nach (sonst wartet das Skript auf ip.antwort)
    Jede Aktion steht in welt.log, damit Tests den Ablauf genau vergleichen können. */
 'use strict';
 
@@ -42,6 +43,8 @@ function create(opts) {
         case 'zeige': f.sichtbar = true; return;
         case 'verstecke': f.sichtbar = false; return;
         case 'szene': welt.szene = args.name; return;
+        case 'frage': return o.antworten && o.antworten.length ? { antwort: o.antworten.shift() } : { frage: true };   // ohne Antworten: warten
+        case 'setzetext': return;
         default: throw new Error('Test-Welt kennt ' + name + ' nicht');
       }
     },

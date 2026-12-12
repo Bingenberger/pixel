@@ -4,9 +4,13 @@
    ip.start(ereignis)   Skripte starten, deren „wenn“ passt ({ typ: "start" } beendet vorher alles, was läuft)
    ip.schritt()         genau einen Takt ausführen (Schritt-Lauf, auch pausiert)
    ip.pause(), ip.weiter(), ip.stopp(), ip.zustand(), ip.bisZumEnde() (ohne Zeitgeber, für Prüfung und Tests)
+   ip.antwort(text)     Antwort auf „frage“: wartende Skripte laufen weiter (Stufe 6). Solange nur gefragt wird, läuft kein Takt
+                        (zählt nicht gegen maxSchritte); zustand().fragt sagt, ob ein Skript wartet.
 
    programm: ein Programm ({ v, skripte }) oder für mehrere Figuren [{ figur, programm }, …].
-   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene
+   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene,
+                                                                    setzetext ({ feld, text }), frage ({ text } → { antwort } sofort oder
+                                                                    { frage: true }: das Skript wartet, bis ip.antwort(text) kommt)
              frage(t, args, ctx) → true/false                      Abfragen: frei, beruehrt
              zaehler(name, wert, ctx)                              optional: Anzeige der Zähler
              ctx = { figur, skript }. „stopp“ (z. B. "wand") beendet den Lauf: Laufzeitfehler sind Ereignisse der Welt, kein Absturz.
@@ -59,6 +63,8 @@
       return 0;
     }
     const ganz = (v, a, b) => clamp(Math.round(wert(v)), a, b);
+    let antwort = '';
+    const norm = x => String(x == null ? '' : x).trim().replace(/\s+/g, ' ').toLowerCase();
     const ctx = th => ({ figur: th.sk.figur, skript: th.sk.index });
 
     function bedingung(bed, th) {
@@ -71,6 +77,7 @@
         }
         case 'frei': return !!welt.frage('frei', { wo: bed.wo }, ctx(th));
         case 'beruehrt': return typeof bed.was === 'string' && !!welt.frage('beruehrt', { was: bed.was }, ctx(th));
+        case 'antwort': return norm(antwort) === norm(bed.text);
       }
       return false;
     }
@@ -115,7 +122,7 @@
         const neu = neuerThread(sk), alt = threads.findIndex(t => t.sk === sk);
         if (alt >= 0) threads[alt] = neu; else threads.push(neu);
       }
-      threads = threads.filter(t => t.naechst || t.schlaf > 0);
+      threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
       return n;
     }
 
@@ -166,12 +173,16 @@
             case 'sage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
             case 'ton': args = { ton: block.ton }; break;
             case 'szene': args = { name: typeof block.name === 'string' ? block.name : '' }; break;
+            case 'frage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
+            case 'setzetext': args = { feld: typeof block.feld === 'string' ? block.feld : '',
+              text: typeof block.text === 'string' ? block.text.slice(0, P.GRENZEN.text) : String(block.text && typeof block.text.z === 'string' ? zaehler[block.text.z] || 0 : '') }; break;
             default: args = {};
           }
           const res = welt.tue(b, args, ctx(th));
           if (b === 'szene') warteschlange.push({ typ: 'szene', name: args.name });
           if (res && Number.isFinite(res.takte)) r.takte = Math.max(1, Math.round(res.takte));
           if (res && res.stopp) r.stopp = res.stopp;
+          if (b === 'frage') { if (res && typeof res.antwort === 'string') antwort = res.antwort; else th.fragt = true; }
         }
       }
       return r;
@@ -185,11 +196,14 @@
       if (typeof o.onEnde === 'function') o.onEnde(Object.assign({ takt }, info));
     }
 
+    const nurFragen = () => threads.length > 0 && threads.every(t => t.fragt);
     function takt1() {
+      if (nurFragen()) return;                                   // alle warten auf eine Antwort: kein Takt
       takt++; laufTakte++;
       const aktiv = [];
       let ende = null, fehler = null;
       for (const th of threads.slice()) {
+        if (th.fragt) { aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         if (th.schlaf > 0) { th.schlaf--; aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         const nx = th.naechst;
         if (!nx) continue;
@@ -205,7 +219,7 @@
         th.naechst = naechster(th);
       }
       if (!ende && !fehler) {
-        threads = threads.filter(t => t.naechst || t.schlaf > 0);
+        threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
         const evs = warteschlange; warteschlange = [];
         for (const ev of evs) armiere(ev);
       }
@@ -223,7 +237,7 @@
     }
 
     function plane() {
-      if (!o.automatisch || timer || status !== 'laeuft') return;
+      if (!o.automatisch || timer || status !== 'laeuft' || nurFragen()) return;   // wartet auf eine Antwort: ip.antwort plant weiter
       const ms = typeof o.taktMs === 'function' ? o.taktMs() : o.taktMs;
       timer = setTimeout(() => { timer = null; if (status !== 'laeuft') return; takt1(); plane(); }, Math.max(0, +ms || 0));
     }
@@ -248,8 +262,13 @@
       pause() { if (status === 'laeuft') { status = 'pausiert'; if (timer) { clearTimeout(timer); timer = null; } } },
       weiter() { if (status === 'pausiert') { status = 'laeuft'; plane(); } },
       stopp() { if (status === 'laeuft' || status === 'pausiert') beende('gestoppt', { grund: 'stopp' }); },
+      antwort(text) {
+        antwort = String(text == null ? '' : text).slice(0, P.GRENZEN.text);
+        for (const th of threads) th.fragt = false;
+        plane();
+      },
       bisZumEnde() {
-        for (let i = 0; i < 1e6 && status === 'laeuft'; i++) takt1();
+        for (let i = 0; i < 1e6 && status === 'laeuft' && !nurFragen(); i++) takt1();
         return api.zustand();
       },
       zustand() {
@@ -258,7 +277,7 @@
           if (th.schlaf > 0) aktiv.push(Object.assign({}, th.akt, { wartet: true }));
           else if (th.naechst) aktiv.push({ skript: th.sk.index, figur: th.sk.figur, pfad: th.naechst.pfad, b: th.naechst.block.b, wartet: false });
         }
-        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler) };
+        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler), antwort, fragt: threads.some(t => t.fragt) };
       }
     };
     return api;

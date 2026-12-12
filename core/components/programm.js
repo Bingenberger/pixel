@@ -1,4 +1,4 @@
-/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 5 (5.5).
+/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 6 (5.5).
    Ein Format für Lernapps, Studio, Heft-Lösungen und Tests:
      { v: 1, skripte: [ { wenn: { typ: "start" }, tue: [ { b: "gehe", n: 2 }, … ] } ] }
    LA.Programm.laden(json|objekt) → { programm, unbekannt: [pfade], probleme: [texte] }   wirft nie; Kopie, die Vorlage bleibt unverändert
@@ -37,7 +37,9 @@
     falls:      { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue', 'sonst'], kinderOpt: ['sonst'] },
     bis:        { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue'] },
     setze:      { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
-    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } }
+    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
+    frage:      { stufe: 6, kat: 'app', felder: { text: { art: 'text' } } },                       // frage „…“ und merke die Antwort
+    setzetext:  { stufe: 6, kat: 'app', felder: { feld: { art: 'name' }, text: { art: 'textwert' } } }   // setze Text von Textfeld auf Text oder Zähler
   };
   const EREIGNISSE = {
     start:     { stufe: 1, felder: {} },
@@ -51,7 +53,8 @@
     beruehrt: { stufe: 4, felder: { was: { art: 'name' } } },               // "rand" oder Name einer Figur
     frei:     { stufe: 4, felder: { wo: wahl(['vorn', 'links', 'rechts']) } },
     muenze:   { stufe: 4, felder: {} },
-    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } }
+    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } },
+    antwort:  { stufe: 6, felder: { text: { art: 'text' } } }                // die Antwort ist „…“ (ohne Groß/klein, Leerzeichen am Rand)
   };
   const STUFE_WERTCHIPS = 5;                                              // Zähler und Zufall in Zahlenfeldern
 
@@ -162,6 +165,11 @@
           else if (k === 'z') zaehler.add(v);
         }
         if (f.art === 'text' && (typeof v !== 'string' || v.length > GRENZEN.text)) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`);
+        if (f.art === 'textwert') {                                          // Text des Textfelds: ein Text oder ein Zähler (5.5, Stufe 6)
+          if (typeof v === 'string') { if (v.length > GRENZEN.text) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`); }
+          else if (wertArt(v) === 'zaehler') zaehler.add(v.z);
+          else out.push(`${wo}: ${was} „${k}“ ist ein Text oder ein Zähler.`);
+        }
         if (f.art === 'bed') bedingung(v, wo);
         if (f.art === 'wert') {
           const a = wertArt(v);
