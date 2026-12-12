@@ -1,0 +1,1129 @@
+{
+ "datei_eule-grau": {
+  "datei": "datei_eule-grau.svg",
+  "mime": "image/svg+xml",
+  "w": 152,
+  "h": 132,
+  "sha256": "9b4c607d058054cb28e7f7ca3c251026d7daf66054188b74c2d9bb15dcd33b7c"
+ },
+ "datei_eule-lila": {
+  "datei": "datei_eule-lila.svg",
+  "mime": "image/svg+xml",
+  "w": 152,
+  "h": 132,
+  "sha256": "7f0057830f5dd600782366635afdf538dfaead629aa1cc93e64f5d1589284a89"
+ },
+ "datei_fuchs": {
+  "datei": "datei_fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 152,
+  "h": 132,
+  "sha256": "94852670a36d3d26baf74264baba55ae4c8f89abf76564235caf23688edc1031"
+ },
+ "datei_qr": {
+  "datei": "datei_qr.svg",
+  "mime": "image/svg+xml",
+  "w": 24,
+  "h": 24,
+  "sha256": "509c779ce216125a70b09e81ff3c409ce2cb99a6e4a5bbfc2e137e059860450b"
+ },
+ "datei_smileys": {
+  "datei": "datei_smileys.svg",
+  "mime": "image/svg+xml",
+  "w": 330,
+  "h": 100,
+  "sha256": "1e9b3cc104da7067c1ec02f2a028bc901ce4f00c9d5a51fddeb7f3230b4c6256"
+ },
+ "datei_stern": {
+  "datei": "datei_stern.svg",
+  "mime": "image/svg+xml",
+  "w": 100,
+  "h": 100,
+  "sha256": "3c5df11f809ee1c2db0a39f6b32ed0ebaa2909e9fa884f99d7bbeec9079864d7"
+ },
+ "karte_06baf582d6": {
+  "datei": "karte_06baf582d6.png",
+  "mime": "image/png",
+  "w": 464,
+  "h": 464,
+  "sha256": "2f3f4975019ef62da24b4e129b7f1ad11a97e066ef8f29e384f3828f47132959"
+ },
+ "karte_173e17a608": {
+  "datei": "karte_173e17a608.png",
+  "mime": "image/png",
+  "w": 464,
+  "h": 464,
+  "sha256": "115b4d746dfff39e5a1832362d84c6b6f34172002dc321dfa833733ed951c294"
+ },
+ "karte_4eceb62585": {
+  "datei": "karte_4eceb62585.png",
+  "mime": "image/png",
+  "w": 908,
+  "h": 560,
+  "sha256": "dd1256683cfb1b1457f957b4357941c7570a02146b7d3ffebf079ba33950823e"
+ },
+ "karte_5f9fe11597": {
+  "datei": "karte_5f9fe11597.png",
+  "mime": "image/png",
+  "w": 1376,
+  "h": 560,
+  "sha256": "5e1ffec6d9e58482d6032ba31ed6ab594242069f5045c42caf8c351f67aea7ea"
+ },
+ "karte_68d2dde90f": {
+  "datei": "karte_68d2dde90f.png",
+  "mime": "image/png",
+  "w": 464,
+  "h": 464,
+  "sha256": "586e4ff40876b778e61bab088c27cd37da009db2a2976c6bb9efc36fae3f3094"
+ },
+ "karte_a7feb6e7a0": {
+  "datei": "karte_a7feb6e7a0.png",
+  "mime": "image/png",
+  "w": 948,
+  "h": 464,
+  "sha256": "3fdebfd63aaf5ee4938e0ecd9a252fd2539d07c3179d99d85a31b72f88dd7a10"
+ },
+ "karte_ac54339bfc": {
+  "datei": "karte_ac54339bfc.png",
+  "mime": "image/png",
+  "w": 1920,
+  "h": 464,
+  "sha256": "31cea59e5f36bd0379fc8cc2e1990854cb61a3d7d0c027c5ee73216c52bc681e"
+ },
+ "karte_adf0222405": {
+  "datei": "karte_adf0222405.png",
+  "mime": "image/png",
+  "w": 948,
+  "h": 464,
+  "sha256": "80281d1de8793414c6a49d8a83a59e2aa1fa18e6746c21f4dccda44159df5580"
+ },
+ "karte_bb7c870897": {
+  "datei": "karte_bb7c870897.png",
+  "mime": "image/png",
+  "w": 284,
+  "h": 464,
+  "sha256": "7c941d12793ebd7be8e38a78e09ad084f50084411b1bf3d223fc09cf65e02134"
+ },
+ "pixel_pixel_freut_rechts": {
+  "datei": "pixel_pixel_freut_rechts.svg",
+  "mime": "image/svg+xml",
+  "w": 110,
+  "h": 110,
+  "sha256": "1d1362e1b895dc6ae42b54bac50a13d841ea28a951c79beaec9fe47eb6dd917c"
+ },
+ "pixel_pixel_freut_unten": {
+  "datei": "pixel_pixel_freut_unten.svg",
+  "mime": "image/svg+xml",
+  "w": 110,
+  "h": 110,
+  "sha256": "037dfc67dfa4546db36475fd753b9538fa86bf34654f730551ccf34377684d3d"
+ },
+ "pixel_pixel_ruhig_rechts": {
+  "datei": "pixel_pixel_ruhig_rechts.svg",
+  "mime": "image/svg+xml",
+  "w": 110,
+  "h": 110,
+  "sha256": "f02b274216730fd2b5f697549ca9e1179c47d2204d5563a18914e36bf9fcf11b"
+ },
+ "prog_m1-ankommen-1_programm": {
+  "datei": "prog_m1-ankommen-1_programm.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "9f6514a90e3f888468c65c6aa38be19edd727bd5c28284ee6ef83205a4ebf597"
+ },
+ "prog_m1-ankommen-2_programm": {
+  "datei": "prog_m1-ankommen-2_programm.png",
+  "mime": "image/png",
+  "w": 2228,
+  "h": 464,
+  "sha256": "2c0a26cec356684b6073bcc551c7b38b3910ddd5e1704cfa7330508bd718f031"
+ },
+ "prog_m1-ankommen-3_programm": {
+  "datei": "prog_m1-ankommen-3_programm.png",
+  "mime": "image/png",
+  "w": 2712,
+  "h": 464,
+  "sha256": "9509948408d5aa50dec91043cd0f0c802221c090da17d656f6c28c25021cdde5"
+ },
+ "prog_m1-einstieg_loesung": {
+  "datei": "prog_m1-einstieg_loesung.png",
+  "mime": "image/png",
+  "w": 2228,
+  "h": 464,
+  "sha256": "3389c429111ae8e6b798bc25bc1141288ee6c4b3d9d1dabe1faff309719ab604"
+ },
+ "prog_m1-kurz_loesung": {
+  "datei": "prog_m1-kurz_loesung.png",
+  "mime": "image/png",
+  "w": 4652,
+  "h": 464,
+  "sha256": "6400da2dcac1791333e123652d40662a721df55aac46f9fd65e20146b155ddb6"
+ },
+ "prog_m1-sammeln_loesung": {
+  "datei": "prog_m1-sammeln_loesung.png",
+  "mime": "image/png",
+  "w": 3196,
+  "h": 464,
+  "sha256": "c9edab2cadaafcb8fdd3886c908aebec27c8f6ee69c2d8216b312b2d63bbe9b2"
+ },
+ "prog_m1-schreiben-F_loesung": {
+  "datei": "prog_m1-schreiben-F_loesung.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "9f6514a90e3f888468c65c6aa38be19edd727bd5c28284ee6ef83205a4ebf597"
+ },
+ "prog_m1-schreiben-Fuchs_loesung": {
+  "datei": "prog_m1-schreiben-Fuchs_loesung.png",
+  "mime": "image/png",
+  "w": 2712,
+  "h": 464,
+  "sha256": "44afc220cd4efc2d56b1ab59be632662dbc276a05ddaeddab37d404915ac3cc4"
+ },
+ "prog_m1-schreiben-S_loesung": {
+  "datei": "prog_m1-schreiben-S_loesung.png",
+  "mime": "image/png",
+  "w": 2712,
+  "h": 464,
+  "sha256": "949d73ec528ca57579d5546a00da76605d24b8f67f16407cfd361f291135f090"
+ },
+ "prog_m1-sicht-1_programm": {
+  "datei": "prog_m1-sicht-1_programm.png",
+  "mime": "image/png",
+  "w": 772,
+  "h": 464,
+  "sha256": "1705424ba51a50b229a93b00c54222cb9597286cc2b154c8b306a2ec22715120"
+ },
+ "prog_m1-sicht-2_programm": {
+  "datei": "prog_m1-sicht-2_programm.png",
+  "mime": "image/png",
+  "w": 772,
+  "h": 464,
+  "sha256": "ac13ccf3684c6a196ab3775b5928f2f1d4165c1f215419f6fbf17139502ae79b"
+ },
+ "prog_m1-sicht-3_programm": {
+  "datei": "prog_m1-sicht-3_programm.png",
+  "mime": "image/png",
+  "w": 772,
+  "h": 464,
+  "sha256": "1705424ba51a50b229a93b00c54222cb9597286cc2b154c8b306a2ec22715120"
+ },
+ "prog_m1-sicht-weg_programm": {
+  "datei": "prog_m1-sicht-weg_programm.png",
+  "mime": "image/png",
+  "w": 2712,
+  "h": 464,
+  "sha256": "c3fd370ef7662f20d62bd7c7f5d568b4fac97f9273723ce871daa27929d0670e"
+ },
+ "prog_m2-einstieg_loesung": {
+  "datei": "prog_m2-einstieg_loesung.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "0be6b61373c4b305701e571c524d8702ff551ff1144676c609bdca1c20271942"
+ },
+ "prog_m2-einstieg_programm": {
+  "datei": "prog_m2-einstieg_programm.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "03dd6d3eeafd60001ec0ff111f9a6cdf34e975400e198ce89b406f79084066ce"
+ },
+ "prog_m2-fehler-F_loesung": {
+  "datei": "prog_m2-fehler-F_loesung.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "ae0cafe76c16a5b02ae8c7d1dd24d7e35ce1d892d067cc43f34b30af5d41fdee"
+ },
+ "prog_m2-fehler-F_programm": {
+  "datei": "prog_m2-fehler-F_programm.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "eb6085e93722427bf0f0af6e2659c4657eb493d38f7f1c10fff12f8621527f13"
+ },
+ "prog_m2-fehler-Fuchs_loesung": {
+  "datei": "prog_m2-fehler-Fuchs_loesung.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "f3348e10f8d114607bcfe87c8d8289099e8b236dd962d503460b751f455db781"
+ },
+ "prog_m2-fehler-Fuchs_programm": {
+  "datei": "prog_m2-fehler-Fuchs_programm.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "214a81ad51d3ab3107e4a91356dbad04e88ae81f50dfe21ffcc9d1a9649bd206"
+ },
+ "prog_m2-fehler-S_loesung": {
+  "datei": "prog_m2-fehler-S_loesung.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "05f70dbcae9dc41fd96d24f5c17ee08917b00fe625d4ba5d71005348e1085cb3"
+ },
+ "prog_m2-fehler-S_programm": {
+  "datei": "prog_m2-fehler-S_programm.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "b8613d45f86185086b0ba7e26c0eb51ef8e3d2432af9d3ff00da90b3f9113ce8"
+ },
+ "prog_m2-laeuft-1_programm": {
+  "datei": "prog_m2-laeuft-1_programm.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "3b693e86a849a5e4408e02d002d20c9f54a340d15d17bc67610dc7832cb8d0c1"
+ },
+ "prog_m2-laeuft-2_programm": {
+  "datei": "prog_m2-laeuft-2_programm.png",
+  "mime": "image/png",
+  "w": 1256,
+  "h": 464,
+  "sha256": "872bac21f1b5a4aec867d7b997de95f02a90b8598b18d047edea79e55ff411dd"
+ },
+ "prog_m2-laeuft-3_programm": {
+  "datei": "prog_m2-laeuft-3_programm.png",
+  "mime": "image/png",
+  "w": 772,
+  "h": 464,
+  "sha256": "614bee5a71053b8f4793909e88169294903788893e9a6180f36808d030a2dff9"
+ },
+ "prog_m2-zwei_loesung": {
+  "datei": "prog_m2-zwei_loesung.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "b47306f1c28d089110088da6a7a07b3295cd675ade6e8a9c0efd047348fd9882"
+ },
+ "prog_m2-zwei_programm": {
+  "datei": "prog_m2-zwei_programm.png",
+  "mime": "image/png",
+  "w": 1740,
+  "h": 464,
+  "sha256": "7f7164e72b7ba42ebe20a78b85881f453b17ebb239853de32ae482d0a19ddd93"
+ },
+ "prog_m3-baue-F_loesung": {
+  "datei": "prog_m3-baue-F_loesung.png",
+  "mime": "image/png",
+  "w": 1684,
+  "h": 560,
+  "sha256": "84670a8af3f7ca3333df27cf7db30cf8280fff3d7f6dbbcada92be8faaf6950d"
+ },
+ "prog_m3-baue-Fuchs_loesung": {
+  "datei": "prog_m3-baue-Fuchs_loesung.png",
+  "mime": "image/png",
+  "w": 1684,
+  "h": 560,
+  "sha256": "06de6607f10a53b4d39a75ef5146b41acb725b438c59e243adbf6b4bdb324b6b"
+ },
+ "prog_m3-baue-S_loesung": {
+  "datei": "prog_m3-baue-S_loesung.png",
+  "mime": "image/png",
+  "w": 3108,
+  "h": 560,
+  "sha256": "97552ff70f65834e25976a8f2897367d43d081b32f9e73c7c11a0a7155090947"
+ },
+ "prog_m3-doppelt-baue_loesung": {
+  "datei": "prog_m3-doppelt-baue_loesung.png",
+  "mime": "image/png",
+  "w": 3068,
+  "h": 660,
+  "sha256": "baa57f02ed58a939a7ecbe16cba667dc0311da06015c3451a33448c5fce84e58"
+ },
+ "prog_m3-doppelt-malt_programm": {
+  "datei": "prog_m3-doppelt-malt_programm.png",
+  "mime": "image/png",
+  "w": 2596,
+  "h": 660,
+  "sha256": "9249f4b4e89365c041d81ee5f052ae6ea3674b0d60b95e7588cdc20d0c7a0276"
+ },
+ "prog_m3-malt-1_programm": {
+  "datei": "prog_m3-malt-1_programm.png",
+  "mime": "image/png",
+  "w": 1684,
+  "h": 560,
+  "sha256": "a29bbcfed018f92a4262f7c8e6636e0d0ed4d9e5e68a77633a9362180d8bb997"
+ },
+ "prog_m3-malt-2_programm": {
+  "datei": "prog_m3-malt-2_programm.png",
+  "mime": "image/png",
+  "w": 2624,
+  "h": 560,
+  "sha256": "c31877c7c6c0a60036a46dc1500fb279433b9598cd15a36f6c540f8c8566a4cb"
+ },
+ "prog_m3-malt-3_programm": {
+  "datei": "prog_m3-malt-3_programm.png",
+  "mime": "image/png",
+  "w": 1684,
+  "h": 560,
+  "sha256": "b163a80301dc46f7c8c1bff2434ef84836f0a975c85304deacb19addbb98a217"
+ },
+ "prog_m3-muster-1_loesung": {
+  "datei": "prog_m3-muster-1_loesung.png",
+  "mime": "image/png",
+  "w": 1684,
+  "h": 560,
+  "sha256": "a29bbcfed018f92a4262f7c8e6636e0d0ed4d9e5e68a77633a9362180d8bb997"
+ },
+ "prog_m3-muster-1_programm": {
+  "datei": "prog_m3-muster-1_programm.png",
+  "mime": "image/png",
+  "w": 3196,
+  "h": 464,
+  "sha256": "2e3fe9f1edfa764bdc4bdd1bb4c08f9faa7972a2ef5f221394d504d222a19361"
+ },
+ "prog_m3-muster-2_loesung": {
+  "datei": "prog_m3-muster-2_loesung.png",
+  "mime": "image/png",
+  "w": 2624,
+  "h": 560,
+  "sha256": "c31877c7c6c0a60036a46dc1500fb279433b9598cd15a36f6c540f8c8566a4cb"
+ },
+ "prog_m3-muster-2_programm": {
+  "datei": "prog_m3-muster-2_programm.png",
+  "mime": "image/png",
+  "w": 4168,
+  "h": 464,
+  "sha256": "9e3473e2029b3e7c7342de5b346e8940acd3113a0bdb999f63a1f6c9703751d7"
+ },
+ "qr_a1_alltag_anleitung": {
+  "datei": "qr_a1_alltag_anleitung.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "94cd57d7cd268ca9112a61158f903764d31520aa1e7916aac7a46ee1da8938b8"
+ },
+ "qr_a1_alltag_befolgen": {
+  "datei": "qr_a1_alltag_befolgen.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "66532505040c53e298176507119cbd9dd12b1f948111d17b149f9c39cb9a247c"
+ },
+ "qr_a1_alltag_fehlt": {
+  "datei": "qr_a1_alltag_fehlt.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "f7403120697f4425f54c93f78379195d647101397f10593eb1b1ece365cf9417"
+ },
+ "qr_a1_alltag_ordnen": {
+  "datei": "qr_a1_alltag_ordnen.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "b83da83dfaf1726801ca3aa3b1262acc8e62776a6c245c2a2ed3e6dffdb2e166"
+ },
+ "qr_r1_wege_ankommen": {
+  "datei": "qr_r1_wege_ankommen.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "40c4c22e0cef5cea7f89caf784cd38f52940a2f155fc85089e6f48d297f35281"
+ },
+ "qr_r1_wege_kurz_Fuchs": {
+  "datei": "qr_r1_wege_kurz_Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "a09af32f99a7389985410f51e78cf605bdf4eca74cfdec618758f680591cc8f7"
+ },
+ "qr_r1_wege_legen": {
+  "datei": "qr_r1_wege_legen.svg",
+  "mime": "image/svg+xml",
+  "w": 41,
+  "h": 41,
+  "sha256": "d333ad1a8640e6c225542e4269c5688a23e6395c475814ddecaca1d7c62f8c07"
+ },
+ "qr_r1_wege_partner": {
+  "datei": "qr_r1_wege_partner.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "a04000feed2859052e7d1107f06ab037fd685da54137312c27ef5673ced8e372"
+ },
+ "qr_r1_wege_sammeln": {
+  "datei": "qr_r1_wege_sammeln.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "4a18d6a4f467df84e067931b11d951dd0b28747fab2215c2f6e898aa075ff96d"
+ },
+ "qr_r1_wege_welches": {
+  "datei": "qr_r1_wege_welches.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "1dfc2de987126fa07c80c49856c516420850b23b4d88a0ddc8f157508ed6cd52"
+ },
+ "qr_r2_fehlersuche_laeuft": {
+  "datei": "qr_r2_fehlersuche_laeuft.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "3262b036401612eb57e9c2c3d44cd652dff1bfd14b6a16b24ba445bd2a265a3e"
+ },
+ "qr_r2_fehlersuche_reparieren": {
+  "datei": "qr_r2_fehlersuche_reparieren.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "49937d54785968efa29b5555885953b9cd34f9c28af23dff8ed8ff8cca8e9527"
+ },
+ "qr_r2_fehlersuche_zeigen": {
+  "datei": "qr_r2_fehlersuche_zeigen.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "52a60d26f13ef39df707caff8b5b91e906208b1f0e8d3f4da49cbf555f88905b"
+ },
+ "qr_r2_fehlersuche_zwei_Fuchs": {
+  "datei": "qr_r2_fehlersuche_zwei_Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "c73707bec22e7d538af9533237bff7402d210ee16310dd0cb9fec65ed34f9122"
+ },
+ "qr_r3_wiederholung_baue": {
+  "datei": "qr_r3_wiederholung_baue.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "2b4466380e71fe23c42153fdb35881e18e5e7ea911079eafff885e47cc7bd373"
+ },
+ "qr_r3_wiederholung_doppelt_Fuchs": {
+  "datei": "qr_r3_wiederholung_doppelt_Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "aa652e8c938f930e95ac2c3c5b38750ad085c8074789121908bce5726718410e"
+ },
+ "qr_r3_wiederholung_kuerzer": {
+  "datei": "qr_r3_wiederholung_kuerzer.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "db935b9d5fe70b44dec9c40ead163a3744434e8e092b1404a7bca9889d69a3e1"
+ },
+ "qr_r3_wiederholung_malt": {
+  "datei": "qr_r3_wiederholung_malt.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "5fd40c2fc183ea293b431fe7f14383a2727e8658ea6a9adad5c91697a75de81c"
+ },
+ "qr_r3_wiederholung_muster": {
+  "datei": "qr_r3_wiederholung_muster.svg",
+  "mime": "image/svg+xml",
+  "w": 45,
+  "h": 45,
+  "sha256": "3057ed0a581bef184d99ae6336d2427db33d76f48e1cd382b3e058ac1af0949c"
+ },
+ "sym_wiederhole_-ffffff": {
+  "datei": "sym_wiederhole_-ffffff.svg",
+  "mime": "image/svg+xml",
+  "w": 24,
+  "h": 24,
+  "sha256": "92347c7b20e18528b4ab7a40ce3ed6c69e8ad615c89cce4c89ae3c2db417a2d1"
+ },
+ "symbol_apfel": {
+  "datei": "symbol_apfel.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "5751e70651aa03ecc5f59b76a2e49bef24ab04b9f04537da3e2ed2881c775e63"
+ },
+ "symbol_backofen": {
+  "datei": "symbol_backofen.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "df563bea819fa288d424e1e5198d4d181a36486b72df772091ea3345d2f8c4c9"
+ },
+ "symbol_becher": {
+  "datei": "symbol_becher.svg",
+  "mime": "image/svg+xml",
+  "w": 3072,
+  "h": 3072,
+  "sha256": "68ee4c0ba75980ef1c91cd13f87a40110b56309644cdd7d244b407abe892eec3"
+ },
+ "symbol_blume": {
+  "datei": "symbol_blume.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "6d18b433df0d5eb952f48d3de4c37592439d0981bc8d99f95acf6dbd33bfb32a"
+ },
+ "symbol_brief": {
+  "datei": "symbol_brief.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "042e7e2472b38fe119b2919369607e1e0f0a14910ca58351de418473387d4c71"
+ },
+ "symbol_briefkasten": {
+  "datei": "symbol_briefkasten.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "1fdd67000a70d3ed04b0f029dc64bc7cd7dc38687f1b1f598b826cdee1c01aea"
+ },
+ "symbol_briefmarke": {
+  "datei": "symbol_briefmarke.png",
+  "mime": "image/png",
+  "w": 128,
+  "h": 128,
+  "sha256": "6174adb16cc87e6b0ffe6a5c41bba147a74edf6bc5d58e25cc5eed2e196a452e"
+ },
+ "symbol_brot": {
+  "datei": "symbol_brot.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "5b9f565a893cadc22193909723612d806623eedd94e4a8cbe8652922da9ebde5"
+ },
+ "symbol_butter": {
+  "datei": "symbol_butter.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "d2e311b204e6fb36cb0df517f478903771248a47eb001ab93f6d2c4b9a3a52ff"
+ },
+ "symbol_ei": {
+  "datei": "symbol_ei.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "5780cf03fa2aaf1885cae530b92881fa4d478811dc6443918a4b9d4370fd4742"
+ },
+ "symbol_giesskanne": {
+  "datei": "symbol_giesskanne.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "4f6f2c9d6590436d45b0355688f5210d4fcb6763bd14f0432632cc65c9e4313f"
+ },
+ "symbol_handtuch": {
+  "datei": "symbol_handtuch.png",
+  "mime": "image/png",
+  "w": 128,
+  "h": 128,
+  "sha256": "63e7e82a6f74d94b5fa0a04b9a87a7b294c8b6220a4dfcc7aee277e6c423fb58"
+ },
+ "symbol_hose": {
+  "datei": "symbol_hose.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "1e263a18a31cc1b61c880caafa181412bfb1d51cd353f4ecfc73c6f7a8cf002d"
+ },
+ "symbol_kaese": {
+  "datei": "symbol_kaese.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "f011e1be3e1e36cfa370dc5efc550c510b535d1b8d2f2ed685444f576bc2cfec"
+ },
+ "symbol_kakao-getraenk": {
+  "datei": "symbol_kakao-getraenk.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "37fa85ec01c9c38b38f96513e76b3a70e4960124221baaa33ab028013cf07ad4"
+ },
+ "symbol_kuchen": {
+  "datei": "symbol_kuchen.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "018d28076ef2e7aab5a1feff3cf1e447e3a3438295be52f2b404e14136c92853"
+ },
+ "symbol_loeffel": {
+  "datei": "symbol_loeffel.svg",
+  "mime": "image/svg+xml",
+  "w": 230,
+  "h": 230,
+  "sha256": "e77e4dc70d61091be6b675a1466b55b629585be88bf531051db0edd6171381fe"
+ },
+ "symbol_mehl": {
+  "datei": "symbol_mehl.png",
+  "mime": "image/png",
+  "w": 128,
+  "h": 128,
+  "sha256": "9ddd1e856c0c25283a9547017670e84f8ab50bed883ca252672f02451e85d756"
+ },
+ "symbol_milch": {
+  "datei": "symbol_milch.png",
+  "mime": "image/png",
+  "w": 128,
+  "h": 128,
+  "sha256": "7b01f7a4e56a9f271466cc692011b86b14810d8bf61b940ce4093a91125917fd"
+ },
+ "symbol_samen": {
+  "datei": "symbol_samen.svg",
+  "mime": "image/svg+xml",
+  "w": 1536,
+  "h": 1536,
+  "sha256": "504b6fb2580b0ed497896c2400f6f6d81aef9162b36bc06fd119d1904183b27e"
+ },
+ "symbol_schaufel": {
+  "datei": "symbol_schaufel.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "7dd9a61fdd09b7aa57169bc6605a43900df2a3ed0a60e97f19cce538cec34c5b"
+ },
+ "symbol_schuessel": {
+  "datei": "symbol_schuessel.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "84d47f21be81b556600ef48fea31e2a42772106c73a14fd9342f5aeac210892d"
+ },
+ "symbol_stift": {
+  "datei": "symbol_stift.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "889afe8218ea77db7099ca0862801adf20acd8e74fb7cc148cc7a494e2764e01"
+ },
+ "symbol_teller": {
+  "datei": "symbol_teller.svg",
+  "mime": "image/svg+xml",
+  "w": 512,
+  "h": 512,
+  "sha256": "b908523c07c23cb4818c20e73b7c85fa35c82ae311f92f73ea774c1952d7290b"
+ },
+ "symbol_wasserhahn": {
+  "datei": "symbol_wasserhahn.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "a617239aa0a60018331b1d2fa459d12774c3bf1eeb2eacd1724512b5f5c135a8"
+ },
+ "symbol_zahnbuerste": {
+  "datei": "symbol_zahnbuerste.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "0cada8aab932dd9d9ae526145199753e50b86b83453b375becbfd9c50a4f9259"
+ },
+ "symbol_zahnpasta": {
+  "datei": "symbol_zahnpasta.svg",
+  "mime": "image/svg+xml",
+  "w": 768,
+  "h": 768,
+  "sha256": "d46987d4116f0b9f69961a81e29b962884ba57bdf8223d7b82456fb31c057a72"
+ },
+ "welt_leer5": {
+  "datei": "welt_leer5.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "20e5d36e6a01f1cbe6f09a4fde77584166ff73e5b90f8258ae6f3fcf8644b96a"
+ },
+ "welt_m1-ankommen-1": {
+  "datei": "welt_m1-ankommen-1.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "c773f2fb8829ced9172ca0a0499e9e8b30ed1dd7bff872c0c72642433707fa1a"
+ },
+ "welt_m1-ankommen-1_loesung": {
+  "datei": "welt_m1-ankommen-1_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "0dec717da148bdaa0bff98fc95a4d5742cbc73dc22b9d321f556d340f320a445"
+ },
+ "welt_m1-ankommen-2": {
+  "datei": "welt_m1-ankommen-2.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "2ad0b0eb641f57ac69da603df9d0941a2efcfd73165da1b8f5b684f89856e3ce"
+ },
+ "welt_m1-ankommen-2_loesung": {
+  "datei": "welt_m1-ankommen-2_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "5311c79fd917b49a4cc9c6c522370554301e9200926ad2938efa95fbea91b53a"
+ },
+ "welt_m1-ankommen-3": {
+  "datei": "welt_m1-ankommen-3.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "d675085edd32cd313dbc5cd9fab4b5b05e0d2c93fb19146843d727d26d1a7787"
+ },
+ "welt_m1-ankommen-3_loesung": {
+  "datei": "welt_m1-ankommen-3_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "e29e20fd0b173b752a59a7427a1a429b2ede2ed638151e23c87b97d90ba0f316"
+ },
+ "welt_m1-einstieg": {
+  "datei": "welt_m1-einstieg.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "a6f6d3aac051568604fedcbe92fdfc1b682dbc0afdbbfe03607012b713f4f666"
+ },
+ "welt_m1-kurz": {
+  "datei": "welt_m1-kurz.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "14575c49ed0722c2710832c7cdfd163e3bfe4a53d82b9a2fa9f28c7cebd921d7"
+ },
+ "welt_m1-kurz_loesung": {
+  "datei": "welt_m1-kurz_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "8dec34d677b1f71356df3fa6a142f7e854a95e72da35cc2dd2e6fd98a5868261"
+ },
+ "welt_m1-sammeln": {
+  "datei": "welt_m1-sammeln.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "6d7d11ed807a5d4f527573992f02c9dfb8c52901b563e4bca259c9c272817daf"
+ },
+ "welt_m1-sammeln_loesung": {
+  "datei": "welt_m1-sammeln_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "6a0c778c181a7d935476502b77a042f4714a66177d0ba31b055aeadb33104931"
+ },
+ "welt_m1-schreiben-F": {
+  "datei": "welt_m1-schreiben-F.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "97fb33fe4f4ed84bde27eba6ca832f3932de43e0a1fba315a22f09d0e74b34a5"
+ },
+ "welt_m1-schreiben-F_loesung": {
+  "datei": "welt_m1-schreiben-F_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "420acafbb763a70051f43c9be1b54e043c33f3fefbb4315a3977bbc57fe17ae9"
+ },
+ "welt_m1-schreiben-Fuchs": {
+  "datei": "welt_m1-schreiben-Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "46f96b83080372e53bb3482ea6f5718fa9522575b43920ae04318e33503d7ac4"
+ },
+ "welt_m1-schreiben-Fuchs_loesung": {
+  "datei": "welt_m1-schreiben-Fuchs_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "8605fe32f21065314d77f6d10dc311e8800da88a46e21291544991bf01b18ebd"
+ },
+ "welt_m1-schreiben-S": {
+  "datei": "welt_m1-schreiben-S.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "178c0671cf65039497c8acb21c707519668799d3635e13bf27b5d7de39bd9f8b"
+ },
+ "welt_m1-schreiben-S_loesung": {
+  "datei": "welt_m1-schreiben-S_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "ffa43f2c5f8934b07e8fd566a4551a91c84b2ba5a810b8688f48a8cb2d52f662"
+ },
+ "welt_m1-sicht-1": {
+  "datei": "welt_m1-sicht-1.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "d6ce02a34fbc297563b62a8649d7468bb896cd3c42a1f34b27c0104fbf3ae4b5"
+ },
+ "welt_m1-sicht-1_loesung": {
+  "datei": "welt_m1-sicht-1_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "4d549fc0ad7b175cc1c3e53a7fe5b34df4d30f1b7f2d5e4d26b2e8453e66bcdc"
+ },
+ "welt_m1-sicht-2": {
+  "datei": "welt_m1-sicht-2.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "4d549fc0ad7b175cc1c3e53a7fe5b34df4d30f1b7f2d5e4d26b2e8453e66bcdc"
+ },
+ "welt_m1-sicht-2_loesung": {
+  "datei": "welt_m1-sicht-2_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "d6ce02a34fbc297563b62a8649d7468bb896cd3c42a1f34b27c0104fbf3ae4b5"
+ },
+ "welt_m1-sicht-3": {
+  "datei": "welt_m1-sicht-3.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "a48633f893f538074acc426769f9b429fcaae4039a3da975effcca725877d77f"
+ },
+ "welt_m1-sicht-3_loesung": {
+  "datei": "welt_m1-sicht-3_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 316,
+  "h": 316,
+  "sha256": "8e494f42cffacef6ee0e15023c3c80dc63ec1564baf8007625af8bb170ade934"
+ },
+ "welt_m1-sicht-weg": {
+  "datei": "welt_m1-sicht-weg.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "c773f2fb8829ced9172ca0a0499e9e8b30ed1dd7bff872c0c72642433707fa1a"
+ },
+ "welt_m1-sicht-weg_loesung": {
+  "datei": "welt_m1-sicht-weg_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "96fee83878ad424296c2469c64b05b7841a4de7062877cd4c650ee5cc6d37c26"
+ },
+ "welt_m2-einstieg": {
+  "datei": "welt_m2-einstieg.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "beac96ff9ff3b9c8b800a61685dbd5cfbb32f3d408be58e9f16525e59bb153ed"
+ },
+ "welt_m2-einstieg_loesung": {
+  "datei": "welt_m2-einstieg_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "fa496e61a39e02e29bac60e5e44fcbc0094d362b7f464c15a5ab0e86b130b833"
+ },
+ "welt_m2-fehler-F": {
+  "datei": "welt_m2-fehler-F.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "a6f6d3aac051568604fedcbe92fdfc1b682dbc0afdbbfe03607012b713f4f666"
+ },
+ "welt_m2-fehler-Fuchs": {
+  "datei": "welt_m2-fehler-Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "94b171060abc992e93090a198e187456f6b649a81f1d45da08affead9488d879"
+ },
+ "welt_m2-fehler-S": {
+  "datei": "welt_m2-fehler-S.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "b18b257595b0b3e2e02fe310ab8d5fda4e963c3a7d75f8713dc1b63aeace8bce"
+ },
+ "welt_m2-laeuft-1": {
+  "datei": "welt_m2-laeuft-1.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "a6f6d3aac051568604fedcbe92fdfc1b682dbc0afdbbfe03607012b713f4f666"
+ },
+ "welt_m2-laeuft-1_loesung": {
+  "datei": "welt_m2-laeuft-1_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "8605fe32f21065314d77f6d10dc311e8800da88a46e21291544991bf01b18ebd"
+ },
+ "welt_m2-laeuft-2": {
+  "datei": "welt_m2-laeuft-2.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "2c4da5407583db77f9cd7f0765c74550b6fed959cb8fa7e665ac416205714abf"
+ },
+ "welt_m2-laeuft-2_loesung": {
+  "datei": "welt_m2-laeuft-2_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "0f16fc9b782d576a9b2b252e04c8b33594be0fc7c3b22a542d632af4a0fc38ac"
+ },
+ "welt_m2-laeuft-3": {
+  "datei": "welt_m2-laeuft-3.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "4f038ae70fc3e6bdf958ed5544d35c095f5f5debe515f66532253c8edae24a8e"
+ },
+ "welt_m2-laeuft-3_loesung": {
+  "datei": "welt_m2-laeuft-3_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 416,
+  "h": 416,
+  "sha256": "680b12a8318e2c041d2f6baaf87f4713aefba75df821f060678333077aa4e4a6"
+ },
+ "welt_m2-zwei": {
+  "datei": "welt_m2-zwei.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "550aadf33ea61fa2c0b54b74ec659a49e47f500f4330dfd8b4a0807c076173b4"
+ },
+ "welt_m3-baue-F": {
+  "datei": "welt_m3-baue-F.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "8cd2a14ffeeb5b25fabfe0d016dff47db1866c45a3a943f488b728496d068ccf"
+ },
+ "welt_m3-baue-F_loesung": {
+  "datei": "welt_m3-baue-F_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "04b88b8f093b7df6835d21f49c0bcf5a9d213f593689fe51a9a10eadc132e024"
+ },
+ "welt_m3-baue-Fuchs": {
+  "datei": "welt_m3-baue-Fuchs.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "e790a2cb52780e57a3811b096002fc0f9f0e5a3bede218615a1bdc558a85e9e7"
+ },
+ "welt_m3-baue-Fuchs_loesung": {
+  "datei": "welt_m3-baue-Fuchs_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "933700848acdf3ce36cd2a441adcf18dffed8a4d728918fa634125c4282f59f7"
+ },
+ "welt_m3-baue-S": {
+  "datei": "welt_m3-baue-S.svg",
+  "mime": "image/svg+xml",
+  "w": 616,
+  "h": 416,
+  "sha256": "a58f4bae93d94fb7c58fc24e044feaef8b1fdc9b28f7d4fa2b4d8dde3db769a2"
+ },
+ "welt_m3-baue-S_loesung": {
+  "datei": "welt_m3-baue-S_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 616,
+  "h": 416,
+  "sha256": "6348011485fd8a9e1b84aebd6403c865d10111ea8cd8fc0f48c1ecafb889c310"
+ },
+ "welt_m3-doppelt-baue": {
+  "datei": "welt_m3-doppelt-baue.svg",
+  "mime": "image/svg+xml",
+  "w": 716,
+  "h": 416,
+  "sha256": "76e84c8ad43d5c4ed8dab62e68f5ce845554bc5a741a5baf9653d5d4f1ee5ec5"
+ },
+ "welt_m3-doppelt-baue_loesung": {
+  "datei": "welt_m3-doppelt-baue_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 716,
+  "h": 416,
+  "sha256": "6ba08fc73faf68dc823bc1d148fb4c92fb1675b54adee2cefc9ce3f4ea74c618"
+ },
+ "welt_m3-doppelt-malt": {
+  "datei": "welt_m3-doppelt-malt.svg",
+  "mime": "image/svg+xml",
+  "w": 716,
+  "h": 516,
+  "sha256": "6344f8171b187fbaa8bc03e99d4b96e4e97106114317750a69b3d3dbbff5d8bd"
+ },
+ "welt_m3-doppelt-malt_loesung": {
+  "datei": "welt_m3-doppelt-malt_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 716,
+  "h": 516,
+  "sha256": "accfdeb85ac7c5cb0109f57bf60aa76399e58bf2bfebd5f81b0f96c851579661"
+ },
+ "welt_m3-malt-1": {
+  "datei": "welt_m3-malt-1.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "367e5468f11453929fc2a85e3aef40fbd84b1cb12bd362877863e568aab65af0"
+ },
+ "welt_m3-malt-1_loesung": {
+  "datei": "welt_m3-malt-1_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "56034100222b22333a2fb0138b2904fbb6f3eefb17d5aec8723c04de7be997f7"
+ },
+ "welt_m3-malt-2": {
+  "datei": "welt_m3-malt-2.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 416,
+  "sha256": "2902238a5537a3c07d9cdbebe54d8cc99d713c515dde5d870f38a8983575e908"
+ },
+ "welt_m3-malt-2_loesung": {
+  "datei": "welt_m3-malt-2_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 416,
+  "sha256": "435c737f8032ba19e9eddfb16c38badeef21e84111de332f2c33fbaa2cc05867"
+ },
+ "welt_m3-malt-3": {
+  "datei": "welt_m3-malt-3.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "ca6d4f35441988c4dac6a488907f0e8624fcc450e5832348891c85ad9c44d37b"
+ },
+ "welt_m3-malt-3_loesung": {
+  "datei": "welt_m3-malt-3_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "c09249b4015170af40eff4eaec96c0edfb87d5647925da2b6db5d49710ac1822"
+ },
+ "welt_m3-muster-1": {
+  "datei": "welt_m3-muster-1.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "367e5468f11453929fc2a85e3aef40fbd84b1cb12bd362877863e568aab65af0"
+ },
+ "welt_m3-muster-1_loesung": {
+  "datei": "welt_m3-muster-1_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 516,
+  "sha256": "56034100222b22333a2fb0138b2904fbb6f3eefb17d5aec8723c04de7be997f7"
+ },
+ "welt_m3-muster-2": {
+  "datei": "welt_m3-muster-2.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 416,
+  "sha256": "2902238a5537a3c07d9cdbebe54d8cc99d713c515dde5d870f38a8983575e908"
+ },
+ "welt_m3-muster-2_loesung": {
+  "datei": "welt_m3-muster-2_loesung.svg",
+  "mime": "image/svg+xml",
+  "w": 516,
+  "h": 416,
+  "sha256": "435c737f8032ba19e9eddfb16c38badeef21e84111de332f2c33fbaa2cc05867"
+ }
+}
