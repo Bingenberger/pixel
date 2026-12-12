@@ -519,6 +519,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-ereignis{ display:inline-flex; align-items:center; gap:.4rem; min-height:48px; padding:.3rem .9rem; background:var(--k); color:var(--kt); font-weight:700; }
 .bl-ereignis .bl-sym svg{ width:1.35em; height:1.35em; }
 .bl-ereignis .bl-tk{ display:none; }   /* Kurzform „Wenn Knopf A“ für die Kartenansicht; Apps blenden sie bei Bedarf ein (r4_ereignisse) */
+.bl-feld[data-art="bed"].is-verdeckt{ background:repeating-linear-gradient(135deg, rgba(255,255,255,.95) 0 .4rem, rgba(255,255,255,.7) .4rem .8rem); color:#1d2a33; font-weight:800; }   /* verdeckte Bedingung (Auftrag 13) */
 
 /* Zustände: in der Hand, gehalten, leuchtet (D4), Fehlerstelle (Hilfe 1), gesperrt */
 .bl-block.is-hand{ outline:.22rem dashed var(--focus,#1b63c9); outline-offset:.15rem; }
@@ -1054,6 +1055,7 @@ var LA_DATA = {
   "bl.bd.frei": "das Feld {wo} frei ist",
   "bl.bd.beruehrt": "ich {was} berühre",
   "bl.bd.muenze": "die Münze Kopf zeigt",
+  "bl.bd.verdeckt": "… ?",
   "bl.bd.zaehler": "{z} {op} {n} ist",
   "bl.ev.start": "Wenn Start gedrückt",
   "bl.ev.angetippt": "Wenn ich angetippt werde",
@@ -5537,12 +5539,13 @@ var LA_DATA = {
    opts: layout, palette ([name | Blockvorlage]), stufe (Palette ohne Angabe), maxBloecke, fest ([pfade]), luecken ([pfade]),
          readonly, bedingungen ([bed]), onChange(programm),
          karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title),
-         zahlen (mit karten: Zahlen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
+         zahlen (mit karten: Zahlen und Bedingungen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
          kategorien (Palette nach Kategorie: Reiter mit Farbe, Symbol und Form; sichtbar sind nur die Blöcke einer Kategorie),
          ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“),
          ereignisWahl ([wenn]: Kopf jedes Skripts antippen und das Ereignis aus dieser Liste wählen; Modell: setzeEreignis(i, wenn)),
-         verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“)
+         verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“),
+         bedVerdeckt (true: jede Bedingung zeigt „… ?“, auch im Vorlesetext: „Welche Bedingung fehlt?“; Liste von Pfaden: nur diese Blöcke)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
 (function (g) {
@@ -5695,7 +5698,26 @@ var LA_DATA = {
     return out;
   }
   const verbinde = teile => teile.reduce((s, x, i) => s + (i && !x.an ? ' ' : '') + x.text, '');
+  /** Platzhalter für eine verdeckte Bedingung („Welche Bedingung fehlt?“): nur im Speicher, nie im Programmformat */
+  const BED_VERDECKT = Object.freeze({ t: '?' });
+  /** Kopie des Programms (oder Blocks), in der jede Bedingung verdeckt ist: für Anzeige und Vorlesen mit Option bedVerdeckt.
+      pfade (nur für ein Programm): Liste von Blockpfaden ([skript, 'tue', i, …]); dann nur die Bedingungen dieser Blöcke. */
+  function verdeckeBed(x, pfade) {
+    if (Array.isArray(pfade)) {
+      const p = kopie(x);
+      for (const pf of pfade) { const k = P().knoten(p, pf); if (istObj(k) && istObj(k.bed)) k.bed = BED_VERDECKT; }
+      return p;
+    }
+    if (Array.isArray(x)) return x.map(y => verdeckeBed(y));
+    if (!istObj(x)) return x;
+    const o = {};
+    for (const [k, v] of Object.entries(x)) o[k] = k === 'bed' && istObj(v) ? BED_VERDECKT : verdeckeBed(v);
+    return o;
+  }
+  /** Ist die Bedingung dieses Blocks verdeckt? (Option bedVerdeckt: true oder Liste von Pfaden) */
+  const bedIstVerdeckt = (opt, pfad) => (Array.isArray(opt) ? !!pfad && opt.some(q => JSON.stringify(q) === JSON.stringify(pfad)) : !!opt);
   function bedText(bed) {
+    if (bed === BED_VERDECKT) return t('bl.bd.verdeckt');
     if (!istObj(bed) || P().bedingungUnbekannt(bed)) return t('bl.unbekannt');
     return verbinde(zerlege(t('bl.bd.' + bed.t), P().BEDINGUNGEN[bed.t].felder, bed));
   }
@@ -6001,6 +6023,8 @@ var LA_DATA = {
     /* --- Darstellung --- */
     blockEl(b, kontext) {
       const unb = P().unbekannt(b);
+      const bedZu = bedIstVerdeckt(this.o.bedVerdeckt, kontext && kontext.pfad) && !unb && istObj(b) && istObj(b.bed);
+      if (bedZu) b = Object.assign({}, b, { bed: BED_VERDECKT });             // Bedingung verdeckt: Anzeige, aria-label und Titel ohne sie
       const kat = unb ? 'unbekannt' : P().BLOECKE[b.b].kat, K = KATEGORIEN[kat] || {};
       const el = h('div', { class: 'bl-block', 'data-kat': kat, 'data-form': K.form || 'kante', 'data-b': unb ? 'unbekannt' : b.b, style: K.farbe ? `--k:${K.farbe};--kt:${K.tinte}` : null });
       const kopf = h('div', { class: 'bl-kopf' }, h('span', { class: 'bl-sym', html: symbol(b) }));
@@ -6011,9 +6035,10 @@ var LA_DATA = {
           continue;
         }
         if (teil.feld == null) { kopf.append(h('span', { class: 'bl-t', text: teil.text })); continue; }
-        const offen = kontext.felder === true || (kontext.felder === 'wert' && teil.art === 'wert');
+        const offen = kontext.felder === true || (kontext.felder === 'wert' && (teil.art === 'wert' || teil.art === 'bed'));   // Karten mit Zahlen: auch die Bedingung (Auftrag 13)
         kopf.append(h(offen ? 'button' : 'span', { class: 'bl-feld', type: offen ? 'button' : null, tabindex: offen ? '-1' : null, 'data-feld': teil.feld, 'data-art': teil.art,
           'data-key': offen ? 'f:' + kontext.pfad.join('.') + ':' + teil.feld : null, 'aria-label': offen ? text(b) + ': ' + teil.text : null, text: teil.text }));
+        if (bedZu && teil.art === 'bed') kopf.lastChild.classList.add('is-verdeckt');
       }
       el.append(kopf);
       el.setAttribute('aria-label', text(b));
@@ -6225,7 +6250,7 @@ var LA_DATA = {
     vorlesen() {
       let s;
       if (this.hand) s = this.hand.art === 'vorlage' ? text(vorlage(this.o.palette[this.hand.i])) : text(this.m.block(this.hand.pfad));
-      else s = vorlesen(this.m.p);
+      else s = vorlesen(this.o.bedVerdeckt ? verdeckeBed(this.m.p, Array.isArray(this.o.bedVerdeckt) ? this.o.bedVerdeckt : undefined) : this.m.p);
       this.gelesen = s;
       if (LA.speech && LA.speech.speak) LA.speech.speak(s);
       return s;
@@ -6555,7 +6580,7 @@ var LA_DATA = {
   }
   function editor(host, programm, opts) { return new Editor(host, programm, opts); }
 
-  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, bedText, vorlesen, symbol, modell, editor, SYM };
+  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>

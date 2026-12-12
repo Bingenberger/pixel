@@ -183,6 +183,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.bd.frei]  das Feld {wo} frei ist
 [bl.bd.beruehrt]  ich {was} berühre
 [bl.bd.muenze]  die Münze Kopf zeigt
+[bl.bd.verdeckt]  … ?
 [bl.bd.zaehler]  {z} {op} {n} ist
 [bl.ev.start]  Wenn Start gedrückt
 [bl.ev.angetippt]  Wenn ich angetippt werde
