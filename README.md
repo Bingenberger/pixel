@@ -7,7 +7,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 
 | App | Stand |
 |---|---|
-| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3) |
+| `k0_demo` Befehle (Demo für den Kern, nicht im Regal) | fertig (Auftrag 0), Standards ergänzt (Auftrag 1), Figur Pixel (Auftrag 3), freier Modus „Mein Weg“ (Auftrag 10) |
 | `a1_alltag` Abläufe im Alltag (Modul 0) | fertig (Auftrag 6), vier Übungsformen, vier Stufen, 45 Bilder von symbole.urff.app; Heft 1 Modul 0 (Auftrag 9) |
 | `r1_wege` Wege programmieren (Modul 1) | fertig (Auftrag 5), sechs Übungsformen, vier Stufen; Heft 1 Modul 1 (Auftrag 9) |
 | `r2_fehlersuche` Fehler suchen (Modul 2) | fertig (Auftrag 7), vier Übungsformen, vier Stufen; Heft 1 Modul 2 (Auftrag 9) |
@@ -21,6 +21,7 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 | Kern | Stand |
 |---|---|
 | Standards und Fehlercodes (K5) | fertig (Auftrag 1) |
+| Projektspeicher (K1), Fertig-Meldung (K2), Ansehen-Modus (K3), SCORM und Projekte (K4) | fertig (Auftrag 10), an `k0_demo` erprobt; Echt-Tests in LearningView und Moodle offen (`docs/echttest.md`) |
 | Programmformat (`programm`) und Interpreter (`interp`) | fertig (Auftrag 2), Blöcke der Stufen 1 bis 5 |
 | Figur Pixel (`pixel`) und Rasterwelt (`grid`) | fertig (Auftrag 3), vorgezeichnetes Bild `vorlage` (Auftrag 8) |
 | Blockeditor (`blocks`) | fertig (Auftrag 4), Layouts `streifen` und `stapel`; Kartenansicht (Auftrag 5); Zahlen auf Karten ändern, Befehl antippen (Auftrag 7); Wiederholung als waagerechte Klammer in der Kartenansicht (Auftrag 8) |
@@ -46,6 +47,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Test | Aufruf | prüft |
 |---|---|---|
 | Kernlogik | `node tests/core.test.js` | Zufall, Speicher (Präfix `ggs-coding`), Migration, Profile, Export/Import, Rundenablauf, Stufen, Leitner, Protokoll, SCORM-Stand |
+| Projektspeicher, Fertig-Meldung | `node tests/store.test.js` | `ctx.store` (Kopien, Grenze 960 KiB, Warnung ab 800 KB, nur lesen), LearningView-Stand kürzt das Protokoll und nie Projekte, Export/Import mit Projekten, `done` (LearningView-Ergebnis, SCORM completed und Punkte, Nachricht ans Elternfenster), `suspend_data` ≤ 4000 ohne Projekte, Speichertest |
 | Vorgaben, Baukasten, LearningView | `node tests/preset.test.js`, `baukasten.test.js`, `learningview.test.js` | Kursbaukasten-Vorgaben, ZIP und Link, LearningView-Protokoll |
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Lernweg, Lösbarkeit, Fehlercodes |
 | Standards, Fehlercodes | `python3 tests/standards_test.py` | Kataloge gegen CODING_LERNAPPS.md 4.1/4.3, Build-Abbruch bei Kompetenz ohne Standard, unbekanntem Kürzel oder Fehlercode, Tabellen im Handbuch |
@@ -292,3 +294,16 @@ Neu in Auftrag 9 (Heft 1, Lösungsheft 1, Unplugged-Material):
 - **Kindertexte** stehen in `heft/heft1/texts.json` und `heft/material/texts.json`. Statt „Code“ (verbotenes Wort) heißt es „QR-Bild“. Die Rollen heißen wie im Heft Programmier-Kind, Roboter-Kind, Prüf-Kind.
 - **Unplugged-Material** entsteht über Chromium aus denselben Kartenbildern wie im Heft: Befehlskarten (Start, Pfeile, vor, drehen, Stern, Pixel), Zahlkarten und Klammern zum Hineinlegen, Bodenraster 5 × 5 mit Schild „oben“, Rollenkarten, Tafelkarten (A4 quer), Wortspeicher-Plakat (A3).
 - **Gegenlesen:** `heft/heft1/texts.json` (Heft und Lösungsheft) und `heft/material/texts.json` (Material). Die Ablauftexte im Heft kommen aus `apps/a1_alltag/texts.json`.
+
+Neu in Auftrag 10 (Kern-Erweiterungen K1 bis K4, erprobt an `k0_demo`):
+
+- **Projektspeicher (K1)** in `core/store.js`: `ctx.store.get(key)`, `set(key, wert)`, `size()`, `keys()`. Die Daten liegen je Profil in `pdata.app` (neues Feld in `freshData`, ältere Stände bekommen ein leeres Objekt). Werte sind reines JSON und werden beim Lesen und Schreiben kopiert. `set` gibt `{ ok, size, warn }` zurück bzw. `{ ok: false, grund }` (`voll`, `wert`, `schluessel`, `nurLesen`).
+- **Grenzen:** Projekte zusammen höchstens 960 KiB. Das lässt im LearningView-Stand (1 MiB) Platz für Stufen, Zähler und ein gekürztes Protokoll. Ab 800 KB warnt die App das Kind einmal je Sitzung („Dein Speicher ist fast voll …“). Über der Grenze wird nicht gespeichert, und das Kind bekommt einen Hinweis. Der LearningView-Stand kürzt wie bisher das Protokoll, Projekte nie.
+- **Fertig-Meldung (K2):** `ctx.done({ anteil })` (0 bis 1, ohne Angabe 1) schreibt `pdata.fertig[modus] = { anteil, t }`. LearningView bekommt das Ergebnis erst jetzt; im SCORM-Paket geht der Status auf `completed`, die Punktzahl auf `anteil × 100`. Ans Elternfenster geht die neue Nachricht `{ type: 'ggs-lernapp-done', version: 1, app, mode, anteil }` (neben `ggs-lernapp-result` am Rundenende). Runden-Übungen melden ihr Ergebnis unverändert am Rundenende.
+- **Ansehen-Modus (K3):** `mode.review(box, daten, ctx)` bekommt eine Kopie von `pdata.app` und ein `ctx` mit `readonly: true`, einem Speicher nur zum Lesen und `fertig` (Datum und Anteil der Fertig-Meldung). Die Auswertung eines Kindes zeigt dafür je freiem Modus einen Abschnitt; das gilt im Lehrkraftbereich, in LearningView (studentReview) und in der Klassenübersicht beim Antippen eines Namens. Die Kurzzeile der Auswertung nennt Fertig-Meldungen.
+- **SCORM und Projekte (K4):** `cmi.suspend_data` bleibt unverändert bei höchstens 4000 Zeichen, ohne Projekte. Projekte liegen im SCORM-Paket im Gerätespeicher und im Datei-Export. Freie Modi mit `"projekte": true` im Manifest weisen im SCORM-Paket einmal darauf hin („Deine Projekte bleiben auf diesem Gerät …“). Über `scormMax` wird erst nach dem Moodle-Test entschieden (`docs/echttest.md`, Abschnitt 2.11).
+- **Speichertest für die Lernplattform:** Im SCORM-Paket mit verbundener Lernplattform zeigt der Lehrkraftbereich unter „Daten“, wie viel Zwischenstand gespeichert ist. Zwei Knöpfe schreiben eine Probe mit 3 000 bzw. 20 000 Zeichen (Teil des Prüfprotokolls). Die Probe wird nicht als Lernstand übernommen; die nächste Runde schreibt wieder den normalen Stand.
+- **Freie Modi ohne Kompetenz:** „Mein Weg“ gehört zu keiner Kompetenz und schreibt nichts ins Protokoll, weil es ohne Runde nichts einzustufen gibt. Klassenübersicht und CSV bleiben deshalb unverändert. Der Generator-Test überspringt freie Modi.
+- **Test-Regal:** `tests/regal_fixture.js` lässt im kopierten Handbuch die Abschnitte zu Übungsformen weg, die eine Test-App nicht hat.
+- **Echt-Tests:** `docs/echttest.md` ist die Liste zum Abhaken (LearningView mit Schüler- und Lehrerkonto, Moodle und Logineo LMS). Die Ergebnisse und ihre Folgen kommen nach dem Test hierher.
+- **Gegenlesen:** neue Kindertexte `store.*` in `core/texts.json`, `weg.*` in `apps/k0_demo/texts.json`.
