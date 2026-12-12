@@ -1,0 +1,351 @@
+Kindertexte der App r4_ereignisse – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/r4_ereignisse/texts.json)
+-----------------------------------------
+[p.wasPassiert]  Was passiert, wenn du {e}? Lies das Programm.
+[p.welches]  Welches Ereignis startet das? Probiere es aus.
+[p.gleichzeitig]  {a} und {b} starten gleichzeitig. Wo ist {x}, wenn {y} fertig ist?
+[p.eva]  Ordne die Karten zu: Eingabe, Verarbeitung oder Ausgabe? Tippe eine Karte an, dann den Kasten.
+[p.baue]  Baue das Programm für Pixel.
+[p.baue.wahl]  Tippe auf „Wenn …“ und wähle das Ereignis.
+[b.auftrag]  Wenn du {e}, soll Pixel {was}.
+[h1.wasPassiert]  Suche im Programm „Wenn …“ für: wenn du {e}. Nur die Befehle darunter laufen.
+[h1.welches]  Drück die Knöpfe und tippe die Figuren an. Schau, welche Blöcke leuchten.
+[h1.gleichzeitig]  Beide fangen gleichzeitig an. {y} braucht {n} Takte. Wo ist {x} nach {n} Takten?
+[h1.eva]  Eingabe: Was du tust. Verarbeitung: Was im Gerät oder im Programm passiert. Ausgabe: Was du siehst oder hörst.
+[h1.baue]  Probiere jedes Ereignis aus.
+[h1.baue.k]  Schau, was passiert, wenn du {e}. Auftrag: {soll}
+[h1.baue.start]  Schau, was passiert, wenn du Start drückst. Beim Start soll Pixel nichts tun.
+[h2.zeige]  Schau, was passiert.
+[h2.welches]  Jetzt siehst du die Ereignisse. Schau, was passiert.
+[h2.gleichzeitig]  Schau: Hier sind beide, als das Programm angehalten hat.
+[h2.eva]  So gehören die Karten in die Kästen.
+[h2.baue]  So kann das Programm aussehen. Probiere es aus.
+[ok.wasPassiert]  Richtig. Du hast das passende Ereignis gefunden.
+[ok.welches]  Richtig. Dieses Ereignis startet das Programm.
+[ok.gleichzeitig]  Richtig. Beide Figuren laufen gleichzeitig.
+[ok.eva]  Richtig. Eingabe, Verarbeitung und Ausgabe stimmen.
+[ok.baue]  Super! Pixel reagiert genau richtig.
+[res.3]  Stark! Du weißt genau, welches Ereignis was startet.
+[res.2]  Gut gemacht. Die meisten Ereignisse hast du richtig erkannt.
+[res.1]  Du hast geübt. Schau immer zuerst auf den gelben Kopf: Wann startet das Programm?
+[res.0]  Das war schwer. Wir probieren die Ereignisse in Ruhe noch einmal aus.
+[w.geht]  geht {n} Schritte nach {r}
+[w.geht.1]  geht 1 Schritt nach {r}
+[w.sagt]  sagt „{text}“
+[w.ton]  spielt einen Ton
+[w.versteckt]  versteckt sich
+[w.und]  und
+[w.nichts]  Es passiert nichts.
+[i.geht]  {n} Schritte nach {r} gehen
+[i.geht.1]  1 Schritt nach {r} gehen
+[i.sagt]  „{text}“ sagen
+[i.ton]  einen Ton spielen
+[i.versteckt]  sich verstecken
+[i.soll]  {fig} soll {was}.
+[e.start]  Start drücken
+[e.tipp]  {fig} antippen
+[e.knopf]  Knopf {name} drücken
+[e2.start]  Start drückst
+[e2.tipp]  {fig} antippst
+[e2.knopf]  Knopf {name} drückst
+[fig.katze]  die Katze
+[fig.hund]  der Hund
+[fig.hase]  der Hase
+[fig.maus]  die Maus
+[fig.frosch]  der Frosch
+[sag.1]  Hallo!
+[sag.2]  Juhu!
+[sag.3]  Hurra!
+[sag.4]  Guten Tag!
+[sag.5]  Bis bald!
+[sag.6]  Hoppla!
+[k.start]  Start
+[k.knopf]  Knopf {name}
+[k.anfang]  Zurück auf Anfang
+[k.tempo]  Tempo
+[k.tempo.0]  langsam
+[k.tempo.1]  mittel
+[k.tempo.2]  schnell
+[k.fertig]  Fertig
+[k.eingabe]  Eingabe
+[k.programm]  Programm (Verarbeitung)
+[k.ausgabe]  Ausgabe: Bühne
+[k.feld]  Feld {x}|{y}
+[k.feldwahl]  Feld {x}
+[eva.vorrat]  Karten zum Zuordnen
+[eva.box.e]  Eingabe
+[eva.box.v]  Verarbeitung
+[eva.box.a]  Ausgabe
+[eva.box.?]  noch nicht zugeordnet
+[eva.info.e]  Was du tust
+[eva.info.v]  Was drinnen passiert
+[eva.info.a]  Was du siehst oder hörst
+[eva.q.ampel]  Ampel mit Knopf
+[eva.q.rechner]  Taschenrechner
+[eva.q.foto]  Tablet
+[eva.q.mikrowelle]  Mikrowelle
+[eva.q.automat]  Fahrkartenautomat
+[eva.q.konsole]  Spielkonsole
+[eva.q.pixel.knopf]  Pixel: Knopf A
+[eva.q.pixel.tipp]  Pixel: Antippen
+[eva.ampel.e]  Ich drücke den Knopf an der Ampel.
+[eva.ampel.v]  Die Ampel wartet und schaltet um.
+[eva.ampel.a]  Das grüne Licht leuchtet.
+[eva.rechner.e]  Ich tippe 3 + 4 ein.
+[eva.rechner.v]  Der Rechner rechnet.
+[eva.rechner.a]  Auf dem Bildschirm steht 7.
+[eva.foto.e]  Ich tippe auf den Knopf für ein Foto.
+[eva.foto.v]  Das Tablet speichert das Foto.
+[eva.foto.a]  Das Foto ist auf dem Bildschirm zu sehen.
+[eva.mikrowelle.e]  Ich stelle 1 Minute ein und drücke Start.
+[eva.mikrowelle.v]  Die Mikrowelle zählt die Zeit herunter.
+[eva.mikrowelle.a]  Es piept.
+[eva.automat.e]  Ich wähle eine Fahrkarte und werfe Geld ein.
+[eva.automat.v]  Der Automat prüft das Geld.
+[eva.automat.a]  Die Fahrkarte kommt heraus.
+[eva.konsole.e]  Ich drücke die Pfeiltaste nach rechts.
+[eva.konsole.v]  Das Spiel berechnet, wohin die Figur läuft.
+[eva.konsole.a]  Die Figur läuft auf dem Bildschirm nach rechts.
+[eva.pixel.knopf.e]  Ich drücke Knopf A.
+[eva.pixel.knopf.v]  Das Programm unter „Wenn Knopf A gedrückt“ läuft.
+[eva.pixel.knopf.a]  Pixel geht auf der Bühne 2 Schritte nach oben.
+[eva.pixel.tipp.e]  Ich tippe Pixel an.
+[eva.pixel.tipp.v]  Das Programm unter „Wenn ich angetippt werde“ läuft.
+[eva.pixel.tipp.a]  Pixel sagt „Hallo!“ in einer Sprechblase.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[prof.me]  Ich
+[lv.loading]  Einen Moment …
+[lv.savefail]  Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.
+[lv.loadfail]  Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.
+[lv.preview]  Vorschau: Es wird nichts gespeichert.
+[ip.grenze]  Pixel hat schon sehr viele Schritte gemacht. Darum hält das Programm jetzt an. Läuft eine Wiederholung immer weiter?
+[gr.feld]  Spielfeld mit {b} Spalten und {h} Reihen.
+[gr.pixel]  Pixel steht in Spalte {x}, Reihe {y} und schaut nach {r}.
+[gr.ziel]  Ein Ziel ist in Spalte {x}, Reihe {y}.
+[gr.dinge]  Dinge zum Einsammeln: {n}.
+[gr.vorlage]  Ein Bild aus {n} Strichen ist vorgezeichnet.
+[gr.r.oben]  oben
+[gr.r.rechts]  rechts
+[gr.r.unten]  unten
+[gr.r.links]  links
+[gr.vorn]  vorn
+[gr.links]  links
+[gr.rechts]  rechts
+[gr.marke]  Gewähltes Feld: Spalte {x}, Reihe {y}.
+[bl.palette]  Blöcke
+[bl.programm]  Programm
+[bl.rueck]  Rückgängig
+[bl.wieder]  Wiederholen
+[bl.vorlesen]  Vorlesen
+[bl.weg]  Papierkorb
+[bl.weg.frage]  {n} Blöcke wegwerfen?
+[bl.weg.ja]  Ja, wegwerfen
+[bl.weg.nein]  Nein, behalten
+[bl.zahl]  {n} von {max} Blöcken
+[bl.voll]  Mehr Blöcke passen nicht.
+[bl.leer]  Lege hier Blöcke hin.
+[bl.luecke]  Lücke
+[bl.hier]  Hier einfügen
+[bl.hand]  Tippe auf eine Stelle im Programm.
+[bl.ok]  OK
+[bl.f.zahl]  Wähle eine Zahl von {von} bis {bis}.
+[bl.f.wahl]  Wähle aus.
+[bl.f.text]  Schreibe einen Text.
+[bl.f.name]  Schreibe einen Namen.
+[bl.f.bed]  Wähle eine Bedingung.
+[bl.gehe]  gehe {n} {n:Schritt|Schritte}
+[bl.gehenach]  gehe nach {r}
+[bl.gehenach.n]  gehe {n} {n:Schritt|Schritte} nach {r}
+[bl.drehe]  drehe dich nach {r}
+[bl.gehezu]  gehe zu Spalte {x}, Reihe {y}
+[bl.sage]  sage {text}
+[bl.ton]  spiele Ton {ton}
+[bl.warte]  warte {n} {n:Sekunde|Sekunden}
+[bl.zeige]  zeige dich
+[bl.verstecke]  verstecke dich
+[bl.wiederhole]  wiederhole {n}-mal
+[bl.immer]  wiederhole immer
+[bl.sende]  sende Nachricht {name}
+[bl.szene]  wechsle zu Szene {name}
+[bl.falls]  falls {bed}
+[bl.bis]  wiederhole bis {bed}
+[bl.setze]  setze {z} auf {n}
+[bl.aendere]  ändere {z} um {n}
+[bl.unbekannt]  unbekannter Block
+[bl.sonst]  sonst
+[bl.ende.wiederholung]  Ende der Wiederholung
+[bl.ende.falls]  Ende von falls
+[bl.bd.frei]  das Feld {wo} frei ist
+[bl.bd.beruehrt]  ich {was} berühre
+[bl.bd.muenze]  die Münze Kopf zeigt
+[bl.bd.zaehler]  {z} {op} {n} ist
+[bl.ev.start]  Wenn Start gedrückt
+[bl.ev.angetippt]  Wenn ich angetippt werde
+[bl.ev.knopf]  Wenn Knopf {name} gedrückt
+[bl.ev.taste]  Wenn Pfeiltaste {richtung} gedrückt
+[bl.ev.nachricht]  Wenn ich Nachricht {name} empfange
+[bl.ev.szene]  Wenn Szene {name} beginnt
+[bl.ev.verdeckt]  Wenn … ?
+[bl.evk.start]  Wenn Start
+[bl.evk.angetippt]  Wenn angetippt
+[bl.evk.knopf]  Wenn Knopf {name}
+[bl.evk.taste]  Wenn Taste {richtung}
+[bl.evk.nachricht]  Wenn Nachricht {name}
+[bl.evk.szene]  Wenn Szene {name}
+[bl.ev.wahl]  Welches Ereignis soll es sein?
+[bl.w.oben]  oben
+[bl.w.unten]  unten
+[bl.w.links]  links
+[bl.w.rechts]  rechts
+[bl.w.vorn]  vorn
+[bl.w.rand]  den Rand
+[bl.op.gleich]  gleich
+[bl.op.kleiner]  kleiner als
+[bl.op.groesser]  größer als
+[bl.ton.c]  C
+[bl.ton.d]  D
+[bl.ton.e]  E
+[bl.ton.f]  F
+[bl.ton.g]  G
+[bl.ton.a]  A
+[bl.ton.h]  H
+[bl.ton.c2]  hohes C
+[bl.zufall]  Zufall {von} bis {bis}
+[bl.vorgabe.sage]  Hallo!
+[bl.vorgabe.nachricht]  los
+[bl.vorgabe.szene]  Szene 1
+[bl.vorgabe.zaehler]  Punkte
+[bl.kat.bewegung]  Bewegung
+[bl.kat.aussehen]  Aussehen und Klang
+[bl.kat.wiederholung]  Wiederholung
+[bl.kat.ereignis]  Ereignis
+[bl.kat.buehne]  Bühne
+[bl.kat.entscheidung]  Entscheidung
+[bl.kat.zaehler]  Zähler
+[store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
+[store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
+[store.scorm.titel]  Deine Projekte
+[store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
+[store.scorm.ok]  Verstanden
+[bu.titel]  Mein Projekt
+[bu.szene]  Szene {n}
+[bu.aria]  Bühne mit 16 mal 12 Feldern.
+[bu.aria.figur]  {name} in Spalte {x}, Reihe {y}.
+[bu.aria.leer]  Noch keine Figur.
+[bu.bild.pixel]  Pixel
+[bu.bild.katze]  Katze
+[bu.bild.hund]  Hund
+[bu.bild.hase]  Hase
+[bu.bild.baer]  Bär
+[bu.bild.maus]  Maus
+[bu.bild.frosch]  Frosch
+[bu.bild.pinguin]  Pinguin
+[bu.bild.loewe]  Löwe
+[bu.bild.eule]  Eule
+[bu.bild.fuchs]  Fuchs
+[bu.bild.ball]  Ball
+[bu.bild.stern]  Stern
+[bu.bild.blume]  Blume
+[bu.bild.haus]  Haus
+[bu.hg.leer]  Leer
+[bu.hg.wiese]  Wiese
+[bu.hg.nacht]  Nacht
+[bu.hg.wasser]  Wasser
+[bu.hg.zimmer]  Zimmer
+[bu.hg.wald]  Wald
+[bl.kategorien]  Kategorien
+
+Titel im Manifest
+-----------------
+[title]  Ereignisse
+[subtitle]  Wenn ich antippe, wenn ich drücke: Ereignisse starten Programme
+[modus wasPassiert]  Was passiert, wenn …?
+[modus welches]  Welches Ereignis startet das?
+[modus eva]  Eingabe, Verarbeitung, Ausgabe zuordnen
+[modus gleichzeitig]  Zwei Figuren, zwei Programme: Wer ist wann wo?
+[modus baue]  Baue: Pixel reagiert auf Antippen und Knopf
+[stufe 1]  Eine Figur: Start und Antippen
+[stufe 2]  Eine Figur: dazu die Knöpfe A und B
+[stufe 3]  Zwei Figuren, jede mit eigenem Programm
+[stufe 4]  Zwei Figuren, mehrere Programmteile hören auf dasselbe Ereignis
