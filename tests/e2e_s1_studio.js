@@ -430,7 +430,7 @@ async function run(browser, name, tmp) {
   ok((await page.locator('.st-auftrag').textContent()).includes('Genau so war es'), 'Vorhersage stimmt');
   const lms = await page.evaluate(() => lmsData);
   ok(lms['cmi.suspend_data'].length <= 4000 && !lms['cmi.suspend_data'].includes('skripte'), 'suspend_data ohne Projekt, höchstens 4000 Zeichen (' + lms['cmi.suspend_data'].length + ')');
-  eq([lms['cmi.core.score.raw'], lms['cmi.core.lesson_status']], ['8', 'completed'], 'K2: Punkte = Anteil der geschafften Karten (1 von 12)');
+  eq([lms['cmi.core.score.raw'], lms['cmi.core.lesson_status']], ['3', 'completed'], 'K2: Punkte = Anteil der geschafften Karten (1 von 36)');
   await page.reload();
   await page.locator('.st').waitFor();
   eq(await page.locator('.dialog').count(), 0, 'Hinweis nur einmal');
