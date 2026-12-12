@@ -1,0 +1,35 @@
+{
+  "format": 2,
+  "id": "r6",
+  "file": "r6_zaehler.html",
+  "title": "Zähler",
+  "subtitle": "Setze auf … ändere um …: Pixel zählt mit",
+  "klassen": [3, 4],
+  "leitidee": "Algorithmen",
+  "layout": "side",
+  "components": ["programm", "interp", "pixel", "grid", "blocks"],
+  "related": ["r3", "r5"],
+  "modes": [
+    {"id": "ende", "title": "Was zeigt der Zähler am Ende?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "setzen", "title": "Setzen oder ändern?", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sammeln", "title": "Punkte zählen beim Einsammeln", "phase": 3, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "baue", "title": "Baue ein Zählprogramm", "phase": 4, "ab": "III", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "setze auf und ändere um, gerade Wege"},
+    {"id": 2, "title": "neu setzen mitten im Programm, Wege mit Kurve"},
+    {"id": 3, "title": "Zähler in einer Wiederholung"},
+    {"id": 4, "title": "wiederhole bis …, zwei Arten von Punkten"}
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "ZAEHLER_SETZEN_AENDERN": "„setze auf“ und „ändere um“ verwechselt",
+    "ZAEHLER_ALT": "rechnet mit dem alten Wert weiter: jedes „ändere um“ vom letzten „setze auf“ aus statt vom aktuellen Wert",
+    "SCHLEIFE_ANZAHL±1": "eine Runde der Wiederholung zu viel oder zu wenig gezählt"
+  },
+  "competences": [
+    {"id": "lesen", "title": "Programme mit einem Zähler lesen: den Wert Schritt für Schritt verfolgen und „setze auf“ von „ändere um“ unterscheiden", "modes": ["ende", "setzen"], "standards": ["GI-I1", "GI-I2-K4"]},
+    {"id": "bauen", "title": "Mit einem Zähler zählen: Punkte beim Einsammeln mitzählen und ein Zählprogramm bauen, auch in verschiedenen Welten", "modes": ["sammeln", "baue"], "standards": ["GI-I1", "GI-I2-K4"]}
+  ]
+}

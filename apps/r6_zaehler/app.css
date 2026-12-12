@@ -1,0 +1,144 @@
+/* r6_zaehler. Der Arbeitsbereich ist ein Größen-Container mit Namen (r6), wie r5_bedingungen: Spielfeld und Welten richten sich nach seiner Höhe. */
+.stage:has(> .r6){ container:r6 / size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
+.r6{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
+
+/* Zähler-Anzeige: Name und großer Wert, kurz hervorgehoben, wenn er sich ändert */
+.r6-anzeige{ display:inline-flex; align-items:center; gap:.5rem; padding:.15rem .7rem; border:3px solid #7a4f24; border-radius:.6rem; background:#fbf3ea; line-height:1.15; }
+.r6-name{ font-weight:700; color:#5c3a18; }
+.r6-wert{ min-width:2ch; font-size:1.6rem; font-weight:800; text-align:center; font-variant-numeric:tabular-nums; }
+.r6-anzeige.is-neu{ animation:r6-neu .5s ease-out; }
+@keyframes r6-neu{ from{ background:#f1d3ae; transform:scale(1.08); } to{ background:#fbf3ea; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .r6-anzeige.is-neu{ animation:none; } }
+
+/* Zähler-Karten: „setze … auf“ und „ändere … um“ stehen als Wörter auf der Karte (die Symbole allein sehen sich zu ähnlich) */
+/* zweizeilig wie die anderen Karten mit Zahl: oben „setze“ / „ändere“, darunter „auf [n]“ / „um [n]“ */
+.r6 .bl-streifen.is-karten .bl-block:is([data-b="setze"], [data-b="aendere"]) > .bl-kopf{ display:grid !important; grid-template-columns:auto auto; justify-content:center; align-content:center; align-items:center;
+  gap:0 .2rem; width:auto !important; min-width:3.3rem; padding:.1rem .7rem !important; }
+.r6 .bl-streifen.is-karten .bl-block:is([data-b="setze"], [data-b="aendere"]) > .bl-kopf > .bl-t{ display:inline; font-weight:700; white-space:nowrap; line-height:1.15; }
+.r6 .bl-streifen.is-karten .bl-block:is([data-b="setze"], [data-b="aendere"]) > .bl-kopf > .bl-sym + .bl-t{ grid-column:1 / -1; text-align:center; }
+.r6 .bl-streifen.is-karten .bl-block:is([data-b="setze"], [data-b="aendere"]) > .bl-kopf > .bl-sym{ display:none; }
+/* jede Aufgabe hat einen Zähler, sein Name steht über der Welt: auf der Karte nur „setze auf 0“ / „ändere um 1“ (Name im aria-label) */
+.r6 .bl-streifen.is-karten .bl-block:is([data-b="setze"], [data-b="aendere"]) > .bl-kopf > .bl-feld[data-feld="z"]{ display:none; }
+/* „wiederhole bis“ mit Bedingung: das Wort steht auf der Karte (wie r5_bedingungen) */
+.r6 .bl-streifen.is-karten .bl-block[data-b="bis"] > .bl-kopf{ width:6.5rem !important; display:grid; grid-template-columns:auto; justify-content:center; align-items:center; row-gap:.1rem; padding:.15rem .55rem; }
+.r6 .bl-streifen.is-karten .bl-block[data-b="bis"] > .bl-kopf > .bl-t{ display:inline; font-weight:700; line-height:1.1; text-align:center; }
+.r6 .bl-streifen.is-karten .bl-block[data-b="bis"] > .bl-kopf > .bl-sym{ display:none; }
+.r6 .bl-streifen.is-karten .bl-feld[data-art="bed"]{ white-space:normal; line-height:1.1; text-align:center; padding:.05rem .3rem; min-height:48px; }
+.r6 .bl-streifen.is-karten .bl-klammer > .bl-kopf{ flex-shrink:0; }
+.r6 .bl-luecke, .r6 .bl-block.is-luecke > .bl-kopf{ outline:.2rem dashed #a85508; outline-offset:.1rem; }
+
+/* Lesen (ende, setzen): Spielfeld links, daneben Zähler, Zettel und das Programm */
+.r6-feld{ flex:0 0 auto; width:min(100cqh, 30cqw, 28rem); align-self:center; }
+.r6-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:50rem; display:flex; flex-direction:column; justify-content:safe center; gap:.45rem; }
+.r6-oben{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.r6-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r6-lesen .r6-seite .bl-raster{ display:flex; flex-direction:row; align-items:flex-start; gap:.3rem; }
+.r6-lesen .r6-seite .bl-programm{ flex:1 1 0; min-width:0; }
+.r6-lesen .bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex-wrap:nowrap; }
+@container r6 (max-width: 34rem){ .r6-lesen .bl-streifen.is-karten.is-readonly .bl-klammer{ flex-shrink:1; } .r6-lesen .bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex-wrap:wrap; } }
+.r6-lesen .bl-programm{ --karte:3.3rem; }
+.r6-lesen .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ min-height:3.4rem !important; padding:.15rem; }
+.r6-lesen .bl-programm .bl-block:not(.bl-klammer):not([data-b="setze"]):not([data-b="aendere"]) > .bl-kopf{ width:3.3rem !important; }
+.r6-lesen .bl-programm .bl-block .bl-sym svg{ width:1.7rem; height:1.7rem; }
+.r6-lesen .bl-programm .bl-ereignis{ min-height:3.4rem; width:2.2rem; }
+
+/* Zettel zum Mitschreiben: Zeile „Pixel“ (füllt der Lauf) und Zeile „Du“ */
+.r6-zettel{ flex:1 1 16rem; min-width:0; padding:.2rem .5rem .35rem; border:2px solid #c9bfa6; border-radius:.5rem; background:#fffdf4;
+  background-image:repeating-linear-gradient(transparent 0 2.9rem, #e8e0c8 2.9rem 3rem); }
+.r6-zettel-titel{ margin:0; font-weight:700; line-height:1.3; }
+.r6-tabelle{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.2rem .5rem; }
+.r6-wer{ font-weight:700; }
+.r6-zeile{ display:flex; flex-wrap:wrap; gap:.25rem; min-height:48px; align-items:center; }
+.r6-zelle{ display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px; padding:0 .3rem; border:2px solid #d8cfb5; border-radius:.4rem;
+  background:#fff; font-size:1.3rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.r6-zeile-pixel .r6-zelle{ border-color:#7a4f24; color:#5c3a18; }
+button.r6-zelle{ cursor:pointer; font:inherit; font-size:1.3rem; font-weight:700; }
+.r6-plus{ border-style:dashed; color:#5d5d5d; font-size:1rem; font-weight:600; }
+.r6-overlay .bl-dialog{ display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+.r6-weg{ min-height:3rem; }
+
+/* Bauen und Einsammeln: oben die Welt(en) mit ihrem Zähler, darunter Palette und Programm (wie r5_bedingungen) */
+.r6-bau{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"palette welten" "prog prog"; align-items:center; gap:.35rem .8rem; }
+.r6-bau .r6-seite, .r6-bau .r6-seite .bl, .r6-bau .r6-seite .bl-raster{ display:contents; }
+.r6-bau .bl-palette{ grid-area:palette; padding:.3rem; max-width:18.4rem; flex-wrap:wrap; gap:.3rem; }
+.r6-bau .bl-palette .bl-feld[data-art="bed"]{ display:none; }
+.r6-bau .bl-streifen.is-karten .bl-palette .bl-block > .bl-kopf{ min-height:3.6rem !important; }
+.r6-bau .bl-streifen.is-karten .bl-palette .bl-block:not(.bl-klammer):not([data-b="setze"]):not([data-b="aendere"]):not([data-b="bis"]) > .bl-kopf{ width:3.5rem !important; padding-inline:.1rem; }
+.r6-bau .bl-streifen.is-karten .bl-palette .bl-block[data-b="bis"] > .bl-kopf{ width:auto !important; }
+.r6-bau .bl-streifen.is-karten .bl-palette .bl-block:not(.bl-klammer) .bl-sym svg{ width:1.8rem; height:1.8rem; }
+.r6-bau .bl-programm{ grid-area:prog; }
+.r6-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer):not([data-b="setze"]):not([data-b="aendere"]) > .bl-kopf:has(button.bl-feld){ flex-direction:row; gap:.1rem; min-height:3.4rem; padding:.15rem; width:auto !important; min-width:3.3rem; }
+.r6-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer):not([data-b="setze"]):not([data-b="aendere"]) > .bl-kopf:has(button.bl-feld) .bl-sym svg{ width:1.4rem; height:1.4rem; }
+.r6-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ min-height:3.4rem; }
+.r6-bau .bl-streifen.is-karten .bl-programm .bl-ereignis{ min-height:3.4rem; }
+.r6-bau .bl-streifen.is-karten .bl-programm .bl-klammer > .bl-innen{ border-top-width:.2rem; border-bottom-width:.2rem; padding:.1rem; }
+.r6-reihe{ grid-area:welten; align-self:stretch; min-height:0; display:flex; justify-content:center; align-items:center; gap:.6rem; contain:size; }
+.r6-welt{ flex:0 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.2rem; border:3px solid transparent; border-radius:.6rem; }
+.r6-welt > .gr-wrap{ flex:none; max-width:100%; }
+.r6-welt .r6-anzeige{ padding-block:0; }
+.r6-welt .r6-wert{ font-size:1.3rem; }
+.r6-welt.is-aktiv{ border-color:var(--accent, #2a62b8); }
+.r6-welt.is-ok{ border-color:var(--ok, #2e7d32); }
+.r6-welt.is-falsch{ border-color:var(--again, #c26a00); }
+/* mehrere Welten: Zähler schmal links neben der Welt (Nummer über dem Wert; der Name steht im Auftrag und im aria-label) */
+.r6-bau:not(.is-eine) .r6-welt{ flex-direction:row; gap:.2rem; }
+.r6-bau:not(.is-eine) .r6-welt .r6-anzeige{ flex-direction:column; gap:.1rem; padding:.2rem .25rem; }
+.r6-bau:not(.is-eine) .r6-welt .r6-name{ display:none; }
+.r6-welt-nr{ display:inline-flex; align-items:center; justify-content:center; min-width:1.5rem; height:1.5rem; border-radius:50%; background:#5c3a18; color:#fff; font-weight:800; }
+.r6 .bl.is-laeuft .bl-palette, .r6 .bl.is-laeuft .bl-programm{ pointer-events:none; }
+.r6 .bl.is-laeuft .bl-palette{ opacity:.5; }
+.r6-leiste{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.3rem; }
+.r6-leiste .bl-info{ flex:1 1 100%; margin:0; text-align:center; }
+.r6-leiste.is-laeuft{ pointer-events:none; opacity:.5; }
+
+/* Hochformat: Lesen untereinander */
+@container r6 (aspect-ratio < 1.4){
+  .r6-lesen{ flex-direction:column; align-items:center; }
+  .r6-lesen .r6-feld{ width:min(100cqw, var(--feld-h, calc(100cqh - 17rem)), 28rem); }   /* --feld-h: Höhe über Zähler, Zettel und Programm (app.js) */
+  .r6-lesen .r6-seite{ width:100%; flex:0 0 auto; justify-content:flex-start; }
+}
+@container r6 (aspect-ratio < 2.2){
+  /* eine Welt: Palette bleibt neben der Welt (schmal, Karten zu zweit), die Welt bekommt die Höhe */
+  .r6-bau.is-eine{ grid-template-columns:auto minmax(0,1fr) !important; grid-template-rows:minmax(0,1fr) auto !important; grid-template-areas:"palette welten" "prog prog" !important; }
+  .r6-bau.is-eine .bl-palette{ max-width:10rem !important; justify-self:start !important; align-self:center; }
+  .r6-bau{ grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto; grid-template-areas:"welten" "palette" "prog"; }
+  .r6-bau .bl-palette{ max-width:none; justify-self:stretch; }
+  .r6-bau .bl-streifen.is-karten .bl-programm{ overflow-x:hidden; }
+  .r6-bau .bl-streifen.is-karten .bl-programm .bl-skript{ width:auto; align-items:flex-start; }
+  .r6-bau .bl-streifen.is-karten .bl-programm .bl-skript > .bl-liste{ flex:1 1 0; min-width:0; flex-wrap:wrap; align-items:stretch; gap:.3rem 0; }
+}
+/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
+@container r6 (max-width: 30rem){
+  .r6{ height:auto; flex:none; min-height:auto; flex-direction:column; align-items:center; }
+  .r6-lesen .r6-feld{ width:100cqw; }
+  .r6-seite{ flex:0 0 auto; width:100%; }
+  .r6-bau, .r6-bau.is-eine{ height:auto; width:100%; grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto !important; grid-template-areas:"welten" "palette" "prog" !important; }
+  .r6-bau.is-eine .bl-palette{ max-width:none !important; justify-self:stretch !important; }
+  .r6-reihe{ flex-direction:column; contain:none; min-height:auto; }
+}
+
+.r6-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.r6-k{ min-height:3rem; padding:.3rem 1rem; }
+.r6-start{ min-width:7rem; }
+
+/* Auswahl: Zahlen (ende) und Zähler-Karten (setzen) */
+.entry .choices.r6-optionen{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.5rem; width:min(100%, 60rem); margin:0 auto; }
+.entry .choices.r6-optionen > .choice.r6-wahl{ flex:1 1 calc(25% - .5rem); min-width:0; max-width:none; }
+.entry .choices.r6-optionen-setzen > .choice.r6-wahl{ flex-basis:calc(33% - .5rem); }
+@media (min-aspect-ratio: 1/1) and (min-width: 761px){
+  .layout-side .round{ grid-template-columns:minmax(0,1fr) 13rem; }
+  .layout-side .round[data-side="left"]{ grid-template-columns:13rem minmax(0,1fr); }
+  .layout-side .entry .choices.r6-optionen{ width:100%; }
+  .layout-side .entry .choices.r6-optionen-ende > .choice.r6-wahl{ flex-basis:calc(50% - .5rem); }
+  .layout-side .entry .choices.r6-optionen-setzen > .choice.r6-wahl{ flex-basis:100%; }
+}
+@media (max-width: 30rem){ .entry .choices.r6-optionen > .choice.r6-wahl{ flex-basis:calc(50% - .5rem); } }
+.r6-wahl{ display:flex; align-items:center; justify-content:center; gap:.4rem; min-height:3rem; padding:.3rem .4rem; }
+.r6-optionen-setzen .r6-wahl{ padding-inline:.2rem; gap:.25rem; }
+.r6-wahl.is-solution{ outline:.2rem solid var(--ok); outline-offset:.15rem; }
+.r6-zahl{ font-size:1.8rem; font-weight:800; font-variant-numeric:tabular-nums; }
+/* wie die Karte im Programm: Farbe der Zähler-Blöcke, Wörter in Weiß */
+.r6-karte{ display:inline-flex; align-items:center; gap:.2rem; min-width:0; padding:.2rem .3rem; border-radius:.3rem; background:#7a4f24; color:#fff; white-space:nowrap; }
+.r6-karte-wort{ font-weight:700; }
+.r6-karte-feld{ padding:0 .3rem; border-radius:.3rem; background:#fff; color:var(--ink); font-weight:700; }
