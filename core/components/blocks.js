@@ -19,6 +19,11 @@
          ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“),
          ereignisWahl ([wenn]: Kopf jedes Skripts antippen und das Ereignis aus dieser Liste wählen; Modell: setzeEreignis(i, wenn)),
+         skriptNeu (mit ereignisWahl: Knopf „Neuer Programmteil“ und Papierkorb je Teil; Modell: neuesSkript(wenn), entferneSkript(i)),
+         namen(feld, block) → [Namen] (Namensfelder: Auswahl bekannter Namen, z. B. Zähler, Nachrichten, Textfelder, Szenen; dazu ein neuer Name),
+         werte(feld, block, art) → [Wert] (Zahlenfelder: Wert-Chips wie { z: "Punkte" } oder { zufall: [1, 6] } neben dem Ziffernblock;
+             Textfelder mit Zähler („setze Text von … auf …“): Chips { z }),
+         bedFelder ([Feldnamen]: nach der Wahl einer Bedingung diese Felder der Bedingung einstellen, z. B. ["n", "text"]),
          verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“),
          bedVerdeckt (true: jede Bedingung zeigt „… ?“, auch im Vorlesetext: „Welche Bedingung fehlt?“; Liste von Pfaden: nur diese Blöcke)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
@@ -33,6 +38,8 @@
   const gleichPfad = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   const LUECKE = '_luecke';
   const MAX_RUECK = 50;
+  const MAX_SKRIPTE = 8;                                     // Programmteile je Figur (Studio)
+  let FIGUREN = {};                                          // Anzeige „berühre ich …“: id → Name der Figur (figurNamen)
 
   /* Kategorie: Farbe UND Symbol UND Form (D14: Farbe nie allein). Formen in blocks.css über data-form. */
   const KATEGORIEN = {
@@ -145,7 +152,11 @@
     if (def.art === 'text') return '„' + (v == null ? '' : String(v)) + '“';
     if (def.art === 'textwert') return istObj(v) && v.z != null ? String(v.z) : '„' + (v == null ? '' : String(v)) + '“';   // Text oder Zähler
     if (def.art === 'bed') return bedText(v);
-    if (def.art === 'name') return k === 'was' && v === 'rand' ? t('bl.w.rand') : String(v == null ? '?' : v);
+    if (def.art === 'name') {
+      if (k === 'was' && (v === 'rand' || v === 'figur')) return t('bl.w.' + v);
+      if (k === 'was' && Object.prototype.hasOwnProperty.call(FIGUREN, v)) return FIGUREN[v];
+      return String(v == null ? '?' : v);
+    }
     if (def.art === 'wahl') {
       if (k === 'ton') return t('bl.ton.' + v);
       if (k === 'op') return t('bl.op.' + (OP[v] || v));
@@ -241,6 +252,7 @@
       }
       case 'wahl': return def.liste.includes(v);
       case 'text': return typeof v === 'string' && v.length <= P().GRENZEN.text;
+      case 'textwert': return (typeof v === 'string' && v.length <= P().GRENZEN.text) || P().wertArt(v) === 'zaehler';
       case 'name': return typeof v === 'string' && v.trim().length > 0 && v.length <= P().GRENZEN.name;
       case 'bed': return istObj(v) && !P().bedingungUnbekannt(v) && Object.entries(P().BEDINGUNGEN[v.t].felder).every(([k, d]) => feldOk(d, v[k]))
         && Object.keys(v).every(k => k === 't' || P().BEDINGUNGEN[v.t].felder[k]);
@@ -320,6 +332,21 @@
       if (!s || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
       if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
       return this.aendere(() => { s.wenn = kopie(wenn); return true; });
+    }
+    /** Neuer Programmteil mit Ereignis (mit ereignisWahl nur aus der Liste); Index oder false */
+    neuesSkript(wenn) {
+      if (this.p.skripte.length >= MAX_SKRIPTE || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
+      if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
+      return this.aendere(() => { this.p.skripte.push({ wenn: kopie(wenn), tue: [] }); return this.p.skripte.length - 1; });
+    }
+    /** Programmteil i entfernen: nicht den letzten, nicht mit festen Blöcken oder Lücken */
+    entferneSkript(i) {
+      const s = this.p.skripte[i];
+      if (!s || this.p.skripte.length < 2) return false;
+      let fest = false;
+      P().jeder({ skripte: [s] }, b => { if (istObj(b) && (b._f || b.b === LUECKE)) fest = true; });
+      if (fest) return false;
+      return this.aendere(() => { this.p.skripte.splice(i, 1); return true; });
     }
     verlauf() { return this.rueck.length; }
     kannRueck() { return this.rueck.length > 0; }
@@ -608,8 +635,15 @@
           h('span', { class: 'bl-tk', 'aria-hidden': 'true', text: verdeckt ? txt : ereignisKurz(s.wenn) }));
         if (wahl) Object.assign(kopf, { type: 'button' }), kopf.dataset.skript = i, kopf.dataset.key = 'e:' + i, kopf.setAttribute('aria-label', txt + ' – ' + t('bl.ev.wahl'));
         if (this.o.karten) Object.assign(kopf, { title: txt }), kopf.setAttribute('role', wahl ? 'button' : 'img'), wahl || kopf.setAttribute('aria-label', txt);
-        return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        const sk = h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1)
+          kopf.after(h('button', { type: 'button', class: 'bl-knopf bl-skript-weg', 'data-skript-weg': i, 'aria-label': t('bl.skript.weg', { name: txt }), title: t('bl.skript.weg', { name: txt }), html: SYM.weg }));
+        return sk;
       }));
+      if (wahl && this.o.skriptNeu) {
+        const voll = m.p.skripte.length >= MAX_SKRIPTE;
+        this.prog.append(h('button', { type: 'button', class: 'bl-skript-neu', disabled: voll ? '' : null, text: '+ ' + t(voll ? 'bl.skript.voll' : 'bl.skript.neu') }));
+      }
       this.zustand();
       this.passe();
     }
@@ -745,6 +779,9 @@
       if (feld) { this.lass(); this.marke = feld.dataset.key; this.feldOeffnen(feld); return; }
       const ev = e.target.closest('.bl-programm button.is-wahl-ereignis');
       if (ev) { this.lass(); this.ereignisOeffnen(+ev.dataset.skript); return; }
+      if (e.target.closest('.bl-programm .bl-skript-neu')) { this.lass(); this.neuOeffnen(); return; }
+      const skWeg = e.target.closest('.bl-programm .bl-skript-weg');
+      if (skWeg) { this.lass(); this.skriptWeg(+skWeg.dataset.skriptWeg); return; }
       if (this.o.readonly) {
         const b = e.target.closest('.bl-programm .bl-block');
         if (b && this.o.onTippe) { this.marke = b.dataset.key; this.o.onTippe(keyPfad(b.dataset.pfad)); }
@@ -965,6 +1002,27 @@
       const an = box.querySelector('[aria-pressed="true"]') || box.firstChild;
       if (an) an.focus();
     }
+    /** Neuer Programmteil (skriptNeu): Ereignis wählen, dann steht der leere Teil unten */
+    neuOeffnen() {
+      if (this.offenerDialog || this.m.p.skripte.length >= MAX_SKRIPTE) return;
+      const box = h('div', { class: 'bl-wahl is-ereignisse' });
+      const zu = this.dialog(t('bl.skript.wahl'), box, null);
+      for (const w of this.o.ereignisWahl) {
+        const k = h('button', { type: 'button', class: 'bl-w', 'data-wert': JSON.stringify(w),
+          onclick: () => { zu(); const i = this.m.neuesSkript(w); if (i !== false) { this.geaendert(); this.fokusEreignis('e:' + i); const sk = this.prog.querySelector(`[data-skript="${i}"]`); if (sk && sk.scrollIntoView) sk.scrollIntoView({ block: 'nearest' }); } } });
+        k.innerHTML = ereignisSymbol(w);
+        k.append(h('span', { text: ereignisText(w) }));
+        box.append(k);
+      }
+      if (box.firstChild) box.firstChild.focus();
+    }
+    /** Programmteil wegwerfen; mit Blöcken erst nach Rückfrage */
+    skriptWeg(i) {
+      const s = this.m.p.skripte[i];
+      if (!s || this.offenerDialog) return;
+      const weg = () => { if (this.m.entferneSkript(i)) this.geaendert(); else this.infoText(t('bl.skript.fest')); };
+      if (s.tue.length) this.frage(t('bl.skript.weg.frage'), weg); else weg();
+    }
     fokusEreignis(key) { const k = this.prog.querySelector(`[data-key="${key}"]`); if (k) k.focus(); }
     feldOeffnen(btn) {
       if (this.offenerDialog) return;
@@ -972,8 +1030,6 @@
       const pfad = keyPfad(pfS), b = this.m.block(pfad);
       if (!b) return;
       const def = P().BLOECKE[b.b].felder[feld], v = b[feld], zurueck = btn.dataset.key;
-      const setze = w => { zu(); if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); };
-      let zu;
       if (b.b === 'gehezu' && this.o.ortWahl) {                 // Ziel auf der Bühne antippen (Studio); Abbrechen lässt die Werte
         this.o.ortWahl({ x: b.x, y: b.y }, ort => {
           if (!ort) return this.setzeMarke(zurueck, true);
@@ -982,6 +1038,33 @@
         });
         return;
       }
+      this.feldDialog(feld, def, v, b, zurueck, w => {
+        if (def.art === 'bed' && Array.isArray(this.o.bedFelder)) return this.bedFelder(pfad, w, zurueck);
+        if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true);
+      });
+    }
+    /** Nach der Wahl einer Bedingung ihre Felder einstellen (bedFelder), dann setzen */
+    bedFelder(pfad, bed, zurueck) {
+      const felder = Object.entries(P().BEDINGUNGEN[bed.t] ? P().BEDINGUNGEN[bed.t].felder : {}).filter(([k]) => this.o.bedFelder.includes(k));
+      const weiter = i => {
+        if (i >= felder.length) { if (this.m.setze(pfad, 'bed', bed)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); return; }
+        const [k, d] = felder[i];
+        this.feldDialog(k, d, bed[k], bed, zurueck, w => { bed[k] = w; weiter(i + 1); });
+      };
+      weiter(0);
+    }
+    /** Dialog für ein Feld: Ziffernblock (mit Wert-Chips), Auswahl, Bedingung, Text oder Name (mit bekannten Namen). fertig(wert) bei OK. */
+    feldDialog(feld, def, v, b, zurueck, fertig) {
+      let zu;
+      const setze = w => { zu(); fertig(w); };
+      const gleich = w => JSON.stringify(w) === JSON.stringify(v);
+      const chips = (box, liste, txt) => {
+        if (!liste.length) return;
+        const reihe = h('div', { class: 'bl-chips' });
+        for (const w of liste) reihe.append(h('button', { type: 'button', class: 'bl-w bl-chip', 'aria-pressed': gleich(w) ? 'true' : 'false', 'data-wert': JSON.stringify(w), text: txt(w), onclick: () => setze(kopie(w)) }));
+        box.append(reihe);
+      };
+      const extra = art => (typeof this.o.werte === 'function' ? this.o.werte(feld, b, art) || [] : []);
       if (def.art === 'wert') {
         const box = h('div', { class: 'bl-np' });
         zu = this.dialog(t('bl.f.zahl', { von: Math.max(def.von, 0), bis: def.bis }), box, zurueck);
@@ -989,6 +1072,7 @@
           if (n < def.von || n > def.bis) { this.np.display.classList.remove('np-nudge'); void this.np.display.offsetWidth; this.np.display.classList.add('np-nudge'); return; }
           setze(n);
         } });
+        chips(box, extra('wert').filter(w => { const a = P().wertArt(w); return a === 'zaehler' || a === 'zufall'; }), wertText);
         if (typeof v === 'number') { this.np.text = String(v); this.np.stale = true; this.np.render(); }
         this.np.ok.focus();                                    // Ziffern tippen, Eingabetaste = OK
         return;
@@ -997,9 +1081,11 @@
         const box = h('div', { class: 'bl-wahl' + (def.art === 'bed' ? ' is-bed' : '') });
         const optionen = def.art === 'bed' ? (this.o.bedingungen || BED_VORGABEN) : def.liste;
         zu = this.dialog(t(def.art === 'bed' ? 'bl.f.bed' : 'bl.f.wahl'), box, zurueck);
+        const anWert = def.art === 'bed' && istObj(v) && Array.isArray(this.o.bedFelder)            // mit bedFelder: gleiche Art reicht
+          ? optionen.find(o => istObj(o) && o.t === v.t && Object.keys(o).every(k => this.o.bedFelder.includes(k) || o[k] === v[k])) : null;
         for (const o of optionen) {
-          const an = JSON.stringify(o) === JSON.stringify(v);
-          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
+          const an = anWert ? o === anWert : gleich(o);
+          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b && b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
           const k = h('button', { type: 'button', class: 'bl-w', 'aria-pressed': an ? 'true' : 'false', 'data-wert': JSON.stringify(o), onclick: () => setze(kopie(o)) });
           k.innerHTML = sym;
           k.append(h('span', { text: def.art === 'bed' ? bedText(o) : feldText(feld, def, o) }));
@@ -1009,15 +1095,22 @@
         if (an) an.focus();
         return;
       }
-      // Text und Namen über die Gerätetastatur
+      // Text und Namen über die Gerätetastatur; bekannte Namen und Zähler als Chips darüber
       const istText = def.art === 'text' || def.art === 'textwert', max = istText ? P().GRENZEN.text : P().GRENZEN.name;
       const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null || istObj(v) ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(istText ? 'bl.f.text' : 'bl.f.name') });
       const ok = h('button', { type: 'button', class: 'bl-w bl-ja', text: t('bl.ok') });
-      const fertig = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
-      ok.addEventListener('click', fertig);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } });
-      zu = this.dialog(t(istText ? 'bl.f.text' : 'bl.f.name'), h('div', { class: 'bl-textfeld' }, inp, ok), zurueck);
-      inp.focus(); inp.select();
+      const fertigT = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
+      ok.addEventListener('click', fertigT);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertigT(); } });
+      const box = h('div', { class: 'bl-texte' });
+      const namen = def.art === 'name' && typeof this.o.namen === 'function' ? (this.o.namen(feld, b) || []).filter(x => typeof x === 'string' && x.trim()) : [];
+      chips(box, namen, String);
+      if (def.art === 'textwert') chips(box, extra('textwert').filter(w => P().wertArt(w) === 'zaehler'), wertText);
+      if (box.firstChild) box.append(h('p', { class: 'bl-oder', text: t(def.art === 'name' ? 'bl.f.neu' : 'bl.f.oder') }));
+      box.append(h('div', { class: 'bl-textfeld' }, inp, ok));
+      zu = this.dialog(t(istText ? 'bl.f.text' : (namen.length ? 'bl.f.namewahl' : 'bl.f.name')), box, zurueck);
+      const an = box.querySelector('.bl-chip[aria-pressed="true"]');
+      if (an) an.focus(); else { inp.focus(); inp.select(); }
     }
 
     /* --- Schnittstelle --- */
@@ -1061,5 +1154,7 @@
   }
   function editor(host, programm, opts) { return new Editor(host, programm, opts); }
 
-  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
+  /** Namen der Figuren für „berühre ich …“ (id → Name); gilt für alle Editoren, bis die App andere setzt */
+  function figurNamen(map) { FIGUREN = istObj(map) ? Object.assign({}, map) : {}; }
+  LA.Blocks = { KATEGORIEN, MAX_SKRIPTE, figurNamen, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
 })(typeof window !== 'undefined' ? window : globalThis);

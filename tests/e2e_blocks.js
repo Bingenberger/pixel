@@ -188,6 +188,77 @@ async function run(browser, name, tmp) {
     eq(await page.locator('.bl-sonst').count(), 1, 'falls … sonst zeigt den Sonst-Teil');
   }
 
+  section('Programmteile, Namen, Wert-Chips, Bedingungsfelder (Auftrag 15, Studio ab Stufe 3)');
+  {
+    const wahl = [{ typ: 'start' }, { typ: 'angetippt' }, { typ: 'knopf', name: 'Los' }, { typ: 'taste', richtung: 'oben' }];
+    const opts = { layout: 'stapel', stufe: 6, kategorien: true, ereignisWahl: wahl, skriptNeu: true, bedFelder: ['n', 'text'],
+      bedingungen: [{ t: 'zaehler', z: 'Punkte', op: '=', n: 0 }, { t: 'zaehler', z: 'Punkte', op: '>', n: 0 }, { t: 'antwort', text: '' }, { t: 'beruehrt', was: 'figur' }] };
+    await touch.evaluate(() => LA.Blocks.figurNamen({ f2: 'Katze' }));
+    await starte(touch, { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: [{ b: 'setze', z: 'Punkte', n: 0 }] }] }, opts);
+    await touch.evaluate(() => {   // Namen und Werte wie im Studio
+      ED.o.namen = feld => (feld === 'z' ? ['Punkte', 'Leben'] : feld === 'feld' ? ['Anzeige'] : []);
+      ED.o.werte = (feld, b, art) => [{ z: 'Punkte' }, { z: 'Leben' }].concat(art === 'wert' ? [{ zufall: [1, 6] }] : []);
+    });
+    eq(await touch.locator('.bl-skript-weg').count(), 0, 'ein Programmteil: kein Papierkorb am Teil');
+    await touch.tap('.bl-skript-neu');
+    eq(await touch.locator('.bl-overlay .bl-w').allTextContents(), ['Wenn Start gedrückt', 'Wenn ich angetippt werde', 'Wenn Knopf Los gedrückt', 'Wenn Pfeiltaste oben gedrückt'], 'neuer Teil: Ereignisse zur Wahl');
+    await touch.tap('.bl-overlay .bl-w >> nth=2');
+    eq((await prog(touch)).skripte.map(s => s.wenn), [{ typ: 'start' }, { typ: 'knopf', name: 'Los' }], 'neuer Programmteil „Wenn Knopf Los gedrückt“');
+    eq(await touch.locator('.bl-skript-weg').count(), 2, 'Papierkorb an jedem Teil');
+    // Block in den neuen Teil: ändere Punkte um Zufall
+    await touch.tap('.bl-reiter-k[data-kat="zaehler"]');
+    await touch.tap('.bl-vorlage[data-b="aendere"]');
+    await touch.tap('.bl-skript[data-skript="1"] .bl-stelle');
+    await touch.tap('[data-key="f:1.tue.0:n"]');
+    eq(await touch.locator('.bl-overlay .bl-chip').allTextContents(), ['Punkte', 'Leben', 'Zufall 1 bis 6'], 'Zahlenfeld: Chips Zähler und Zufall');
+    await touch.tap('.bl-overlay .bl-chip >> nth=2');
+    eq((await prog(touch)).skripte[1].tue[0], { b: 'aendere', z: 'Punkte', n: { zufall: [1, 6] } }, 'Zufall gewählt');
+    await touch.tap('[data-key="f:1.tue.0:z"]');
+    eq(await touch.locator('.bl-overlay .bl-chip').allTextContents(), ['Punkte', 'Leben'], 'Namensfeld: bekannte Zähler');
+    await touch.tap('.bl-overlay .bl-chip >> text="Leben"');
+    eq((await prog(touch)).skripte[1].tue[0].z, 'Leben', 'Zähler gewählt');
+    await touch.tap('[data-key="f:1.tue.0:z"]');
+    await touch.fill('.bl-overlay .bl-eingabe', 'Sterne');
+    await touch.tap('.bl-overlay .bl-ja');
+    eq((await prog(touch)).skripte[1].tue[0].z, 'Sterne', 'neuer Name über die Tastatur');
+    // setze Text von … auf Zähler
+    await touch.tap('.bl-reiter-k[data-kat="app"]');
+    await touch.tap('.bl-vorlage[data-b="setzetext"]');
+    await touch.tap('.bl-skript[data-skript="1"] .bl-stelle >> nth=1');
+    await touch.tap('[data-key="f:1.tue.1:text"]');
+    eq(await touch.locator('.bl-overlay .bl-chip').allTextContents(), ['Punkte', 'Leben'], 'Textfeld: nur Zähler als Chips');
+    await touch.tap('.bl-overlay .bl-chip >> nth=0');
+    eq((await prog(touch)).skripte[1].tue[1], { b: 'setzetext', feld: 'Anzeige', text: { z: 'Punkte' } }, 'Text auf Zähler gesetzt');
+    eq(await touch.locator('[data-key="f:1.tue.1:text"]').textContent(), 'Punkte', 'Anzeige des Zählers');
+    // Bedingung mit Feld: Punkte > n, Antwort ist „…“
+    await touch.tap('.bl-reiter-k[data-kat="entscheidung"]');
+    await touch.tap('.bl-vorlage[data-b="falls"]');
+    await touch.tap('.bl-skript[data-skript="0"] .bl-stelle >> nth=1');
+    await touch.tap('[data-key="f:0.tue.1:bed"]');
+    eq(await touch.locator('.bl-overlay .bl-w').allTextContents(), ['Punkte gleich 0 ist', 'Punkte größer als 0 ist', 'die Antwort „“ ist', 'ich eine Figur berühre'], 'Bedingungen aus der Liste der App');
+    await touch.tap('.bl-overlay .bl-w >> nth=1');
+    for (const z of ['5', 'OK']) await touch.tap(`.bl-overlay .np-key >> text="${z}"`);
+    eq((await prog(touch)).skripte[0].tue[1].bed, { t: 'zaehler', z: 'Punkte', op: '>', n: 5 }, 'nach der Bedingung die Zahl');
+    await touch.tap('[data-key="f:0.tue.1:bed"]');
+    eq(await touch.locator('.bl-overlay .bl-w[aria-pressed="true"]').textContent(), 'Punkte größer als 0 ist', 'gleiche Art ist gewählt');
+    await touch.tap('.bl-overlay .bl-w >> nth=2');
+    await touch.fill('.bl-overlay .bl-eingabe', 'Pixel');
+    await touch.keyboard.press('Enter');
+    eq((await prog(touch)).skripte[0].tue[1].bed, { t: 'antwort', text: 'Pixel' }, 'Antwort-Bedingung mit Text');
+    // Teil wegwerfen: mit Blöcken nach Rückfrage
+    await touch.tap('.bl-skript[data-skript="1"] .bl-skript-weg');
+    ok(await touch.locator('.bl-overlay .bl-ja').isVisible(), 'Rückfrage vor dem Wegwerfen');
+    await touch.tap('.bl-overlay .bl-ja');
+    eq((await prog(touch)).skripte.length, 1, 'Programmteil weg');
+    eq(await touch.locator('.bl-skript-weg').count(), 0, 'letzter Teil bleibt');
+    await touch.tap('.bl-rueck');
+    eq((await prog(touch)).skripte.length, 2, 'Rückgängig holt den Teil zurück');
+    // Mindestgrößen der neuen Ziele
+    const kl = await touch.evaluate(() => [...document.querySelectorAll('.bl-skript-neu, .bl-skript-weg')].map(e => Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height)));
+    ok(kl.every(x => x >= 44), 'Knöpfe der Programmteile ≥ 44 px: ' + kl.join(', '));
+    await touch.evaluate(() => LA.Blocks.figurNamen({}));
+  }
+
   section('Lückenprogramm');
   {
     const loesung = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: [{ b: 'gehenach', r: 'oben' }, { b: 'gehenach', r: 'rechts' }, { b: 'gehenach', r: 'rechts' }, { b: 'gehenach', r: 'oben' }] }] };

@@ -141,6 +141,14 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-textfeld{ display:flex; gap:.5rem; }
 .bl-eingabe{ flex:1; min-width:0; min-height:52px; padding:.2rem .6rem; border:2px solid #8a9399; border-radius:.5rem; font-size:1.1rem; }
 .bl-np .numpad{ width:100%; }
+/* Auftrag 15: Wert-Chips, bekannte Namen, Programmteile */
+.bl-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0; }
+.bl-chip{ min-height:48px; padding:.2rem .8rem; }
+.bl-oder{ margin:.3rem 0; font-size:1rem; color:#5b6368; }
+.bl-skript{ position:relative; }
+.bl-skript-weg{ position:absolute; top:0; right:0; }
+.bl-skript-neu{ display:block; min-height:52px; margin:.6rem 0 .2rem; padding:.2rem 1rem; border:3px dashed #b39221; border-radius:1.5rem 1.5rem .3rem .3rem; background:#fff8dd; color:#2f2600; font:inherit; font-weight:700; cursor:pointer; }
+.bl-skript-neu:disabled{ opacity:.6; cursor:default; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
 
 /* Palette nach Kategorie (Option kategorien, Studio): Reiter zeigen Farbe, Symbol und Form, der Name steht darunter */

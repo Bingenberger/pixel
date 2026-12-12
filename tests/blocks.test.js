@@ -203,7 +203,7 @@ test('Blocktexte: Anzeige in Teilen, Einzahl/Mehrzahl, Vorlesen', () => {
   for (const w of ['Code', 'Bug', 'Sprite', 'Loop', 'Script', 'Skript']) assert.ok(!new RegExp('\\b' + w + '\\b', 'i').test(alle), w);
 });
 
-test('Jeder Block der Stufen 1 bis 5 hat Text, Symbol und Kategorie', () => {
+test('Jeder Block der Stufen 1 bis 6 hat Text, Symbol und Kategorie', () => {
   for (const [name, d] of Object.entries(LA.Programm.BLOECKE)) {
     const b = BL.vorlage(name);
     assert.ok(BL.text(b) && !/[{}]|^bl\./.test(BL.text(b)), name + ': ' + BL.text(b));
@@ -250,6 +250,41 @@ test('Ereignis eines Skripts wählen (Auftrag 12): nur aus der Liste, mit Rückg
   assert.strictEqual(BL.ereignisKurz({ typ: 'knopf', name: 'A' }), 'Wenn Knopf A');
   for (const typ of Object.keys(LA.Programm.EREIGNISSE)) assert.ok(LA.t('bl.evk.' + typ) !== 'bl.evk.' + typ, 'Kurzform ' + typ);
   assert.ok(LA.t('bl.ev.verdeckt') !== 'bl.ev.verdeckt' && LA.t('bl.ev.wahl') !== 'bl.ev.wahl');
+});
+
+test('Programmteile (Auftrag 15): neuer Teil mit Ereignis aus der Liste, Teil entfernen, mindestens einer bleibt, höchstens 8', () => {
+  const wahl = [{ typ: 'start' }, { typ: 'angetippt' }, { typ: 'knopf', name: 'Los' }];
+  const m = BL.modell(prog(B('gehe', { n: 1 })), { ereignisWahl: wahl });
+  assert.strictEqual(m.neuesSkript({ typ: 'angetippt' }), 1);
+  assert.deepStrictEqual(m.programm().skripte[1], { wenn: { typ: 'angetippt' }, tue: [] });
+  assert.strictEqual(m.neuesSkript({ typ: 'taste', richtung: 'oben' }), false, 'nicht in der Liste');
+  assert.ok(m.einfuegen('sage', { pfad: [1, 'tue', 0] }));
+  assert.ok(m.entferneSkript(0));
+  assert.deepStrictEqual(m.programm().skripte.map(s => s.wenn.typ), ['angetippt']);
+  assert.strictEqual(m.entferneSkript(0), false, 'der letzte Teil bleibt');
+  assert.ok(m.rueckgaengig());
+  assert.strictEqual(m.programm().skripte.length, 2);
+  for (let i = 0; i < 10; i++) m.neuesSkript({ typ: 'start' });
+  assert.strictEqual(m.programm().skripte.length, 8, 'höchstens 8 Teile je Figur');
+  assert.strictEqual(BL.modell(prog(), { readonly: true }).neuesSkript({ typ: 'start' }), false);
+  const fest = BL.modell(prog(B('gehe', { n: 1 }), B('gehe', { n: 1 })), { fest: [[0, 'tue', 0]] });
+  fest.neuesSkript({ typ: 'start' });
+  assert.strictEqual(fest.entferneSkript(0), false, 'Teil mit festen Blöcken bleibt');
+});
+
+test('Namen und Figuren anzeigen (Auftrag 15): Berühren zeigt den Namen der Figur, „figur“ heißt „eine Figur“; Text oder Zähler', () => {
+  BL.figurNamen({ f2: 'Katze' });
+  assert.strictEqual(BL.bedText({ t: 'beruehrt', was: 'f2' }), 'ich Katze berühre');
+  assert.strictEqual(BL.bedText({ t: 'beruehrt', was: 'figur' }), 'ich eine Figur berühre');
+  assert.strictEqual(BL.bedText({ t: 'beruehrt', was: 'rand' }), 'ich den Rand berühre');
+  BL.figurNamen({});
+  assert.strictEqual(BL.text({ b: 'setzetext', feld: 'Anzeige', text: { z: 'Punkte' } }), 'setze Text von Anzeige auf Punkte');
+  assert.strictEqual(BL.text({ b: 'setzetext', feld: 'Anzeige', text: 'Hallo' }), 'setze Text von Anzeige auf „Hallo“');
+  assert.strictEqual(BL.bedText({ t: 'antwort', text: '7' }), 'die Antwort „7“ ist');
+  const m = BL.modell(prog(B('setzetext', { feld: 'A', text: 'x' })));
+  assert.ok(m.setze([0, 'tue', 0], 'text', { z: 'Punkte' }));
+  assert.strictEqual(m.setze([0, 'tue', 0], 'text', { zufall: [1, 6] }), false);
+  assert.ok(m.setze([0, 'tue', 0], 'text', 'neu'));
 });
 
 let n = 0;
