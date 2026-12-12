@@ -1,0 +1,37 @@
+{
+  "format": 2,
+  "id": "r4",
+  "file": "r4_ereignisse.html",
+  "title": "Ereignisse",
+  "subtitle": "Wenn ich antippe, wenn ich drücke: Ereignisse starten Programme",
+  "klassen": [3, 4],
+  "leitidee": "Algorithmen",
+  "layout": "side",
+  "components": ["programm", "interp", "pixel", "blocks", "buehne"],
+  "related": ["r3", "s1"],
+  "modes": [
+    {"id": "wasPassiert", "title": "Was passiert, wenn …?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "welches", "title": "Welches Ereignis startet das?", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "eva", "title": "Eingabe, Verarbeitung, Ausgabe zuordnen", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gleichzeitig", "title": "Zwei Figuren, zwei Programme: Wer ist wann wo?", "phase": 1, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "baue", "title": "Baue: Pixel reagiert auf Antippen und Knopf", "phase": 4, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Eine Figur: Start und Antippen"},
+    {"id": 2, "title": "Eine Figur: dazu die Knöpfe A und B"},
+    {"id": 3, "title": "Zwei Figuren, jede mit eigenem Programm"},
+    {"id": 4, "title": "Zwei Figuren, mehrere Programmteile hören auf dasselbe Ereignis"}
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "EREIGNIS_FALSCH": "falsches Ereignis gewählt; meint, ein Programm laufe von selbst oder bei einem anderen Ereignis",
+    "GLEICHZEITIG": "meint, zwei Programme liefen nacheinander statt nebeneinander",
+    "COMPUTER_VERSTEHT": "erwartet, dass der Computer die Absicht errät: Für ein Ereignis fehlen die Befehle"
+  },
+  "competences": [
+    {"id": "lesen", "title": "Programme mit Ereignissen lesen: vorhersagen, was ein Ereignis auslöst, das passende Ereignis finden und erklären, was zwei Figuren gleichzeitig tun", "modes": ["wasPassiert", "welches", "gleichzeitig"], "standards": ["GI-I3-K4", "LP-SU-EVA"]},
+    {"id": "eva", "title": "Eingabe, Verarbeitung und Ausgabe an Alltagsgeräten und am eigenen Programm unterscheiden", "modes": ["eva"], "standards": ["LP-SU-EVA", "MKR-6.1"]},
+    {"id": "bauen", "title": "Ein Programm bauen, das auf Antippen und Knöpfe reagiert", "modes": ["baue"], "standards": ["GI-I3-K4", "LP-SU-EVA", "MKR-6.3"]}
+  ]
+}
