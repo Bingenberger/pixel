@@ -27,8 +27,8 @@
     "COMPUTER_VERSTEHT": "erwartet, dass der Computer errät, was gemeint ist (ungenaue Ortsangabe, Teil, das nicht in der Anleitung steht)"
   },
   "competences": [
-    {"id": "ablauf", "title": "Die Schritte eines Ablaufs aus dem Alltag in die richtige Reihenfolge bringen und fehlende Schritte erkennen", "modes": ["ordnen", "fehlt"], "standards": ["GI-I2-K2", "MKR-6.2"], "hefte": {}},
-    {"id": "anleitung", "title": "Eine Anleitung genau befolgen und selbst eine eindeutige Anleitung schreiben", "modes": ["befolgen", "anleitung"], "standards": ["GI-I2-K2", "GI-P5", "MKR-6.2"], "hefte": {}}
+    {"id": "ablauf", "title": "Die Schritte eines Ablaufs aus dem Alltag in die richtige Reihenfolge bringen und fehlende Schritte erkennen", "modes": ["ordnen", "fehlt"], "standards": ["GI-I2-K2", "MKR-6.2"], "hefte": {"standard": ["P1.m0 S. 5", "P1.m0 S. 6", "P1.m0 S. 7"]}},
+    {"id": "anleitung", "title": "Eine Anleitung genau befolgen und selbst eine eindeutige Anleitung schreiben", "modes": ["befolgen", "anleitung"], "standards": ["GI-I2-K2", "GI-P5", "MKR-6.2"], "hefte": {"standard": ["P1.m0 S. 4", "P1.m0 S. 6", "P1.m0 S. 7", "P1.m0 S. 8"]}}
   ],
   "symbole": ["zahnpasta", "zahnbuerste", "becher", "wasserhahn", "handtuch", "milch", "loeffel", "kakao-getraenk", "teller", "brot", "butter", "kaese",
               "schaufel", "samen", "giesskanne", "blume", "stift", "brief", "briefmarke", "briefkasten", "unterhose", "hose", "socke", "schuh", "pullover", "jacke",

@@ -835,7 +835,14 @@ var LA_DATA = {
      "GI-I2-K4",
      "MKR-6.2"
     ],
-    "hefte": {}
+    "hefte": {
+     "standard": [
+      "P1.m3 S. 23",
+      "P1.m3 S. 24",
+      "P1.m3 S. 25",
+      "P1.m3 S. 27"
+     ]
+    }
    },
    {
     "id": "bauen",
@@ -850,7 +857,14 @@ var LA_DATA = {
      "MKR-6.2",
      "MKR-6.3"
     ],
-    "hefte": {}
+    "hefte": {
+     "standard": [
+      "P1.m3 S. 25",
+      "P1.m3 S. 26",
+      "P1.m3 S. 27",
+      "P1.m3 S. 28"
+     ]
+    }
    }
   ]
  },
@@ -869,7 +883,15 @@ var LA_DATA = {
   }
  ],
  "symbole": {},
- "hefte": {},
+ "hefte": {
+  "P1.m3": {
+   "reihe": "Pixel",
+   "heft": "1",
+   "nr": "Heft 1",
+   "titel": "Wiederholung",
+   "modul": 3
+  }
+ },
  "texts": {
   "np.ok": "OK",
   "np.del": "Löschen",
@@ -1143,7 +1165,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "scorm": false,
   "web": "https://bingenberger.github.io/pixel/"
  }
@@ -2764,7 +2786,7 @@ var LA_DATA = {
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/hefte.js ===== */
-/* hefte.js – Heftverweise (Q4). Manifeste nennen stabile Themen-IDs, z. B. „K1.zahlen_zerlegen S. 4“;
+/* hefte.js – Heftverweise (Q4). Manifeste nennen stabile Themen-IDs, z. B. „K1.zahlen_zerlegen S. 4“ oder „P1.m1 S. 11“ (Pixel-Heft 1, Modul 1);
    die aktuellen Heftnummern stehen in core/hefte.json (vom Build eingebettet: LA.data.hefte, nur die genutzten Themen).
    Eine Umnummerierung der Hefte ist damit eine Änderung in hefte.json und ein Neubau. */
 (function (g) {
@@ -2777,7 +2799,7 @@ var LA_DATA = {
       const t = m && ((LA.data && LA.data.hefte) || {})[m[1]];
       if (!t) return String(ref);                               // Klartext (alte Manifeste) unverändert
       const page = m[2] && !/^S\.\s*\?$/.test(m[2]) ? ' ' + m[2] : '';
-      const nr = t.reihe === 'Fuchs' ? 'Fuchs K' + t.klasse + '-' + t.heft : 'K' + t.klasse + '-' + t.heft + (f ? 'F' : '');
+      const nr = t.nr ? t.nr : t.reihe === 'Fuchs' ? 'Fuchs K' + t.klasse + '-' + t.heft : 'K' + t.klasse + '-' + t.heft + (f ? 'F' : '');   // nr: eigene Heftnummer (Pixel: „Heft 1“)
       return nr + ' „' + t.titel + '“' + page;
     },
     list(refs, f) { return (refs || []).map(r => hefte.label(r, f)); }

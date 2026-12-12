@@ -33,7 +33,7 @@
     "REIHENFOLGE": "richtige Befehle, falsche Reihenfolge"
   },
   "competences": [
-    {"id": "lesen", "title": "Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden", "modes": ["ankommen", "welches"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "LP-M-WEG"], "hefte": {}},
-    {"id": "bauen", "title": "Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen", "modes": ["legen", "sammeln", "kurz", "partner"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "MKR-6.3", "LP-M-WEG"], "hefte": {}}
+    {"id": "lesen", "title": "Ein Programm lesen: vorhersagen, wohin Pixel geht, und das passende Programm zu einem Weg finden", "modes": ["ankommen", "welches"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "LP-M-WEG"], "hefte": {"standard": ["P1.m1 S. 11", "P1.m1 S. 12", "P1.m1 S. 13", "P1.m1 S. 14"]}},
+    {"id": "bauen", "title": "Ein Programm aus Befehlen in der richtigen Reihenfolge bauen und testen", "modes": ["legen", "sammeln", "kurz", "partner"], "standards": ["GI-I2-K2", "LP-SU-SEQ", "MKR-6.3", "LP-M-WEG"], "hefte": {"standard": ["P1.m1 S. 10", "P1.m1 S. 13", "P1.m1 S. 14", "P1.m1 S. 15"]}}
   ]
 }

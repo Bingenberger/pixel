@@ -6,7 +6,11 @@
     python3 build.py --all [--scorm]    # alle Apps in apps/, dazu die Übersichtsseite dist/index.html
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
     python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)
+    python3 build.py --heftbilder       # Heftaufgaben nachrechnen (heft/aufgaben.json), Heftbilder nach heft/bilder/ (braucht dist/ und Playwright)
+    python3 build.py --hefte            # dazu .ablatt-Dateien (heft/heft1/), Heftverweise, mit abgen gesetzt nach dist/hefte/
+    python3 build.py --material         # Unplugged-Material (PDF) nach dist/material/
 
+Umgebung: ABGEN_PATH nennt den abgen-Ordner (Vorgabe ~/abgen; --hefte braucht dort apps/web/dist-html/abgen.html).
 Umgebung (nur für Tests): PIXEL_APPS und PIXEL_DIST ersetzen die Ordner apps/ und dist/ (Test-Regal, siehe tests/regal_fixture.js).
 
 Nur Python-Standardbibliothek. Die fertige HTML-Datei läuft ohne Build-Umgebung (Doppelklick, offline).
@@ -28,6 +32,8 @@ APPS = Path(os.environ.get("PIXEL_APPS") or ROOT / "apps").resolve()
 DIST = Path(os.environ.get("PIXEL_DIST") or ROOT / "dist").resolve()
 VERSION = "1.0"
 WEB = "https://bingenberger.github.io/pixel/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
+ABGEN = Path(os.environ.get("ABGEN_PATH") or Path.home() / "abgen")   # Satzprogramm für die Hefte (--hefte)
+HEFTE = ["heft1"]
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
@@ -135,7 +141,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
     icons = {p.stem: svg_inline(p) for p in sorted((ASSETS / "svg" / "icons").glob("*.svg"))}
     all_hefte = json.loads(read(CORE / "hefte.json"))
     used = {r.split()[0] for c in manifest["competences"] for refs in c.get("hefte", {}).values() for r in refs}
-    unknown = sorted(u for u in used if re.match(r"^F?K\d\.", u) and u not in all_hefte)
+    unknown = sorted(u for u in used if re.match(r"^(F?K|P)\d\.", u) and u not in all_hefte)     # K…: Mathe-Kern, P…: Pixel-Hefte
     if unknown:
         raise SystemExit(f"{app}/manifest.json: unbekannte Heft-Themen: {', '.join(unknown)} (core/hefte.json)")
     related = []
@@ -172,7 +178,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         "manifest": manifest,
         "related": related,
         "symbole": symbole,
-        "hefte": {k: v for k, v in all_hefte.items() if k in used},
+        "hefte": {k: {kk: vv for kk, vv in v.items() if kk != "seiten"} for k, v in all_hefte.items() if k in used},   # Seitendetails nur im Heft-Build
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
@@ -298,7 +304,7 @@ def heft_labels(m: dict, all_hefte: dict) -> list[str]:
                 t = all_hefte.get(r.split()[0])
                 if not t:
                     continue
-                nr = f"Fuchs K{t['klasse']}-{t['heft']}" if t.get("reihe") == "Fuchs" else f"K{t['klasse']}-{t['heft']}" + ("F" if kind == "F" else "")
+                nr = t["nr"] if t.get("nr") else f"Fuchs K{t['klasse']}-{t['heft']}" if t.get("reihe") == "Fuchs" else f"K{t['klasse']}-{t['heft']}" + ("F" if kind == "F" else "")
                 lab = f"{nr} „{t['titel']}“"
                 if lab not in out:
                     out.append(lab)
@@ -436,21 +442,44 @@ def build_baukasten() -> Path:
     return out
 
 
+def node(*args: str) -> None:
+    """Ruft ein Heft-Werkzeug (tools/heft/) auf; bricht bei Fehlern ab."""
+    import subprocess
+    r = subprocess.run(["node", *args], cwd=ROOT)
+    if r.returncode:
+        raise SystemExit(f"Abbruch: node {' '.join(args)}")
+
+
+def build_hefte(flags: set) -> None:
+    """Hefte (Auftrag 9): Aufgaben nachrechnen, Bilder aus dist/ rendern, .ablatt schreiben und mit abgen setzen."""
+    node("tools/heft/pruefen.js")
+    for h in HEFTE:
+        node("tools/heft/heft.js", "bilder", h, WEB)
+        if "--hefte" in flags:
+            node("tools/heft/heft.js", "ablatt", h, str(ABGEN))
+            node("tools/heft/heft.js", "verweise", h)
+            node("tools/heft/heft.js", "setzen", h, str(ABGEN), str(DIST / "hefte"))
+
+
 def main(argv: list[str]) -> int:
     flags = {a for a in argv if a.startswith("--")}
     names = [a for a in argv if not a.startswith("--")]
-    unknown = flags - {"--scorm", "--all", "--index", "--handbuch"}
+    unknown = flags - {"--scorm", "--all", "--index", "--handbuch", "--heftbilder", "--hefte", "--material"}
     if unknown:
         raise SystemExit(f"Unbekannte Option: {', '.join(sorted(unknown))}\n{__doc__}")
     if "--all" in flags:
         names = sorted(p.name for p in APPS.iterdir() if (p / "manifest.json").exists())
-    if not names and not flags & {"--index", "--handbuch"}:
+    if not names and not flags & {"--index", "--handbuch", "--heftbilder", "--hefte", "--material"}:
         raise SystemExit(__doc__)
     ok = True
     for app in names:
         if not (APPS / app / "manifest.json").exists():
             raise SystemExit(f"App nicht gefunden: apps/{app}/manifest.json")
         ok = build(app, "--scorm" in flags) and ok
+    if flags & {"--heftbilder", "--hefte"}:
+        build_hefte(flags)
+    if "--material" in flags:
+        node("tools/heft/material.js", str(DIST / "material"))
     if "--handbuch" in flags:
         import handbuch
         handbuch.build_handbook()

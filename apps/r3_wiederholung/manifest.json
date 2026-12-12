@@ -31,7 +31,7 @@
     "SCHLEIFE_KOERPER": "ein Befehl steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt"
   },
   "competences": [
-    {"id": "lesen", "title": "Programme mit Wiederholung lesen: vorhersagen, was Pixel malt, und das Muster in einem langen Programm finden", "modes": ["malt", "muster"], "standards": ["GI-I2-K4", "MKR-6.2"], "hefte": {}},
-    {"id": "bauen", "title": "Programme mit Wiederholung verkürzen und bauen, auch mit einer Wiederholung in der Wiederholung", "modes": ["kuerzer", "baue", "doppelt"], "standards": ["GI-I2-K4", "MKR-6.2", "MKR-6.3"], "hefte": {}}
+    {"id": "lesen", "title": "Programme mit Wiederholung lesen: vorhersagen, was Pixel malt, und das Muster in einem langen Programm finden", "modes": ["malt", "muster"], "standards": ["GI-I2-K4", "MKR-6.2"], "hefte": {"standard": ["P1.m3 S. 23", "P1.m3 S. 24", "P1.m3 S. 25", "P1.m3 S. 27"]}},
+    {"id": "bauen", "title": "Programme mit Wiederholung verkürzen und bauen, auch mit einer Wiederholung in der Wiederholung", "modes": ["kuerzer", "baue", "doppelt"], "standards": ["GI-I2-K4", "MKR-6.2", "MKR-6.3"], "hefte": {"standard": ["P1.m3 S. 25", "P1.m3 S. 26", "P1.m3 S. 27", "P1.m3 S. 28"]}}
   ]
 }

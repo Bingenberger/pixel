@@ -1,1 +1,364 @@
-{}
+{
+ "P1.m0": {
+  "reihe": "Pixel",
+  "heft": "1",
+  "nr": "Heft 1",
+  "titel": "Abläufe im Alltag",
+  "modul": 0,
+  "seiten": {
+   "4": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann genaue Befehle geben.",
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": [
+     "a1_alltag/anleitung"
+    ]
+   },
+   "5": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann die Schritte eines Ablaufs ordnen.",
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": [
+     "a1_alltag/ordnen"
+    ]
+   },
+   "6": {
+    "typ": "ueben",
+    "ichkann": "Ich kann die Schritte eines Ablaufs ordnen.",
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": [
+     "a1_alltag/ordnen",
+     "a1_alltag/fehlt",
+     "a1_alltag/anleitung"
+    ]
+   },
+   "7": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Abläufe ordnen und Anleitungen befolgen.",
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": [
+     "a1_alltag/ordnen",
+     "a1_alltag/fehlt",
+     "a1_alltag/befolgen",
+     "a1_alltag/anleitung"
+    ]
+   },
+   "8": {
+    "typ": "knobel",
+    "ichkann": "Ich kann eine Anleitung schreiben, die nur zu einem Bild passt.",
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": [
+     "a1_alltag/befolgen",
+     "a1_alltag/anleitung"
+    ]
+   },
+   "9": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I2-K2",
+     "MKR-6.2",
+     "GI-P5"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P1.m1": {
+  "reihe": "Pixel",
+  "heft": "1",
+  "nr": "Heft 1",
+  "titel": "Befehl und Reihenfolge",
+  "modul": 1,
+  "seiten": {
+   "10": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann ein Programm aus Befehlskarten legen.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/partner"
+    ]
+   },
+   "11": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann ein Programm lesen.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/ankommen"
+    ]
+   },
+   "12": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann Befehle aus Sicht von Pixel lesen.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/ankommen"
+    ]
+   },
+   "13": {
+    "typ": "ueben",
+    "ichkann": "Ich kann einen Weg als Programm schreiben.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/legen",
+     "r1_wege/welches"
+    ]
+   },
+   "14": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme für Pixel legen und testen.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/ankommen",
+     "r1_wege/welches",
+     "r1_wege/legen",
+     "r1_wege/sammeln",
+     "r1_wege/kurz",
+     "r1_wege/partner"
+    ]
+   },
+   "15": {
+    "typ": "knobel",
+    "ichkann": "Ich kann einen kurzen Weg finden.",
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": [
+     "r1_wege/sammeln",
+     "r1_wege/kurz"
+    ]
+   },
+   "16": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I2-K2",
+     "LP-SU-SEQ",
+     "MKR-6.3",
+     "LP-M-WEG"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P1.m2": {
+  "reihe": "Pixel",
+  "heft": "1",
+  "nr": "Heft 1",
+  "titel": "Fehler suchen",
+  "modul": 2,
+  "seiten": {
+   "17": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann ein Programm testen.",
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r2_fehlersuche/zeigen"
+    ]
+   },
+   "18": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann ein Programm testen.",
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r2_fehlersuche/laeuft"
+    ]
+   },
+   "19": {
+    "typ": "ueben",
+    "ichkann": "Ich kann einen Fehler finden und das Programm reparieren.",
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r2_fehlersuche/zeigen",
+     "r2_fehlersuche/reparieren"
+    ]
+   },
+   "20": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme testen und reparieren.",
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r2_fehlersuche/laeuft",
+     "r2_fehlersuche/zeigen",
+     "r2_fehlersuche/reparieren",
+     "r2_fehlersuche/zwei"
+    ]
+   },
+   "21": {
+    "typ": "knobel",
+    "ichkann": "Ich kann mehrere Fehler finden.",
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r2_fehlersuche/zwei"
+    ]
+   },
+   "22": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I2-K4",
+     "GI-P2",
+     "MKR-6.3"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P1.m3": {
+  "reihe": "Pixel",
+  "heft": "1",
+  "nr": "Heft 1",
+  "titel": "Wiederholung",
+  "modul": 3,
+  "seiten": {
+   "23": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann ein Muster wiederholen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/malt"
+    ]
+   },
+   "24": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann ein Programm mit Wiederholung lesen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/malt"
+    ]
+   },
+   "25": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann ein Muster in einem Programm finden.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/muster",
+     "r3_wiederholung/kuerzer"
+    ]
+   },
+   "26": {
+    "typ": "ueben",
+    "ichkann": "Ich kann ein Programm mit Wiederholung schreiben.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/baue"
+    ]
+   },
+   "27": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme mit Wiederholung lesen und bauen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/malt",
+     "r3_wiederholung/muster",
+     "r3_wiederholung/kuerzer",
+     "r3_wiederholung/baue",
+     "r3_wiederholung/doppelt"
+    ]
+   },
+   "28": {
+    "typ": "knobel",
+    "ichkann": "Ich kann eine Wiederholung in einer Wiederholung lesen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": [
+     "r3_wiederholung/doppelt"
+    ]
+   },
+   "29": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.2"
+    ],
+    "apps": []
+   }
+  }
+ }
+}
