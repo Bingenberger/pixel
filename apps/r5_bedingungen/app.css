@@ -1,0 +1,162 @@
+/* r5_bedingungen. Der Arbeitsbereich ist ein Größen-Container mit Namen (r5: der Blockeditor ist selbst ein Container): Spielfeld und Welten richten sich nach seiner Höhe (wie r3_wiederholung). */
+.stage:has(> .r5){ container:r5 / size; justify-content:flex-start; overflow-y:auto; }   /* scrollen nur auf sehr kleinen Bildschirmen (Handy) */
+.r5{ display:flex; align-items:stretch; justify-content:center; gap:.8rem 1.2rem; width:100%; height:100%; min-height:0; }
+
+/* Lesen (weg, fehlt): Spielfeld links, daneben das Programm als Befehlskarten */
+.r5-feld{ flex:0 0 auto; width:min(100cqh, 28cqw, 30rem); align-self:center; }
+.r5-seite{ flex:1 1 0; min-width:0; min-height:0; max-width:48rem; display:flex; flex-direction:column; justify-content:safe center; gap:.35rem; }
+.r5-seite .bl{ flex:0 0 auto; display:flex; flex-direction:column; }
+.r5-seite .bl-raster{ flex:0 0 auto; gap:.35rem; }
+.r5-lesen .r5-seite .bl-raster{ display:flex; flex-direction:row; align-items:flex-start; gap:.4rem; }   /* Vorlesen links neben dem Programm: spart eine Zeile */
+.r5-lesen .r5-seite .bl-programm{ flex:1 1 0; min-width:0; }
+.r5-lesen{ column-gap:.6rem; }
+/* Karten in den Klammern nicht umbrechen: Chrome bemisst verschachtelte umbrechende Klammern zu schmal (Karten untereinander, daneben leer) */
+.r5-lesen .bl-streifen.is-karten.is-readonly .bl-klammer{ flex-shrink:0; }
+.r5-lesen .bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex-wrap:nowrap; }
+@container r5 (max-width: 30rem){ .r5-lesen .bl-streifen.is-karten.is-readonly .bl-klammer{ flex-shrink:1; } .r5-lesen .bl-streifen.is-karten.is-readonly .bl-klammer > .bl-innen > .bl-liste{ flex-wrap:wrap; } }
+.r5-lesen .r5-seite .bl-raster{ gap:.3rem; }
+.r5 .bl-streifen.is-karten .bl-klammer > .bl-kopf{ flex-shrink:0; }
+/* nur lesen: kleinere Befehlskarten (wie r3_wiederholung), damit das Programm mit Klammern in zwei Zeilen passt */
+.r5-lesen .bl-programm{ --karte:3.3rem; }
+.r5-lesen .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ min-height:3.4rem !important; padding:.15rem !important; }
+.r5-lesen .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:3.3rem !important; }
+.r5-lesen .bl-programm .bl-block .bl-sym svg{ width:1.7rem; height:1.7rem; }
+.r5-lesen .bl-programm .bl-ereignis{ min-height:3.4rem; width:2.2rem; }
+.r5-lesen .bl-programm .bl-klammer > .bl-kopf{ min-height:3.4rem; padding:.15rem .3rem; }
+
+/* Bauen (welten, bis): Raster. Sehr breit: links die Palette, rechts die drei Welten, darunter das Programm. Sonst: oben die Welten,
+   darunter Palette und Programm. Die Werkzeugleiste des Editors steht bei den Knöpfen (app.js). Die Feldgröße der Welten rechnet
+   app.js (passe), gleich in allen drei Welten. */
+.r5-bau{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"palette welten" "prog prog"; align-items:center; gap:.35rem .8rem; }
+.r5-bau .r5-seite, .r5-bau .r5-seite .bl, .r5-bau .r5-seite .bl-raster{ display:contents; }
+.r5-leiste{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.3rem; }
+.r5-leiste .bl-info{ flex:1 1 100%; margin:0; text-align:center; }
+.r5-leiste.is-laeuft{ pointer-events:none; opacity:.5; }
+.r5-bau .bl-palette{ grid-area:palette; padding:.3rem; max-width:18.4rem; flex-wrap:wrap; gap:.3rem; }
+.r5-bau .bl-palette .bl-sonst-marke{ display:none; }
+/* Palette: „falls“ und „wiederhole bis“ ohne Bedingung (sie wird gewählt, wenn die Karte im Programm liegt): flach und schmal */
+.r5-bau .bl-palette .bl-feld[data-art="bed"]{ display:none; }
+.r5 .bl-streifen.is-karten .bl-palette .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf{ width:auto !important; padding-inline:.7rem; }
+.r5 .bl-streifen.is-karten .bl-palette .bl-block[data-b="falls"] > .bl-kopf > .bl-t{ white-space:nowrap; }
+.r5 .bl-streifen.is-karten .bl-palette .bl-block[data-b="bis"] > .bl-kopf > .bl-t{ max-width:5.4rem; }   /* „wiederhole bis“ zweizeilig: Palette in einer Reihe */
+.r5-bau .bl-streifen.is-karten .bl-palette .bl-block > .bl-kopf{ min-height:3.6rem !important; }
+.r5-bau .bl-streifen.is-karten .bl-palette .bl-block:not(.bl-klammer):not([data-b="falls"]):not([data-b="bis"]) > .bl-kopf{ width:3.5rem !important; padding-inline:.1rem; }
+.r5-bau .bl-streifen.is-karten .bl-palette .bl-block:not(.bl-klammer) .bl-sym svg{ width:1.8rem; height:1.8rem; }   /* „sonst“ zeigt sich, sobald die Karte im Programm liegt */
+.r5-bau .bl-programm{ grid-area:prog; }
+/* Karten mit Zahl beim Bauen: Symbol und Zahl nebeneinander, damit Klammer in Klammer nicht zu hoch wird */
+.r5-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf:has(button.bl-feld){ flex-direction:row; gap:.1rem; min-height:3.4rem; padding:.15rem; }
+.r5-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf:has(button.bl-feld) .bl-sym svg{ width:1.4rem; height:1.4rem; }
+.r5-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ min-height:3.4rem; }
+.r5-bau .bl-streifen.is-karten .bl-programm .bl-ereignis{ min-height:3.4rem; }
+.r5-bau .bl-streifen.is-karten .bl-programm .bl-klammer > .bl-innen{ border-top-width:.2rem; border-bottom-width:.2rem; padding:.1rem; }
+.r5-reihe{ grid-area:welten; align-self:stretch; min-height:0; display:flex; justify-content:center; align-items:center; gap:.6rem; contain:size; }   /* Größe nur aus dem Raster: die Welten (app.js passe) wachsen nicht zurück in die Zeile */
+.r5-welt{ flex:0 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; gap:.1rem; padding:.2rem; border:3px solid transparent; border-radius:.6rem; }
+.r5-welt > .gr-wrap{ flex:none; max-width:100%; }
+.r5-welt.is-aktiv{ border-color:var(--accent, #2a62b8); }
+.r5-welt.is-ok{ border-color:var(--ok, #2e7d32); }
+.r5-welt.is-falsch{ border-color:var(--again, #c26a00); }
+.r5-welt-titel{ margin:0; font-weight:700; line-height:1.2; }
+.r5 .bl.is-laeuft .bl-palette, .r5 .bl.is-laeuft .bl-programm{ pointer-events:none; }
+.r5 .bl.is-laeuft .bl-palette{ opacity:.5; }
+
+/* Hochformat: Lesen untereinander; beim Bauen Werkzeugleiste über der Palette */
+@container r5 (aspect-ratio < 1.4){
+  .r5-lesen{ flex-direction:column; align-items:center; }
+  .r5-lesen .r5-feld{ width:min(100cqw, var(--feld-h, calc(100cqh - 15rem)), 30rem); }   /* --feld-h: Höhe über dem Programm (app.js) */
+  .r5-lesen .r5-seite{ width:100%; flex:0 0 auto; justify-content:flex-start; }
+}
+@container r5 (aspect-ratio < 2.2){
+
+  .r5-bau{ grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto; grid-template-areas:"welten" "palette" "prog"; }
+  .r5-bau .bl-palette{ max-width:none; justify-self:stretch; }
+  /* das Programm bricht nur zwischen ganzen Karten und Klammern um (wie Textzeilen), nie in einer Klammer; schmale Karten, damit eine Klammer
+     mit „falls … sonst …“ in eine Zeile passt (in einer Zeile passt das ganze Programm im Hochformat nicht) */
+  .r5-bau .bl-streifen.is-karten .bl-programm{ overflow-x:hidden; }
+  .r5-bau .bl-streifen.is-karten .bl-programm .bl-skript{ width:auto; align-items:flex-start; }
+  .r5-bau .bl-streifen.is-karten .bl-programm .bl-skript > .bl-liste{ flex:1 1 0; min-width:0; flex-wrap:wrap; align-items:stretch; gap:.3rem 0; }
+  .r5-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf{ width:calc(48px + .5rem) !important; }
+  .r5-bau .bl-streifen.is-karten .bl-programm .bl-block:not(.bl-klammer) > .bl-kopf:has(button.bl-feld){ flex-direction:column; }
+}
+/* Handy: schmaler Arbeitsbereich – untereinander, der Arbeitsbereich scrollt */
+@container r5 (max-width: 30rem){
+  .r5{ height:auto; flex:none; min-height:auto; flex-direction:column; align-items:center; }   /* nicht schrumpfen: der Arbeitsbereich scrollt */
+  .r5-lesen .r5-feld{ width:100cqw; }
+  .r5-seite{ flex:0 0 auto; width:100%; }
+  .r5-bau{ height:auto; width:100%; grid-template-rows:auto; }
+  .r5-reihe{ flex-direction:column; contain:none; min-height:auto; }
+}
+
+.r5-knoepfe{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.r5-k{ min-height:3rem; padding:.3rem 1rem; }
+.r5-start, .r5-fertig{ min-width:7rem; }
+
+/* Auswahl: Wege (Bilder) und Bedingungen (Text) */
+.entry .choices.r5-optionen{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.5rem; width:min(100%, 60rem); margin:0 auto; }
+.entry .choices.r5-optionen > .choice.r5-wahl{ flex:1 1 calc(25% - .5rem); min-width:0; max-width:none; }
+.entry .choices.r5-optionen-fehlt > .choice.r5-wahl{ flex-basis:calc(33% - .5rem); }
+/* Seitenspalte (Querformat): Wege zu zweit nebeneinander, Bedingungen untereinander */
+@media (min-aspect-ratio: 1/1) and (min-width: 761px){
+  /* schmalere Seitenspalte (13 statt 16rem): ein Programm mit „falls … sonst …“ in einer Klammer braucht die Breite */
+  .layout-side .round{ grid-template-columns:minmax(0,1fr) 13rem; }
+  .layout-side .round[data-side="left"]{ grid-template-columns:13rem minmax(0,1fr); }
+  .layout-side .entry .choices.r5-optionen{ width:100%; }
+  .layout-side .entry .choices.r5-optionen > .choice.r5-wahl{ flex-basis:calc(50% - .5rem); flex-direction:column; gap:.1rem; }
+  .layout-side .entry .choices.r5-optionen-fehlt > .choice.r5-wahl{ flex-basis:100%; flex-direction:row; }
+  .layout-side .r5-weg-svg{ max-width:100%; max-height:min(9rem, 20vh); }
+}
+@media (max-width: 30rem){ .entry .choices.r5-optionen > .choice.r5-wahl{ flex-basis:calc(50% - .5rem); } }
+.r5-wahl{ display:flex; align-items:center; gap:.5rem; min-height:3rem; padding:.35rem .6rem; text-align:left; }
+.r5-optionen-weg .r5-wahl{ justify-content:center; padding:.3rem; }
+.r5-wahl.is-solution{ outline:.2rem solid var(--ok); outline-offset:.15rem; }
+.r5-buchstabe{ flex:none; font-weight:700; }
+.r5-bed-text{ font-weight:700; }
+.r5-weg-svg{ display:block; width:100%; max-width:9rem; max-height:min(7.5rem, 14vh); }
+.r5-weg-grund{ fill:#f3f6ef; stroke:#7f8c78; stroke-width:1.5; }
+.r5-weg-gitter{ stroke:#c8d2c2; stroke-width:.8; }
+.r5-weg-wand{ stroke:#5b4636; stroke-width:3.5; stroke-linecap:round; }
+.r5-weg-linie{ fill:none; stroke:#3d6fb6; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+.r5-weg-start{ fill:#fff; stroke:#2f3437; stroke-width:2.5; }
+.r5-weg-ende{ fill:#3d6fb6; stroke:#fff; stroke-width:1.5; }
+
+/* Kopfkarte von „falls“ und „wiederhole bis“: schmal (Bedingung in bis drei Zeilen), flachere Spitzen, damit die Wörter nicht abgeschnitten werden */
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf{ width:6.5rem !important; padding-inline:.55rem;
+  clip-path:polygon(.5rem 0,calc(100% - .5rem) 0,100% 50%,calc(100% - .5rem) 100%,.5rem 100%,0 50%); }
+.r5 .bl-streifen.is-karten .bl-block[data-b="bis"] > .bl-kopf{ grid-template-columns:auto; }
+.r5 .bl-streifen.is-karten .bl-sonst{ padding-inline:.35rem; }   /* schmaler: mehr Platz für die Karten */
+.r5 .bl-streifen.is-karten .bl-feld[data-art="bed"]{ white-space:normal; line-height:1.15; text-align:center; }
+/* das Wort steht auf der Karte: „falls“ neben dem Symbol, „wiederhole bis“ statt des Symbols (gleiche Höhe) */
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf{ display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:.3rem; }
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf > .bl-t{ display:inline; font-weight:700; line-height:1.1; text-align:center; }
+.r5 .bl-streifen.is-karten .bl-block[data-b="bis"] > .bl-kopf > .bl-sym{ display:none; }
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf > .bl-feld{ grid-column:1 / -1; }
+/* flach wie die anderen Karten (4.3rem): wenig Innenabstand, Bedingung zweizeilig ohne zusätzlichen Rand */
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf{ row-gap:.1rem; padding-block:.15rem; min-height:4.3rem; }
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf .bl-sym svg{ width:1.6rem; height:1.6rem; }
+.r5 .bl-streifen.is-karten .bl-block:is([data-b="falls"], [data-b="bis"]) > .bl-kopf > .bl-feld{ padding:.05rem .3rem; line-height:1.1; min-height:48px; }
+/* verdeckte Bedingung: Lücke, gut sichtbar */
+.r5 .bl-feld[data-art="bed"].is-verdeckt{ outline:.2rem dashed #a85508; outline-offset:.1rem; }
+
+/* Sortiermaschine: oben die Dinge, darunter der Entscheidungsbaum (Fragen über ihren Kisten) */
+.r5-sortier{ flex-direction:column; align-items:center; gap:.5rem; }
+.r5-vorrat{ flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; min-height:4.6rem; width:100%; padding:.3rem; border-radius:.6rem; background:#f3f6ef; }
+.r5-ding{ display:inline-flex; align-items:center; justify-content:center; width:4rem; height:4rem; padding:.2rem; border:3px solid var(--line, #d9dde0); border-radius:.6rem; background:#fff; cursor:pointer; }
+.r5-ding.is-gewaehlt{ border-color:var(--accent, #2a62b8); box-shadow:0 0 0 .2rem rgba(42,98,184,.35); transform:translateY(-.15rem); }
+.r5-ding.fb-again{ border-color:var(--again, #c26a00); }
+.r5-ding-svg{ width:100%; height:100%; }
+.r5-f-rot{ fill:#d23b2f; } .r5-f-blau{ fill:#2a62b8; } .r5-f-gelb{ fill:#f2b705; stroke:#a17a00; stroke-width:2; }
+.r5-baum{ flex:1 1 0; min-height:0; width:min(100%, 56rem); display:grid; grid-template-columns:repeat(var(--spalten), minmax(0,1fr)); grid-template-rows:repeat(calc(var(--zeilen) - 1), auto) minmax(0,1fr); gap:.3rem .5rem; }
+.r5-zelle{ display:flex; flex-direction:column; align-items:center; gap:.15rem; min-width:0; }
+.r5-frage{ display:block; padding:.35rem .7rem; border:3px solid #a85508; border-radius:.6rem; background:#fff7ec; font-weight:700; text-align:center; }
+.r5-zelle-frage.is-pfad .r5-frage{ background:#ffe2b8; box-shadow:0 0 0 .2rem rgba(168,85,8,.35); }
+.r5-antwort{ font-weight:700; padding:0 .5rem; border-radius:.4rem; }
+.r5-antwort-ja{ color:#1f6b25; } .r5-antwort-nein{ color:#a8310f; }
+.r5-strich{ width:3px; flex:0 0 .5rem; background:#7f8c78; }
+.r5-zelle-kiste{ justify-content:flex-start; }
+.r5-kiste{ flex:1 1 auto; width:100%; min-height:6rem; display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.3rem; border:3px solid #7f8c78; border-radius:.3rem .3rem .8rem .8rem; background:#fbfbf7; cursor:pointer; }
+.r5.is-hand .r5-kiste{ border-color:var(--accent, #2a62b8); background:#eef4fc; }
+.r5-kiste.is-pfad{ box-shadow:0 0 0 .25rem rgba(168,85,8,.45); }
+.r5-kiste-name{ font-weight:800; font-size:1.2rem; }
+.r5-kiste-inhalt{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; }
+.r5-kiste-inhalt .r5-ding{ width:3.2rem; height:3.2rem; }
+@container r5 (max-width: 30rem){ .r5-ding{ width:3.4rem; height:3.4rem; } .r5-frage{ padding:.25rem .4rem; } }

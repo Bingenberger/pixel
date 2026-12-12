@@ -1,0 +1,36 @@
+{
+  "format": 2,
+  "id": "r5",
+  "file": "r5_bedingungen.html",
+  "title": "Bedingungen",
+  "subtitle": "Falls das Feld frei ist … sonst …: Pixel entscheidet unterwegs",
+  "klassen": [3, 4],
+  "leitidee": "Algorithmen",
+  "layout": "side",
+  "components": ["programm", "interp", "pixel", "grid", "blocks"],
+  "related": ["r3", "r4"],
+  "modes": [
+    {"id": "weg", "title": "Welchen Weg nimmt Pixel?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sortier", "title": "Sortiermaschine: Was kommt in welche Kiste?", "phase": 1, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fehlt", "title": "Welche Bedingung fehlt?", "phase": 2, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "welten", "title": "Ein Programm für drei Welten", "phase": 4, "ab": "III", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bis", "title": "Wiederhole bis …", "phase": 4, "ab": "II", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "falls das Feld vorn frei ist (ohne sonst)"},
+    {"id": 2, "title": "falls … sonst …, das Feld vorn, links oder rechts"},
+    {"id": 3, "title": "falls … sonst … in einer Wiederholung"},
+    {"id": 4, "title": "wiederhole bis …, dazu: Berührst du den Rand?"}
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "BEDINGUNG_UMGEKEHRT": "falls- und sonst-Teil vertauscht (oder die Antwort auf eine Frage umgedreht)",
+    "BEDINGUNG_EINMAL": "meint, „falls“ prüfe dauerhaft; es prüft aber nur in dem Moment, in dem der Block dran ist",
+    "SCHLEIFE_KOERPER": "ein Block steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt"
+  },
+  "competences": [
+    {"id": "lesen", "title": "Programme und Entscheidungsbäume mit Bedingungen lesen: vorhersagen, welchen Weg Pixel nimmt, Dinge sortieren und die fehlende Bedingung finden", "modes": ["weg", "sortier", "fehlt"], "standards": ["GI-I2-K4"]},
+    {"id": "bauen", "title": "Ein Programm mit Bedingungen bauen, das in verschiedenen Welten ans Ziel führt, auch mit „wiederhole bis“", "modes": ["welten", "bis"], "standards": ["GI-I2-K4", "MKR-6.3"]}
+  ]
+}
