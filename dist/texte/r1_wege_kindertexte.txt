@@ -174,6 +174,15 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.f.text]  Schreibe einen Text.
 [bl.f.name]  Schreibe einen Namen.
 [bl.f.bed]  Wähle eine Bedingung.
+[bl.f.namewahl]  Wähle einen Namen.
+[bl.f.neu]  oder schreibe einen neuen Namen:
+[bl.f.oder]  oder schreibe einen Text:
+[bl.skript.neu]  Neuer Programmteil
+[bl.skript.voll]  Mehr Programmteile passen nicht.
+[bl.skript.wahl]  Womit soll der neue Programmteil beginnen?
+[bl.skript.weg]  Programmteil „{name}“ wegwerfen
+[bl.skript.weg.frage]  Diesen Programmteil mit allen Blöcken wegwerfen?
+[bl.skript.fest]  Dieser Programmteil bleibt.
 [bl.gehe]  gehe {n} {n:Schritt|Schritte}
 [bl.gehenach]  gehe nach {r}
 [bl.gehenach.n]  gehe {n} {n:Schritt|Schritte} nach {r}
@@ -192,6 +201,8 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.bis]  wiederhole bis {bed}
 [bl.setze]  setze {z} auf {n}
 [bl.aendere]  ändere {z} um {n}
+[bl.frage]  frage {text} und merke die Antwort
+[bl.setzetext]  setze Text von {feld} auf {text}
 [bl.unbekannt]  unbekannter Block
 [bl.sonst]  sonst
 [bl.ende.wiederholung]  Ende der Wiederholung
@@ -201,6 +212,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.bd.muenze]  die Münze Kopf zeigt
 [bl.bd.verdeckt]  … ?
 [bl.bd.zaehler]  {z} {op} {n} ist
+[bl.bd.antwort]  die Antwort {text} ist
 [bl.ev.start]  Wenn Start gedrückt
 [bl.ev.angetippt]  Wenn ich angetippt werde
 [bl.ev.knopf]  Wenn Knopf {name} gedrückt
@@ -221,6 +233,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.w.rechts]  rechts
 [bl.w.vorn]  vorn
 [bl.w.rand]  den Rand
+[bl.w.figur]  eine Figur
 [bl.op.gleich]  gleich
 [bl.op.kleiner]  kleiner als
 [bl.op.groesser]  größer als
@@ -237,6 +250,9 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.vorgabe.nachricht]  los
 [bl.vorgabe.szene]  Szene 1
 [bl.vorgabe.zaehler]  Punkte
+[bl.vorgabe.frage]  Wie heißt du?
+[bl.vorgabe.textfeld]  Anzeige
+[bl.vorgabe.text]  Hallo
 [bl.kat.bewegung]  Bewegung
 [bl.kat.aussehen]  Aussehen und Klang
 [bl.kat.wiederholung]  Wiederholung
@@ -244,12 +260,17 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.kat.buehne]  Bühne
 [bl.kat.entscheidung]  Entscheidung
 [bl.kat.zaehler]  Zähler
+[bl.kat.app]  App
 [store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
 [store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
 [store.scorm.titel]  Deine Projekte
 [store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
 [store.scorm.ok]  Verstanden
 [bu.titel]  Mein Projekt
+[bu.knopf]  Knopf
+[bu.textfeld]  Textfeld
+[bu.knopf.name]  Knopf „{name}“
+[bu.textfeld.name]  Textfeld „{name}“
 [bu.szene]  Szene {n}
 [bu.aria]  Bühne mit 16 mal 12 Feldern.
 [bu.aria.figur]  {name} in Spalte {x}, Reihe {y}.

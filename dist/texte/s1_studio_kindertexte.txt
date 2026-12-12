@@ -21,10 +21,16 @@ App-Texte (apps/s1_studio/texts.json)
 [st.titel.neu]  Projekt {n}
 [st.stufe]  Stufe
 [st.stufe.kurz]  Stufe {s}
+[st.stufe.wechseln]  Stufe {s}, andere Stufe wählen
 [st.stufe.frage]  Mit welchen Blöcken möchtest du bauen?
 [st.stufe.1]  Stufe 1: Befehle
 [st.stufe.2]  Stufe 2: Befehle und Wiederholung
+[st.stufe.3]  Stufe 3: Ereignisse, Knöpfe und Nachrichten
+[st.stufe.4]  Stufe 4: Entscheidungen
+[st.stufe.5]  Stufe 5: Zähler
+[st.stufe.6]  Stufe 6: Apps mit Fragen und Textfeldern
 [st.gesperrt]  Schaffe zuerst alle Karten von Stufe {s}.
+[st.gesperrt.kurz]  noch gesperrt
 [st.freigeschaltet]  Super! Jetzt kannst du mit Stufe {s} bauen.
 [st.karte.geschafft]  Karte geschafft!
 [st.karte.fertig]  Diese Karte hast du geschafft. Du kannst gern weiterbauen.
@@ -59,6 +65,31 @@ App-Texte (apps/s1_studio/texts.json)
 [st.ort]  Tippe auf das Feld, zu dem die Figur gehen soll.
 [st.hintergrund]  Hintergrund
 [st.hintergrund.wahl]  Wähle einen Hintergrund.
+[st.knopf]  Knopf
+[st.knopf.neu]  Neuer Knopf
+[st.knopf.name]  Was soll auf dem Knopf stehen?
+[st.textfeld]  Textfeld
+[st.textfeld.neu]  Neues Textfeld
+[st.textfeld.name]  Wie soll das Textfeld heißen?
+[st.aufschrift]  Name ändern
+[st.aufschrift.aria]  Namen von {name} ändern
+[st.szenen]  Szenen
+[st.szene]  Szene
+[st.szene.neu]  Neue Szene
+[st.szene.name]  Name der Szene
+[st.szene.wahl]  Szenen: Name und Hintergrund
+[st.szene.weg]  Szene entfernen
+[st.szene.weg.aria]  Szene {name} entfernen
+[st.szene.umbenennen]  Szene {name} umbenennen
+[st.szene.hg]  Hintergrund von Szene {name}
+[st.szene.max]  Mehr als {n} Szenen passen nicht.
+[st.steuer]  Steuerkreuz
+[st.pfeil]  Pfeil {name}
+[st.antwort]  Deine Antwort
+[st.antwort.ok]  Antworten
+[st.zaehler]  Zähler
+[st.zaehler.max]  In einem Projekt gibt es höchstens {n} Zähler.
+[st.wartet]  Das Projekt wartet: Tippe auf Figuren, Knöpfe oder Pfeile.
 [st.grenze]  Das Programm läuft sehr lange. Ich habe es angehalten.
 [st.vorhersage]  Tippe auf Start. Vorher sagst du, was du glaubst.
 [st.deine]  Deine Vermutung: {a}
@@ -146,6 +177,130 @@ App-Texte (apps/s1_studio/texts.json)
 [st.stand]  {n} von {alle} geschafft
 [st.auftrag.auf]  Auftrag zeigen
 [st.auftrag.zu]  Auftrag ausblenden
+[karte.s3a.titel]  Tipp mich an!
+[karte.s3a.text]  Die Katze hat ein Programm. Drück auf Start und tippe dann die Katze an.
+[karte.s3a.frage]  Wann sagt die Katze „Miau!“?
+[karte.s3a.a0]  gleich nach dem Start
+[karte.s3a.a1]  wenn du die Katze antippst
+[karte.s3a.a2]  nie
+[karte.s3b.titel]  Eine Nachricht für den Hund
+[karte.s3b.text]  Pixel schickt eine Nachricht. Der Hund wartet darauf.
+[karte.s3b.frage]  Wann läuft der Hund los?
+[karte.s3b.a0]  sofort beim Start
+[karte.s3b.a1]  wenn Pixel die Nachricht „los“ schickt
+[karte.s3b.a2]  wenn du den Hund antippst
+[karte.s3c.titel]  Klick-Spiel
+[karte.s3c.text]  Tippe die Tiere an. Der Knopf „Alle“ schickt die Nachricht „singen“. Verändere das Spiel.
+[karte.s3c.0]  Wenn du die Katze antippst, sagt sie auch „Miau!“.
+[karte.s3c.1]  Auch der Hund singt, wenn du auf „Alle“ drückst.
+[karte.s3c.2]  Ein drittes Tier spielt einen Ton, wenn du es antippst.
+[karte.s3d.titel]  Steuerkreuz
+[karte.s3d.text]  Mit den Pfeilen geht Pixel nach rechts und links. Bau weiter.
+[karte.s3d.0]  Mit dem Pfeil nach oben geht Pixel nach oben.
+[karte.s3d.1]  Mit dem Pfeil nach unten geht Pixel nach unten.
+[karte.s3d.2]  Bei jedem Pfeil spielt Pixel einen Ton.
+[karte.s3e.titel]  Geschichte in zwei Szenen
+[karte.s3e.text]  Erfinde eine Geschichte, die an zwei Orten spielt.
+[karte.s3e.0]  Dein Projekt hat zwei Szenen.
+[karte.s3e.1]  Die Szene wechselt, und eine Figur macht in der neuen Szene etwas.
+[karte.s3e.2]  Die Geschichte hat einen Anfang und ein Ende.
+[karte.s3f.titel]  Meine Knopf-App
+[karte.s3f.text]  Erfinde eine App mit Knöpfen. Was passiert, wenn man drückt?
+[karte.s3f.0]  Auf der Bühne ist ein Knopf.
+[karte.s3f.1]  Wenn man auf einen Knopf drückt, passiert etwas.
+[karte.s3f.2]  Ein anderes Kind hat deine App ausprobiert.
+[karte.s4a.titel]  Kopf oder Zahl?
+[karte.s4a.text]  Pixel wirft eine Münze. Drück ein paar Mal auf Start.
+[karte.s4a.frage]  Was sagt Pixel?
+[karte.s4a.a0]  immer „Kopf!“
+[karte.s4a.a1]  immer „Zahl!“
+[karte.s4a.a2]  mal „Kopf!“, mal „Zahl!“
+[karte.s4b.titel]  Ball am Rand
+[karte.s4b.text]  Der Ball rollt immer weiter. Schau genau auf den Rand.
+[karte.s4b.frage]  Was macht der Ball am Rand?
+[karte.s4b.a0]  Er bleibt stehen.
+[karte.s4b.a1]  Er kehrt um und rollt zurück.
+[karte.s4b.a2]  Er verschwindet.
+[karte.s4c.titel]  Fang-Spiel
+[karte.s4c.text]  Steuere Pixel mit den Pfeilen und fang den Ball. Verändere das Spiel.
+[karte.s4c.0]  Wenn der Ball Pixel berührt, erklingt ein Ton.
+[karte.s4c.1]  Danach wechselt die Szene zu „Gewonnen“.
+[karte.s4c.2]  Der Ball rollt schneller: 2 Schritte auf einmal.
+[karte.s4d.titel]  Bis zum Rand
+[karte.s4d.text]  Pixel geht, bis der Rand kommt. Bau weiter.
+[karte.s4d.0]  Am Rand sagt Pixel „Geschafft!“.
+[karte.s4d.1]  Dann kehrt Pixel um und geht bis zum anderen Rand.
+[karte.s4e.titel]  Mein Fang-Spiel
+[karte.s4e.text]  Erfinde ein Spiel, das man mit den Pfeilen steuert.
+[karte.s4e.0]  Eine Figur hört auf die Pfeile.
+[karte.s4e.1]  Eine Figur merkt, wenn sie eine andere Figur berührt.
+[karte.s4e.2]  Ein anderes Kind hat dein Spiel gespielt.
+[karte.s4f.titel]  Glück oder Pech?
+[karte.s4f.text]  Erfinde eine Geschichte, in der die Münze entscheidet.
+[karte.s4f.0]  Die Münze entscheidet etwas.
+[karte.s4f.1]  Bei „sonst“ passiert etwas anderes.
+[karte.s4f.2]  Du hast oft auf Start gedrückt und beide Enden gesehen.
+[karte.s5a.titel]  Schritte zählen
+[karte.s5a.text]  Pixel zählt die eigenen Schritte. Schau auf den Zähler unter der Bühne.
+[karte.s5a.frage]  Welche Zahl zeigt der Zähler „Schritte“ am Ende?
+[karte.s5a.a0]  6
+[karte.s5a.a1]  0
+[karte.s5a.a2]  5
+[karte.s5b.titel]  Drei Treffer
+[karte.s5b.text]  Die Katze zählt, wie oft du sie antippst. Drück auf Start und tippe die Katze an.
+[karte.s5b.frage]  Wann sagt die Katze „Drei!“?
+[karte.s5b.a0]  beim dritten Antippen
+[karte.s5b.a1]  beim ersten Antippen
+[karte.s5b.a2]  nie
+[karte.s5c.titel]  Zähl-App
+[karte.s5c.text]  Mit „+1“ zählst du weiter, mit „0“ fängst du von vorn an. Verändere die App.
+[karte.s5c.0]  Ein Knopf „−1“ zählt eins zurück.
+[karte.s5c.1]  Bei 10 sagt Pixel „Zehn!“.
+[karte.s5d.titel]  Punkte sammeln
+[karte.s5d.text]  Tippe den Ball an. Er springt weg, und du bekommst einen Punkt.
+[karte.s5d.0]  Jedes Antippen bringt 2 Punkte.
+[karte.s5d.1]  Bei 10 Punkten sagt eine Figur „Gewonnen!“.
+[karte.s5e.titel]  Meine Zähl-App
+[karte.s5e.text]  Erfinde eine App, die etwas zählt: Tore, Bücher oder Sprünge.
+[karte.s5e.0]  Dein Projekt hat einen Zähler.
+[karte.s5e.1]  Ein Knopf verändert den Zähler.
+[karte.s5e.2]  Du hast mit deiner App wirklich etwas gezählt.
+[karte.s5f.titel]  Mein Punkte-Spiel
+[karte.s5f.text]  Erfinde ein Spiel mit Punkten und Zufall.
+[karte.s5f.0]  Bei einer bestimmten Punktzahl passiert etwas.
+[karte.s5f.1]  Der Zufall spielt mit.
+[karte.s5f.2]  Ein anderes Kind hat dein Spiel gespielt.
+[karte.s6a.titel]  Wie heißt du?
+[karte.s6a.text]  Pixel stellt dir eine Frage. Drück auf Start und antworte.
+[karte.s6a.frage]  Was macht Pixel, wenn du geantwortet hast?
+[karte.s6a.a0]  Pixel sagt „Schöner Name!“.
+[karte.s6a.a1]  Pixel fragt noch einmal.
+[karte.s6a.a2]  Pixel geht weg.
+[karte.s6b.titel]  Ein Textfeld
+[karte.s6b.text]  Hier gibt es einen Knopf und ein Textfeld. Drück auf Start und dann auf den Knopf.
+[karte.s6b.frage]  Was passiert, wenn du auf „Hallo“ drückst?
+[karte.s6b.a0]  Pixel sagt „Hallo!“.
+[karte.s6b.a1]  Die Szene wechselt.
+[karte.s6b.a2]  Im Textfeld steht „Hallo!“.
+[karte.s6c.titel]  Quiz
+[karte.s6c.text]  Pixel stellt eine Rechenfrage. Das Textfeld zeigt die Punkte. Mach daraus ein richtiges Quiz.
+[karte.s6c.0]  Pixel stellt eine zweite Frage.
+[karte.s6c.1]  Auch für die zweite richtige Antwort gibt es einen Punkt.
+[karte.s6c.2]  Bei 2 Punkten sagt Pixel „Super!“.
+[karte.s6d.titel]  Würfel-App
+[karte.s6d.text]  Drück auf „Würfeln“. Das Textfeld zeigt die Augen. Verändere die App.
+[karte.s6d.0]  Bei einer 6 sagt Pixel etwas, sonst nicht.
+[karte.s6d.1]  Ein zweites Textfeld zeigt einen zweiten Würfel.
+[karte.s6e.titel]  Mein Quiz
+[karte.s6e.text]  Erfinde ein Quiz für deine Klasse.
+[karte.s6e.0]  Dein Quiz hat mindestens drei Fragen.
+[karte.s6e.1]  Für richtige Antworten gibt es Punkte.
+[karte.s6e.2]  Ein anderes Kind hat dein Quiz gespielt.
+[karte.s6f.titel]  Meine App
+[karte.s6f.text]  Erfinde eine App mit Knöpfen und einem Textfeld.
+[karte.s6f.0]  Auf der Bühne sind ein Knopf und ein Textfeld.
+[karte.s6f.1]  Ein Knopf schreibt etwas in das Textfeld.
+[karte.s6f.2]  Ein anderes Kind hat deine App benutzt.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -266,6 +421,15 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.f.text]  Schreibe einen Text.
 [bl.f.name]  Schreibe einen Namen.
 [bl.f.bed]  Wähle eine Bedingung.
+[bl.f.namewahl]  Wähle einen Namen.
+[bl.f.neu]  oder schreibe einen neuen Namen:
+[bl.f.oder]  oder schreibe einen Text:
+[bl.skript.neu]  Neuer Programmteil
+[bl.skript.voll]  Mehr Programmteile passen nicht.
+[bl.skript.wahl]  Womit soll der neue Programmteil beginnen?
+[bl.skript.weg]  Programmteil „{name}“ wegwerfen
+[bl.skript.weg.frage]  Diesen Programmteil mit allen Blöcken wegwerfen?
+[bl.skript.fest]  Dieser Programmteil bleibt.
 [bl.gehe]  gehe {n} {n:Schritt|Schritte}
 [bl.gehenach]  gehe nach {r}
 [bl.gehenach.n]  gehe {n} {n:Schritt|Schritte} nach {r}
@@ -284,6 +448,8 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.bis]  wiederhole bis {bed}
 [bl.setze]  setze {z} auf {n}
 [bl.aendere]  ändere {z} um {n}
+[bl.frage]  frage {text} und merke die Antwort
+[bl.setzetext]  setze Text von {feld} auf {text}
 [bl.unbekannt]  unbekannter Block
 [bl.sonst]  sonst
 [bl.ende.wiederholung]  Ende der Wiederholung
@@ -293,6 +459,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.bd.muenze]  die Münze Kopf zeigt
 [bl.bd.verdeckt]  … ?
 [bl.bd.zaehler]  {z} {op} {n} ist
+[bl.bd.antwort]  die Antwort {text} ist
 [bl.ev.start]  Wenn Start gedrückt
 [bl.ev.angetippt]  Wenn ich angetippt werde
 [bl.ev.knopf]  Wenn Knopf {name} gedrückt
@@ -313,6 +480,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.w.rechts]  rechts
 [bl.w.vorn]  vorn
 [bl.w.rand]  den Rand
+[bl.w.figur]  eine Figur
 [bl.op.gleich]  gleich
 [bl.op.kleiner]  kleiner als
 [bl.op.groesser]  größer als
@@ -329,6 +497,9 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.vorgabe.nachricht]  los
 [bl.vorgabe.szene]  Szene 1
 [bl.vorgabe.zaehler]  Punkte
+[bl.vorgabe.frage]  Wie heißt du?
+[bl.vorgabe.textfeld]  Anzeige
+[bl.vorgabe.text]  Hallo
 [bl.kat.bewegung]  Bewegung
 [bl.kat.aussehen]  Aussehen und Klang
 [bl.kat.wiederholung]  Wiederholung
@@ -336,12 +507,17 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bl.kat.buehne]  Bühne
 [bl.kat.entscheidung]  Entscheidung
 [bl.kat.zaehler]  Zähler
+[bl.kat.app]  App
 [store.warn]  Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.
 [store.voll]  Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.
 [store.scorm.titel]  Deine Projekte
 [store.scorm]  Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.
 [store.scorm.ok]  Verstanden
 [bu.titel]  Mein Projekt
+[bu.knopf]  Knopf
+[bu.textfeld]  Textfeld
+[bu.knopf.name]  Knopf „{name}“
+[bu.textfeld.name]  Textfeld „{name}“
 [bu.szene]  Szene {n}
 [bu.aria]  Bühne mit 16 mal 12 Feldern.
 [bu.aria.figur]  {name} in Spalte {x}, Reihe {y}.

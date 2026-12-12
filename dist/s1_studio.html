@@ -457,6 +457,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-block[data-form="kante"]{ border-radius:.3rem; }
 .bl-block[data-form="hut"], .bl-ereignis{ border-radius:1.5rem 1.5rem .3rem .3rem; }
 .bl-block[data-form="fahne"]{ border-radius:.3rem 1.5rem .3rem 1.5rem; }
+.bl-block[data-form="tafel"]{ border-radius:.3rem; box-shadow:inset .45rem 0 0 rgba(255,255,255,.45); }   /* App-Bausteine: Tafel mit hellem Rand links */
 .bl-block[data-form="ecke"] .bl-kopf{ border-radius:0; clip-path:polygon(.7rem 0,calc(100% - .7rem) 0,100% .7rem,100% calc(100% - .7rem),calc(100% - .7rem) 100%,.7rem 100%,0 calc(100% - .7rem),0 .7rem); padding-inline:.9rem; }
 .bl-block[data-form="spitz"] > .bl-kopf{ border-radius:0; clip-path:polygon(1rem 0,calc(100% - 1rem) 0,100% 50%,calc(100% - 1rem) 100%,1rem 100%,0 50%); padding-inline:1.3rem; }
 .bl-block[data-kat="unbekannt"]{ --k:#c3c7cb; --kt:#2f3437; }
@@ -565,6 +566,13 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-textfeld{ display:flex; gap:.5rem; }
 .bl-eingabe{ flex:1; min-width:0; min-height:52px; padding:.2rem .6rem; border:2px solid #8a9399; border-radius:.5rem; font-size:1.1rem; }
 .bl-np .numpad{ width:100%; }
+/* Auftrag 15: Wert-Chips, bekannte Namen, Programmteile */
+.bl-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0; }
+.bl-chip{ min-height:48px; padding:.2rem .8rem; }
+.bl-oder{ margin:.3rem 0; font-size:1rem; color:#5b6368; }
+.bl-skript-weg{ display:flex; margin:.2rem 0 0 auto; }
+.bl-skript-neu{ display:block; min-height:52px; margin:.6rem 0 .2rem; padding:.2rem 1rem; border:3px dashed #b39221; border-radius:1.5rem 1.5rem .3rem .3rem; background:#fff8dd; color:#2f2600; font:inherit; font-weight:700; cursor:pointer; }
+.bl-skript-neu:disabled{ opacity:.6; cursor:default; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
 
 /* Palette nach Kategorie (Option kategorien, Studio): Reiter zeigen Farbe, Symbol und Form, der Name steht darunter */
@@ -622,6 +630,10 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 
 /* Auftragskarten: Art als Wort und Randform (Farbe nie allein) */
 .st-stufe-h{ margin:.6rem 0 0; font-size:1.1rem; }
+.st-stufen-reiter{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; flex-basis:100%; }
+.st-stufe-r{ min-width:3rem; }
+.st-stufe-r[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .15rem var(--accent-d); }
+.st-stufe-r.is-gesperrt{ border-style:dashed; color:var(--mute); }
 .st-gesperrt{ margin:.3rem 0 0; color:var(--mute); }
 .st-karte{ position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:.2rem; min-height:4.2rem; padding:.45rem .6rem; border:.15rem solid #b9c2c9; border-radius:.9rem; background:#fff; font:inherit; text-align:left; cursor:pointer; }
 .st-karte:disabled{ opacity:.5; cursor:default; }
@@ -644,6 +656,10 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .st-stufen{ display:flex; gap:.3rem; }
 .st-stufe-k[aria-pressed="true"], .st-fig[aria-pressed="true"], .st-hgbild[aria-pressed="true"], .st-r-p[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .15rem var(--accent-d); }
 .st-kopf .st-export{ margin-left:auto; }
+.st-stufe-wahl{ white-space:nowrap; }
+/* enger Kopf (Hochformat): Rückweg und Speichern dürfen zweizeilig werden, der Titel behält seinen Platz */
+.st-kopf > .st-zurueck, .st-kopf > .st-export{ flex:0 1 auto; min-width:0; line-height:1.15; }
+.st-kopf > .st-titel-k{ flex:0 0 auto; max-width:min(16rem, 34vw); }
 .st-auftrag{ padding:.35rem .7rem; border-radius:.8rem; background:#fff8dc; border:.12rem solid #e6cf7a; }
 .st-auftrag-t{ margin:0; flex:1 1 auto; }
 .st-auftrag-zeile{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
@@ -695,10 +711,34 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .st-titel-in{ font:inherit; font-size:1.2rem; padding:.5rem; border:.12rem solid #b9c2c9; border-radius:.5rem; }
 .st-figleiste{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
 .st-kartenliste{ flex:1; min-height:0; overflow:auto; }
+/* Auftrag 15: Steuerkreuz, Antwortfeld, Zähler, Knöpfe und Textfelder, Szenen, Stufen */
+.st-steuer{ display:flex; gap:.3rem; flex:none; }
+.st-steuer[hidden]{ display:none; }
+.st-eingabe .st-steuer .btn.st-pfeil{ flex:none; width:3rem; min-height:3rem; padding:0; display:grid; place-items:center; }
+.st-frage-box{ display:flex; flex-direction:column; gap:.3rem; padding:.4rem .6rem; border-radius:.8rem; background:#eef6ff; border:.15rem solid #2a62b8; }
+.st-frage-box[hidden]{ display:none; }
+.st-frage-t{ margin:0; font-weight:700; }
+.st-antwort-zeile{ display:flex; gap:.4rem; }
+.st-antwort-in{ flex:1; min-width:0; min-height:3rem; padding:.2rem .6rem; font:inherit; font-size:1.2rem; border:.12rem solid #8a9399; border-radius:.5rem; }
+.st-zaehler{ display:flex; flex-wrap:wrap; gap:.3rem .5rem; }
+.st-zaehler[hidden]{ display:none; }
+.st-z{ display:inline-flex; align-items:baseline; gap:.4rem; padding:.1rem .6rem; border-radius:.4rem; background:#7a4f24; color:#fff; }
+.st-z-wert{ min-width:1.6em; padding:0 .3rem; border-radius:.3rem; background:#fff; color:#2f3437; text-align:center; }
+.st-fig.is-knopf .st-figbild, .st-fig.is-textfeld .st-figbild{ width:3rem; }
+.st-stufen{ align-items:center; }
+.st-stufe-l{ font-weight:700; margin-right:.1rem; }
+.st-stufen .st-stufe-k{ min-width:2.75rem; padding-left:.4rem; padding-right:.4rem; }
+.st-szenen{ display:flex; flex-direction:column; gap:.5rem; }
+.st-szene{ display:grid; grid-template-columns:5rem minmax(0, 1fr) auto auto; align-items:center; gap:.5rem; }
+.st-szene-bild svg{ border-radius:.3rem; }
+.st-szene-name{ font-weight:700; text-align:left; }
+
 /* Hochformat: Bühne oben, Eingabe und Figuren daneben; darunter Auftrag und Programm */
 @media (orientation: portrait), (max-width: 760px){
   .st-haupt{ grid-template-columns:minmax(0, 1fr); grid-template-rows:auto minmax(0, 1fr); }
-  .st-ausgabe{ order:-1; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas:"titel titel" "buehne eingabe" "buehne figs"; align-items:start; gap:.4rem .7rem; }
+  .st-ausgabe{ order:-1; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas:"titel titel" "buehne eingabe" "buehne figs" "antwort antwort" "zaehler zaehler"; align-items:start; gap:.4rem .7rem; }
+  .st-ausgabe .st-frage-box{ grid-area:antwort; }
+  .st-ausgabe .st-zaehler{ grid-area:zaehler; }
   .st-ausgabe > .st-bh{ grid-area:titel; }
   .st-ausgabe .st-buehne-feld{ grid-area:buehne; flex:none; }
   .st-ausgabe .st-buehne-feld .bu-wrap{ width:100%; height:auto; }
@@ -931,6 +971,15 @@ var LA_DATA = {
   "bl.f.text": "Schreibe einen Text.",
   "bl.f.name": "Schreibe einen Namen.",
   "bl.f.bed": "Wähle eine Bedingung.",
+  "bl.f.namewahl": "Wähle einen Namen.",
+  "bl.f.neu": "oder schreibe einen neuen Namen:",
+  "bl.f.oder": "oder schreibe einen Text:",
+  "bl.skript.neu": "Neuer Programmteil",
+  "bl.skript.voll": "Mehr Programmteile passen nicht.",
+  "bl.skript.wahl": "Womit soll der neue Programmteil beginnen?",
+  "bl.skript.weg": "Programmteil „{name}“ wegwerfen",
+  "bl.skript.weg.frage": "Diesen Programmteil mit allen Blöcken wegwerfen?",
+  "bl.skript.fest": "Dieser Programmteil bleibt.",
   "bl.gehe": "gehe {n} {n:Schritt|Schritte}",
   "bl.gehenach": "gehe nach {r}",
   "bl.gehenach.n": "gehe {n} {n:Schritt|Schritte} nach {r}",
@@ -949,6 +998,8 @@ var LA_DATA = {
   "bl.bis": "wiederhole bis {bed}",
   "bl.setze": "setze {z} auf {n}",
   "bl.aendere": "ändere {z} um {n}",
+  "bl.frage": "frage {text} und merke die Antwort",
+  "bl.setzetext": "setze Text von {feld} auf {text}",
   "bl.unbekannt": "unbekannter Block",
   "bl.sonst": "sonst",
   "bl.ende.wiederholung": "Ende der Wiederholung",
@@ -958,6 +1009,7 @@ var LA_DATA = {
   "bl.bd.muenze": "die Münze Kopf zeigt",
   "bl.bd.verdeckt": "… ?",
   "bl.bd.zaehler": "{z} {op} {n} ist",
+  "bl.bd.antwort": "die Antwort {text} ist",
   "bl.ev.start": "Wenn Start gedrückt",
   "bl.ev.angetippt": "Wenn ich angetippt werde",
   "bl.ev.knopf": "Wenn Knopf {name} gedrückt",
@@ -978,6 +1030,7 @@ var LA_DATA = {
   "bl.w.rechts": "rechts",
   "bl.w.vorn": "vorn",
   "bl.w.rand": "den Rand",
+  "bl.w.figur": "eine Figur",
   "bl.op.gleich": "gleich",
   "bl.op.kleiner": "kleiner als",
   "bl.op.groesser": "größer als",
@@ -994,6 +1047,9 @@ var LA_DATA = {
   "bl.vorgabe.nachricht": "los",
   "bl.vorgabe.szene": "Szene 1",
   "bl.vorgabe.zaehler": "Punkte",
+  "bl.vorgabe.frage": "Wie heißt du?",
+  "bl.vorgabe.textfeld": "Anzeige",
+  "bl.vorgabe.text": "Hallo",
   "bl.kat.bewegung": "Bewegung",
   "bl.kat.aussehen": "Aussehen und Klang",
   "bl.kat.wiederholung": "Wiederholung",
@@ -1001,12 +1057,17 @@ var LA_DATA = {
   "bl.kat.buehne": "Bühne",
   "bl.kat.entscheidung": "Entscheidung",
   "bl.kat.zaehler": "Zähler",
+  "bl.kat.app": "App",
   "store.warn": "Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.",
   "store.voll": "Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.",
   "store.scorm.titel": "Deine Projekte",
   "store.scorm": "Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.",
   "store.scorm.ok": "Verstanden",
   "bu.titel": "Mein Projekt",
+  "bu.knopf": "Knopf",
+  "bu.textfeld": "Textfeld",
+  "bu.knopf.name": "Knopf „{name}“",
+  "bu.textfeld.name": "Textfeld „{name}“",
   "bu.szene": "Szene {n}",
   "bu.aria": "Bühne mit 16 mal 12 Feldern.",
   "bu.aria.figur": "{name} in Spalte {x}, Reihe {y}.",
@@ -1051,10 +1112,16 @@ var LA_DATA = {
   "st.titel.neu": "Projekt {n}",
   "st.stufe": "Stufe",
   "st.stufe.kurz": "Stufe {s}",
+  "st.stufe.wechseln": "Stufe {s}, andere Stufe wählen",
   "st.stufe.frage": "Mit welchen Blöcken möchtest du bauen?",
   "st.stufe.1": "Stufe 1: Befehle",
   "st.stufe.2": "Stufe 2: Befehle und Wiederholung",
+  "st.stufe.3": "Stufe 3: Ereignisse, Knöpfe und Nachrichten",
+  "st.stufe.4": "Stufe 4: Entscheidungen",
+  "st.stufe.5": "Stufe 5: Zähler",
+  "st.stufe.6": "Stufe 6: Apps mit Fragen und Textfeldern",
   "st.gesperrt": "Schaffe zuerst alle Karten von Stufe {s}.",
+  "st.gesperrt.kurz": "noch gesperrt",
   "st.freigeschaltet": "Super! Jetzt kannst du mit Stufe {s} bauen.",
   "st.karte.geschafft": "Karte geschafft!",
   "st.karte.fertig": "Diese Karte hast du geschafft. Du kannst gern weiterbauen.",
@@ -1089,6 +1156,31 @@ var LA_DATA = {
   "st.ort": "Tippe auf das Feld, zu dem die Figur gehen soll.",
   "st.hintergrund": "Hintergrund",
   "st.hintergrund.wahl": "Wähle einen Hintergrund.",
+  "st.knopf": "Knopf",
+  "st.knopf.neu": "Neuer Knopf",
+  "st.knopf.name": "Was soll auf dem Knopf stehen?",
+  "st.textfeld": "Textfeld",
+  "st.textfeld.neu": "Neues Textfeld",
+  "st.textfeld.name": "Wie soll das Textfeld heißen?",
+  "st.aufschrift": "Name ändern",
+  "st.aufschrift.aria": "Namen von {name} ändern",
+  "st.szenen": "Szenen",
+  "st.szene": "Szene",
+  "st.szene.neu": "Neue Szene",
+  "st.szene.name": "Name der Szene",
+  "st.szene.wahl": "Szenen: Name und Hintergrund",
+  "st.szene.weg": "Szene entfernen",
+  "st.szene.weg.aria": "Szene {name} entfernen",
+  "st.szene.umbenennen": "Szene {name} umbenennen",
+  "st.szene.hg": "Hintergrund von Szene {name}",
+  "st.szene.max": "Mehr als {n} Szenen passen nicht.",
+  "st.steuer": "Steuerkreuz",
+  "st.pfeil": "Pfeil {name}",
+  "st.antwort": "Deine Antwort",
+  "st.antwort.ok": "Antworten",
+  "st.zaehler": "Zähler",
+  "st.zaehler.max": "In einem Projekt gibt es höchstens {n} Zähler.",
+  "st.wartet": "Das Projekt wartet: Tippe auf Figuren, Knöpfe oder Pfeile.",
   "st.grenze": "Das Programm läuft sehr lange. Ich habe es angehalten.",
   "st.vorhersage": "Tippe auf Start. Vorher sagst du, was du glaubst.",
   "st.deine": "Deine Vermutung: {a}",
@@ -1175,7 +1267,131 @@ var LA_DATA = {
   "st.figur.weg.aria": "{name} von der Bühne entfernen",
   "st.stand": "{n} von {alle} geschafft",
   "st.auftrag.auf": "Auftrag zeigen",
-  "st.auftrag.zu": "Auftrag ausblenden"
+  "st.auftrag.zu": "Auftrag ausblenden",
+  "karte.s3a.titel": "Tipp mich an!",
+  "karte.s3a.text": "Die Katze hat ein Programm. Drück auf Start und tippe dann die Katze an.",
+  "karte.s3a.frage": "Wann sagt die Katze „Miau!“?",
+  "karte.s3a.a0": "gleich nach dem Start",
+  "karte.s3a.a1": "wenn du die Katze antippst",
+  "karte.s3a.a2": "nie",
+  "karte.s3b.titel": "Eine Nachricht für den Hund",
+  "karte.s3b.text": "Pixel schickt eine Nachricht. Der Hund wartet darauf.",
+  "karte.s3b.frage": "Wann läuft der Hund los?",
+  "karte.s3b.a0": "sofort beim Start",
+  "karte.s3b.a1": "wenn Pixel die Nachricht „los“ schickt",
+  "karte.s3b.a2": "wenn du den Hund antippst",
+  "karte.s3c.titel": "Klick-Spiel",
+  "karte.s3c.text": "Tippe die Tiere an. Der Knopf „Alle“ schickt die Nachricht „singen“. Verändere das Spiel.",
+  "karte.s3c.0": "Wenn du die Katze antippst, sagt sie auch „Miau!“.",
+  "karte.s3c.1": "Auch der Hund singt, wenn du auf „Alle“ drückst.",
+  "karte.s3c.2": "Ein drittes Tier spielt einen Ton, wenn du es antippst.",
+  "karte.s3d.titel": "Steuerkreuz",
+  "karte.s3d.text": "Mit den Pfeilen geht Pixel nach rechts und links. Bau weiter.",
+  "karte.s3d.0": "Mit dem Pfeil nach oben geht Pixel nach oben.",
+  "karte.s3d.1": "Mit dem Pfeil nach unten geht Pixel nach unten.",
+  "karte.s3d.2": "Bei jedem Pfeil spielt Pixel einen Ton.",
+  "karte.s3e.titel": "Geschichte in zwei Szenen",
+  "karte.s3e.text": "Erfinde eine Geschichte, die an zwei Orten spielt.",
+  "karte.s3e.0": "Dein Projekt hat zwei Szenen.",
+  "karte.s3e.1": "Die Szene wechselt, und eine Figur macht in der neuen Szene etwas.",
+  "karte.s3e.2": "Die Geschichte hat einen Anfang und ein Ende.",
+  "karte.s3f.titel": "Meine Knopf-App",
+  "karte.s3f.text": "Erfinde eine App mit Knöpfen. Was passiert, wenn man drückt?",
+  "karte.s3f.0": "Auf der Bühne ist ein Knopf.",
+  "karte.s3f.1": "Wenn man auf einen Knopf drückt, passiert etwas.",
+  "karte.s3f.2": "Ein anderes Kind hat deine App ausprobiert.",
+  "karte.s4a.titel": "Kopf oder Zahl?",
+  "karte.s4a.text": "Pixel wirft eine Münze. Drück ein paar Mal auf Start.",
+  "karte.s4a.frage": "Was sagt Pixel?",
+  "karte.s4a.a0": "immer „Kopf!“",
+  "karte.s4a.a1": "immer „Zahl!“",
+  "karte.s4a.a2": "mal „Kopf!“, mal „Zahl!“",
+  "karte.s4b.titel": "Ball am Rand",
+  "karte.s4b.text": "Der Ball rollt immer weiter. Schau genau auf den Rand.",
+  "karte.s4b.frage": "Was macht der Ball am Rand?",
+  "karte.s4b.a0": "Er bleibt stehen.",
+  "karte.s4b.a1": "Er kehrt um und rollt zurück.",
+  "karte.s4b.a2": "Er verschwindet.",
+  "karte.s4c.titel": "Fang-Spiel",
+  "karte.s4c.text": "Steuere Pixel mit den Pfeilen und fang den Ball. Verändere das Spiel.",
+  "karte.s4c.0": "Wenn der Ball Pixel berührt, erklingt ein Ton.",
+  "karte.s4c.1": "Danach wechselt die Szene zu „Gewonnen“.",
+  "karte.s4c.2": "Der Ball rollt schneller: 2 Schritte auf einmal.",
+  "karte.s4d.titel": "Bis zum Rand",
+  "karte.s4d.text": "Pixel geht, bis der Rand kommt. Bau weiter.",
+  "karte.s4d.0": "Am Rand sagt Pixel „Geschafft!“.",
+  "karte.s4d.1": "Dann kehrt Pixel um und geht bis zum anderen Rand.",
+  "karte.s4e.titel": "Mein Fang-Spiel",
+  "karte.s4e.text": "Erfinde ein Spiel, das man mit den Pfeilen steuert.",
+  "karte.s4e.0": "Eine Figur hört auf die Pfeile.",
+  "karte.s4e.1": "Eine Figur merkt, wenn sie eine andere Figur berührt.",
+  "karte.s4e.2": "Ein anderes Kind hat dein Spiel gespielt.",
+  "karte.s4f.titel": "Glück oder Pech?",
+  "karte.s4f.text": "Erfinde eine Geschichte, in der die Münze entscheidet.",
+  "karte.s4f.0": "Die Münze entscheidet etwas.",
+  "karte.s4f.1": "Bei „sonst“ passiert etwas anderes.",
+  "karte.s4f.2": "Du hast oft auf Start gedrückt und beide Enden gesehen.",
+  "karte.s5a.titel": "Schritte zählen",
+  "karte.s5a.text": "Pixel zählt die eigenen Schritte. Schau auf den Zähler unter der Bühne.",
+  "karte.s5a.frage": "Welche Zahl zeigt der Zähler „Schritte“ am Ende?",
+  "karte.s5a.a0": "6",
+  "karte.s5a.a1": "0",
+  "karte.s5a.a2": "5",
+  "karte.s5b.titel": "Drei Treffer",
+  "karte.s5b.text": "Die Katze zählt, wie oft du sie antippst. Drück auf Start und tippe die Katze an.",
+  "karte.s5b.frage": "Wann sagt die Katze „Drei!“?",
+  "karte.s5b.a0": "beim dritten Antippen",
+  "karte.s5b.a1": "beim ersten Antippen",
+  "karte.s5b.a2": "nie",
+  "karte.s5c.titel": "Zähl-App",
+  "karte.s5c.text": "Mit „+1“ zählst du weiter, mit „0“ fängst du von vorn an. Verändere die App.",
+  "karte.s5c.0": "Ein Knopf „−1“ zählt eins zurück.",
+  "karte.s5c.1": "Bei 10 sagt Pixel „Zehn!“.",
+  "karte.s5d.titel": "Punkte sammeln",
+  "karte.s5d.text": "Tippe den Ball an. Er springt weg, und du bekommst einen Punkt.",
+  "karte.s5d.0": "Jedes Antippen bringt 2 Punkte.",
+  "karte.s5d.1": "Bei 10 Punkten sagt eine Figur „Gewonnen!“.",
+  "karte.s5e.titel": "Meine Zähl-App",
+  "karte.s5e.text": "Erfinde eine App, die etwas zählt: Tore, Bücher oder Sprünge.",
+  "karte.s5e.0": "Dein Projekt hat einen Zähler.",
+  "karte.s5e.1": "Ein Knopf verändert den Zähler.",
+  "karte.s5e.2": "Du hast mit deiner App wirklich etwas gezählt.",
+  "karte.s5f.titel": "Mein Punkte-Spiel",
+  "karte.s5f.text": "Erfinde ein Spiel mit Punkten und Zufall.",
+  "karte.s5f.0": "Bei einer bestimmten Punktzahl passiert etwas.",
+  "karte.s5f.1": "Der Zufall spielt mit.",
+  "karte.s5f.2": "Ein anderes Kind hat dein Spiel gespielt.",
+  "karte.s6a.titel": "Wie heißt du?",
+  "karte.s6a.text": "Pixel stellt dir eine Frage. Drück auf Start und antworte.",
+  "karte.s6a.frage": "Was macht Pixel, wenn du geantwortet hast?",
+  "karte.s6a.a0": "Pixel sagt „Schöner Name!“.",
+  "karte.s6a.a1": "Pixel fragt noch einmal.",
+  "karte.s6a.a2": "Pixel geht weg.",
+  "karte.s6b.titel": "Ein Textfeld",
+  "karte.s6b.text": "Hier gibt es einen Knopf und ein Textfeld. Drück auf Start und dann auf den Knopf.",
+  "karte.s6b.frage": "Was passiert, wenn du auf „Hallo“ drückst?",
+  "karte.s6b.a0": "Pixel sagt „Hallo!“.",
+  "karte.s6b.a1": "Die Szene wechselt.",
+  "karte.s6b.a2": "Im Textfeld steht „Hallo!“.",
+  "karte.s6c.titel": "Quiz",
+  "karte.s6c.text": "Pixel stellt eine Rechenfrage. Das Textfeld zeigt die Punkte. Mach daraus ein richtiges Quiz.",
+  "karte.s6c.0": "Pixel stellt eine zweite Frage.",
+  "karte.s6c.1": "Auch für die zweite richtige Antwort gibt es einen Punkt.",
+  "karte.s6c.2": "Bei 2 Punkten sagt Pixel „Super!“.",
+  "karte.s6d.titel": "Würfel-App",
+  "karte.s6d.text": "Drück auf „Würfeln“. Das Textfeld zeigt die Augen. Verändere die App.",
+  "karte.s6d.0": "Bei einer 6 sagt Pixel etwas, sonst nicht.",
+  "karte.s6d.1": "Ein zweites Textfeld zeigt einen zweiten Würfel.",
+  "karte.s6e.titel": "Mein Quiz",
+  "karte.s6e.text": "Erfinde ein Quiz für deine Klasse.",
+  "karte.s6e.0": "Dein Quiz hat mindestens drei Fragen.",
+  "karte.s6e.1": "Für richtige Antworten gibt es Punkte.",
+  "karte.s6e.2": "Ein anderes Kind hat dein Quiz gespielt.",
+  "karte.s6f.titel": "Meine App",
+  "karte.s6f.text": "Erfinde eine App mit Knöpfen und einem Textfeld.",
+  "karte.s6f.0": "Auf der Bühne sind ein Knopf und ein Textfeld.",
+  "karte.s6f.1": "Ein Knopf schreibt etwas in das Textfeld.",
+  "karte.s6f.2": "Ein anderes Kind hat deine App benutzt."
  },
  "assets": {
   "mascots": {
@@ -4491,7 +4707,7 @@ var LA_DATA = {
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/components/programm.js ===== */
-/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 5 (5.5).
+/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 6 (5.5).
    Ein Format für Lernapps, Studio, Heft-Lösungen und Tests:
      { v: 1, skripte: [ { wenn: { typ: "start" }, tue: [ { b: "gehe", n: 2 }, … ] } ] }
    LA.Programm.laden(json|objekt) → { programm, unbekannt: [pfade], probleme: [texte] }   wirft nie; Kopie, die Vorlage bleibt unverändert
@@ -4530,7 +4746,9 @@ var LA_DATA = {
     falls:      { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue', 'sonst'], kinderOpt: ['sonst'] },
     bis:        { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue'] },
     setze:      { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
-    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } }
+    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
+    frage:      { stufe: 6, kat: 'app', felder: { text: { art: 'text' } } },                       // frage „…“ und merke die Antwort
+    setzetext:  { stufe: 6, kat: 'app', felder: { feld: { art: 'name' }, text: { art: 'textwert' } } }   // setze Text von Textfeld auf Text oder Zähler
   };
   const EREIGNISSE = {
     start:     { stufe: 1, felder: {} },
@@ -4544,7 +4762,8 @@ var LA_DATA = {
     beruehrt: { stufe: 4, felder: { was: { art: 'name' } } },               // "rand" oder Name einer Figur
     frei:     { stufe: 4, felder: { wo: wahl(['vorn', 'links', 'rechts']) } },
     muenze:   { stufe: 4, felder: {} },
-    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } }
+    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } },
+    antwort:  { stufe: 6, felder: { text: { art: 'text' } } }                // die Antwort ist „…“ (ohne Groß/klein, Leerzeichen am Rand)
   };
   const STUFE_WERTCHIPS = 5;                                              // Zähler und Zufall in Zahlenfeldern
 
@@ -4655,6 +4874,11 @@ var LA_DATA = {
           else if (k === 'z') zaehler.add(v);
         }
         if (f.art === 'text' && (typeof v !== 'string' || v.length > GRENZEN.text)) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`);
+        if (f.art === 'textwert') {                                          // Text des Textfelds: ein Text oder ein Zähler (5.5, Stufe 6)
+          if (typeof v === 'string') { if (v.length > GRENZEN.text) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`); }
+          else if (wertArt(v) === 'zaehler') zaehler.add(v.z);
+          else out.push(`${wo}: ${was} „${k}“ ist ein Text oder ein Zähler.`);
+        }
         if (f.art === 'bed') bedingung(v, wo);
         if (f.art === 'wert') {
           const a = wertArt(v);
@@ -4718,9 +4942,13 @@ var LA_DATA = {
    ip.start(ereignis)   Skripte starten, deren „wenn“ passt ({ typ: "start" } beendet vorher alles, was läuft)
    ip.schritt()         genau einen Takt ausführen (Schritt-Lauf, auch pausiert)
    ip.pause(), ip.weiter(), ip.stopp(), ip.zustand(), ip.bisZumEnde() (ohne Zeitgeber, für Prüfung und Tests)
+   ip.antwort(text)     Antwort auf „frage“: wartende Skripte laufen weiter (Stufe 6). Solange nur gefragt wird, läuft kein Takt
+                        (zählt nicht gegen maxSchritte); zustand().fragt sagt, ob ein Skript wartet.
 
    programm: ein Programm ({ v, skripte }) oder für mehrere Figuren [{ figur, programm }, …].
-   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene
+   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene,
+                                                                    setzetext ({ feld, text }), frage ({ text } → { antwort } sofort oder
+                                                                    { frage: true }: das Skript wartet, bis ip.antwort(text) kommt)
              frage(t, args, ctx) → true/false                      Abfragen: frei, beruehrt
              zaehler(name, wert, ctx)                              optional: Anzeige der Zähler
              ctx = { figur, skript }. „stopp“ (z. B. "wand") beendet den Lauf: Laufzeitfehler sind Ereignisse der Welt, kein Absturz.
@@ -4773,6 +5001,8 @@ var LA_DATA = {
       return 0;
     }
     const ganz = (v, a, b) => clamp(Math.round(wert(v)), a, b);
+    let antwort = '';
+    const norm = x => String(x == null ? '' : x).trim().replace(/\s+/g, ' ').toLowerCase();
     const ctx = th => ({ figur: th.sk.figur, skript: th.sk.index });
 
     function bedingung(bed, th) {
@@ -4785,6 +5015,7 @@ var LA_DATA = {
         }
         case 'frei': return !!welt.frage('frei', { wo: bed.wo }, ctx(th));
         case 'beruehrt': return typeof bed.was === 'string' && !!welt.frage('beruehrt', { was: bed.was }, ctx(th));
+        case 'antwort': return norm(antwort) === norm(bed.text);
       }
       return false;
     }
@@ -4829,7 +5060,7 @@ var LA_DATA = {
         const neu = neuerThread(sk), alt = threads.findIndex(t => t.sk === sk);
         if (alt >= 0) threads[alt] = neu; else threads.push(neu);
       }
-      threads = threads.filter(t => t.naechst || t.schlaf > 0);
+      threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
       return n;
     }
 
@@ -4880,12 +5111,16 @@ var LA_DATA = {
             case 'sage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
             case 'ton': args = { ton: block.ton }; break;
             case 'szene': args = { name: typeof block.name === 'string' ? block.name : '' }; break;
+            case 'frage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
+            case 'setzetext': args = { feld: typeof block.feld === 'string' ? block.feld : '',
+              text: typeof block.text === 'string' ? block.text.slice(0, P.GRENZEN.text) : String(block.text && typeof block.text.z === 'string' ? zaehler[block.text.z] || 0 : '') }; break;
             default: args = {};
           }
           const res = welt.tue(b, args, ctx(th));
           if (b === 'szene') warteschlange.push({ typ: 'szene', name: args.name });
           if (res && Number.isFinite(res.takte)) r.takte = Math.max(1, Math.round(res.takte));
           if (res && res.stopp) r.stopp = res.stopp;
+          if (b === 'frage') { if (res && typeof res.antwort === 'string') antwort = res.antwort; else th.fragt = true; }
         }
       }
       return r;
@@ -4899,11 +5134,14 @@ var LA_DATA = {
       if (typeof o.onEnde === 'function') o.onEnde(Object.assign({ takt }, info));
     }
 
+    const nurFragen = () => threads.length > 0 && threads.every(t => t.fragt);
     function takt1() {
+      if (nurFragen()) return;                                   // alle warten auf eine Antwort: kein Takt
       takt++; laufTakte++;
       const aktiv = [];
       let ende = null, fehler = null;
       for (const th of threads.slice()) {
+        if (th.fragt) { aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         if (th.schlaf > 0) { th.schlaf--; aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         const nx = th.naechst;
         if (!nx) continue;
@@ -4919,7 +5157,7 @@ var LA_DATA = {
         th.naechst = naechster(th);
       }
       if (!ende && !fehler) {
-        threads = threads.filter(t => t.naechst || t.schlaf > 0);
+        threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
         const evs = warteschlange; warteschlange = [];
         for (const ev of evs) armiere(ev);
       }
@@ -4937,7 +5175,7 @@ var LA_DATA = {
     }
 
     function plane() {
-      if (!o.automatisch || timer || status !== 'laeuft') return;
+      if (!o.automatisch || timer || status !== 'laeuft' || nurFragen()) return;   // wartet auf eine Antwort: ip.antwort plant weiter
       const ms = typeof o.taktMs === 'function' ? o.taktMs() : o.taktMs;
       timer = setTimeout(() => { timer = null; if (status !== 'laeuft') return; takt1(); plane(); }, Math.max(0, +ms || 0));
     }
@@ -4962,8 +5200,13 @@ var LA_DATA = {
       pause() { if (status === 'laeuft') { status = 'pausiert'; if (timer) { clearTimeout(timer); timer = null; } } },
       weiter() { if (status === 'pausiert') { status = 'laeuft'; plane(); } },
       stopp() { if (status === 'laeuft' || status === 'pausiert') beende('gestoppt', { grund: 'stopp' }); },
+      antwort(text) {
+        antwort = String(text == null ? '' : text).slice(0, P.GRENZEN.text);
+        for (const th of threads) th.fragt = false;
+        plane();
+      },
       bisZumEnde() {
-        for (let i = 0; i < 1e6 && status === 'laeuft'; i++) takt1();
+        for (let i = 0; i < 1e6 && status === 'laeuft' && !nurFragen(); i++) takt1();
         return api.zustand();
       },
       zustand() {
@@ -4972,7 +5215,7 @@ var LA_DATA = {
           if (th.schlaf > 0) aktiv.push(Object.assign({}, th.akt, { wartet: true }));
           else if (th.naechst) aktiv.push({ skript: th.sk.index, figur: th.sk.figur, pfad: th.naechst.pfad, b: th.naechst.block.b, wartet: false });
         }
-        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler) };
+        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler), antwort, fragt: threads.some(t => t.fragt) };
       }
     };
     return api;
@@ -5066,6 +5309,11 @@ var LA_DATA = {
          ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“),
          ereignisWahl ([wenn]: Kopf jedes Skripts antippen und das Ereignis aus dieser Liste wählen; Modell: setzeEreignis(i, wenn)),
+         skriptNeu (mit ereignisWahl: Knopf „Neuer Programmteil“ und Papierkorb je Teil; Modell: neuesSkript(wenn), entferneSkript(i)),
+         namen(feld, block) → [Namen] (Namensfelder: Auswahl bekannter Namen, z. B. Zähler, Nachrichten, Textfelder, Szenen; dazu ein neuer Name),
+         werte(feld, block, art) → [Wert] (Zahlenfelder: Wert-Chips wie { z: "Punkte" } oder { zufall: [1, 6] } neben dem Ziffernblock;
+             Textfelder mit Zähler („setze Text von … auf …“): Chips { z }),
+         bedFelder ([Feldnamen]: nach der Wahl einer Bedingung diese Felder der Bedingung einstellen, z. B. ["n", "text"]),
          verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“),
          bedVerdeckt (true: jede Bedingung zeigt „… ?“, auch im Vorlesetext: „Welche Bedingung fehlt?“; Liste von Pfaden: nur diese Blöcke)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
@@ -5080,6 +5328,8 @@ var LA_DATA = {
   const gleichPfad = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   const LUECKE = '_luecke';
   const MAX_RUECK = 50;
+  const MAX_SKRIPTE = 8;                                     // Programmteile je Figur (Studio)
+  let FIGUREN = {};                                          // Anzeige „berühre ich …“: id → Name der Figur (figurNamen)
 
   /* Kategorie: Farbe UND Symbol UND Form (D14: Farbe nie allein). Formen in blocks.css über data-form. */
   const KATEGORIEN = {
@@ -5089,7 +5339,8 @@ var LA_DATA = {
     ereignis:     { farbe: '#f2c94c', tinte: '#2f2600', form: 'hut' },
     buehne:       { farbe: '#b0336f', tinte: '#ffffff', form: 'fahne' },
     entscheidung: { farbe: '#0f7a7a', tinte: '#ffffff', form: 'spitz' },
-    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' }
+    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' },
+    app:          { farbe: '#37474f', tinte: '#ffffff', form: 'tafel' }
   };
 
   /* ---------- Symbole (24 × 24, Strich in Schriftfarbe) ---------- */
@@ -5113,6 +5364,8 @@ var LA_DATA = {
     bis: S('<path d="M12 3l9 9-9 9-9-9z"/><path d="M9 12h6"/><path d="M12.5 9.5L15 12l-2.5 2.5"/>'),
     setze: S('<path d="M9 3L7 21"/><path d="M17 3l-2 18"/><path d="M4 9h17"/><path d="M3 15h17"/>'),
     aendere: S('<path d="M12 4v10"/><path d="M7 9h10"/><path d="M7 19h10"/>'),
+    frage: S('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12"/><circle cx="12" cy="14" r=".5" fill="currentColor"/>'),
+    setzetext: S('<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 9.5h8"/><path d="M12 9.5v6"/>'),
     unbekannt: S('<path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7V15"/><circle cx="12" cy="19" r=".7" fill="currentColor"/>'),
     start: S('<path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5" fill="currentColor"/>'),
     angetippt: S('<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/>'),
@@ -5157,6 +5410,8 @@ var LA_DATA = {
       case 'bis': return { bed: VORGABE_BED(), tue: [] };
       case 'setze': return { z: t('bl.vorgabe.zaehler'), n: 0 };
       case 'aendere': return { z: t('bl.vorgabe.zaehler'), n: 1 };
+      case 'frage': return { text: t('bl.vorgabe.frage') };
+      case 'setzetext': return { feld: t('bl.vorgabe.textfeld'), text: t('bl.vorgabe.text') };
       default: return {};
     }
   }
@@ -5185,8 +5440,13 @@ var LA_DATA = {
     if (!def) return v == null ? '?' : String(v);
     if (def.art === 'wert') return wertText(v);
     if (def.art === 'text') return '„' + (v == null ? '' : String(v)) + '“';
+    if (def.art === 'textwert') return istObj(v) && v.z != null ? String(v.z) : '„' + (v == null ? '' : String(v)) + '“';   // Text oder Zähler
     if (def.art === 'bed') return bedText(v);
-    if (def.art === 'name') return k === 'was' && v === 'rand' ? t('bl.w.rand') : String(v == null ? '?' : v);
+    if (def.art === 'name') {
+      if (k === 'was' && (v === 'rand' || v === 'figur')) return t('bl.w.' + v);
+      if (k === 'was' && Object.prototype.hasOwnProperty.call(FIGUREN, v)) return FIGUREN[v];
+      return String(v == null ? '?' : v);
+    }
     if (def.art === 'wahl') {
       if (k === 'ton') return t('bl.ton.' + v);
       if (k === 'op') return t('bl.op.' + (OP[v] || v));
@@ -5282,6 +5542,7 @@ var LA_DATA = {
       }
       case 'wahl': return def.liste.includes(v);
       case 'text': return typeof v === 'string' && v.length <= P().GRENZEN.text;
+      case 'textwert': return (typeof v === 'string' && v.length <= P().GRENZEN.text) || P().wertArt(v) === 'zaehler';
       case 'name': return typeof v === 'string' && v.trim().length > 0 && v.length <= P().GRENZEN.name;
       case 'bed': return istObj(v) && !P().bedingungUnbekannt(v) && Object.entries(P().BEDINGUNGEN[v.t].felder).every(([k, d]) => feldOk(d, v[k]))
         && Object.keys(v).every(k => k === 't' || P().BEDINGUNGEN[v.t].felder[k]);
@@ -5361,6 +5622,21 @@ var LA_DATA = {
       if (!s || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
       if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
       return this.aendere(() => { s.wenn = kopie(wenn); return true; });
+    }
+    /** Neuer Programmteil mit Ereignis (mit ereignisWahl nur aus der Liste); Index oder false */
+    neuesSkript(wenn) {
+      if (this.p.skripte.length >= MAX_SKRIPTE || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
+      if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
+      return this.aendere(() => { this.p.skripte.push({ wenn: kopie(wenn), tue: [] }); return this.p.skripte.length - 1; });
+    }
+    /** Programmteil i entfernen: nicht den letzten, nicht mit festen Blöcken oder Lücken */
+    entferneSkript(i) {
+      const s = this.p.skripte[i];
+      if (!s || this.p.skripte.length < 2) return false;
+      let fest = false;
+      P().jeder({ skripte: [s] }, b => { if (istObj(b) && (b._f || b.b === LUECKE)) fest = true; });
+      if (fest) return false;
+      return this.aendere(() => { this.p.skripte.splice(i, 1); return true; });
     }
     verlauf() { return this.rueck.length; }
     kannRueck() { return this.rueck.length > 0; }
@@ -5649,8 +5925,16 @@ var LA_DATA = {
           h('span', { class: 'bl-tk', 'aria-hidden': 'true', text: verdeckt ? txt : ereignisKurz(s.wenn) }));
         if (wahl) Object.assign(kopf, { type: 'button' }), kopf.dataset.skript = i, kopf.dataset.key = 'e:' + i, kopf.setAttribute('aria-label', txt + ' – ' + t('bl.ev.wahl'));
         if (this.o.karten) Object.assign(kopf, { title: txt }), kopf.setAttribute('role', wahl ? 'button' : 'img'), wahl || kopf.setAttribute('aria-label', txt);
-        return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        const sk = h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1) sk.classList.add('has-weg');
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1)                // Papierkorb am Ende des Teils: überdeckt nie den Kopf
+          sk.append(h('button', { type: 'button', class: 'bl-knopf bl-skript-weg', 'data-skript-weg': i, 'aria-label': t('bl.skript.weg', { name: txt }), title: t('bl.skript.weg', { name: txt }), html: SYM.weg }));
+        return sk;
       }));
+      if (wahl && this.o.skriptNeu) {
+        const voll = m.p.skripte.length >= MAX_SKRIPTE;
+        this.prog.append(h('button', { type: 'button', class: 'bl-skript-neu', disabled: voll ? '' : null, text: '+ ' + t(voll ? 'bl.skript.voll' : 'bl.skript.neu') }));
+      }
       this.zustand();
       this.passe();
     }
@@ -5786,6 +6070,9 @@ var LA_DATA = {
       if (feld) { this.lass(); this.marke = feld.dataset.key; this.feldOeffnen(feld); return; }
       const ev = e.target.closest('.bl-programm button.is-wahl-ereignis');
       if (ev) { this.lass(); this.ereignisOeffnen(+ev.dataset.skript); return; }
+      if (e.target.closest('.bl-programm .bl-skript-neu')) { this.lass(); this.neuOeffnen(); return; }
+      const skWeg = e.target.closest('.bl-programm .bl-skript-weg');
+      if (skWeg) { this.lass(); this.skriptWeg(+skWeg.dataset.skriptWeg); return; }
       if (this.o.readonly) {
         const b = e.target.closest('.bl-programm .bl-block');
         if (b && this.o.onTippe) { this.marke = b.dataset.key; this.o.onTippe(keyPfad(b.dataset.pfad)); }
@@ -6006,6 +6293,27 @@ var LA_DATA = {
       const an = box.querySelector('[aria-pressed="true"]') || box.firstChild;
       if (an) an.focus();
     }
+    /** Neuer Programmteil (skriptNeu): Ereignis wählen, dann steht der leere Teil unten */
+    neuOeffnen() {
+      if (this.offenerDialog || this.m.p.skripte.length >= MAX_SKRIPTE) return;
+      const box = h('div', { class: 'bl-wahl is-ereignisse' });
+      const zu = this.dialog(t('bl.skript.wahl'), box, null);
+      for (const w of this.o.ereignisWahl) {
+        const k = h('button', { type: 'button', class: 'bl-w', 'data-wert': JSON.stringify(w),
+          onclick: () => { zu(); const i = this.m.neuesSkript(w); if (i !== false) { this.geaendert(); this.fokusEreignis('e:' + i); const sk = this.prog.querySelector(`[data-skript="${i}"]`); if (sk && sk.scrollIntoView) sk.scrollIntoView({ block: 'nearest' }); } } });
+        k.innerHTML = ereignisSymbol(w);
+        k.append(h('span', { text: ereignisText(w) }));
+        box.append(k);
+      }
+      if (box.firstChild) box.firstChild.focus();
+    }
+    /** Programmteil wegwerfen; mit Blöcken erst nach Rückfrage */
+    skriptWeg(i) {
+      const s = this.m.p.skripte[i];
+      if (!s || this.offenerDialog) return;
+      const weg = () => { if (this.m.entferneSkript(i)) this.geaendert(); else this.infoText(t('bl.skript.fest')); };
+      if (s.tue.length) this.frage(t('bl.skript.weg.frage'), weg); else weg();
+    }
     fokusEreignis(key) { const k = this.prog.querySelector(`[data-key="${key}"]`); if (k) k.focus(); }
     feldOeffnen(btn) {
       if (this.offenerDialog) return;
@@ -6013,8 +6321,6 @@ var LA_DATA = {
       const pfad = keyPfad(pfS), b = this.m.block(pfad);
       if (!b) return;
       const def = P().BLOECKE[b.b].felder[feld], v = b[feld], zurueck = btn.dataset.key;
-      const setze = w => { zu(); if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); };
-      let zu;
       if (b.b === 'gehezu' && this.o.ortWahl) {                 // Ziel auf der Bühne antippen (Studio); Abbrechen lässt die Werte
         this.o.ortWahl({ x: b.x, y: b.y }, ort => {
           if (!ort) return this.setzeMarke(zurueck, true);
@@ -6023,6 +6329,33 @@ var LA_DATA = {
         });
         return;
       }
+      this.feldDialog(feld, def, v, b, zurueck, w => {
+        if (def.art === 'bed' && Array.isArray(this.o.bedFelder)) return this.bedFelder(pfad, w, zurueck);
+        if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true);
+      });
+    }
+    /** Nach der Wahl einer Bedingung ihre Felder einstellen (bedFelder), dann setzen */
+    bedFelder(pfad, bed, zurueck) {
+      const felder = Object.entries(P().BEDINGUNGEN[bed.t] ? P().BEDINGUNGEN[bed.t].felder : {}).filter(([k]) => this.o.bedFelder.includes(k));
+      const weiter = i => {
+        if (i >= felder.length) { if (this.m.setze(pfad, 'bed', bed)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); return; }
+        const [k, d] = felder[i];
+        this.feldDialog(k, d, bed[k], bed, zurueck, w => { bed[k] = w; weiter(i + 1); });
+      };
+      weiter(0);
+    }
+    /** Dialog für ein Feld: Ziffernblock (mit Wert-Chips), Auswahl, Bedingung, Text oder Name (mit bekannten Namen). fertig(wert) bei OK. */
+    feldDialog(feld, def, v, b, zurueck, fertig) {
+      let zu;
+      const setze = w => { zu(); fertig(w); };
+      const gleich = w => JSON.stringify(w) === JSON.stringify(v);
+      const chips = (box, liste, txt) => {
+        if (!liste.length) return;
+        const reihe = h('div', { class: 'bl-chips' });
+        for (const w of liste) reihe.append(h('button', { type: 'button', class: 'bl-w bl-chip', 'aria-pressed': gleich(w) ? 'true' : 'false', 'data-wert': JSON.stringify(w), text: txt(w), onclick: () => setze(kopie(w)) }));
+        box.append(reihe);
+      };
+      const extra = art => (typeof this.o.werte === 'function' ? this.o.werte(feld, b, art) || [] : []);
       if (def.art === 'wert') {
         const box = h('div', { class: 'bl-np' });
         zu = this.dialog(t('bl.f.zahl', { von: Math.max(def.von, 0), bis: def.bis }), box, zurueck);
@@ -6030,6 +6363,7 @@ var LA_DATA = {
           if (n < def.von || n > def.bis) { this.np.display.classList.remove('np-nudge'); void this.np.display.offsetWidth; this.np.display.classList.add('np-nudge'); return; }
           setze(n);
         } });
+        chips(box, extra('wert').filter(w => { const a = P().wertArt(w); return a === 'zaehler' || a === 'zufall'; }), wertText);
         if (typeof v === 'number') { this.np.text = String(v); this.np.stale = true; this.np.render(); }
         this.np.ok.focus();                                    // Ziffern tippen, Eingabetaste = OK
         return;
@@ -6038,9 +6372,11 @@ var LA_DATA = {
         const box = h('div', { class: 'bl-wahl' + (def.art === 'bed' ? ' is-bed' : '') });
         const optionen = def.art === 'bed' ? (this.o.bedingungen || BED_VORGABEN) : def.liste;
         zu = this.dialog(t(def.art === 'bed' ? 'bl.f.bed' : 'bl.f.wahl'), box, zurueck);
+        const anWert = def.art === 'bed' && istObj(v) && Array.isArray(this.o.bedFelder)            // mit bedFelder: gleiche Art reicht
+          ? optionen.find(o => istObj(o) && o.t === v.t && Object.keys(o).every(k => this.o.bedFelder.includes(k) || o[k] === v[k])) : null;
         for (const o of optionen) {
-          const an = JSON.stringify(o) === JSON.stringify(v);
-          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
+          const an = anWert ? o === anWert : gleich(o);
+          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b && b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
           const k = h('button', { type: 'button', class: 'bl-w', 'aria-pressed': an ? 'true' : 'false', 'data-wert': JSON.stringify(o), onclick: () => setze(kopie(o)) });
           k.innerHTML = sym;
           k.append(h('span', { text: def.art === 'bed' ? bedText(o) : feldText(feld, def, o) }));
@@ -6050,15 +6386,22 @@ var LA_DATA = {
         if (an) an.focus();
         return;
       }
-      // Text und Namen über die Gerätetastatur
-      const max = def.art === 'text' ? P().GRENZEN.text : P().GRENZEN.name;
-      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name') });
+      // Text und Namen über die Gerätetastatur; bekannte Namen und Zähler als Chips darüber
+      const istText = def.art === 'text' || def.art === 'textwert', max = istText ? P().GRENZEN.text : P().GRENZEN.name;
+      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null || istObj(v) ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(istText ? 'bl.f.text' : 'bl.f.name') });
       const ok = h('button', { type: 'button', class: 'bl-w bl-ja', text: t('bl.ok') });
-      const fertig = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
-      ok.addEventListener('click', fertig);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } });
-      zu = this.dialog(t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name'), h('div', { class: 'bl-textfeld' }, inp, ok), zurueck);
-      inp.focus(); inp.select();
+      const fertigT = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
+      ok.addEventListener('click', fertigT);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertigT(); } });
+      const box = h('div', { class: 'bl-texte' });
+      const namen = def.art === 'name' && typeof this.o.namen === 'function' ? (this.o.namen(feld, b) || []).filter(x => typeof x === 'string' && x.trim()) : [];
+      chips(box, namen, String);
+      if (def.art === 'textwert') chips(box, extra('textwert').filter(w => P().wertArt(w) === 'zaehler'), wertText);
+      if (box.firstChild) box.append(h('p', { class: 'bl-oder', text: t(def.art === 'name' ? 'bl.f.neu' : 'bl.f.oder') }));
+      box.append(h('div', { class: 'bl-textfeld' }, inp, ok));
+      zu = this.dialog(t(istText ? 'bl.f.text' : (namen.length ? 'bl.f.namewahl' : 'bl.f.name')), box, zurueck);
+      const an = box.querySelector('.bl-chip[aria-pressed="true"]');
+      if (an) an.focus(); else { inp.focus(); inp.select(); }
     }
 
     /* --- Schnittstelle --- */
@@ -6102,7 +6445,9 @@ var LA_DATA = {
   }
   function editor(host, programm, opts) { return new Editor(host, programm, opts); }
 
-  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
+  /** Namen der Figuren für „berühre ich …“ (id → Name); gilt für alle Editoren, bis die App andere setzt */
+  function figurNamen(map) { FIGUREN = istObj(map) ? Object.assign({}, map) : {}; }
+  LA.Blocks = { KATEGORIEN, MAX_SKRIPTE, figurNamen, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== core/components/buehne.js ===== */
@@ -6111,6 +6456,10 @@ var LA_DATA = {
 
    Projekt als reine Daten (5.9):
      { v: 1, titel, stufe, szenen: [{ name, hintergrund }], figuren: [{ id, art: "bild", bild, start: { x, y, r }, programm }], zaehler: [], karte? }
+     Auftrag 15: Figuren auch { id, art: "knopf", name, start, programm } (3 Felder breit, Aufschrift = Name) und
+     { id, art: "textfeld", name, text, start, programm } (5 Felder breit). Beide zählen zu den 8 Figuren, werden nicht „berührt“
+     und liegen ab start.x nach rechts. LA.Buehne.knopf(projekt, name), textfeld(projekt, name, text), breite(figur),
+     antippen(projekt, id) → Ereignisse beim Antippen (Knopf: dazu „Wenn Knopf … gedrückt“).
      Bühne 16 × 12 Felder, gezählt ab 1 von links unten; r: oben | rechts | unten | links (nur Vierteldrehungen).
    LA.Buehne.pruefe(roh) → { projekt | null, probleme: [Texte für Lehrkräfte], grund }   für Import und Laden: prüft Format, Größe
        (≤ 200 KB) und Grenzen (8 Figuren, 4 Szenen, 200 Blöcke) und verwirft alles Unbekannte (fremde Felder, unbekannte Bilder).
@@ -6122,14 +6471,17 @@ var LA_DATA = {
        { ereignis, verlauf, zustand, takte, ende }.
    LA.Buehne.ansicht(host, projekt, { tempo, ton, onFeld, onFigur, b, h }) → SVG-Bühne: set(projekt), ereignis(e), takt(), tempo(ms),
        waehleFeld(an), zeichen([{ x, y, text }]) (Buchstaben auf Feldern, z. B. Antworten „Wo ist …?“).
-       onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld).
+       onFigur(id): eine sichtbare Figur wurde angetippt (dann kein onFeld; gibt onFigur false zurück, doch onFeld). onZaehler(name, wert).
    LA.Buehne.lauf(ansicht, projekt, opts) → Interpreter mit Zeitgeber; jede Figur mit eigenem Programm, alle starten gleichzeitig
+     (opts.onFrage(e): eine Figur fragt; die Antwort geht mit ip.antwort(text) zurück)
        (opts.start === false: noch nichts starten, Ereignisse mit ip.start(ereignis))
    LA.Buehne.vorschau(projekt, { b, h }) → SVG-Text des Ausgangszustands (Vorschaubild der Projektliste, kein Bildschirmfoto)
    Größe: Voreinstellung 16 × 12 (Studio); b und h (Auftrag 12) verkleinern die Bühne für die Lernapps, das Projektformat bleibt gleich.
    Namen für Kinder in core/texts.json (bu.bild.*, bu.hg.*). LA.Buehne.BILDER, HINTERGRUENDE: Bibliothek (eigene Zeichnungen, Tiere wie in der Profilwahl, Pixel, Eulen und Fuchs).
    Verlauf: schritt {figur, nach, r} · rand {figur, bei} · drehe {figur, nach} · springe {figur, nach} · sage {figur, text}
-            · ton {figur, ton} · sichtbar {figur, wert} · szene {nr}.
+            · ton {figur, ton} · sichtbar {figur, wert} · szene {nr} · text {figur, text} (Textfeld) · frage {figur, text}
+            · zaehler {name, wert}.
+   Frage (Stufe 6): simulate antwortet mit opts.antworten der Reihe nach (dann leer); im Lauf wartet das Skript auf ip.antwort(text).
    Takt (D4): „gehe 3“ dauert 3 Takte; die Ansicht zeigt je Takt einen Schritt jeder Figur, im selben Takt leuchtet der Block.
    Am Rand bleibt die Figur stehen (Ereignis „rand“), der Lauf geht weiter: Auf der Bühne ist der Rand kein Fehler. */
 (function (g) {
@@ -6177,6 +6529,35 @@ var LA_DATA = {
   };
 
   /* ---------------------------------------------------------------- Projekt prüfen */
+  const BREITE = { bild: 1, knopf: 3, textfeld: 5 };
+  const breite = f => BREITE[f && f.art] || 1;
+  const NAME_MAX = 20, TEXT_MAX = 40;
+  /** freier Name: „Los“, sonst „Los 2“, „Los 3“ … (je Art eindeutig) */
+  function freierName(projekt, art, name, ohne) {
+    const basis = String(name || '').trim().slice(0, NAME_MAX - 3) || t('bu.' + art);
+    const belegt = new Set(projekt.figuren.filter(f => f.art === art && f !== ohne).map(f => f.name));
+    if (!belegt.has(basis)) return basis;
+    let n = 2;
+    while (belegt.has(basis + ' ' + n)) n++;
+    return basis + ' ' + n;
+  }
+  function neuesElement(projekt, art, name, extra) {
+    if (projekt.figuren.length >= GRENZEN.figuren) return null;
+    let n = 1;
+    while (projekt.figuren.some(f => f.id === 'f' + n)) n++;
+    const w = BREITE[art], y = 1 + ((projekt.figuren.length * 2) % H);
+    const f = Object.assign({ id: 'f' + n, art, name: freierName(projekt, art, name) }, extra, { start: { x: Math.max(1, Math.min(B - w + 1, 2)), y, r: 'rechts' }, programm: LA.Programm.leer() });
+    projekt.figuren.push(f);
+    return f;
+  }
+  const knopf = (projekt, name) => neuesElement(projekt, 'knopf', name);
+  const textfeld = (projekt, name, text) => neuesElement(projekt, 'textfeld', name, { text: String(text == null ? '' : text).slice(0, TEXT_MAX) });
+  /** Ereignisse beim Antippen einer Figur: „Wenn ich angetippt werde“, beim Knopf dazu „Wenn Knopf … gedrückt“ */
+  function antippen(projekt, id) {
+    const f = projekt.figuren.find(x => x.id === id);
+    if (!f) return [];
+    return [{ typ: 'angetippt', figur: id }].concat(f.art === 'knopf' ? [{ typ: 'knopf', name: f.name }] : []);
+  }
   function neu(titel, stufe) {
     return { v: 1, titel: String(titel || t('bu.titel')).slice(0, GRENZEN.titel), stufe: istInt(stufe) ? stufe : 1,
       szenen: [{ name: t('bu.szene', { n: 1 }), hintergrund: 'wiese' }], figuren: [], zaehler: [] };
@@ -6193,8 +6574,9 @@ var LA_DATA = {
     return f;
   }
   const bildName = id => (BILDER[id] ? t('bu.bild.' + id) : '?');
-  /** Name zum Anzeigen: „Katze“, bei mehreren „Katze 2“ */
+  /** Name zum Anzeigen: „Katze“, bei mehreren „Katze 2“; Knopf „Los“, Textfeld „Anzeige“ */
   function figurName(projekt, f) {
+    if (f.art === 'knopf' || f.art === 'textfeld') return t('bu.' + f.art + '.name', { name: f.name });
     const gleiche = projekt.figuren.filter(x => x.bild === f.bild);
     const base = bildName(f.bild);
     return gleiche.length > 1 ? base + ' ' + (gleiche.indexOf(f) + 1) : base;
@@ -6222,7 +6604,9 @@ var LA_DATA = {
     const ids = new Set();
     for (const f of o.figuren) {
       if (p.figuren.length >= GRENZEN.figuren) { probleme.push('Mehr als 8 Figuren: der Rest wurde weggelassen.'); break; }
-      if (!istObj(f) || !BILDER[f.bild]) { probleme.push('Eine Figur mit unbekanntem Bild wurde weggelassen.'); continue; }
+      const art = istObj(f) && (f.art === 'knopf' || f.art === 'textfeld') ? f.art : 'bild';
+      if (!istObj(f) || (f.art !== undefined && !BREITE[f.art])) { probleme.push('Eine Figur unbekannter Art wurde weggelassen.'); continue; }
+      if (art === 'bild' && !BILDER[f.bild]) { probleme.push('Eine Figur mit unbekanntem Bild wurde weggelassen.'); continue; }
       let id = typeof f.id === 'string' && /^[a-z0-9]{1,8}$/.test(f.id) && !ids.has(f.id) ? f.id : null;
       if (!id) { let n = 1; while (ids.has('f' + n)) n++; id = 'f' + n; }
       ids.add(id);
@@ -6232,9 +6616,12 @@ var LA_DATA = {
       if (bloecke + n > GRENZEN.bloecke) return nein('grenze', 'Das Projekt hat mehr als 200 Blöcke.');
       bloecke += n;
       if (geladen.unbekannt.length) probleme.push('Unbekannte Blöcke werden grau gezeigt und übersprungen.');
-      p.figuren.push({ id, art: 'bild', bild: f.bild,
-        start: { x: istInt(st.x) && st.x >= 1 && st.x <= B ? st.x : 1, y: istInt(st.y) && st.y >= 1 && st.y <= H ? st.y : 1, r: RICHTUNGEN.includes(st.r) ? st.r : 'rechts' },
-        programm: geladen.programm });
+      const xMax = B - BREITE[art] + 1;
+      const start = { x: istInt(st.x) && st.x >= 1 ? Math.min(st.x, xMax) : 1, y: istInt(st.y) && st.y >= 1 && st.y <= H ? st.y : 1, r: RICHTUNGEN.includes(st.r) ? st.r : 'rechts' };
+      if (art === 'bild') { if (istInt(st.x) && st.x > B) start.x = 1; p.figuren.push({ id, art, bild: f.bild, start, programm: geladen.programm }); continue; }
+      const neuF = { id, art, name: freierName(p, art, typeof f.name === 'string' ? f.name : '') };
+      if (art === 'textfeld') neuF.text = typeof f.text === 'string' ? f.text.slice(0, TEXT_MAX) : '';
+      p.figuren.push(Object.assign(neuF, { start, programm: geladen.programm }));
     }
     for (const z of Array.isArray(o.zaehler) ? o.zaehler : []) if (typeof z === 'string' && z.trim() && p.zaehler.length < GRENZEN.zaehler) p.zaehler.push(z.trim().slice(0, 20));
     if (istObj(o.karte) && typeof o.karte.id === 'string') p.karte = { id: o.karte.id.slice(0, 40), erledigt: Array.isArray(o.karte.erledigt) ? o.karte.erledigt.filter(istInt).slice(0, 10) : [] };
@@ -6247,8 +6634,11 @@ var LA_DATA = {
   const masse = o => ({ b: o && istInt(o.b) && o.b >= 1 && o.b <= B ? o.b : B, h: o && istInt(o.h) && o.h >= 1 && o.h <= H ? o.h : H });
   function startZustand(p, m) {
     const figuren = {}, mb = (m || masse()).b, mh = (m || masse()).h;
-    for (const f of p.figuren) figuren[f.id] = { x: Math.min(mb, f.start.x), y: Math.min(mh, f.start.y), r: f.start.r, sichtbar: true, sagt: '' };
-    return { szene: 0, figuren };
+    for (const f of p.figuren) {
+      figuren[f.id] = { x: Math.max(1, Math.min(mb - breite(f) + 1, f.start.x)), y: Math.min(mh, f.start.y), r: f.start.r, sichtbar: true, sagt: '' };
+      if (f.art === 'textfeld') figuren[f.id].text = f.text || '';
+    }
+    return { szene: 0, figuren, zaehler: {} };
   }
   function welt(projekt, opts) {
     const p = projekt, m = masse(opts), z = startZustand(p, m), B = m.b, H = m.h;
@@ -6266,8 +6656,12 @@ var LA_DATA = {
       return { takte: Math.max(1, n) };
     };
     const drehen = (id, nach) => { const f = z.figuren[id]; if (f.r !== nach) { f.r = nach; emit({ t: 'drehe', figur: id, nach }); } };
+    const art = {};
+    for (const f of p.figuren) art[f.id] = f.art || 'bild';
+    const antworten = opts && Array.isArray(opts.antworten) ? opts.antworten.slice() : null;   // simulate: vorbereitete Antworten
     return {
       verlauf,
+      zaehler(name, wert) { z.zaehler[name] = wert; emit({ t: 'zaehler', name, wert }); },
       zustand: () => kopie(z),
       tue(name, a, ctx) {
         const id = ctx && ctx.figur, f = z.figuren[id];
@@ -6281,6 +6675,15 @@ var LA_DATA = {
           case 'ton': emit({ t: 'ton', figur: id, ton: a.ton }); return;
           case 'zeige': case 'verstecke': f.sichtbar = name === 'zeige'; emit({ t: 'sichtbar', figur: id, wert: f.sichtbar }); return;
           case 'szene': { const i = p.szenen.findIndex(s => s.name === a.name); if (i >= 0 && i !== z.szene) { z.szene = i; emit({ t: 'szene', nr: i }); } return; }
+          case 'setzetext': {
+            const tf = p.figuren.find(x => x.art === 'textfeld' && x.name === a.feld);
+            if (tf) { z.figuren[tf.id].text = String(a.text); emit({ t: 'text', figur: tf.id, text: z.figuren[tf.id].text }); }
+            return;
+          }
+          case 'frage':
+            emit({ t: 'frage', figur: id, text: String(a.text) });
+            if (antworten) return { antwort: antworten.length ? String(antworten.shift()) : '' };
+            return { frage: true };
           default: return;
         }
       },
@@ -6289,7 +6692,8 @@ var LA_DATA = {
         if (!f) return false;
         if (t === 'beruehrt') {
           if (a.was === 'rand') return f.x === 1 || f.y === 1 || f.x === B || f.y === H;
-          return Object.entries(z.figuren).some(([id, o]) => id !== ctx.figur && o.sichtbar && o.x === f.x && o.y === f.y);
+          // eine bestimmte Figur (id) oder irgendeine („figur“); Knöpfe und Textfelder berührt man nicht
+          return Object.entries(z.figuren).some(([id, o]) => id !== ctx.figur && art[id] === 'bild' && (a.was === id || !art[a.was]) && o.sichtbar && o.x === f.x && o.y === f.y);
         }
         if (t === 'frei') { const [dx, dy] = DELTA[RICHTUNGEN[(RICHTUNGEN.indexOf(f.r) + { vorn: 0, rechts: 1, links: 3 }[a.wo]) % 4]]; return drauf(f.x + dx, f.y + dy); }
         return false;
@@ -6299,7 +6703,7 @@ var LA_DATA = {
   const akteure = p => p.figuren.map(f => ({ figur: f.id, programm: f.programm }));
 
   function simulate(projekt, opts) {
-    const o = Object.assign({}, opts), w = welt(projekt, { b: o.b, h: o.h });
+    const o = Object.assign({}, opts), w = welt(projekt, { b: o.b, h: o.h, antworten: Array.isArray(o.antworten) ? o.antworten : [] });
     let ende = null, takte = 0, t0 = 0;
     const ip = LA.Interp.create(akteure(projekt), w, Object.assign({}, o, { automatisch: false, onSchritt: () => { takte++; }, onEnde: e => { ende = e; }, onFehler: null }));
     const abschnitte = [];
@@ -6345,13 +6749,24 @@ var LA_DATA = {
     const [x0, y0, w, h] = (vb ? vb[1] : '0 0 48 48').split(/[\s,]+/).map(Number), s = 84 / Math.max(w, h);
     return `<g transform="scale(${s.toFixed(4)}) translate(${-x0 - w / 2} ${-y0 - h / 2})">${inner}</g>`;
   }
+  /** Knopf und Textfeld (Mitte 0,0, so breit wie ihre Felder): Knopf rund mit Aufschrift, Textfeld weiß mit Rahmen */
+  function elementSvg(f, text) {
+    const w = breite(f) * U - 14, hh = U - 18, inhalt = esc(String(text == null ? '' : text));
+    const fs = Math.max(26, Math.min(46, Math.floor((w - 24) / Math.max(1, String(text || '').length) / 0.56)));
+    if (f.art === 'knopf') return `<rect x="${-w / 2}" y="${-hh / 2 + 4}" width="${w}" height="${hh}" rx="${hh / 2}" fill="#1b4f8a"/><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="${hh / 2}" fill="#2f7fd1" stroke="#1b4f8a" stroke-width="4"/>`
+      + `<text x="0" y="${fs * 0.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">${inhalt}</text>`;
+    return `<rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="10" fill="#fff" stroke="#3b4043" stroke-width="4"/>`
+      + `<text class="bu-tf-text" x="0" y="${fs * 0.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#2f3437">${inhalt}</text>`;
+  }
+  const mitte = f => (breite(f) - 1) / 2;                                 // Knopf/Textfeld: Mitte liegt rechts vom Startfeld
   const RICHTPFEIL = '<g class="bu-richtung"><circle r="15" fill="#fff" stroke="#3b4043" stroke-width="3"/><path d="M0 -9 8 4H-8z" fill="#3b4043"/></g>';
 
   /** Vorschaubild als SVG-Text (Ausgangszustand, erste Szene) */
   function vorschau(projekt, opts) {
     const p = projekt, sz = p.szenen[0] || { hintergrund: 'leer' }, m = masse(opts), W = m.b * U, HH = m.h * U, z = startZustand(p, m).figuren;
     const fig = p.figuren.map(f => {
-      const b = BILDER[f.bild] || {}, x = (z[f.id].x - 0.5) * U, y = (m.h - z[f.id].y + 0.5) * U;
+      const b = BILDER[f.bild] || {}, x = (z[f.id].x - 0.5 + mitte(f)) * U, y = (m.h - z[f.id].y + 0.5) * U;
+      if (f.art === 'knopf' || f.art === 'textfeld') return `<g transform="translate(${x} ${y})">${elementSvg(f, f.art === 'knopf' ? f.name : f.text)}</g>`;
       return `<g transform="translate(${x} ${y})"><g transform="rotate(${b.dreht ? WINKEL[f.start.r] : 0})">${figurInnen(f)}</g></g>`;
     }).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${esc(p.titel)}">${hintergrundSvg(sz.hintergrund, m)}${fig}</svg>`;
@@ -6397,10 +6812,11 @@ var LA_DATA = {
       this.zeigeSzene(0);
       this.figEl = {};
       for (const f of projekt.figuren) {
-        const gF = el('g', { class: 'bu-figur', 'data-id': f.id });
-        const dreh = el('g', { class: 'bu-dreh' }, figurInnen(f, 'ruhig'));
+        const gF = el('g', { class: 'bu-figur' + (f.art !== 'bild' ? ' bu-' + f.art : ''), 'data-id': f.id });
+        const element = f.art === 'knopf' || f.art === 'textfeld';
+        const dreh = el('g', { class: 'bu-dreh' }, element ? elementSvg(f, f.art === 'knopf' ? f.name : this.z.figuren[f.id].text) : figurInnen(f, 'ruhig'));
         gF.append(dreh);
-        if (!(BILDER[f.bild] || {}).dreht) gF.append(el('g', { class: 'bu-pfeil', transform: 'translate(34 34)' }, RICHTPFEIL));
+        if (!element && !(BILDER[f.bild] || {}).dreht) gF.append(el('g', { class: 'bu-pfeil', transform: 'translate(34 34)' }, RICHTPFEIL));
         const blase = el('g', { class: 'bu-blase', visibility: 'hidden' });
         blase.append(el('rect', { rx: 16 }), el('text', { 'text-anchor': 'middle' }));
         this.lBlasen.append(blase);
@@ -6421,9 +6837,10 @@ var LA_DATA = {
       if (!e) return;
       const dauer = sofort || reduziert() ? 0 : Math.min(this.o.tempo * 0.9, 600);
       for (const n of [e.g, e.dreh]) n.style.transition = dauer ? `transform ${dauer}ms ease-in-out, opacity 200ms` : 'none';
-      e.g.style.transform = `translate(${this.cx(s.x)}px, ${this.cy(s.y)}px)`;
-      e.g.setAttribute('transform', `translate(${this.cx(s.x)} ${this.cy(s.y)})`);
-      const dreht = (BILDER[e.f.bild] || {}).dreht;
+      const mx = this.cx(s.x) + mitte(e.f) * U;
+      e.g.style.transform = `translate(${mx}px, ${this.cy(s.y)}px)`;
+      e.g.setAttribute('transform', `translate(${mx} ${this.cy(s.y)})`);
+      const dreht = e.f.art === 'bild' && (BILDER[e.f.bild] || {}).dreht;
       e.dreh.style.transform = dreht ? `rotate(${this.winkel(id, s.r)}deg)` : '';
       const pf = e.g.querySelector('.bu-pfeil .bu-richtung');
       if (pf) pf.setAttribute('transform', `rotate(${WINKEL[s.r]})`);
@@ -6445,7 +6862,7 @@ var LA_DATA = {
       t.textContent = text;
       t.setAttribute('font-size', fs);
       const W = this.W, w = Math.min(W - 20, Math.max(120, text.length * fs * 0.55 + 40)), hh = fs + 30;
-      let x = this.cx(s.x), y = this.cy(s.y) - 60 - hh / 2;
+      let x = this.cx(s.x) + mitte(e.f) * U, y = this.cy(s.y) - 60 - hh / 2;
       x = Math.min(W - w / 2 - 10, Math.max(w / 2 + 10, x)); if (y - hh / 2 < 8) y = this.cy(s.y) + 60 + hh / 2;
       r.setAttribute('x', x - w / 2); r.setAttribute('y', y - hh / 2); r.setAttribute('width', w); r.setAttribute('height', hh);
       t.setAttribute('x', x); t.setAttribute('y', y + fs * 0.35);
@@ -6457,6 +6874,9 @@ var LA_DATA = {
       const s = e.figur != null ? this.z.figuren[e.figur] : null;
       if (e.t === 'drehe' && s) { this.q[e.figur].push(e); return; }
       if (e.t === 'sage' && s) { s.sagt = e.text; this.blase(e.figur); }
+      if (e.t === 'frage' && s) { s.sagt = e.text; this.blase(e.figur); }               // die Frage steht in der Sprechblase
+      if (e.t === 'text' && s && this.figEl[e.figur]) { s.text = e.text; this.figEl[e.figur].dreh.innerHTML = elementSvg(this.figEl[e.figur].f, e.text); }
+      if (e.t === 'zaehler') { this.z.zaehler = this.z.zaehler || {}; this.z.zaehler[e.name] = e.wert; if (this.o.onZaehler) this.o.onZaehler(e.name, e.wert); }
       if (e.t === 'sichtbar' && s) { s.sichtbar = e.wert; this.zeichne(e.figur); }
       if (e.t === 'ton') this.spiele(e.ton);
       if (e.t === 'szene') this.zeigeSzene(e.nr);
@@ -6501,7 +6921,7 @@ var LA_DATA = {
     }
     /** sichtbare Figur auf dem Feld (die zuletzt gezeichnete liegt oben) */
     figurBei(ort) {
-      const ids = this.p.figuren.map(f => f.id).filter(id => { const s = this.z.figuren[id]; return s && s.sichtbar && s.x === ort.x && s.y === ort.y; });
+      const ids = this.p.figuren.filter(f => { const s = this.z.figuren[f.id]; return s && s.sichtbar && s.y === ort.y && ort.x >= s.x && ort.x < s.x + breite(f); }).map(f => f.id);
       return ids.length ? ids[ids.length - 1] : null;
     }
     /** Figur nahe beim Tippen: auf ihrem Feld oder höchstens 26 px (Bildschirm) neben der Mitte, damit die Tippfläche
@@ -6515,13 +6935,14 @@ var LA_DATA = {
       for (const f of this.p.figuren) {
         const s = this.z.figuren[f.id];
         if (!s || !s.sichtbar) continue;
-        const d = Math.max(Math.abs(q.x - this.cx(s.x)), Math.abs(q.y - this.cy(s.y)));
+        const halb = mitte(f) * U, dx = Math.max(0, Math.abs(q.x - (this.cx(s.x) + halb)) - halb);   // breite Elemente: ganze Fläche
+        const d = Math.max(dx, Math.abs(q.y - this.cy(s.y)));
         if (d <= r && d <= bd) { best = f.id; bd = d; }
       }
       return best;
     }
     klick(e) {
-      if (this.o.onFigur) { const id = this.figurNahe(e); if (id != null) { this.o.onFigur(id); return; } }
+      if (this.o.onFigur) { const id = this.figurNahe(e); if (id != null && this.o.onFigur(id) !== false) return; }   // false: wie ein Feld behandeln
       const ort = this.feldBei(e);
       if (!ort) return;
       if (!this.o.onFeld) return;
@@ -6551,7 +6972,7 @@ var LA_DATA = {
   function lauf(a, projekt, opts) {
     a.set(projekt);
     const o = Object.assign({}, opts);
-    const w = welt(projekt, { onEreignis: e => a.ereignis(e), b: a.B, h: a.H });
+    const w = welt(projekt, { onEreignis: e => { a.ereignis(e); if (e.t === 'frage' && o.onFrage) o.onFrage(e); }, b: a.B, h: a.H });   // onFrage: Eingabe zeigen, dann ip.antwort
     const schritt = o.onSchritt;
     const ip = LA.Interp.create(akteure(projekt), w, Object.assign({ taktMs: () => a.tempo() }, o, {
       onSchritt: s => { a.takt(); if (schritt) schritt(s); },
@@ -6562,13 +6983,15 @@ var LA_DATA = {
     return ip;
   }
 
-  LA.Buehne = { B, H, GRENZEN, RICHTUNGEN, BILDER, HINTERGRUENDE, neu, figur, figurName, bildName, figurInnen, pruefe, bloeckeIn, welt, simulate, ansicht, lauf, vorschau, hintergrundSvg };
+  LA.Buehne = { B, H, GRENZEN, RICHTUNGEN, BILDER, HINTERGRUENDE, BREITE, neu, figur, knopf, textfeld, breite, antippen, figurName, bildName, figurInnen, elementSvg,
+    pruefe, bloeckeIn, welt, simulate, ansicht, lauf, vorschau, hintergrundSvg };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
 /* ===== apps/s1_studio/app.js ===== */
-/* s1_studio – Studio, Version 1 (CODING_LERNAPPS.md 5.9, Auftrag 11).
-   Ein freier Modus „studio“: Projektliste, Editor mit Bühne, Auftragskarten der Stufen 1 und 2, Export und Import,
+/* s1_studio – Studio (CODING_LERNAPPS.md 5.9), Version 1 aus Auftrag 11, Version 2 aus Auftrag 15 (Blockstufen 3 bis 6:
+   Ereignisse, Nachrichten, Szenen, Knöpfe, Textfelder, Steuerkreuz, Entscheidungen, Zähler, Frage und Antwort).
+   Ein freier Modus „studio“: Projektliste, Editor mit Bühne, Auftragskarten der Stufen 1 bis 6, Export und Import,
    Ansehen-Modus (K3). Projekte liegen im Projektspeicher des Kerns (K1, ctx.store):
      "studio" → { liste: [ids], karten: { kartenId: 1 }, n: nächste Nummer }      "p:<id>" → Projekt (Format LA.Buehne)
    Logik ohne DOM (für tasks.test.js): KARTEN, karteProjekt, pruefeKarte, freiStufen, leseIndex. */
@@ -6579,7 +7002,8 @@ var LA_DATA = {
   const t = (k, v) => LA.t(k, v);
   const kopie = x => JSON.parse(JSON.stringify(x));
   const MAX_PROJEKTE = 12;
-  const STUFEN = [1, 2];                                            // Version 1: Blockstufen 1 und 2
+  const STUFEN = [1, 2, 3, 4, 5, 6];                                // Version 2: alle Blockstufen
+  const MAX_SZENEN = 4;
 
   /* ================================================================ Auftragskarten (D3) */
   const B = (b, f, tue) => Object.assign({ b }, f, tue ? { tue } : {});
@@ -6591,6 +7015,34 @@ var LA_DATA = {
   const figurMit = (p, s, bild) => { const f = p.figuren.find(x => x.bild === bild); return f ? s.zustand.figuren[f.id] : null; };
   const enthaelt = (text, wort) => String(text || '').toLowerCase().includes(wort);
   const sprechen = (p, s) => new Set(s.verlauf.filter(e => e.t === 'sage' && e.text.trim()).map(e => e.figur)).size;
+
+  /* Stufen 3 bis 6: Figuren mit mehreren Programmteilen, Knöpfe, Textfelder. Prüfungen bekommen dazu L(ereignisse, antworten):
+     ein Lauf mit Eingaben nacheinander (Antippen, Knopf, Pfeiltaste), je Eingabe ein Abschnitt (LA.Buehne.simulate). */
+  const W = { start: { typ: 'start' }, tipp: { typ: 'angetippt' }, knopf: name => ({ typ: 'knopf', name }), taste: richtung => ({ typ: 'taste', richtung }),
+    nachricht: name => ({ typ: 'nachricht', name }), szene: name => ({ typ: 'szene', name }) };
+  const T = (wenn, tue) => ({ wenn, tue });
+  const figS = (bild, x, y, r, ...teile) => ({ bild, start: { x, y, r }, programm: { v: 1, skripte: teile } });
+  const knopfS = (name, x, y, ...teile) => ({ art: 'knopf', name, start: { x, y, r: 'rechts' }, programm: { v: 1, skripte: teile } });
+  const textS = (name, text, x, y) => ({ art: 'textfeld', name, text, start: { x, y, r: 'rechts' }, programm: { v: 1, skripte: [] } });
+  const Z = name => ({ z: name });
+  const wer = (p, x) => p.figuren.find(f => f.bild === x || f.name === x) || null;
+  const tippe = (p, x) => { const f = wer(p, x); return f ? Bu().antippen(p, f.id) : []; };
+  const oft = (n, evs) => Array.from({ length: n }, () => evs).flat();
+  const bloeckeVon = f => { const out = []; LA.Programm.jeder(f.programm, b => out.push(b)); return out; };
+  const bedingungen = p => alleBloecke(p).filter(b => b.bed).map(b => b.bed);
+  const hatEreignis = (p, typ) => p.figuren.some(f => f.programm.skripte.some(s => s.wenn.typ === typ));
+  const knoepfe = p => p.figuren.filter(f => f.art === 'knopf');
+  const textfelder = p => p.figuren.filter(f => f.art === 'textfeld');
+  /** alles, was nach dem Start passiert (Antippen eines Knopfs gibt zwei Abschnitte: angetippt und Knopf gedrückt) */
+  const nachStart = r => ({ verlauf: r.abschnitte.slice(1).flatMap(a => a.verlauf) });
+  /** je Eingabe (Liste von Ereignissen, z. B. ein Antippen) ein Stück Verlauf */
+  const jeEingabe = (r, n) => { const ab = r.abschnitte.slice(1), out = []; for (let i = 0; i < ab.length; i += n) out.push({ verlauf: ab.slice(i, i + n).flatMap(a => a.verlauf) }); return out; };
+  const sagtIn = (abschnitt, wort) => abschnitt.verlauf.some(e => e.t === 'sage' && enthaelt(e.text, wort));
+  const sagtIrgendwo = (s, wort) => s.verlauf.some(e => e.t === 'sage' && enthaelt(e.text, wort));
+  /** falls-Blöcke mit einer Bedingung, die bed(b) erfüllt, und darin (auch tiefer) ein Block namens name */
+  const fallsMit = (p, bed, name) => alleBloecke(p).some(b => b.b === 'falls' && bed(b.bed) && bloeckeVon({ programm: { v: 1, skripte: [{ wenn: W.start, tue: b.tue }] } }).some(x => x.b === name));
+  /** Antworten für ein Quiz: die Texte der Antwort-Bedingungen in Programmreihenfolge */
+  const richtigeAntworten = p => bedingungen(p).filter(b => b.t === 'antwort').map(b => b.text);
 
   /* art: ausprobieren (frage: Anzahl Antworten, richtig), verändern und erfinden (auftraege: Prüfung am Programm oder am Lauf,
      null = das Kind hakt selbst ab). Texte in texts.json unter karte.<id>.* */
@@ -6643,7 +7095,127 @@ var LA_DATA = {
         (p, s) => toene(s).length > 0] },
     { id: 's2f', stufe: 2, art: 'erfinden', hg: 'wiese', heft: true,
       figuren: [fig('hase', 3, 3, 'rechts')],
-      auftraege: [p => hat(p, 'immer'), (p, s) => s.verlauf.some(e => e.t === 'schritt') && !s.verlauf.some(e => e.t === 'rand'), null] }
+      auftraege: [p => hat(p, 'immer'), (p, s) => s.verlauf.some(e => e.t === 'schritt') && !s.verlauf.some(e => e.t === 'rand'), null] },
+
+    /* ---------- Stufe 3: Ereignisse, Nachrichten, Szenen, Knöpfe, Steuerkreuz ---------- */
+    { id: 's3a', stufe: 3, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 1 }, eingabe: true,
+      figuren: [figS('katze', 8, 5, 'rechts', T(W.tipp, [B('sage', { text: 'Miau!' }), B('ton', { ton: 'g' })]))] },
+    { id: 's3b', stufe: 3, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 1 },
+      figuren: [figS('pixel', 3, 4, 'rechts', T(W.start, [B('sage', { text: 'Los geht’s!' }), B('warte', { n: 2 }), B('sende', { name: 'los' })])),
+        figS('hund', 12, 4, 'links', T(W.nachricht('los'), [B('gehe', { n: 3 }), B('sage', { text: 'Wau!' })]))] },
+    { id: 's3c', stufe: 3, art: 'veraendern', hg: 'zimmer', beispiel: 'klick',            // Beispielprojekt Klick-Spiel
+      figuren: [figS('katze', 4, 6, 'rechts', T(W.tipp, [B('ton', { ton: 'c' })]), T(W.nachricht('singen'), [B('ton', { ton: 'g' })])),
+        figS('hund', 10, 6, 'links', T(W.tipp, [B('ton', { ton: 'e' })])),
+        knopfS('Alle', 6, 2, T(W.tipp, [B('sende', { name: 'singen' })]))],
+      auftraege: [
+        (p, s, L) => sagtIn(nachStart(L([W.start].concat(tippe(p, 'katze')))), 'miau'),
+        (p, s, L) => { const h = wer(p, 'hund'); return !!h && nachStart(L([W.start].concat(tippe(p, 'Alle')))).verlauf.some(e => e.t === 'ton' && e.figur === h.id); },
+        (p, s, L) => p.figuren.filter(f => f.art === 'bild' && nachStart(L([W.start].concat(Bu().antippen(p, f.id)))).verlauf.some(e => e.t === 'ton')).length >= 3] },
+    { id: 's3d', stufe: 3, art: 'veraendern', hg: 'wiese', steuer: true,
+      figuren: [figS('pixel', 8, 6, 'rechts', T(W.taste('rechts'), [B('gehenach', { r: 'rechts' })]), T(W.taste('links'), [B('gehenach', { r: 'links' })]))],
+      auftraege: [
+        (p, s, L) => { const f = wer(p, 'pixel'); return !!f && L([W.start, W.taste('oben')]).zustand.figuren[f.id].y > f.start.y; },
+        (p, s, L) => { const f = wer(p, 'pixel'); return !!f && L([W.start, W.taste('unten')]).zustand.figuren[f.id].y < f.start.y; },
+        (p, s, L) => { const f = wer(p, 'pixel'); if (!f) return false; const r = L([W.start, W.taste('rechts'), W.taste('oben'), W.taste('links'), W.taste('unten')]).abschnitte; return r.slice(1).every(a => a.verlauf.some(e => e.t === 'ton' && e.figur === f.id)); }] },
+    { id: 's3e', stufe: 3, art: 'erfinden', hg: 'wald', heft: true,
+      figuren: [figS('eule', 5, 7, 'rechts', T(W.start, [B('sage', { text: 'Es wird Nacht …' })]))],
+      auftraege: [
+        p => p.szenen.length >= 2,
+        (p, s) => { const i = s.verlauf.findIndex(e => e.t === 'szene'); return i >= 0 && hatEreignis(p, 'szene') && s.verlauf.slice(i + 1).some(e => e.t !== 'szene'); },
+        null] },
+    { id: 's3f', stufe: 3, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => knoepfe(p).length >= 1,
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.length > 0),
+        null] },
+
+    /* ---------- Stufe 4: Entscheidungen ---------- */
+    { id: 's4a', stufe: 4, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 2 },
+      figuren: [figS('pixel', 8, 5, 'rechts', T(W.start, [B('falls', { bed: { t: 'muenze' }, sonst: [B('sage', { text: 'Zahl!' })] }, [B('sage', { text: 'Kopf!' })])]))] },
+    { id: 's4b', stufe: 4, art: 'ausprobieren', hg: 'leer', frage: { n: 3, richtig: 1 },
+      figuren: [figS('ball', 2, 6, 'rechts', T(W.start, [B('immer', {}, [B('gehe', { n: 1 }), B('falls', { bed: { t: 'beruehrt', was: 'rand' } }, [B('drehe', { r: 'rechts' }), B('drehe', { r: 'rechts' })])])]))] },
+    { id: 's4c', stufe: 4, art: 'veraendern', hg: 'wiese', beispiel: 'fang', steuer: true,   // Beispielprojekt Fang-Spiel
+      szenen: [{ name: 'Spiel', hintergrund: 'wiese' }, { name: 'Gewonnen', hintergrund: 'nacht' }],
+      figuren: [
+        figS('pixel', 3, 3, 'rechts', ...['oben', 'rechts', 'unten', 'links'].map(r => T(W.taste(r), [B('gehenach', { r })]))),
+        figS('ball', 8, 8, 'rechts', T(W.start, [B('immer', {}, [B('gehe', { n: 1 }),
+          B('falls', { bed: { t: 'beruehrt', was: 'rand' } }, [B('drehe', { r: 'rechts' }), B('drehe', { r: 'rechts' })]),
+          B('falls', { bed: { t: 'beruehrt', was: 'f1' } }, [B('sage', { text: 'Gefangen!' })])])]))],
+      auftraege: [
+        p => fallsMit(p, b => b.t === 'beruehrt' && b.was !== 'rand', 'ton'),
+        p => alleBloecke(p).some(b => b.b === 'falls' && b.bed.t === 'beruehrt' && b.bed.was !== 'rand' && b.tue.some(x => x.b === 'szene' && x.name === p.szenen[1].name)),
+        p => { const b = wer(p, 'ball'); return !!b && bloeckeVon(b).some(x => x.b === 'immer' && x.tue.some(y => y.b === 'gehe' && typeof y.n === 'number' && y.n >= 2)); }] },
+    { id: 's4d', stufe: 4, art: 'veraendern', hg: 'wiese',
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })])]))],
+      auftraege: [
+        (p, s) => { const z = figurMit(p, s, 'pixel'); return !!z && enthaelt(z.sagt, 'geschafft'); },
+        (p, s) => { const z = figurMit(p, s, 'pixel'); return !!z && z.x === 1 && s.verlauf.some(e => e.t === 'schritt' && e.nach && e.nach[0] === 16); }] },
+    { id: 's4e', stufe: 4, art: 'erfinden', hg: 'wiese', heft: true, steuer: true,
+      figuren: [figS('pixel', 3, 3, 'rechts')],
+      auftraege: [p => hatEreignis(p, 'taste'), p => bedingungen(p).some(b => b.t === 'beruehrt' && b.was !== 'rand'), null] },
+    { id: 's4f', stufe: 4, art: 'erfinden', hg: 'wald', heft: true, figuren: [],
+      auftraege: [p => bedingungen(p).some(b => b.t === 'muenze'), p => alleBloecke(p).some(b => b.b === 'falls' && Array.isArray(b.sonst) && b.sonst.length > 0), null] },
+
+    /* ---------- Stufe 5: Zähler ---------- */
+    { id: 's5a', stufe: 5, art: 'ausprobieren', hg: 'wiese', frage: { n: 3, richtig: 2 },
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('setze', { z: 'Schritte', n: 0 }), B('wiederhole', { n: 5 }, [B('gehe', { n: 1 }), B('aendere', { z: 'Schritte', n: 1 })])]))] },
+    { id: 's5b', stufe: 5, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 0 }, eingabe: true,
+      figuren: [figS('katze', 8, 5, 'rechts', T(W.start, [B('setze', { z: 'Treffer', n: 0 })]),
+        T(W.tipp, [B('aendere', { z: 'Treffer', n: 1 }), B('falls', { bed: { t: 'zaehler', z: 'Treffer', op: '=', n: 3 } }, [B('sage', { text: 'Drei!' })])]))] },
+    { id: 's5c', stufe: 5, art: 'veraendern', hg: 'leer', beispiel: 'zaehl',               // Beispielprojekt Zähl-App
+      figuren: [knopfS('+1', 2, 3, T(W.tipp, [B('aendere', { z: 'Anzahl', n: 1 })])), knopfS('0', 6, 3, T(W.tipp, [B('setze', { z: 'Anzahl', n: 0 })])),
+        figS('pixel', 12, 6, 'links', T(W.start, [B('setze', { z: 'Anzahl', n: 0 }), B('sage', { text: 'Zähl mit mir!' })]))],
+      auftraege: [
+        (p, s, L) => { const plus = tippe(p, '+1'); return knoepfe(p).some(k => { const r = L([W.start].concat(plus, plus, Bu().antippen(p, k.id))); return r.zustand.zaehler.Anzahl === 1; }); },
+        (p, s, L) => sagtIrgendwo(L([W.start].concat(oft(12, tippe(p, '+1')))), 'zehn')] },
+    { id: 's5d', stufe: 5, art: 'veraendern', hg: 'wiese',
+      figuren: [figS('ball', 8, 6, 'rechts', T(W.tipp, [B('aendere', { z: 'Punkte', n: 1 }), B('gehezu', { x: { zufall: [1, 16] }, y: { zufall: [1, 12] } })])),
+        figS('pixel', 2, 2, 'rechts', T(W.start, [B('setze', { z: 'Punkte', n: 0 }), B('sage', { text: 'Fang den Ball!' })]))],
+      auftraege: [
+        (p, s, L) => L([W.start].concat(oft(3, tippe(p, 'ball')))).zustand.zaehler.Punkte === 6,
+        (p, s, L) => sagtIrgendwo(L([W.start].concat(oft(12, tippe(p, 'ball')))), 'gewonnen')] },
+    { id: 's5e', stufe: 5, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => hat(p, 'setze') || hat(p, 'aendere'),
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.some(e => e.t === 'zaehler')),
+        null] },
+    { id: 's5f', stufe: 5, art: 'erfinden', hg: 'wiese', heft: true, figuren: [],
+      auftraege: [
+        p => bedingungen(p).some(b => b.t === 'zaehler'),
+        p => JSON.stringify(p.figuren.map(f => f.programm)).includes('"zufall"'),
+        null] },
+
+    /* ---------- Stufe 6: App-Bausteine (Frage und Antwort, Textfelder) ---------- */
+    { id: 's6a', stufe: 6, art: 'ausprobieren', hg: 'zimmer', frage: { n: 3, richtig: 0 },
+      figuren: [figS('pixel', 8, 5, 'rechts', T(W.start, [B('frage', { text: 'Wie heißt du?' }), B('sage', { text: 'Schöner Name!' })]))] },
+    { id: 's6b', stufe: 6, art: 'ausprobieren', hg: 'leer', frage: { n: 3, richtig: 2 }, eingabe: true,
+      figuren: [knopfS('Hallo', 3, 4, T(W.tipp, [B('setzetext', { feld: 'Anzeige', text: 'Hallo!' })])), textS('Anzeige', '', 8, 8)] },
+    { id: 's6c', stufe: 6, art: 'veraendern', hg: 'zimmer', beispiel: 'quiz',               // Beispielprojekt Quiz
+      figuren: [figS('pixel', 3, 6, 'rechts', T(W.start, [B('setze', { z: 'Punkte', n: 0 }), B('setzetext', { feld: 'Punkte', text: Z('Punkte') }),
+        B('frage', { text: 'Wie viel ist 3 + 4?' }),
+        B('falls', { bed: { t: 'antwort', text: '7' }, sonst: [B('sage', { text: 'Leider falsch.' })] }, [B('sage', { text: 'Richtig!' }), B('aendere', { z: 'Punkte', n: 1 })]),
+        B('setzetext', { feld: 'Punkte', text: Z('Punkte') })])), textS('Punkte', '0', 10, 10)],
+      auftraege: [
+        p => alleBloecke(p).filter(b => b.b === 'frage').length >= 2,
+        (p, s, L) => (L([W.start], richtigeAntworten(p)).zustand.zaehler.Punkte || 0) >= 2,
+        (p, s, L) => { const r = L([W.start], richtigeAntworten(p)); return (r.zustand.zaehler.Punkte || 0) >= 2 && sagtIrgendwo(r, 'super'); }] },
+    { id: 's6d', stufe: 6, art: 'veraendern', hg: 'zimmer', beispiel: 'wuerfel',            // Beispielprojekt Würfel-App
+      figuren: [knopfS('Würfeln', 2, 3, T(W.tipp, [B('setze', { z: 'Würfel', n: { zufall: [1, 6] } }), B('setzetext', { feld: 'Augen', text: Z('Würfel') })])),
+        textS('Augen', '?', 8, 6), figS('pixel', 13, 3, 'links', T(W.start, [B('sage', { text: 'Drück auf „Würfeln“!' })]))],
+      auftraege: [
+        (p, s, L) => {
+          const tipp = tippe(p, 'Würfeln'), ab = jeEingabe(L([W.start].concat(oft(40, tipp))), tipp.length);
+          const sechs = a => a.verlauf.some(e => e.t === 'text' && e.text === '6'), spricht = a => a.verlauf.some(e => e.t === 'sage' && e.text.trim());
+          return ab.some(a => sechs(a) && spricht(a)) && ab.some(a => !sechs(a) && !spricht(a));
+        },
+        (p, s, L) => new Set(L([W.start].concat(oft(6, tippe(p, 'Würfeln')))).verlauf.filter(e => e.t === 'text' && /^[1-6]$/.test(e.text)).map(e => e.figur)).size >= 2] },
+    { id: 's6e', stufe: 6, art: 'erfinden', hg: 'zimmer', heft: true, figuren: [figS('eule', 4, 5, 'rechts')],
+      auftraege: [p => alleBloecke(p).filter(b => b.b === 'frage').length >= 3, p => bedingungen(p).some(b => b.t === 'antwort') && hat(p, 'aendere'), null] },
+    { id: 's6f', stufe: 6, art: 'erfinden', hg: 'leer', heft: true, figuren: [],
+      auftraege: [
+        p => knoepfe(p).length >= 1 && textfelder(p).length >= 1,
+        (p, s, L) => knoepfe(p).some(k => nachStart(L([W.start].concat(Bu().antippen(p, k.id)))).verlauf.some(e => e.t === 'text')),
+        null] }
   ];
   const karte = id => KARTEN.find(k => k.id === id) || null;
 
@@ -6653,7 +7225,9 @@ var LA_DATA = {
     if (!k) return null;
     const p = Bu().neu(t('karte.' + id + '.titel'), k.stufe);
     p.szenen[0].hintergrund = k.hg;
+    if (k.szenen) p.szenen = kopie(k.szenen);
     k.figuren.forEach((f, i) => p.figuren.push(Object.assign({ id: 'f' + (i + 1), art: 'bild' }, kopie(f))));
+    p.zaehler = zaehlerIn(p);
     p.karte = { id, erledigt: [] };
     return p;
   }
@@ -6664,12 +7238,37 @@ var LA_DATA = {
     if (!k || !k.auftraege) return [];
     let s = null;
     const lauf = () => s || (s = sim(projekt));
+    const L = (ereignisse, antworten) => Bu().simulate(projekt, { maxSchritte: 600, ereignisse, antworten });
     return k.auftraege.map((fn, i) => {
       if (projekt.karte.erledigt.includes(i)) return true;
       if (!fn) return null;
-      try { return !!fn(projekt, lauf()); } catch (e) { return false; }
+      try { return !!fn(projekt, lauf(), L); } catch (e) { return false; }
     });
   }
+
+  /** Namen der Zähler im Projekt, in der Reihenfolge des Auftretens (Blöcke, Bedingungen, Werte) */
+  function zaehlerIn(p) {
+    const out = [];
+    const neu = n => { if (typeof n === 'string' && n.trim() && !out.includes(n)) out.push(n); };
+    const wert = v => { if (v && typeof v === 'object' && typeof v.z === 'string') neu(v.z); };
+    for (const f of p.figuren) LA.Programm.jeder(f.programm, b => {
+      if (b.b === 'setze' || b.b === 'aendere') neu(b.z);
+      if (b.bed && b.bed.t === 'zaehler') { neu(b.bed.z); wert(b.bed.n); }
+      for (const v of Object.values(b)) wert(v);
+    });
+    return out;
+  }
+  /** Namen der Nachrichten im Projekt (sende und „Wenn ich Nachricht … empfange“) */
+  function nachrichtenIn(p) {
+    const out = [];
+    for (const f of p.figuren) {
+      for (const s of f.programm.skripte) if (s.wenn.typ === 'nachricht' && !out.includes(s.wenn.name)) out.push(s.wenn.name);
+      LA.Programm.jeder(f.programm, b => { if (b.b === 'sende' && typeof b.name === 'string' && !out.includes(b.name)) out.push(b.name); });
+    }
+    return out;
+  }
+  /** Hat das Projekt Programmteile, die auf Eingaben warten (Antippen, Knopf, Pfeiltaste)? */
+  const wartetAufEingabe = p => p.figuren.some(f => f.programm.skripte.some(s => ['angetippt', 'knopf', 'taste'].includes(s.wenn.typ)));
 
   /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9). */
   function freiStufen(index) {
@@ -6699,6 +7298,40 @@ var LA_DATA = {
   const sprich = text => LA.speech.button(() => text);
   const dateiName = titel => (String(titel).replace(/[\\/:*?"<>|]+/g, '').trim() || t('bu.titel')) + '.codingprojekt';
   const bildSvg = bild => `<svg viewBox="-50 -50 100 100" aria-hidden="true">${Bu().figurInnen({ bild }, 'ruhig')}</svg>`;
+  /** Bild einer Figur für Leisten: Tierbild, Knopf oder Textfeld (verkleinert) */
+  const figurSvg = f => (f.art === 'knopf' || f.art === 'textfeld'
+    ? `<svg viewBox="${-Bu().breite(f) * 50} -50 ${Bu().breite(f) * 100} 100" aria-hidden="true">${Bu().elementSvg(f, '')}</svg>` : bildSvg(f.bild));
+  const RICHTUNG4 = ['links', 'oben', 'unten', 'rechts'];
+  const PFEIL = { oben: 'M12 5l7 9H5z', unten: 'M12 19l7-9H5z', links: 'M5 12l9-7v14z', rechts: 'M19 12l-9-7v14z' };
+  /** Steuerkreuz (Pfeiltasten auf dem Bildschirm, 5.5 Stufe 3): vier große Knöpfe in einer Reihe */
+  function steuerkreuz(fn) {
+    return h('div', { class: 'st-steuer', role: 'group', 'aria-label': t('st.steuer') }, RICHTUNG4.map(r =>
+      h('button', { type: 'button', class: 'btn st-pfeil', 'data-r': r, 'aria-label': t('st.pfeil', { name: t('bl.w.' + r) }), title: t('st.pfeil', { name: t('bl.w.' + r) }),
+        html: `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${PFEIL[r]}" fill="currentColor"/></svg>`, onclick: () => fn(r) })));
+  }
+  /** Antwortfeld für „frage … und merke die Antwort“: steht unter der Bühne, solange eine Figur fragt */
+  function antwortFeld(fn) {
+    const frage = h('p', { class: 'st-frage-t' });
+    const inp = h('input', { type: 'text', class: 'st-antwort-in', maxlength: 40, autocomplete: 'off', spellcheck: 'false', 'aria-label': t('st.antwort') });
+    const ok = h('button', { type: 'submit', class: 'btn btn-primary st-antwort-ok', text: t('st.antwort.ok') });
+    const el = h('form', { class: 'st-frage-box', hidden: true }, frage, h('div', { class: 'st-antwort-zeile' }, inp, ok));
+    el.addEventListener('submit', e => { e.preventDefault(); const v = inp.value; el.hidden = true; fn(v); });
+    return {
+      el,
+      zeige(text) { frage.textContent = text; inp.value = ''; el.hidden = false; inp.focus(); },
+      zu() { el.hidden = true; }
+    };
+  }
+  /** Zähleranzeige unter der Bühne: Name und Wert je Zähler */
+  function zaehlerAnzeige() {
+    const el = h('div', { class: 'st-zaehler', role: 'group', 'aria-label': t('st.zaehler'), hidden: true });
+    let werte = {};
+    const zeige = namen => {
+      el.replaceChildren(...namen.map(n => h('span', { class: 'st-z', 'data-z': n }, h('span', { class: 'st-z-name', text: n }), h('strong', { class: 'st-z-wert', text: String(werte[n] || 0) }))));
+      el.hidden = !namen.length;
+    };
+    return { el, zeige, setze(name, wert, namen) { werte[name] = wert; zeige(namen); }, leer(namen) { werte = {}; zeige(namen); } };
+  }
 
   /** Der Arbeitsplatz eines Kindes: wechselt zwischen Projektliste, Karten und Editor. */
   function studio(box, ctx) {
@@ -6793,26 +7426,33 @@ var LA_DATA = {
     }
 
     /* ---------- Auftragskarten ---------- */
-    function kartenListe() {
+    /** Auftragskarten: Reiter je Stufe, darunter die Karten dieser Stufe (ohne Rollen, D14). Gezeigt wird zuerst die höchste
+        freigeschaltete Stufe mit offenen Karten. */
+    function kartenListe(stufe) {
       wechsle(() => {
         const frei = freiStufen(S.index);
-        const sec = h('section', { class: 'st-kartenliste' },
-          h('div', { class: 'st-listenkopf' }, knopf('st-zurueck', 'back', t('st.zurListe'), () => liste()),
-            h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.karten') }), sprich(t('st.karten.sprich')))));
-        for (const s of STUFEN) {
-          const offen = frei.includes(s);
-          const grid = h('div', { class: 'st-karten', role: 'list' });
-          for (const k of KARTEN.filter(x => x.stufe === s)) {
-            const fertig = !!S.index.karten[k.id];
-            grid.append(h('button', { type: 'button', class: 'st-karte art-' + k.art + (fertig ? ' is-erledigt' : ''), role: 'listitem', 'data-karte': k.id, disabled: !offen,
-              'aria-label': t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') + (fertig ? ', ' + t('st.erledigt') : ''), onclick: () => karteOeffnen(k.id) },
-              h('span', { class: 'st-art', text: t('art.' + k.art) }),
-              h('span', { class: 'st-ktitel', text: t('karte.' + k.id + '.titel') }),
-              fertig ? h('span', { class: 'st-haken', 'aria-hidden': 'true', text: '✓' }) : null));
-          }
-          sec.append(h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + s) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: t('st.gesperrt', { s: s - 1 }) })]), grid);
+        if (!STUFEN.includes(stufe)) stufe = frei.find(x => KARTEN.some(k => k.stufe === x && !S.index.karten[k.id])) || frei[frei.length - 1];
+        const offen = frei.includes(stufe);
+        const reiter = h('div', { class: 'st-stufen-reiter', role: 'group', 'aria-label': t('st.stufe') }, h('span', { class: 'st-stufe-l', 'aria-hidden': 'true', text: t('st.stufe') }),
+          ...STUFEN.map(x => {
+            const alle = KARTEN.filter(k => k.stufe === x), fertig = alle.every(k => S.index.karten[k.id]);
+            return h('button', { type: 'button', class: 'btn st-stufe-r' + (frei.includes(x) ? '' : ' is-gesperrt'), 'data-stufe': x, 'aria-pressed': x === stufe ? 'true' : 'false',
+              'aria-label': t('st.stufe.' + x) + (fertig ? ', ' + t('st.erledigt') : frei.includes(x) ? '' : ', ' + t('st.gesperrt.kurz')), title: t('st.stufe.' + x),
+              text: String(x) + (fertig ? ' ✓' : ''), onclick: () => kartenListe(x) });
+          }));
+        const grid = h('div', { class: 'st-karten', role: 'list' });
+        for (const k of KARTEN.filter(x => x.stufe === stufe)) {
+          const fertig = !!S.index.karten[k.id];
+          grid.append(h('button', { type: 'button', class: 'st-karte art-' + k.art + (fertig ? ' is-erledigt' : ''), role: 'listitem', 'data-karte': k.id, disabled: !offen,
+            'aria-label': t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') + (fertig ? ', ' + t('st.erledigt') : ''), onclick: () => karteOeffnen(k.id) },
+            h('span', { class: 'st-art', text: t('art.' + k.art) }),
+            h('span', { class: 'st-ktitel', text: t('karte.' + k.id + '.titel') }),
+            fertig ? h('span', { class: 'st-haken', 'aria-hidden': 'true', text: '✓' }) : null));
         }
-        root.append(sec);
+        root.append(h('section', { class: 'st-kartenliste' },
+          h('div', { class: 'st-listenkopf' }, knopf('st-zurueck', 'back', t('st.zurListe'), () => liste()),
+            h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.karten') }), sprich(t('st.karten.sprich'))), reiter),
+          h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + stufe) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: t('st.gesperrt', { s: stufe - 1 }) })]), grid));
       });
     }
     function karteOeffnen(kid) {
@@ -6839,7 +7479,7 @@ var LA_DATA = {
       wechsle(() => bearbeite(id, p));
     }
     function bearbeite(id, p) {
-      const E = { sel: p.figuren[0] ? p.figuren[0].id : null, ip: null, schrittIp: null, ortFertig: null, gefragt: false, antwort: null };
+      const E = { sel: p.figuren[0] ? p.figuren[0].id : null, ip: null, schrittIp: null, ortFertig: null, gefragt: false, antwort: null, wahl: [], beds: [], eingabe: false };
       const frei = freiStufen(S.index);
       const sichern = () => speichere(id, p);
       const selFig = () => p.figuren.find(f => f.id === E.sel) || null;
@@ -6847,7 +7487,15 @@ var LA_DATA = {
       // Kopf: zurück, Titel, Stufe, Export
       const titelK = h('button', { type: 'button', class: 'btn st-titel-k', 'aria-label': t('st.umbenennen'), text: p.titel, onclick: () => umbenennen() });
       const stufeK = h('div', { class: 'st-stufen', role: 'group', 'aria-label': t('st.stufe') });
-      const zeigeStufen = () => stufeK.replaceChildren(...STUFEN.filter(s => frei.includes(s) || s === p.stufe).filter((s, i, l) => l.length > 1).map(s => h('button', { type: 'button', class: 'btn st-stufe-k', 'data-stufe': s, 'aria-pressed': s === p.stufe ? 'true' : 'false', text: t('st.stufe.kurz', { s }), onclick: () => { if (s !== p.stufe) { p.stufe = s; sichern(); baueEditor(); zeigeStufen(); } } })));
+      // Stufe: ein Knopf „Stufe 3“; antippen zeigt die freigeschalteten Stufen zur Wahl
+      const zeigeStufen = () => {
+        const l = STUFEN.filter(s => frei.includes(s) || s === p.stufe);
+        stufeK.replaceChildren(...(l.length > 1 ? [h('button', { type: 'button', class: 'btn st-stufe-wahl', 'aria-label': t('st.stufe.wechseln', { s: p.stufe }), text: t('st.stufe.kurz', { s: p.stufe }), onclick: () => {
+          const body = h('div', { class: 'st-wahl' }, l.map(s => h('button', { type: 'button', class: 'btn st-stufe-k', 'data-stufe': s, 'aria-pressed': s === p.stufe ? 'true' : 'false', text: t('st.stufe.' + s),
+            onclick: () => { dlg.close(); if (s !== p.stufe) { halt(); p.stufe = s; sichern(); baueEditor(); zeigeStufen(); zeigeFiguren(); zeigeSteuer(); } } })));
+          const dlg = LA.shell.dialog({ title: t('st.stufe.frage'), body, cls: 'st-dlg', actions: [{ label: t('st.abbrechen'), esc: true }] });
+        } })] : []));
+      };
       zeigeStufen();
       const kopf = h('div', { class: 'st-kopf' }, knopf('st-zurueck', 'back', t('st.zurListe'), () => liste()), titelK, stufeK,
         h('button', { type: 'button', class: 'btn st-export', text: t('st.export'), onclick: () => exportiere(p) }));
@@ -6861,21 +7509,28 @@ var LA_DATA = {
       const info = h('p', { class: 'st-info', 'aria-live': 'polite' });
       // Bühne, Eingabe, Figuren
       const buehneHost = h('div', { class: 'st-buehne-feld' });
-      const ansicht = Bu().ansicht(buehneHost, p, { tempo: TEMPI[tempoStufe], onFeld: ort => feld(ort) });
+      const ansicht = Bu().ansicht(buehneHost, p, { tempo: TEMPI[tempoStufe], onFeld: ort => feld(ort),
+        onFigur: id => (E.ip && !E.ortFertig ? eingabe(Bu().antippen(p, id)) : false),
+        onZaehler: (name, wert) => zAnz.setze(name, wert, zNamen()) });
+      const zAnz = zaehlerAnzeige();
+      const zNamen = () => { p.zaehler = zaehlerIn(p).slice(0, LA.Programm.GRENZEN.zaehler); return p.zaehler; };
+      const antwort = antwortFeld(v => { if (E.ip) { E.eingabe = true; E.ip.antwort(v); } });
+      const steuer = steuerkreuz(r => eingabe([{ typ: 'taste', richtung: r }]));
       const start = knopf('btn-primary st-start', 'play', t('k.start'), () => lauf(false));
       const stopp = knopf('st-stopp', 'stop', t('k.stopp'), () => halt());
       const schritt = knopf('st-schritt', 'step', t('k.schritt'), () => { if (E.schrittIp && E.ip === E.schrittIp) E.ip.schritt(); else lauf(true); });
       const tempo = h('button', { type: 'button', class: 'btn st-tempo', onclick: () => { tempoStufe = (tempoStufe + 1) % 3; ansicht.tempo(TEMPI[tempoStufe]); zeigeTempo(); } });
       const zeigeTempo = () => { tempo.textContent = t('k.tempo') + ': ' + t('k.tempo.' + tempoStufe); };
       zeigeTempo();
-      const anfang = knopf('st-anfang', 'rewind', t('k.anfang'), () => { halt(); ansicht.set(p); });
+      const anfang = knopf('st-anfang', 'rewind', t('k.anfang'), () => { halt(); ansicht.set(p); zAnz.leer(zNamen()); });
       const figuren = h('div', { class: 'st-figleiste st-figuren', role: 'group', 'aria-label': t('st.figuren') });
       const hg = h('button', { type: 'button', class: 'btn st-hg', onclick: () => hintergrund() });
 
       const haupt = h('div', { class: 'st-haupt' },
         h('section', { class: 'st-prog' }, kartenBox, h('div', { class: 'st-kopfzeile' }, progH, info), progHost),
         h('section', { class: 'st-ausgabe' }, h('h2', { class: 'st-bh', text: t('st.ausgabe') }), buehneHost,
-          h('div', { class: 'st-eingabe', role: 'group', 'aria-label': t('st.eingabe') }, h('h3', { class: 'st-eh', text: t('st.eingabe') + ':' }), start, stopp, schritt, tempo, anfang),
+          antwort.el, zAnz.el,
+          h('div', { class: 'st-eingabe', role: 'group', 'aria-label': t('st.eingabe') }, h('h3', { class: 'st-eh', text: t('st.eingabe') + ':' }), start, stopp, schritt, tempo, anfang, steuer),
           figuren));
       root.append(h('section', { class: 'st-werk' }, kopf, haupt));
 
@@ -6888,10 +7543,61 @@ var LA_DATA = {
         if (!f) { progHost.append(h('p', { class: 'st-leer', text: t('st.keineFigur') })); return; }
         const andere = Bu().bloeckeIn(p) - LA.Programm.zaehle(f.programm);
         const frei = Math.max(0, Bu().GRENZEN.bloecke - andere);        // Grenze 200 je Projekt; die Zahl erscheint erst kurz davor
+        const namen = {};
+        for (const x of p.figuren) if (x.art === 'bild') namen[x.id] = Bu().figurName(p, x);
+        LA.Blocks.figurNamen(namen);
+        listen(f);
         ed = LA.Blocks.editor(progHost, f.programm, { layout: 'stapel', stufe: p.stufe, kategorien: true, maxBloecke: frei < 40 ? frei : 0,
-          onChange: prog => { f.programm = prog; sichern(); pruefe(); zustand(); },
+          ereignisWahl: p.stufe >= 3 ? E.wahl : undefined, skriptNeu: p.stufe >= 3, bedingungen: p.stufe >= 4 ? E.beds : undefined, bedFelder: ['n', 'text'],
+          namen: feld => namenFuer(feld),
+          werte: (feld, b, art) => (p.stufe < 5 ? [] : zaehlerIn(p).map(z => ({ z })).concat(art === 'wert' ? [{ zufall: [1, 6] }, { zufall: [1, 10] }] : [])),
+          onChange: prog => {
+            if (zaehlerIn(Object.assign({}, p, { figuren: p.figuren.map(x => (x === f ? Object.assign({}, x, { programm: prog }) : x)) })).length > LA.Programm.GRENZEN.zaehler) {
+              LA.shell.toast(t('st.zaehler.max', { n: LA.Programm.GRENZEN.zaehler }));
+              setTimeout(() => { if (ed) ed.rueckgaengig(); }, 0);      // vierter Zähler: zurücknehmen (5.5: höchstens 3)
+              return;
+            }
+            f.programm = prog; sichern(); pruefe(); listen(f); zAnz.leer(zNamen()); zeigeSteuer(); zustand();
+          },
           ortWahl: (alt, fertig) => { halt(); E.ortFertig = fertig; ansicht.waehleFeld(true); ansicht.marke(alt); info.replaceChildren(h('span', { text: t('st.ort') }), h('button', { type: 'button', class: 'btn st-ort-ab', text: t('st.abbrechen'), onclick: () => ortEnde(null) })); } });
       }
+      /** Auswahllisten des Editors (Ereignisse, Bedingungen) zum Projekt passend; dieselben Felder, damit der Editor sie sieht */
+      function listen(f) {
+        const ev = [{ typ: 'start' }];
+        if (p.stufe >= 3) {
+          ev.push({ typ: 'angetippt' });
+          for (const k of p.figuren.filter(x => x.art === 'knopf')) ev.push({ typ: 'knopf', name: k.name });
+          for (const r of ['oben', 'unten', 'links', 'rechts']) ev.push({ typ: 'taste', richtung: r });
+          const nachr = nachrichtenIn(p);
+          for (const n of nachr.length ? nachr : [t('bl.vorgabe.nachricht')]) ev.push({ typ: 'nachricht', name: n });
+          for (const sz of p.szenen) ev.push({ typ: 'szene', name: sz.name });
+        }
+        E.wahl.splice(0, E.wahl.length, ...ev);
+        const bd = [{ t: 'beruehrt', was: 'rand' }, { t: 'beruehrt', was: 'figur' }];
+        for (const x of p.figuren) if (x.art === 'bild' && (!f || x.id !== f.id)) bd.push({ t: 'beruehrt', was: x.id });
+        bd.push({ t: 'frei', wo: 'vorn' }, { t: 'muenze' });
+        if (p.stufe >= 5) { const zs = zaehlerIn(p); for (const z of zs.length ? zs : [t('bl.vorgabe.zaehler')]) for (const op of ['=', '<', '>']) bd.push({ t: 'zaehler', z, op, n: 0 }); }
+        if (p.stufe >= 6) bd.push({ t: 'antwort', text: '' });
+        E.beds.splice(0, E.beds.length, ...bd);
+      }
+      /** bekannte Namen für Namensfelder: Zähler, Nachrichten, Szenen, Textfelder */
+      function namenFuer(feld) {
+        if (feld === 'z') return zaehlerIn(p);
+        if (feld === 'feld') return p.figuren.filter(x => x.art === 'textfeld').map(x => x.name);
+        if (feld === 'name') return nachrichtenIn(p).concat(p.szenen.map(sz => sz.name)).filter((x, i, l) => l.indexOf(x) === i);
+        return [];
+      }
+      /** Eingabe während des Laufs: Antippen, Knopf, Pfeil. Ohne laufendes Projekt nichts (Figuren werden dann gewählt oder versetzt). */
+      function eingabe(evs) {
+        if (!E.ip || !evs.length) return false;
+        E.eingabe = true;
+        if (E.schrittIp !== E.ip) info.textContent = '';
+        for (const ev of evs) E.ip.start(ev);
+        zustand();
+        return true;
+      }
+      const steuerNoetig = () => p.stufe >= 3 && p.figuren.some(x => x.programm.skripte.some(sk => sk.wenn.typ === 'taste'));
+      const zeigeSteuer = () => { steuer.hidden = !E.ip || !steuerNoetig(); };
       function ortEnde(ort) {
         const fn = E.ortFertig;
         E.ortFertig = null; ansicht.waehleFeld(false); ansicht.marke(null); info.replaceChildren();
@@ -6903,25 +7609,96 @@ var LA_DATA = {
         const f = selFig();
         ansicht.marke(null);
         if (!f) return;
-        f.start.x = ort.x; f.start.y = ort.y;
+        f.start.x = Math.min(ort.x, Bu().B - Bu().breite(f) + 1); f.start.y = ort.y;   // Knöpfe und Textfelder ganz auf der Bühne
         sichern(); ansicht.set(p); pruefe();
         info.textContent = t('st.platz', { name: Bu().figurName(p, f), x: ort.x, y: ort.y });
       }
       function zeigeFiguren() {
-        figuren.replaceChildren(...p.figuren.map(f => h('button', { type: 'button', class: 'btn st-fig', 'data-id': f.id, 'aria-pressed': f.id === E.sel ? 'true' : 'false',
+        figuren.replaceChildren(...p.figuren.map(f => h('button', { type: 'button', class: 'btn st-fig' + (f.art !== 'bild' ? ' is-' + f.art : ''), 'data-id': f.id, 'aria-pressed': f.id === E.sel ? 'true' : 'false',
           'aria-label': Bu().figurName(p, f), onclick: () => { E.sel = f.id; zeigeFiguren(); baueEditor(); zustand(); } },
-        h('span', { class: 'st-figbild', html: bildSvg(f.bild) }), h('span', { class: 'st-figname', text: Bu().figurName(p, f) }))));
+        h('span', { class: 'st-figbild', html: figurSvg(f) }), h('span', { class: 'st-figname', text: f.art === 'bild' ? Bu().figurName(p, f) : f.name }))));
+        if (E.ip) return;                               // während des Laufs nur die Figuren (Platz für das Steuerkreuz)
         const voll = p.figuren.length >= Bu().GRENZEN.figuren;
         figuren.append(h('button', { type: 'button', class: 'btn st-fig-neu', disabled: voll, 'aria-label': t('st.figur.neu'), text: '+ ' + t('st.figur'), onclick: () => figurWahl() }));
         const f = selFig();
         figuren.append(...(f ? [
-          h('button', { type: 'button', class: 'btn st-drehen', text: t('st.drehen'), 'aria-label': t('st.drehen.aria'), onclick: () => { f.start.r = Bu().RICHTUNGEN[(Bu().RICHTUNGEN.indexOf(f.start.r) + 1) % 4]; sichern(); ansicht.set(p); pruefe(); } }),
+          f.art === 'bild'
+            ? h('button', { type: 'button', class: 'btn st-drehen', text: t('st.drehen'), 'aria-label': t('st.drehen.aria'), onclick: () => { f.start.r = Bu().RICHTUNGEN[(Bu().RICHTUNGEN.indexOf(f.start.r) + 1) % 4]; sichern(); ansicht.set(p); pruefe(); } })
+            : h('button', { type: 'button', class: 'btn st-aufschrift', text: t('st.aufschrift'), 'aria-label': t('st.aufschrift.aria', { name: Bu().figurName(p, f) }), onclick: () => elementName(f) }),
           h('button', { type: 'button', class: 'btn st-fig-weg', text: t('st.figur.weg'), 'aria-label': t('st.figur.weg.aria', { name: Bu().figurName(p, f) }), onclick: () => figurWeg(f) })] : []), hg);
-
-        hg.textContent = t('st.hintergrund'); hg.setAttribute('aria-label', t('st.hintergrund') + ': ' + t('bu.hg.' + p.szenen[0].hintergrund));
+        if (p.stufe >= 3) { hg.textContent = t('st.szenen'); hg.setAttribute('aria-label', t('st.szenen')); hg.classList.add('st-szenen-k'); }
+        else { hg.textContent = t('st.hintergrund'); hg.setAttribute('aria-label', t('st.hintergrund') + ': ' + t('bu.hg.' + p.szenen[0].hintergrund)); hg.classList.remove('st-szenen-k'); }
+      }
+      /** Namen abfragen (Knopf, Textfeld, Szene): Dialog mit Eingabe; fertig(name) nur mit Text */
+      function nameDialog(titel, alt, fertig) {
+        const inp = h('input', { type: 'text', class: 'st-titel-in st-name-in', maxlength: LA.Programm.GRENZEN.name, value: alt || '', autocomplete: 'off', 'aria-label': titel });
+        const ok = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return false; } fertig(v.slice(0, LA.Programm.GRENZEN.name)); };
+        const dlg = LA.shell.dialog({ title: titel, body: inp, actions: [{ label: t('st.abbrechen'), esc: true }, { label: t('st.ok'), primary: true, onclick: ok }] });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (ok() !== false) dlg.close(); } });
+        inp.select();
+      }
+      const eindeutig = (art, name, ohne) => { const belegt = new Set(p.figuren.filter(x => x.art === art && x !== ohne).map(x => x.name)); let n = name, i = 2; while (belegt.has(n)) n = name + ' ' + i++; return n; };
+      function elementNeu(art) {
+        nameDialog(t('st.' + art + '.name'), '', name => {
+          halt();
+          const f = art === 'knopf' ? Bu().knopf(p, name) : Bu().textfeld(p, name, name);
+          if (!f) return;
+          E.sel = f.id; sichern(); ansicht.set(p); zeigeFiguren(); baueEditor(); pruefe(); zustand();
+          info.textContent = t('st.platz.tipp');
+        });
+      }
+      /** Knopf oder Textfeld umbenennen; Programmteile „Wenn Knopf … gedrückt“ und „setze Text von …“ wandern mit */
+      function elementName(f) {
+        nameDialog(t('st.' + f.art + '.name'), f.name, name => {
+          const alt = f.name, neu = eindeutig(f.art, name, f);
+          if (neu === alt) return;
+          halt();
+          f.name = neu;
+          if (f.art === 'textfeld' && f.text === alt) f.text = neu;
+          for (const x of p.figuren) {
+            for (const sk of x.programm.skripte) if (f.art === 'knopf' && sk.wenn.typ === 'knopf' && sk.wenn.name === alt) sk.wenn.name = neu;
+            if (f.art === 'textfeld') LA.Programm.jeder(x.programm, b => { if (b.b === 'setzetext' && b.feld === alt) b.feld = neu; });
+          }
+          sichern(); ansicht.set(p); zeigeFiguren(); baueEditor(); pruefe(); zustand();
+        });
+      }
+      /** Szenen (Stufe 3): bis zu 4, je Name und Hintergrund; „wechsle zu Szene“ und „Wenn Szene beginnt“ wandern beim Umbenennen mit */
+      function szenen() {
+        const body = h('div', { class: 'st-szenen' });
+        let dlg;
+        const neuZeichnen = () => {
+          body.replaceChildren(...p.szenen.map((sz, i) => h('div', { class: 'st-szene', 'data-i': i },
+            h('span', { class: 'st-hgvorschau st-szene-bild', html: `<svg viewBox="0 0 1600 1200" aria-hidden="true">${Bu().hintergrundSvg(sz.hintergrund)}</svg>` }),
+            h('button', { type: 'button', class: 'btn st-szene-name', 'aria-label': t('st.szene.umbenennen', { name: sz.name }), text: sz.name, onclick: () => { dlg.close(); nameDialog(t('st.szene.name'), sz.name, n => { szeneUmbenennen(sz, n); szenen(); }); } }),
+            h('button', { type: 'button', class: 'btn st-szene-hg', 'aria-label': t('st.szene.hg', { name: sz.name }), text: t('bu.hg.' + sz.hintergrund), onclick: () => { dlg.close(); hintergrund(i, () => szenen()); } }),
+            p.szenen.length > 1 ? h('button', { type: 'button', class: 'btn st-szene-weg', 'aria-label': t('st.szene.weg.aria', { name: sz.name }), text: t('st.figur.weg'), onclick: () => { p.szenen.splice(i, 1); sichern(); ansicht.set(p); baueEditor(); neuZeichnen(); } }) : null)));
+          if (p.szenen.length < MAX_SZENEN) body.append(h('button', { type: 'button', class: 'btn st-szene-neu', text: '+ ' + t('st.szene.neu'), onclick: () => {
+            let n = p.szenen.length + 1;
+            while (p.szenen.some(sz => sz.name === t('st.szene') + ' ' + n)) n++;
+            p.szenen.push({ name: t('st.szene') + ' ' + n, hintergrund: 'leer' }); sichern(); baueEditor(); neuZeichnen();
+          } }));
+        };
+        neuZeichnen();
+        dlg = LA.shell.dialog({ title: t('st.szene.wahl'), body, cls: 'st-dlg st-szenen-dlg', actions: [{ label: t('st.ok'), primary: true, esc: true }] });
+      }
+      function szeneUmbenennen(sz, name) {
+        const alt = sz.name;
+        let neu = name, i = 2;
+        while (p.szenen.some(x => x !== sz && x.name === neu)) neu = name + ' ' + i++;
+        if (neu === alt) return;
+        sz.name = neu;
+        for (const x of p.figuren) {
+          for (const sk of x.programm.skripte) if (sk.wenn.typ === 'szene' && sk.wenn.name === alt) sk.wenn.name = neu;
+          LA.Programm.jeder(x.programm, b => { if (b.b === 'szene' && b.name === alt) b.name = neu; });
+        }
+        sichern(); baueEditor();
       }
       function figurWahl() {
-        const body = h('div', { class: 'st-bilder' }, Object.keys(Bu().BILDER).map(b => h('button', { type: 'button', class: 'btn st-bild', 'data-bild': b, 'aria-label': t('bu.bild.' + b), onclick: () => {
+        // ab Stufe 3 auch Knöpfe, ab Stufe 6 Textfelder (zählen zu den 8 Figuren)
+        const elemente = [p.stufe >= 3 ? 'knopf' : null, p.stufe >= 6 || p.figuren.some(x => x.art === 'textfeld') ? 'textfeld' : null].filter(Boolean).map(art =>
+          h('button', { type: 'button', class: 'btn st-bild st-' + art + '-neu', 'data-art': art, 'aria-label': t('st.' + art + '.neu'), onclick: () => { dlg.close(); elementNeu(art); } },
+            h('span', { class: 'st-figbild st-elbild', html: figurSvg({ art, name: '' }) }), h('span', { text: t('st.' + art) })));
+        const body = h('div', { class: 'st-bilder' }, ...elemente, ...Object.keys(Bu().BILDER).map(b => h('button', { type: 'button', class: 'btn st-bild', 'data-bild': b, 'aria-label': t('bu.bild.' + b), onclick: () => {
           dlg.close();
           const f = Bu().figur(p, b);
           if (!f) return;
@@ -6931,12 +7708,13 @@ var LA_DATA = {
         const dlg = LA.shell.dialog({ title: t('st.figur.wahl'), body, cls: 'st-dlg', actions: [{ label: t('st.abbrechen'), esc: true }] });
       }
       function figurWeg(f) {
-        const weg = () => { p.figuren = p.figuren.filter(x => x !== f); E.sel = p.figuren[0] ? p.figuren[0].id : null; sichern(); ansicht.set(p); zeigeFiguren(); baueEditor(); pruefe(); zustand(); };
+        const weg = () => { halt(); p.figuren = p.figuren.filter(x => x !== f); E.sel = p.figuren[0] ? p.figuren[0].id : null; sichern(); ansicht.set(p); zeigeFiguren(); baueEditor(); pruefe(); zustand(); };
         if (LA.Programm.zaehle(f.programm) < 3) return weg();
         LA.shell.dialog({ title: t('st.figur.weg.frage', { name: Bu().figurName(p, f) }), actions: [{ label: t('st.loeschen.nein'), esc: true }, { label: t('st.loeschen.ja'), primary: true, onclick: weg }] });
       }
-      function hintergrund() {
-        const body = h('div', { class: 'st-bilder' }, Object.keys(Bu().HINTERGRUENDE).map(b => h('button', { type: 'button', class: 'btn st-hgbild', 'data-hg': b, 'aria-pressed': p.szenen[0].hintergrund === b ? 'true' : 'false', onclick: () => { dlg.close(); p.szenen[0].hintergrund = b; sichern(); ansicht.set(p); zeigeFiguren(); } },
+      function hintergrund(i, danach) {
+        if (typeof i !== 'number') { if (p.stufe >= 3) return szenen(); i = 0; }
+        const body = h('div', { class: 'st-bilder' }, Object.keys(Bu().HINTERGRUENDE).map(b => h('button', { type: 'button', class: 'btn st-hgbild', 'data-hg': b, 'aria-pressed': p.szenen[i].hintergrund === b ? 'true' : 'false', onclick: () => { dlg.close(); p.szenen[i].hintergrund = b; sichern(); ansicht.set(p); zeigeFiguren(); if (danach) danach(); } },
           h('span', { class: 'st-hgvorschau', html: `<svg viewBox="0 0 1600 1200" aria-hidden="true">${Bu().hintergrundSvg(b)}</svg>` }), h('span', { text: t('bu.hg.' + b) }))));
         const dlg = LA.shell.dialog({ title: t('st.hintergrund.wahl'), body, cls: 'st-dlg', actions: [{ label: t('st.abbrechen'), esc: true }] });
       }
@@ -6956,25 +7734,39 @@ var LA_DATA = {
         halt();
         if (E.ortFertig) ortEnde(null);
         info.textContent = '';
-        const ip = E.ip = Bu().lauf(ansicht, p, { automatisch: !einzeln, maxSchritte: 2000,
+        E.eingabe = false;
+        zAnz.leer(zNamen());
+        const ip = E.ip = Bu().lauf(ansicht, p, { start: false, automatisch: !einzeln, maxSchritte: 2000, seed: 1 + Math.floor(Math.random() * 1e6),   // Zufall und Münze je Lauf neu
+          onFrage: e => { if (E.ip === ip) antwort.zeige(e.text); },
           onSchritt: s => { if (ed && E.ip === ip) ed.aktiv(s.aktiv.filter(a => a.figur === E.sel).map(a => a.pfad)); },
           onEnde: e => {
             if (E.ip !== ip) return;
-            E.ip = null; E.schrittIp = null;
             if (ed) ed.aktiv(null);
+            // Projekte mit Knöpfen, Antippen oder Pfeilen warten nach dem Start auf Eingaben (Sitzung bis Stopp)
+            if (e.grund === 'fertig' && wartetAufEingabe(p)) { info.textContent = t('st.wartet'); zustand(); nachLauf(e); return; }
+            E.ip = null; E.schrittIp = null;
+            antwort.zu();
             if (e.grund === 'grenze') info.textContent = t('st.grenze');
             zustand();
             nachLauf(e);
           } });
-        if (einzeln) { E.schrittIp = ip; ip.schritt(); }
+        ip.start({ typ: 'start' });                     // erst jetzt: ohne „Wenn Start“ endet der Lauf sofort (onEnde braucht E.ip)
+        if (einzeln && E.ip === ip) { E.schrittIp = ip; ip.schritt(); }
         zustand();
       }
-      function halt() { if (E.ip) { const ip = E.ip; ip.stopp(); if (E.ip === ip) { E.ip = null; E.schrittIp = null; if (ed) ed.aktiv(null); zustand(); } } }
+      function halt() {
+        antwort.zu();
+        if (!E.ip) return;
+        const ip = E.ip;
+        ip.stopp();
+        if (E.ip === ip) { E.ip = null; E.schrittIp = null; if (ed) ed.aktiv(null); if (info.textContent === t('st.wartet')) info.textContent = ''; zustand(); }
+      }
       function zustand() {
         const laeuft = !!E.ip;
         start.disabled = laeuft || !p.figuren.length;
         stopp.disabled = !laeuft;
         schritt.disabled = !p.figuren.length;
+        steuer.hidden = !laeuft || !steuerNoetig();
         if (ed) ed.el.classList.toggle('is-laeuft', laeuft);
         zeigeFiguren();
       }
@@ -6990,7 +7782,7 @@ var LA_DATA = {
       function nachLauf(e) {
         const k = p.karte && karte(p.karte.id);
         if (!k) return;
-        if (k.frage && E.antwort != null) {
+        if (k.frage && E.antwort != null && (!k.eingabe || E.eingabe)) {
           const richtig = E.antwort === k.frage.richtig;
           E.rueck = t(richtig ? 'st.vorhersage.ja' : 'st.vorhersage.nein', { a: t('karte.' + k.id + '.a' + k.frage.richtig) });
           zeigeKarte();
@@ -7048,12 +7840,23 @@ var LA_DATA = {
         }
       }
 
+      // Pfeiltasten der Tastatur wie das Steuerkreuz, solange das Projekt läuft (nicht in Eingabefeldern und im Blockeditor)
+      const TASTE = { ArrowUp: 'oben', ArrowDown: 'unten', ArrowLeft: 'links', ArrowRight: 'rechts' };
+      const tasten = e => {
+        if (!TASTE[e.key] || !E.ip || e.target.closest && e.target.closest('input, textarea, .bl, [role="dialog"]')) return;
+        e.preventDefault();
+        eingabe([{ typ: 'taste', richtung: TASTE[e.key] }]);
+      };
+      document.addEventListener('keydown', tasten);
+
       baueEditor();
       zeigeFiguren();
       zeigeKarte();
       pruefe();
+      zeigeSteuer();
+      zAnz.leer(zNamen());
       zustand();
-      S.aufraeumen = () => { halt(); if (ed) ed.destroy(); if (E.ortFertig) E.ortFertig = null; };
+      S.aufraeumen = () => { halt(); document.removeEventListener('keydown', tasten); if (ed) ed.destroy(); if (E.ortFertig) E.ortFertig = null; LA.Blocks.figurNamen({}); };
     }
 
     liste();
@@ -7090,11 +7893,16 @@ var LA_DATA = {
   function spielen(host, p) {
     let ip = null, ed = null, sel = p.figuren[0] ? p.figuren[0].id : null;
     const feld = h('div', { class: 'st-buehne-feld' }), blHost = h('div', { class: 'st-r-bloecke' }), figs = h('div', { class: 'st-figuren' });
-    const ansicht = Bu().ansicht(feld, p, { tempo: TEMPI[1], ton: false });
-    const halt = () => { if (ip) { const x = ip; ip = null; x.stopp(); } if (ed) ed.aktiv(null); };
+    const antw = antwortFeld(v => { if (ip) ip.antwort(v); });
+    const eingabe = evs => { if (!ip) return false; for (const ev of evs) ip.start(ev); return true; };
+    const ansicht = Bu().ansicht(feld, p, { tempo: TEMPI[1], ton: false, onFigur: id => eingabe(Bu().antippen(p, id)) });
+    const halt = () => { antw.zu(); if (ip) { const x = ip; ip = null; x.stopp(); } if (ed) ed.aktiv(null); };
     const start = knopf('btn-primary st-start', 'play', t('k.start'), () => {
       halt();
-      const x = ip = Bu().lauf(ansicht, p, { onSchritt: s => { if (ed && ip === x) ed.aktiv(s.aktiv.filter(a => a.figur === sel).map(a => a.pfad)); }, onEnde: () => { if (ip === x) { ip = null; if (ed) ed.aktiv(null); } } });
+      const x = ip = Bu().lauf(ansicht, p, { start: false, seed: 1 + Math.floor(Math.random() * 1e6), onFrage: e => { if (ip === x) antw.zeige(e.text); },
+        onSchritt: s => { if (ed && ip === x) ed.aktiv(s.aktiv.filter(a => a.figur === sel).map(a => a.pfad)); },
+        onEnde: e => { if (ip === x) { if (ed) ed.aktiv(null); if (!(e.grund === 'fertig' && wartetAufEingabe(p))) ip = null; } } });
+      x.start({ typ: 'start' });
     });
     const stopp = knopf('st-stopp', 'stop', t('k.stopp'), halt);
     const anfang = knopf('st-anfang', 'rewind', t('k.anfang'), () => { halt(); ansicht.set(p); });
@@ -7103,16 +7911,22 @@ var LA_DATA = {
       blHost.replaceChildren();
       const f = p.figuren.find(x => x.id === sel);
       figs.replaceChildren(...p.figuren.map(x => h('button', { type: 'button', class: 'btn st-fig', 'aria-pressed': x.id === sel ? 'true' : 'false', 'aria-label': Bu().figurName(p, x), onclick: () => { sel = x.id; zeigeFig(); } },
-        h('span', { class: 'st-figbild', html: bildSvg(x.bild) }), h('span', { class: 'st-figname', text: Bu().figurName(p, x) }))));
+        h('span', { class: 'st-figbild', html: figurSvg(x) }), h('span', { class: 'st-figname', text: Bu().figurName(p, x) }))));
+      const namen = {};
+      for (const x of p.figuren) if (x.art === 'bild') namen[x.id] = Bu().figurName(p, x);
+      LA.Blocks.figurNamen(namen);
       ed = f ? LA.Blocks.editor(blHost, f.programm, { layout: 'stapel', readonly: true }) : null;
     };
-    host.append(h('div', { class: 'st-r-werk' }, h('div', { class: 'st-r-buehne' }, feld, h('div', { class: 'st-eingabe' }, start, stopp, anfang)), h('div', { class: 'st-r-prog' }, figs, blHost)));
+    const steuer = steuerkreuz(r => eingabe([{ typ: 'taste', richtung: r }]));
+    steuer.hidden = !p.figuren.some(x => x.programm.skripte.some(sk => sk.wenn.typ === 'taste'));
+    host.append(h('div', { class: 'st-r-werk' }, h('div', { class: 'st-r-buehne' }, feld, antw.el, h('div', { class: 'st-eingabe' }, start, stopp, anfang, steuer)), h('div', { class: 'st-r-prog' }, figs, blHost)));
     zeigeFig();
     return () => { halt(); if (ed) ed.destroy(); };
   }
 
   LA.app = {
-    KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN,   // für Tests
+    KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN, MAX_SZENEN,   // für Tests
+    zaehlerIn, nachrichtenIn, wartetAufEingabe,
     modes: { studio: { free: studio, review } }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

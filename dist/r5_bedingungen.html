@@ -505,6 +505,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-block[data-form="kante"]{ border-radius:.3rem; }
 .bl-block[data-form="hut"], .bl-ereignis{ border-radius:1.5rem 1.5rem .3rem .3rem; }
 .bl-block[data-form="fahne"]{ border-radius:.3rem 1.5rem .3rem 1.5rem; }
+.bl-block[data-form="tafel"]{ border-radius:.3rem; box-shadow:inset .45rem 0 0 rgba(255,255,255,.45); }   /* App-Bausteine: Tafel mit hellem Rand links */
 .bl-block[data-form="ecke"] .bl-kopf{ border-radius:0; clip-path:polygon(.7rem 0,calc(100% - .7rem) 0,100% .7rem,100% calc(100% - .7rem),calc(100% - .7rem) 100%,.7rem 100%,0 calc(100% - .7rem),0 .7rem); padding-inline:.9rem; }
 .bl-block[data-form="spitz"] > .bl-kopf{ border-radius:0; clip-path:polygon(1rem 0,calc(100% - 1rem) 0,100% 50%,calc(100% - 1rem) 100%,1rem 100%,0 50%); padding-inline:1.3rem; }
 .bl-block[data-kat="unbekannt"]{ --k:#c3c7cb; --kt:#2f3437; }
@@ -613,6 +614,13 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-textfeld{ display:flex; gap:.5rem; }
 .bl-eingabe{ flex:1; min-width:0; min-height:52px; padding:.2rem .6rem; border:2px solid #8a9399; border-radius:.5rem; font-size:1.1rem; }
 .bl-np .numpad{ width:100%; }
+/* Auftrag 15: Wert-Chips, bekannte Namen, Programmteile */
+.bl-chips{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0; }
+.bl-chip{ min-height:48px; padding:.2rem .8rem; }
+.bl-oder{ margin:.3rem 0; font-size:1rem; color:#5b6368; }
+.bl-skript-weg{ display:flex; margin:.2rem 0 0 auto; }
+.bl-skript-neu{ display:block; min-height:52px; margin:.6rem 0 .2rem; padding:.2rem 1rem; border:3px dashed #b39221; border-radius:1.5rem 1.5rem .3rem .3rem; background:#fff8dd; color:#2f2600; font:inherit; font-weight:700; cursor:pointer; }
+.bl-skript-neu:disabled{ opacity:.6; cursor:default; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
 
 /* Palette nach Kategorie (Option kategorien, Studio): Reiter zeigen Farbe, Symbol und Form, der Name steht darunter */
@@ -1078,6 +1086,15 @@ var LA_DATA = {
   "bl.f.text": "Schreibe einen Text.",
   "bl.f.name": "Schreibe einen Namen.",
   "bl.f.bed": "Wähle eine Bedingung.",
+  "bl.f.namewahl": "Wähle einen Namen.",
+  "bl.f.neu": "oder schreibe einen neuen Namen:",
+  "bl.f.oder": "oder schreibe einen Text:",
+  "bl.skript.neu": "Neuer Programmteil",
+  "bl.skript.voll": "Mehr Programmteile passen nicht.",
+  "bl.skript.wahl": "Womit soll der neue Programmteil beginnen?",
+  "bl.skript.weg": "Programmteil „{name}“ wegwerfen",
+  "bl.skript.weg.frage": "Diesen Programmteil mit allen Blöcken wegwerfen?",
+  "bl.skript.fest": "Dieser Programmteil bleibt.",
   "bl.gehe": "gehe {n} {n:Schritt|Schritte}",
   "bl.gehenach": "gehe nach {r}",
   "bl.gehenach.n": "gehe {n} {n:Schritt|Schritte} nach {r}",
@@ -1096,6 +1113,8 @@ var LA_DATA = {
   "bl.bis": "wiederhole bis {bed}",
   "bl.setze": "setze {z} auf {n}",
   "bl.aendere": "ändere {z} um {n}",
+  "bl.frage": "frage {text} und merke die Antwort",
+  "bl.setzetext": "setze Text von {feld} auf {text}",
   "bl.unbekannt": "unbekannter Block",
   "bl.sonst": "sonst",
   "bl.ende.wiederholung": "Ende der Wiederholung",
@@ -1105,6 +1124,7 @@ var LA_DATA = {
   "bl.bd.muenze": "die Münze Kopf zeigt",
   "bl.bd.verdeckt": "… ?",
   "bl.bd.zaehler": "{z} {op} {n} ist",
+  "bl.bd.antwort": "die Antwort {text} ist",
   "bl.ev.start": "Wenn Start gedrückt",
   "bl.ev.angetippt": "Wenn ich angetippt werde",
   "bl.ev.knopf": "Wenn Knopf {name} gedrückt",
@@ -1125,6 +1145,7 @@ var LA_DATA = {
   "bl.w.rechts": "rechts",
   "bl.w.vorn": "vorn",
   "bl.w.rand": "den Rand",
+  "bl.w.figur": "eine Figur",
   "bl.op.gleich": "gleich",
   "bl.op.kleiner": "kleiner als",
   "bl.op.groesser": "größer als",
@@ -1141,6 +1162,9 @@ var LA_DATA = {
   "bl.vorgabe.nachricht": "los",
   "bl.vorgabe.szene": "Szene 1",
   "bl.vorgabe.zaehler": "Punkte",
+  "bl.vorgabe.frage": "Wie heißt du?",
+  "bl.vorgabe.textfeld": "Anzeige",
+  "bl.vorgabe.text": "Hallo",
   "bl.kat.bewegung": "Bewegung",
   "bl.kat.aussehen": "Aussehen und Klang",
   "bl.kat.wiederholung": "Wiederholung",
@@ -1148,12 +1172,17 @@ var LA_DATA = {
   "bl.kat.buehne": "Bühne",
   "bl.kat.entscheidung": "Entscheidung",
   "bl.kat.zaehler": "Zähler",
+  "bl.kat.app": "App",
   "store.warn": "Dein Speicher ist fast voll. Lösche ein altes Projekt, dann ist wieder Platz.",
   "store.voll": "Der Speicher ist voll. Das wurde nicht gespeichert. Lösche zuerst ein altes Projekt.",
   "store.scorm.titel": "Deine Projekte",
   "store.scorm": "Deine Projekte bleiben auf diesem Gerät. Arbeite deshalb immer am selben Gerät weiter.",
   "store.scorm.ok": "Verstanden",
   "bu.titel": "Mein Projekt",
+  "bu.knopf": "Knopf",
+  "bu.textfeld": "Textfeld",
+  "bu.knopf.name": "Knopf „{name}“",
+  "bu.textfeld.name": "Textfeld „{name}“",
   "bu.szene": "Szene {n}",
   "bu.aria": "Bühne mit 16 mal 12 Feldern.",
   "bu.aria.figur": "{name} in Spalte {x}, Reihe {y}.",
@@ -4547,7 +4576,7 @@ var LA_DATA = {
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/components/programm.js ===== */
-/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 5 (5.5).
+/* programm.js – Programmformat von Pixel (CODING_LERNAPPS.md 5.4) und Blockvorrat der Stufen 1 bis 6 (5.5).
    Ein Format für Lernapps, Studio, Heft-Lösungen und Tests:
      { v: 1, skripte: [ { wenn: { typ: "start" }, tue: [ { b: "gehe", n: 2 }, … ] } ] }
    LA.Programm.laden(json|objekt) → { programm, unbekannt: [pfade], probleme: [texte] }   wirft nie; Kopie, die Vorlage bleibt unverändert
@@ -4586,7 +4615,9 @@ var LA_DATA = {
     falls:      { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue', 'sonst'], kinderOpt: ['sonst'] },
     bis:        { stufe: 4, kat: 'entscheidung', felder: { bed: { art: 'bed' } }, kinder: ['tue'] },
     setze:      { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
-    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } }
+    aendere:    { stufe: 5, kat: 'zaehler', felder: { z: { art: 'name' }, n: wert(-999, 999) } },
+    frage:      { stufe: 6, kat: 'app', felder: { text: { art: 'text' } } },                       // frage „…“ und merke die Antwort
+    setzetext:  { stufe: 6, kat: 'app', felder: { feld: { art: 'name' }, text: { art: 'textwert' } } }   // setze Text von Textfeld auf Text oder Zähler
   };
   const EREIGNISSE = {
     start:     { stufe: 1, felder: {} },
@@ -4600,7 +4631,8 @@ var LA_DATA = {
     beruehrt: { stufe: 4, felder: { was: { art: 'name' } } },               // "rand" oder Name einer Figur
     frei:     { stufe: 4, felder: { wo: wahl(['vorn', 'links', 'rechts']) } },
     muenze:   { stufe: 4, felder: {} },
-    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } }
+    zaehler:  { stufe: 5, felder: { z: { art: 'name' }, op: wahl(['=', '<', '>']), n: wert(-999, 999) } },
+    antwort:  { stufe: 6, felder: { text: { art: 'text' } } }                // die Antwort ist „…“ (ohne Groß/klein, Leerzeichen am Rand)
   };
   const STUFE_WERTCHIPS = 5;                                              // Zähler und Zufall in Zahlenfeldern
 
@@ -4711,6 +4743,11 @@ var LA_DATA = {
           else if (k === 'z') zaehler.add(v);
         }
         if (f.art === 'text' && (typeof v !== 'string' || v.length > GRENZEN.text)) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`);
+        if (f.art === 'textwert') {                                          // Text des Textfelds: ein Text oder ein Zähler (5.5, Stufe 6)
+          if (typeof v === 'string') { if (v.length > GRENZEN.text) out.push(`${wo}: ${was} „${k}“ ist ein Text mit höchstens ${GRENZEN.text} Zeichen.`); }
+          else if (wertArt(v) === 'zaehler') zaehler.add(v.z);
+          else out.push(`${wo}: ${was} „${k}“ ist ein Text oder ein Zähler.`);
+        }
         if (f.art === 'bed') bedingung(v, wo);
         if (f.art === 'wert') {
           const a = wertArt(v);
@@ -4774,9 +4811,13 @@ var LA_DATA = {
    ip.start(ereignis)   Skripte starten, deren „wenn“ passt ({ typ: "start" } beendet vorher alles, was läuft)
    ip.schritt()         genau einen Takt ausführen (Schritt-Lauf, auch pausiert)
    ip.pause(), ip.weiter(), ip.stopp(), ip.zustand(), ip.bisZumEnde() (ohne Zeitgeber, für Prüfung und Tests)
+   ip.antwort(text)     Antwort auf „frage“: wartende Skripte laufen weiter (Stufe 6). Solange nur gefragt wird, läuft kein Takt
+                        (zählt nicht gegen maxSchritte); zustand().fragt sagt, ob ein Skript wartet.
 
    programm: ein Programm ({ v, skripte }) oder für mehrere Figuren [{ figur, programm }, …].
-   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene
+   welt:     tue(name, args, ctx) → nichts oder { takte, stopp }   Befehle: gehe, gehenach, drehe, gehezu, sage, ton, zeige, verstecke, szene,
+                                                                    setzetext ({ feld, text }), frage ({ text } → { antwort } sofort oder
+                                                                    { frage: true }: das Skript wartet, bis ip.antwort(text) kommt)
              frage(t, args, ctx) → true/false                      Abfragen: frei, beruehrt
              zaehler(name, wert, ctx)                              optional: Anzeige der Zähler
              ctx = { figur, skript }. „stopp“ (z. B. "wand") beendet den Lauf: Laufzeitfehler sind Ereignisse der Welt, kein Absturz.
@@ -4829,6 +4870,8 @@ var LA_DATA = {
       return 0;
     }
     const ganz = (v, a, b) => clamp(Math.round(wert(v)), a, b);
+    let antwort = '';
+    const norm = x => String(x == null ? '' : x).trim().replace(/\s+/g, ' ').toLowerCase();
     const ctx = th => ({ figur: th.sk.figur, skript: th.sk.index });
 
     function bedingung(bed, th) {
@@ -4841,6 +4884,7 @@ var LA_DATA = {
         }
         case 'frei': return !!welt.frage('frei', { wo: bed.wo }, ctx(th));
         case 'beruehrt': return typeof bed.was === 'string' && !!welt.frage('beruehrt', { was: bed.was }, ctx(th));
+        case 'antwort': return norm(antwort) === norm(bed.text);
       }
       return false;
     }
@@ -4885,7 +4929,7 @@ var LA_DATA = {
         const neu = neuerThread(sk), alt = threads.findIndex(t => t.sk === sk);
         if (alt >= 0) threads[alt] = neu; else threads.push(neu);
       }
-      threads = threads.filter(t => t.naechst || t.schlaf > 0);
+      threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
       return n;
     }
 
@@ -4936,12 +4980,16 @@ var LA_DATA = {
             case 'sage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
             case 'ton': args = { ton: block.ton }; break;
             case 'szene': args = { name: typeof block.name === 'string' ? block.name : '' }; break;
+            case 'frage': args = { text: String(block.text == null ? '' : block.text).slice(0, P.GRENZEN.text) }; break;
+            case 'setzetext': args = { feld: typeof block.feld === 'string' ? block.feld : '',
+              text: typeof block.text === 'string' ? block.text.slice(0, P.GRENZEN.text) : String(block.text && typeof block.text.z === 'string' ? zaehler[block.text.z] || 0 : '') }; break;
             default: args = {};
           }
           const res = welt.tue(b, args, ctx(th));
           if (b === 'szene') warteschlange.push({ typ: 'szene', name: args.name });
           if (res && Number.isFinite(res.takte)) r.takte = Math.max(1, Math.round(res.takte));
           if (res && res.stopp) r.stopp = res.stopp;
+          if (b === 'frage') { if (res && typeof res.antwort === 'string') antwort = res.antwort; else th.fragt = true; }
         }
       }
       return r;
@@ -4955,11 +5003,14 @@ var LA_DATA = {
       if (typeof o.onEnde === 'function') o.onEnde(Object.assign({ takt }, info));
     }
 
+    const nurFragen = () => threads.length > 0 && threads.every(t => t.fragt);
     function takt1() {
+      if (nurFragen()) return;                                   // alle warten auf eine Antwort: kein Takt
       takt++; laufTakte++;
       const aktiv = [];
       let ende = null, fehler = null;
       for (const th of threads.slice()) {
+        if (th.fragt) { aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         if (th.schlaf > 0) { th.schlaf--; aktiv.push(Object.assign({}, th.akt, { wartet: true })); continue; }
         const nx = th.naechst;
         if (!nx) continue;
@@ -4975,7 +5026,7 @@ var LA_DATA = {
         th.naechst = naechster(th);
       }
       if (!ende && !fehler) {
-        threads = threads.filter(t => t.naechst || t.schlaf > 0);
+        threads = threads.filter(t => t.naechst || t.schlaf > 0 || t.fragt);
         const evs = warteschlange; warteschlange = [];
         for (const ev of evs) armiere(ev);
       }
@@ -4993,7 +5044,7 @@ var LA_DATA = {
     }
 
     function plane() {
-      if (!o.automatisch || timer || status !== 'laeuft') return;
+      if (!o.automatisch || timer || status !== 'laeuft' || nurFragen()) return;   // wartet auf eine Antwort: ip.antwort plant weiter
       const ms = typeof o.taktMs === 'function' ? o.taktMs() : o.taktMs;
       timer = setTimeout(() => { timer = null; if (status !== 'laeuft') return; takt1(); plane(); }, Math.max(0, +ms || 0));
     }
@@ -5018,8 +5069,13 @@ var LA_DATA = {
       pause() { if (status === 'laeuft') { status = 'pausiert'; if (timer) { clearTimeout(timer); timer = null; } } },
       weiter() { if (status === 'pausiert') { status = 'laeuft'; plane(); } },
       stopp() { if (status === 'laeuft' || status === 'pausiert') beende('gestoppt', { grund: 'stopp' }); },
+      antwort(text) {
+        antwort = String(text == null ? '' : text).slice(0, P.GRENZEN.text);
+        for (const th of threads) th.fragt = false;
+        plane();
+      },
       bisZumEnde() {
-        for (let i = 0; i < 1e6 && status === 'laeuft'; i++) takt1();
+        for (let i = 0; i < 1e6 && status === 'laeuft' && !nurFragen(); i++) takt1();
         return api.zustand();
       },
       zustand() {
@@ -5028,7 +5084,7 @@ var LA_DATA = {
           if (th.schlaf > 0) aktiv.push(Object.assign({}, th.akt, { wartet: true }));
           else if (th.naechst) aktiv.push({ skript: th.sk.index, figur: th.sk.figur, pfad: th.naechst.pfad, b: th.naechst.block.b, wartet: false });
         }
-        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler) };
+        return { status, takt, aktiv, zaehler: Object.assign({}, zaehler), antwort, fragt: threads.some(t => t.fragt) };
       }
     };
     return api;
@@ -5600,6 +5656,11 @@ var LA_DATA = {
          ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“),
          ereignisWahl ([wenn]: Kopf jedes Skripts antippen und das Ereignis aus dieser Liste wählen; Modell: setzeEreignis(i, wenn)),
+         skriptNeu (mit ereignisWahl: Knopf „Neuer Programmteil“ und Papierkorb je Teil; Modell: neuesSkript(wenn), entferneSkript(i)),
+         namen(feld, block) → [Namen] (Namensfelder: Auswahl bekannter Namen, z. B. Zähler, Nachrichten, Textfelder, Szenen; dazu ein neuer Name),
+         werte(feld, block, art) → [Wert] (Zahlenfelder: Wert-Chips wie { z: "Punkte" } oder { zufall: [1, 6] } neben dem Ziffernblock;
+             Textfelder mit Zähler („setze Text von … auf …“): Chips { z }),
+         bedFelder ([Feldnamen]: nach der Wahl einer Bedingung diese Felder der Bedingung einstellen, z. B. ["n", "text"]),
          verdeckt (Köpfe zeigen „Wenn … ?“ statt des Ereignisses: „Welches Ereignis startet das?“),
          bedVerdeckt (true: jede Bedingung zeigt „… ?“, auch im Vorlesetext: „Welche Bedingung fehlt?“; Liste von Pfaden: nur diese Blöcke)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
@@ -5614,6 +5675,8 @@ var LA_DATA = {
   const gleichPfad = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   const LUECKE = '_luecke';
   const MAX_RUECK = 50;
+  const MAX_SKRIPTE = 8;                                     // Programmteile je Figur (Studio)
+  let FIGUREN = {};                                          // Anzeige „berühre ich …“: id → Name der Figur (figurNamen)
 
   /* Kategorie: Farbe UND Symbol UND Form (D14: Farbe nie allein). Formen in blocks.css über data-form. */
   const KATEGORIEN = {
@@ -5623,7 +5686,8 @@ var LA_DATA = {
     ereignis:     { farbe: '#f2c94c', tinte: '#2f2600', form: 'hut' },
     buehne:       { farbe: '#b0336f', tinte: '#ffffff', form: 'fahne' },
     entscheidung: { farbe: '#0f7a7a', tinte: '#ffffff', form: 'spitz' },
-    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' }
+    zaehler:      { farbe: '#7a4f24', tinte: '#ffffff', form: 'ecke' },
+    app:          { farbe: '#37474f', tinte: '#ffffff', form: 'tafel' }
   };
 
   /* ---------- Symbole (24 × 24, Strich in Schriftfarbe) ---------- */
@@ -5647,6 +5711,8 @@ var LA_DATA = {
     bis: S('<path d="M12 3l9 9-9 9-9-9z"/><path d="M9 12h6"/><path d="M12.5 9.5L15 12l-2.5 2.5"/>'),
     setze: S('<path d="M9 3L7 21"/><path d="M17 3l-2 18"/><path d="M4 9h17"/><path d="M3 15h17"/>'),
     aendere: S('<path d="M12 4v10"/><path d="M7 9h10"/><path d="M7 19h10"/>'),
+    frage: S('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12"/><circle cx="12" cy="14" r=".5" fill="currentColor"/>'),
+    setzetext: S('<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 9.5h8"/><path d="M12 9.5v6"/>'),
     unbekannt: S('<path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7V15"/><circle cx="12" cy="19" r=".7" fill="currentColor"/>'),
     start: S('<path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5" fill="currentColor"/>'),
     angetippt: S('<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/>'),
@@ -5691,6 +5757,8 @@ var LA_DATA = {
       case 'bis': return { bed: VORGABE_BED(), tue: [] };
       case 'setze': return { z: t('bl.vorgabe.zaehler'), n: 0 };
       case 'aendere': return { z: t('bl.vorgabe.zaehler'), n: 1 };
+      case 'frage': return { text: t('bl.vorgabe.frage') };
+      case 'setzetext': return { feld: t('bl.vorgabe.textfeld'), text: t('bl.vorgabe.text') };
       default: return {};
     }
   }
@@ -5719,8 +5787,13 @@ var LA_DATA = {
     if (!def) return v == null ? '?' : String(v);
     if (def.art === 'wert') return wertText(v);
     if (def.art === 'text') return '„' + (v == null ? '' : String(v)) + '“';
+    if (def.art === 'textwert') return istObj(v) && v.z != null ? String(v.z) : '„' + (v == null ? '' : String(v)) + '“';   // Text oder Zähler
     if (def.art === 'bed') return bedText(v);
-    if (def.art === 'name') return k === 'was' && v === 'rand' ? t('bl.w.rand') : String(v == null ? '?' : v);
+    if (def.art === 'name') {
+      if (k === 'was' && (v === 'rand' || v === 'figur')) return t('bl.w.' + v);
+      if (k === 'was' && Object.prototype.hasOwnProperty.call(FIGUREN, v)) return FIGUREN[v];
+      return String(v == null ? '?' : v);
+    }
     if (def.art === 'wahl') {
       if (k === 'ton') return t('bl.ton.' + v);
       if (k === 'op') return t('bl.op.' + (OP[v] || v));
@@ -5816,6 +5889,7 @@ var LA_DATA = {
       }
       case 'wahl': return def.liste.includes(v);
       case 'text': return typeof v === 'string' && v.length <= P().GRENZEN.text;
+      case 'textwert': return (typeof v === 'string' && v.length <= P().GRENZEN.text) || P().wertArt(v) === 'zaehler';
       case 'name': return typeof v === 'string' && v.trim().length > 0 && v.length <= P().GRENZEN.name;
       case 'bed': return istObj(v) && !P().bedingungUnbekannt(v) && Object.entries(P().BEDINGUNGEN[v.t].felder).every(([k, d]) => feldOk(d, v[k]))
         && Object.keys(v).every(k => k === 't' || P().BEDINGUNGEN[v.t].felder[k]);
@@ -5895,6 +5969,21 @@ var LA_DATA = {
       if (!s || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
       if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
       return this.aendere(() => { s.wenn = kopie(wenn); return true; });
+    }
+    /** Neuer Programmteil mit Ereignis (mit ereignisWahl nur aus der Liste); Index oder false */
+    neuesSkript(wenn) {
+      if (this.p.skripte.length >= MAX_SKRIPTE || !istObj(wenn) || P().ereignisUnbekannt(wenn) || P().pruefe({ v: P().VERSION, skripte: [{ wenn, tue: [] }] }).length) return false;
+      if (Array.isArray(this.o.ereignisWahl) && !this.o.ereignisWahl.some(w => JSON.stringify(w) === JSON.stringify(wenn))) return false;
+      return this.aendere(() => { this.p.skripte.push({ wenn: kopie(wenn), tue: [] }); return this.p.skripte.length - 1; });
+    }
+    /** Programmteil i entfernen: nicht den letzten, nicht mit festen Blöcken oder Lücken */
+    entferneSkript(i) {
+      const s = this.p.skripte[i];
+      if (!s || this.p.skripte.length < 2) return false;
+      let fest = false;
+      P().jeder({ skripte: [s] }, b => { if (istObj(b) && (b._f || b.b === LUECKE)) fest = true; });
+      if (fest) return false;
+      return this.aendere(() => { this.p.skripte.splice(i, 1); return true; });
     }
     verlauf() { return this.rueck.length; }
     kannRueck() { return this.rueck.length > 0; }
@@ -6183,8 +6272,16 @@ var LA_DATA = {
           h('span', { class: 'bl-tk', 'aria-hidden': 'true', text: verdeckt ? txt : ereignisKurz(s.wenn) }));
         if (wahl) Object.assign(kopf, { type: 'button' }), kopf.dataset.skript = i, kopf.dataset.key = 'e:' + i, kopf.setAttribute('aria-label', txt + ' – ' + t('bl.ev.wahl'));
         if (this.o.karten) Object.assign(kopf, { title: txt }), kopf.setAttribute('role', wahl ? 'button' : 'img'), wahl || kopf.setAttribute('aria-label', txt);
-        return h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        const sk = h('div', { class: 'bl-skript', 'data-skript': i }, kopf, liste(s.tue, [i, 'tue']));
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1) sk.classList.add('has-weg');
+        if (wahl && this.o.skriptNeu && m.p.skripte.length > 1)                // Papierkorb am Ende des Teils: überdeckt nie den Kopf
+          sk.append(h('button', { type: 'button', class: 'bl-knopf bl-skript-weg', 'data-skript-weg': i, 'aria-label': t('bl.skript.weg', { name: txt }), title: t('bl.skript.weg', { name: txt }), html: SYM.weg }));
+        return sk;
       }));
+      if (wahl && this.o.skriptNeu) {
+        const voll = m.p.skripte.length >= MAX_SKRIPTE;
+        this.prog.append(h('button', { type: 'button', class: 'bl-skript-neu', disabled: voll ? '' : null, text: '+ ' + t(voll ? 'bl.skript.voll' : 'bl.skript.neu') }));
+      }
       this.zustand();
       this.passe();
     }
@@ -6320,6 +6417,9 @@ var LA_DATA = {
       if (feld) { this.lass(); this.marke = feld.dataset.key; this.feldOeffnen(feld); return; }
       const ev = e.target.closest('.bl-programm button.is-wahl-ereignis');
       if (ev) { this.lass(); this.ereignisOeffnen(+ev.dataset.skript); return; }
+      if (e.target.closest('.bl-programm .bl-skript-neu')) { this.lass(); this.neuOeffnen(); return; }
+      const skWeg = e.target.closest('.bl-programm .bl-skript-weg');
+      if (skWeg) { this.lass(); this.skriptWeg(+skWeg.dataset.skriptWeg); return; }
       if (this.o.readonly) {
         const b = e.target.closest('.bl-programm .bl-block');
         if (b && this.o.onTippe) { this.marke = b.dataset.key; this.o.onTippe(keyPfad(b.dataset.pfad)); }
@@ -6540,6 +6640,27 @@ var LA_DATA = {
       const an = box.querySelector('[aria-pressed="true"]') || box.firstChild;
       if (an) an.focus();
     }
+    /** Neuer Programmteil (skriptNeu): Ereignis wählen, dann steht der leere Teil unten */
+    neuOeffnen() {
+      if (this.offenerDialog || this.m.p.skripte.length >= MAX_SKRIPTE) return;
+      const box = h('div', { class: 'bl-wahl is-ereignisse' });
+      const zu = this.dialog(t('bl.skript.wahl'), box, null);
+      for (const w of this.o.ereignisWahl) {
+        const k = h('button', { type: 'button', class: 'bl-w', 'data-wert': JSON.stringify(w),
+          onclick: () => { zu(); const i = this.m.neuesSkript(w); if (i !== false) { this.geaendert(); this.fokusEreignis('e:' + i); const sk = this.prog.querySelector(`[data-skript="${i}"]`); if (sk && sk.scrollIntoView) sk.scrollIntoView({ block: 'nearest' }); } } });
+        k.innerHTML = ereignisSymbol(w);
+        k.append(h('span', { text: ereignisText(w) }));
+        box.append(k);
+      }
+      if (box.firstChild) box.firstChild.focus();
+    }
+    /** Programmteil wegwerfen; mit Blöcken erst nach Rückfrage */
+    skriptWeg(i) {
+      const s = this.m.p.skripte[i];
+      if (!s || this.offenerDialog) return;
+      const weg = () => { if (this.m.entferneSkript(i)) this.geaendert(); else this.infoText(t('bl.skript.fest')); };
+      if (s.tue.length) this.frage(t('bl.skript.weg.frage'), weg); else weg();
+    }
     fokusEreignis(key) { const k = this.prog.querySelector(`[data-key="${key}"]`); if (k) k.focus(); }
     feldOeffnen(btn) {
       if (this.offenerDialog) return;
@@ -6547,8 +6668,6 @@ var LA_DATA = {
       const pfad = keyPfad(pfS), b = this.m.block(pfad);
       if (!b) return;
       const def = P().BLOECKE[b.b].felder[feld], v = b[feld], zurueck = btn.dataset.key;
-      const setze = w => { zu(); if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); };
-      let zu;
       if (b.b === 'gehezu' && this.o.ortWahl) {                 // Ziel auf der Bühne antippen (Studio); Abbrechen lässt die Werte
         this.o.ortWahl({ x: b.x, y: b.y }, ort => {
           if (!ort) return this.setzeMarke(zurueck, true);
@@ -6557,6 +6676,33 @@ var LA_DATA = {
         });
         return;
       }
+      this.feldDialog(feld, def, v, b, zurueck, w => {
+        if (def.art === 'bed' && Array.isArray(this.o.bedFelder)) return this.bedFelder(pfad, w, zurueck);
+        if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true);
+      });
+    }
+    /** Nach der Wahl einer Bedingung ihre Felder einstellen (bedFelder), dann setzen */
+    bedFelder(pfad, bed, zurueck) {
+      const felder = Object.entries(P().BEDINGUNGEN[bed.t] ? P().BEDINGUNGEN[bed.t].felder : {}).filter(([k]) => this.o.bedFelder.includes(k));
+      const weiter = i => {
+        if (i >= felder.length) { if (this.m.setze(pfad, 'bed', bed)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); return; }
+        const [k, d] = felder[i];
+        this.feldDialog(k, d, bed[k], bed, zurueck, w => { bed[k] = w; weiter(i + 1); });
+      };
+      weiter(0);
+    }
+    /** Dialog für ein Feld: Ziffernblock (mit Wert-Chips), Auswahl, Bedingung, Text oder Name (mit bekannten Namen). fertig(wert) bei OK. */
+    feldDialog(feld, def, v, b, zurueck, fertig) {
+      let zu;
+      const setze = w => { zu(); fertig(w); };
+      const gleich = w => JSON.stringify(w) === JSON.stringify(v);
+      const chips = (box, liste, txt) => {
+        if (!liste.length) return;
+        const reihe = h('div', { class: 'bl-chips' });
+        for (const w of liste) reihe.append(h('button', { type: 'button', class: 'bl-w bl-chip', 'aria-pressed': gleich(w) ? 'true' : 'false', 'data-wert': JSON.stringify(w), text: txt(w), onclick: () => setze(kopie(w)) }));
+        box.append(reihe);
+      };
+      const extra = art => (typeof this.o.werte === 'function' ? this.o.werte(feld, b, art) || [] : []);
       if (def.art === 'wert') {
         const box = h('div', { class: 'bl-np' });
         zu = this.dialog(t('bl.f.zahl', { von: Math.max(def.von, 0), bis: def.bis }), box, zurueck);
@@ -6564,6 +6710,7 @@ var LA_DATA = {
           if (n < def.von || n > def.bis) { this.np.display.classList.remove('np-nudge'); void this.np.display.offsetWidth; this.np.display.classList.add('np-nudge'); return; }
           setze(n);
         } });
+        chips(box, extra('wert').filter(w => { const a = P().wertArt(w); return a === 'zaehler' || a === 'zufall'; }), wertText);
         if (typeof v === 'number') { this.np.text = String(v); this.np.stale = true; this.np.render(); }
         this.np.ok.focus();                                    // Ziffern tippen, Eingabetaste = OK
         return;
@@ -6572,9 +6719,11 @@ var LA_DATA = {
         const box = h('div', { class: 'bl-wahl' + (def.art === 'bed' ? ' is-bed' : '') });
         const optionen = def.art === 'bed' ? (this.o.bedingungen || BED_VORGABEN) : def.liste;
         zu = this.dialog(t(def.art === 'bed' ? 'bl.f.bed' : 'bl.f.wahl'), box, zurueck);
+        const anWert = def.art === 'bed' && istObj(v) && Array.isArray(this.o.bedFelder)            // mit bedFelder: gleiche Art reicht
+          ? optionen.find(o => istObj(o) && o.t === v.t && Object.keys(o).every(k => this.o.bedFelder.includes(k) || o[k] === v[k])) : null;
         for (const o of optionen) {
-          const an = JSON.stringify(o) === JSON.stringify(v);
-          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
+          const an = anWert ? o === anWert : gleich(o);
+          const sym = def.art === 'wahl' && (feld === 'r' || feld === 'richtung') ? (b && b.b === 'drehe' ? (o === 'rechts' ? SYM.drehe_rechts : SYM.drehe_links) : pfeil(o)) : '';
           const k = h('button', { type: 'button', class: 'bl-w', 'aria-pressed': an ? 'true' : 'false', 'data-wert': JSON.stringify(o), onclick: () => setze(kopie(o)) });
           k.innerHTML = sym;
           k.append(h('span', { text: def.art === 'bed' ? bedText(o) : feldText(feld, def, o) }));
@@ -6584,15 +6733,22 @@ var LA_DATA = {
         if (an) an.focus();
         return;
       }
-      // Text und Namen über die Gerätetastatur
-      const max = def.art === 'text' ? P().GRENZEN.text : P().GRENZEN.name;
-      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name') });
+      // Text und Namen über die Gerätetastatur; bekannte Namen und Zähler als Chips darüber
+      const istText = def.art === 'text' || def.art === 'textwert', max = istText ? P().GRENZEN.text : P().GRENZEN.name;
+      const inp = h('input', { type: 'text', class: 'bl-eingabe', maxlength: max, value: v == null || istObj(v) ? '' : String(v), autocomplete: 'off', spellcheck: 'false', 'aria-label': t(istText ? 'bl.f.text' : 'bl.f.name') });
       const ok = h('button', { type: 'button', class: 'bl-w bl-ja', text: t('bl.ok') });
-      const fertig = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
-      ok.addEventListener('click', fertig);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } });
-      zu = this.dialog(t(def.art === 'text' ? 'bl.f.text' : 'bl.f.name'), h('div', { class: 'bl-textfeld' }, inp, ok), zurueck);
-      inp.focus(); inp.select();
+      const fertigT = () => { const w = inp.value.slice(0, max); if (def.art === 'name' && !w.trim()) { inp.focus(); return; } setze(def.art === 'name' ? w.trim() : w); };
+      ok.addEventListener('click', fertigT);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fertigT(); } });
+      const box = h('div', { class: 'bl-texte' });
+      const namen = def.art === 'name' && typeof this.o.namen === 'function' ? (this.o.namen(feld, b) || []).filter(x => typeof x === 'string' && x.trim()) : [];
+      chips(box, namen, String);
+      if (def.art === 'textwert') chips(box, extra('textwert').filter(w => P().wertArt(w) === 'zaehler'), wertText);
+      if (box.firstChild) box.append(h('p', { class: 'bl-oder', text: t(def.art === 'name' ? 'bl.f.neu' : 'bl.f.oder') }));
+      box.append(h('div', { class: 'bl-textfeld' }, inp, ok));
+      zu = this.dialog(t(istText ? 'bl.f.text' : (namen.length ? 'bl.f.namewahl' : 'bl.f.name')), box, zurueck);
+      const an = box.querySelector('.bl-chip[aria-pressed="true"]');
+      if (an) an.focus(); else { inp.focus(); inp.select(); }
     }
 
     /* --- Schnittstelle --- */
@@ -6636,7 +6792,9 @@ var LA_DATA = {
   }
   function editor(host, programm, opts) { return new Editor(host, programm, opts); }
 
-  LA.Blocks = { KATEGORIEN, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
+  /** Namen der Figuren für „berühre ich …“ (id → Name); gilt für alle Editoren, bis die App andere setzt */
+  function figurNamen(map) { FIGUREN = istObj(map) ? Object.assign({}, map) : {}; }
+  LA.Blocks = { KATEGORIEN, MAX_SKRIPTE, figurNamen, vorlage, teile, text, ereignisText, ereignisKurz, ereignisTeile, verdeckeBed, bedText, vorlesen, symbol, modell, editor, SYM };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
