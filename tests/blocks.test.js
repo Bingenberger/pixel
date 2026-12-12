@@ -215,6 +215,20 @@ test('Jeder Block der Stufen 1 bis 5 hat Text, Symbol und Kategorie', () => {
   assert.ok(formen.size >= 4, 'Kategorien unterscheiden sich auch in der Form');
 });
 
+test('Bedingungen verdecken (Auftrag 13): Kopie mit Platzhalter, Vorlesen ohne die Bedingung, Original unverändert', () => {
+  const p = prog(B('falls', { bed: { t: 'frei', wo: 'links' } }, [B('gehe', { n: 1 })], [B('drehe', { r: 'rechts' })]), B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })]));
+  const v = BL.verdeckeBed(p);
+  assert.ok(/frei/.test(BL.vorlesen(p)) && /Rand/.test(BL.vorlesen(p)));
+  const s = BL.vorlesen(v);
+  assert.ok(!/frei|Rand/.test(s) && (s.match(/… \?/g) || []).length === 2, s);
+  assert.deepStrictEqual(p.skripte[0].tue[0].bed, { t: 'frei', wo: 'links' }, 'Original bleibt');
+  assert.strictEqual(BL.text(v.skripte[0].tue[0].tue[0]), BL.text(p.skripte[0].tue[0].tue[0]), 'Befehle unverändert');
+  // nur bestimmte Bedingungen (Liste von Pfaden): die andere bleibt lesbar
+  const nur = BL.verdeckeBed(p, [[0, 'tue', 0]]), sn = BL.vorlesen(nur);
+  assert.ok(!/frei/.test(sn) && /Rand/.test(sn) && (sn.match(/… \?/g) || []).length === 1, sn);
+  assert.deepStrictEqual(BL.verdeckeBed(p, []), p, 'leere Liste: nichts verdeckt');
+  assert.deepStrictEqual(p.skripte[0].tue[0].bed, { t: 'frei', wo: 'links' }, 'Original bleibt');
+});
 test('Ereignis eines Skripts wählen (Auftrag 12): nur aus der Liste, mit Rückgängig, nicht beim Lesen', () => {
   const zwei = { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: [B('sage', { text: 'Hallo' })] }, { wenn: { typ: 'start' }, tue: [] }] };
   const wahl = [{ typ: 'start' }, { typ: 'angetippt' }, { typ: 'knopf', name: 'A' }, { typ: 'knopf', name: 'B' }];

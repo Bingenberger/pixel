@@ -46,6 +46,7 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-ereignis{ display:inline-flex; align-items:center; gap:.4rem; min-height:48px; padding:.3rem .9rem; background:var(--k); color:var(--kt); font-weight:700; }
 .bl-ereignis .bl-sym svg{ width:1.35em; height:1.35em; }
 .bl-ereignis .bl-tk{ display:none; }   /* Kurzform „Wenn Knopf A“ für die Kartenansicht; Apps blenden sie bei Bedarf ein (r4_ereignisse) */
+.bl-feld[data-art="bed"].is-verdeckt{ background:repeating-linear-gradient(135deg, rgba(255,255,255,.95) 0 .4rem, rgba(255,255,255,.7) .4rem .8rem); color:#1d2a33; font-weight:800; }   /* verdeckte Bedingung (Auftrag 13) */
 
 /* Zustände: in der Hand, gehalten, leuchtet (D4), Fehlerstelle (Hilfe 1), gesperrt */
 .bl-block.is-hand{ outline:.22rem dashed var(--focus,#1b63c9); outline-offset:.15rem; }
