@@ -106,7 +106,7 @@
     roundSize(lp) { const s = profiles.settings; return lp === 'F' ? s.roundF : lp === 'Fuchs' ? s.roundFuchs : s.roundS; },
 
     /* Arbeitsstand eines Kindes */
-    freshData: () => ({ cur: {}, stars: 0, rounds: 0, log: [], agg: {}, upReady: {} }),
+    freshData: () => ({ cur: {}, stars: 0, rounds: 0, log: [], agg: {}, upReady: {}, app: {} }),      // app: Projektspeicher (K1, core/store.js)
     loadData(pid) { return Object.assign(profiles.freshData(), LA.storage.load(pid) || {}); },
     saveData(pid, data) { return LA.storage.save(pid, data); },
     resetData(pid) { LA.storage.remove(pid); },

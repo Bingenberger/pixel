@@ -13,6 +13,7 @@ set -eo pipefail      # sonst verschluckt „| tail -1“ den Fehlercode eines T
 python3 build.py "$app" --scorm
 python3 build.py --index
 node tests/core.test.js | tail -1
+node tests/store.test.js | tail -1
 node tests/preset.test.js | tail -1
 node tests/baukasten.test.js | tail -1
 node tests/learningview.test.js | tail -1

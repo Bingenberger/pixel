@@ -4,7 +4,7 @@
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
-  const h = (...a) => LA.h(...a);
+  const h = (...a) => LA.h(...a), t = (...a) => LA.t(...a);
   const HOLD_MS = 3000;
 
   const teacher = {
@@ -162,7 +162,22 @@
         teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
     childSummary(p, pd) {
-      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') });
+      const fertig = Object.entries(pd.fertig || {}).map(([id, f]) => (((LA.data.manifest.modes || []).find(x => x.id === id) || {}).title || id) + ' (' + Math.round(f.anteil * 100) + ' %)');
+      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') +
+        (fertig.length ? ' · fertig gemeldet: ' + fertig.join(', ') : '') });
+    },
+    /** K3: Ansehen-Modus der freien Modi (mode.review(box, daten, ctx)): Projekte des Kindes, nichts ist änderbar. */
+    reviews(box, pd) {
+      const m = LA.data.manifest, app = LA.app || { modes: {} };
+      for (const meta of (m.modes || []).filter(x => x.free && app.modes[x.id] && app.modes[x.id].review)) {
+        const f = (pd.fertig || {})[meta.id], rb = h('div', { class: 't-review', 'data-mode': meta.id });
+        box.append(h('h3', { text: meta.title }), h('p', { class: 't-mute', text: f ? 'Fertig gemeldet am ' + new Date(f.t * 1000).toLocaleDateString('de-DE') + ' (' + Math.round(f.anteil * 100) + ' %).' : 'Noch nicht fertig gemeldet.' }), rb);
+        const kopie = JSON.parse(JSON.stringify(pd));
+        try {
+          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null,
+            store: LA.store.make(kopie, { readonly: true }), onLeave: () => {} });
+        } catch (e) { rb.append(h('p', { class: 't-warn', text: 'Die Ansicht konnte nicht aufgebaut werden.' })); }
+      }
     },
     /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
     childReport(box, p, pd, readonly) {
@@ -181,6 +196,7 @@
       }
       box.append(h('p', { class: 't-mute', text: 'Einstufung wie in den Diagnosetests: sicher ab 80 % ohne Hilfe (mindestens 10 Aufgaben), teilweise sicher 50–79 %, Förderbedarf unter 50 %. Grundlage sind die letzten 20 Aufgaben je Kompetenz.' }));
 
+      teacher.reviews(box, pd);
       box.append(h('h3', { text: 'Fehlertypen' }));
       const errs = LA.log.errorStats(pd, m);
       if (!errs.length) box.append(h('p', { text: 'Bisher keine Fehler protokolliert.' }));
@@ -252,6 +268,15 @@
     },
 
     /* ---------- Daten: Export, Import, Zurücksetzen ---------- */
+    /** Echt-Test (Auftrag 10, docs/echttest.md): Wie viel Zwischenstand nimmt die Lernplattform an? Schreibt eine Probe in cmi.suspend_data.
+        Danach den Kurs schließen, wieder öffnen und hier die gespeicherte Länge ablesen. Die nächste Runde schreibt wieder den normalen Stand. */
+    scormTest(box) {
+      const out = h('p', { class: 't-mute', role: 'status', text: 'Zurzeit in der Lernplattform gespeichert: ' + LA.scorm.storedLength() + ' Zeichen.' });
+      const probe = n => () => { const r = LA.scorm.probe(n); out.textContent = (r.ok ? 'Geschrieben: ' + n + ' Zeichen. Zurückgelesen: ' + r.back + ' Zeichen.' : 'Die Lernplattform hat ' + n + ' Zeichen abgelehnt (' + r.error + '). Zurückgelesen: ' + r.back + ' Zeichen.') + ' Jetzt den Kurs schließen, wieder öffnen und die Länge hier ablesen.'; };
+      box.append(h('h3', { text: 'Speichertest für die Lernplattform' }),
+        h('p', { text: 'Nur für den Test der Lernplattform (Prüfprotokoll): Schreibt einen Probe-Zwischenstand. Der Lernstand dieses Kindes in der Lernplattform wird dabei überschrieben, die Daten auf dem Gerät bleiben.' }),
+        h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn', text: '3 000 Zeichen schreiben', onclick: probe(3000) }), h('button', { type: 'button', class: 'btn', text: '20 000 Zeichen schreiben', onclick: probe(20000) })), out);
+    },
     tab_daten(box) {
       const P = LA.profiles, m = LA.data.manifest, id = m.id, day = new Date().toISOString().slice(0, 10);
       box.append(h('p', { class: 't-privacy', text: 'Alle Daten bleiben auf diesem Gerät. Die App überträgt nichts ins Netz. Gespeichert werden nur Vorname oder Spitzname, Tiersymbol und Arbeitsergebnisse.' }));
@@ -283,6 +308,7 @@
         h('button', { type: 'button', class: 'btn', text: 'Alles löschen (Profile, Ergebnisse, Einstellungen)', onclick: () =>
           teacher.confirm('Wirklich alles löschen?', 'Alle Profile, Ergebnisse und Einstellungen dieser App werden auf diesem Gerät gelöscht.', 'Alles löschen', () => {
             teacher.children().forEach(p => P.resetData(p.id)); LA.storage.remove('profiles'); P.load(); teacher.show('daten'); }) })));
+      if (LA.scorm.active) teacher.scormTest(box);
       const cr = LA.shell.creditsNode();
       if (cr) box.append(h('h3', { text: 'Bildnachweis' }), cr);
       box.append(h('p', { class: 't-mute', text: 'Version: ' + (LA.data.build.version || '') + ' · gebaut am ' + (LA.data.build.date || '') + (LA.data.build.scorm ? ' · SCORM-Paket' + (LA.scorm.active ? ' (mit Lernplattform verbunden)' : ' (keine Lernplattform gefunden, Speicherung lokal)') : '') }));

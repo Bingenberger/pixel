@@ -97,8 +97,26 @@
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
+      const modeId = (extra && extra.mode && extra.mode.id) || (shell.round && shell.round.modeId) || null;
       return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
-        level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn) }, extra);
+        level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn),
+        store: shell.store(), done: opts => shell.done(modeId, opts) }, extra);
+    },
+    /** K1: Projektspeicher des aktiven Kindes (core/store.js); Warnung und „voll“ einmal je Sitzung bzw. jedes Mal als Hinweis. */
+    store() {
+      const s = shell.session;
+      if (!s) return null;
+      return LA.store.make(s.pdata, { save: () => shell.save(),
+        onWarn: () => { if (!s.storeWarned) { s.storeWarned = true; shell.toast(t('store.warn')); } },
+        onFull: () => shell.toast(t('store.voll')) });
+    },
+    /** K2: Fertig-Meldung (LearningView, SCORM, Elternfenster); opts: { anteil } von 0 bis 1 */
+    done(modeId, opts) {
+      const s = shell.session;
+      if (!s || !modeId) return null;
+      const r = LA.store.done({ pdata: s.pdata, modeId, lp: s.lp, manifest: shell.manifest, anteil: (opts || {}).anteil });
+      shell.save();
+      return r;
     },
 
     /* ---------- Kopfzeile ---------- */
@@ -398,6 +416,10 @@
       shell.setScreen('free', h('section', { class: 'screen tool' }, box), leave ? { back: leave } : {});
       shell.coach = null;
       mode.free(box, shell.ctx({ level, mode: meta }));
+      if (meta.projekte && LA.scorm.active && !s.pdata.scormHinweis) {                 // K4: Projekte liegen im SCORM-Paket nur auf dem Gerät
+        s.pdata.scormHinweis = 1; shell.save();
+        shell.dialog({ title: t('store.scorm.titel'), text: t('store.scorm'), actions: [{ label: t('store.scorm.ok'), primary: true, esc: true }] });
+      }
     },
 
     /** F-Profil: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */

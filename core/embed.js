@@ -34,6 +34,13 @@
       return { type: 'ggs-lernapp-result', version: 1, app: summary.app, mode: summary.mode, level: summary.level,
         correct: summary.correct, total: summary.total, withHelp: summary.withHelp, errors: summary.errors, durationMs: summary.durationMs };
     },
+    /** K2: Fertig-Meldung eines freien Modus */
+    postDone(app, mode, anteil) {
+      const msg = { type: 'ggs-lernapp-done', version: 1, app, mode, anteil };
+      embed.lastMessage = msg;
+      if (!embed.inFrame) return false;
+      try { g.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+    },
     post(summary) {
       const msg = embed.message(summary);
       embed.lastMessage = msg;

@@ -17,6 +17,7 @@
   }
 
   const scorm = {
+    MAX_SUSPEND,
     active: false,
     api: null,
     count: 0,
@@ -99,6 +100,27 @@
       scorm.set('cmi.core.score.raw', Math.round(summary.pct * 100));
       const need = (LA.preset && LA.preset.active && LA.preset.active.abschluss) || 1;           // Kursbaukasten: abgeschlossen nach n Runden
       scorm.set('cmi.core.lesson_status', (pdata.rounds || 0) >= need ? 'completed' : 'incomplete');
+      scorm.saveState(pdata, lp, manifest);
+    },
+    storedLength() { return scorm.active ? scorm.get('cmi.suspend_data').length : 0; },
+    /** Echt-Test (Auftrag 10): Probe genau n Zeichen lang in cmi.suspend_data; { ok, error, back } – back = Länge beim Zurücklesen. */
+    probe(n) {
+      if (!scorm.active) return { ok: false, error: 'keine Lernplattform', back: 0 };
+      const leer = JSON.stringify({ v: 1, probe: '' }).length;
+      const s = JSON.stringify({ v: 1, probe: 'x'.repeat(Math.max(0, n - leer)) });
+      const ok = scorm.set('cmi.suspend_data', s);
+      let error = '';
+      if (!ok) { try { error = String(scorm.api.LMSGetLastError()) + ' ' + String(scorm.api.LMSGetErrorString(scorm.api.LMSGetLastError())); } catch (e) { error = '?'; } }
+      scorm.commit();
+      return { ok, error: error.trim(), back: scorm.get('cmi.suspend_data').length };
+    },
+    /** K2: Fertig-Meldung eines freien Modus – abgeschlossen, Punkte = Anteil (Projekte bleiben im Gerätespeicher, K4). */
+    done(anteil, pdata, lp, manifest) {
+      if (!scorm.active) return;
+      scorm.set('cmi.core.score.min', 0);
+      scorm.set('cmi.core.score.max', 100);
+      scorm.set('cmi.core.score.raw', Math.round(anteil * 100));
+      scorm.set('cmi.core.lesson_status', 'completed');
       scorm.saveState(pdata, lp, manifest);
     },
     finish() {

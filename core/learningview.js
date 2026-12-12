@@ -81,7 +81,7 @@
       if (!o || o.version !== 1 || o.app !== appId || !o.pdata || typeof o.pdata !== 'object') return null;
       const pd = Object.assign(LA.profiles.freshData(), o.pdata);
       if (!Array.isArray(pd.log)) pd.log = [];
-      for (const k of ['cur', 'agg', 'upReady']) if (!pd[k] || typeof pd[k] !== 'object') pd[k] = {};
+      for (const k of ['cur', 'agg', 'upReady', 'app']) if (!pd[k] || typeof pd[k] !== 'object') pd[k] = {};
       return { lp: LPS.includes(o.lp) ? o.lp : null, pdata: pd };
     },
     load(cb, timeoutMs) {
