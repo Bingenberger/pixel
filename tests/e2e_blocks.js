@@ -329,6 +329,19 @@ async function run(browser, name, tmp) {
     eq(await touch.locator('.bl-ereignis').getAttribute('aria-label'), 'Wenn Start gedrückt', 'Startkarte benannt');
     const g = await touch.locator('.bl-programm .bl-block').first().boundingBox();
     ok(g.width >= 48 && g.height >= 48, 'Karte groß genug zum Tippen');
+    // Klammer als Karte: die Stelle am Ende des Schleifeninhalts liegt ganz in der Klammer (nicht unter der Stelle hinter der Klammer)
+    await starte(touch, { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: [{ b: 'wiederhole', n: 3, tue: [{ b: 'gehe', n: 1 }] }] }] }, { layout: 'streifen', palette: SICHT.concat(['wiederhole']), karten: true });
+    await touch.tap('.bl-vorlage[data-v="1"]');
+    const frei = await touch.evaluate(() => [...document.querySelectorAll('.bl-programm .bl-stelle')].every(st => {
+      const r = st.getBoundingClientRect();
+      return [.15, .5, .85].every(f => document.elementFromPoint(r.left + r.width * f, r.top + r.height / 2) === st);
+    }));
+    ok(frei, 'jede Einfügestelle ganz antippbar (auch am Ende des Schleifeninhalts)');
+    await touch.tap('.bl-innen .bl-stelle >> nth=1');
+    eq((await prog(touch)).skripte[0].tue, [{ b: 'wiederhole', n: 3, tue: [{ b: 'gehe', n: 1 }, { b: 'drehe', r: 'links' }] }], 'am Ende des Schleifeninhalts eingefügt');
+    await starte(touch, null, { layout: 'streifen', palette: SICHT, karten: true });
+    await touch.tap('.bl-vorlage[data-v="1"]'); await touch.tap(letzteStelle);
+    await touch.tap('.bl-vorlage[data-v="0"]'); await touch.tap(letzteStelle);
     await touch.click('.bl-vorlesen');
     eq(await touch.evaluate(() => ED.gelesen), 'Wenn Start gedrückt: drehe dich nach links. gehe 1 Schritt.', 'Vorlesen liest den Wortlaut');
     // langes Programm in schmalem Streifen: eine Zeile, die seitlich rollt; Leuchten und Markierung rollen ins Bild
