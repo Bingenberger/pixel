@@ -136,3 +136,13 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .bl-eingabe{ flex:1; min-width:0; min-height:52px; padding:.2rem .6rem; border:2px solid #8a9399; border-radius:.5rem; font-size:1.1rem; }
 .bl-np .numpad{ width:100%; }
 @media (prefers-reduced-motion: reduce){ .bl *, .bl-zieh{ transition:none !important; animation:none !important; } .bl-knopf.bl-weg.is-vorschau{ transform:none; } }
+
+/* Palette nach Kategorie (Option kategorien, Studio): Reiter zeigen Farbe, Symbol und Form, der Name steht darunter */
+.bl-reiter{ display:flex; flex-wrap:wrap; gap:.35rem; width:100%; }
+.bl-reiter-k{ width:52px; height:52px; display:grid; place-items:center; padding:0; border:3px solid transparent; border-radius:.7rem; background:var(--k); color:var(--kt); cursor:pointer; }
+.bl-reiter-k[data-form="pille"]{ border-radius:26px; }
+.bl-reiter-k[data-form="klammer"]{ border-radius:.7rem .2rem .2rem .7rem; }
+.bl-reiter-k svg{ width:28px; height:28px; }
+.bl-reiter-k[aria-pressed="true"]{ border-color:var(--ink,#2f3437); box-shadow:0 0 0 3px #fff inset; }
+.bl-kat-name{ margin:0; width:100%; font-weight:700; }
+.bl-vorlage[hidden]{ display:none; }

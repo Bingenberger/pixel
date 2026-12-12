@@ -15,6 +15,8 @@
          readonly, bedingungen ([bed]), onChange(programm),
          karten (nur Streifen: Befehlskarten wie im Heft – Symbol und Werte, ohne Wörter, in einer Zeile; werden schmaler, bis alles passt (schmal: nur Symbol), sonst rollt die Zeile; Werte gelegter Blöcke fest; Wortlaut in aria-label/title),
          zahlen (mit karten: Zahlen gelegter Karten bleiben änderbar, Richtungen fest; schmale Karten zeigen Symbol und Zahl),
+         kategorien (Palette nach Kategorie: Reiter mit Farbe, Symbol und Form; sichtbar sind nur die Blöcke einer Kategorie),
+         ortWahl(alt, fertig) („gehe zu“: statt Ziffernblock wählt die App das Feld, z. B. durch Antippen der Bühne; fertig({ x, y }) oder fertig(null)),
          onTippe(pfad) (mit readonly: Block antippen oder Eingabetaste meldet seinen Pfad, z. B. „Zeige den Befehl, der nicht stimmt“)
    Lückenprogramm: Die Blöcke an den Pfaden in "luecken" werden zu leeren Lücken; alle anderen Blöcke sind fest, auch ihre Werte.
    Texte der Blöcke stehen in core/texts.json unter "bl.*" (Platzhalter {feld}, Einzahl/Mehrzahl {n:Schritt|Schritte}). */
@@ -486,6 +488,7 @@
     }
     baueP() {
       this.pal.replaceChildren();
+      const kats = {};
       (this.o.palette || []).forEach((x, i) => {
         const b = vorlage(x);
         if (!b) return;
@@ -495,7 +498,28 @@
         Object.assign(el.dataset, { v: i, key: 'v:' + i });
         el.setAttribute('role', 'button'); el.tabIndex = -1;
         this.pal.append(el);
+        if (!kats[el.dataset.kat]) kats[el.dataset.kat] = b;
       });
+      // Palette nach Kategorie (Studio): Reiter mit Farbe, Symbol und Form, darunter nur die Blöcke der gewählten Kategorie
+      const liste = Object.keys(kats);
+      if (!this.o.kategorien || liste.length < 2) return;
+      if (!liste.includes(this.katAktiv)) this.katAktiv = liste[0];
+      const reiter = h('div', { class: 'bl-reiter', role: 'group', 'aria-label': t('bl.kategorien') });
+      for (const k of liste) {
+        const K = KATEGORIEN[k] || {};
+        const r = h('button', { type: 'button', class: 'bl-reiter-k', 'data-kat': k, 'data-form': K.form || 'kante', 'aria-label': t('bl.kat.' + k), title: t('bl.kat.' + k),
+          style: K.farbe ? `--k:${K.farbe};--kt:${K.tinte}` : null, html: symbol(kats[k]) });
+        r.addEventListener('click', e => { e.stopPropagation(); this.katAktiv = k; this.zeigeKat(); });
+        reiter.append(r);
+      }
+      this.katName = h('p', { class: 'bl-kat-name' });
+      this.pal.prepend(reiter, this.katName);
+      this.zeigeKat();
+    }
+    zeigeKat() {
+      for (const v of this.pal.querySelectorAll('.bl-vorlage')) v.hidden = v.dataset.kat !== this.katAktiv;
+      for (const r of this.pal.querySelectorAll('.bl-reiter-k')) r.setAttribute('aria-pressed', r.dataset.kat === this.katAktiv ? 'true' : 'false');
+      if (this.katName) this.katName.textContent = t('bl.kat.' + this.katAktiv);
     }
     render() {
       const m = this.m, frei = !this.o.readonly;
@@ -589,7 +613,7 @@
     /* --- Tastatur-Marke (roving tabindex) --- */
     stopps() {
       const sel = '.bl-vorlage, .bl-programm .bl-block, .bl-programm button.bl-feld, .bl-luecke' + (this.hand ? ', .bl-stelle' : '');
-      return [...this.el.querySelectorAll(sel)].filter(e => !e.closest('.is-gehalten .bl-innen') && !(e.classList.contains('bl-stelle') && e.closest('.is-gehalten')));
+      return [...this.el.querySelectorAll(sel)].filter(e => !e.hidden && !e.closest('.is-gehalten .bl-innen') && !(e.classList.contains('bl-stelle') && e.closest('.is-gehalten')));
     }
     roving() {
       const st = this.stopps();
@@ -888,6 +912,14 @@
       const def = P().BLOECKE[b.b].felder[feld], v = b[feld], zurueck = btn.dataset.key;
       const setze = w => { zu(); if (this.m.setze(pfad, feld, w)) this.geaendert(zurueck); else this.setzeMarke(zurueck, true); };
       let zu;
+      if (b.b === 'gehezu' && this.o.ortWahl) {                 // Ziel auf der Bühne antippen (Studio); Abbrechen lässt die Werte
+        this.o.ortWahl({ x: b.x, y: b.y }, ort => {
+          if (!ort) return this.setzeMarke(zurueck, true);
+          const a = this.m.setze(pfad, 'x', ort.x), c = this.m.setze(pfad, 'y', ort.y);
+          if (a || c) this.geaendert(zurueck); else this.setzeMarke(zurueck, true);
+        });
+        return;
+      }
       if (def.art === 'wert') {
         const box = h('div', { class: 'bl-np' });
         zu = this.dialog(t('bl.f.zahl', { von: Math.max(def.von, 0), bis: def.bis }), box, zurueck);
