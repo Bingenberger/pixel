@@ -1,0 +1,13 @@
+{
+ "app": "s1",
+ "version": "1.0",
+ "kinder": [
+  "pmxll3jpkit",
+  "pmxll3jpkck"
+ ],
+ "speicher": {
+  "ggs-coding:v1:s1:pmxll3jpkck": "{\"v\":1,\"cur\":{\"studio\":1},\"stars\":0,\"rounds\":0,\"log\":[],\"agg\":{},\"upReady\":{},\"app\":{\"p:1\":{\"v\":1,\"titel\":\"Hallo, Pixel!\",\"stufe\":1,\"szenen\":[{\"name\":\"Szene 1\",\"hintergrund\":\"wiese\"}],\"figuren\":[{\"id\":\"f1\",\"art\":\"bild\",\"bild\":\"pixel\",\"start\":{\"x\":3,\"y\":6,\"r\":\"rechts\"},\"programm\":{\"v\":1,\"skripte\":[{\"wenn\":{\"typ\":\"start\"},\"tue\":[{\"b\":\"sage\",\"text\":\"Hallo!\"},{\"b\":\"gehe\",\"n\":4},{\"b\":\"sage\",\"text\":\"Ich bin da!\"}]}]}}],\"zaehler\":[],\"karte\":{\"id\":\"s1a\",\"erledigt\":[]}},\"studio\":{\"liste\":[\"1\"],\"karten\":{},\"n\":2,\"gelaufen\":{}}},\"lastMode\":\"studio\"}",
+  "ggs-coding:v1:s1:pmxll3jpkit": "{\"v\":1,\"cur\":{\"studio\":1},\"stars\":0,\"rounds\":0,\"log\":[],\"agg\":{},\"upReady\":{},\"app\":{\"p:1\":{\"v\":1,\"titel\":\"Hallo, Pixel!\",\"stufe\":1,\"szenen\":[{\"name\":\"Szene 1\",\"hintergrund\":\"wiese\"}],\"figuren\":[{\"id\":\"f1\",\"art\":\"bild\",\"bild\":\"pixel\",\"start\":{\"x\":3,\"y\":6,\"r\":\"rechts\"},\"programm\":{\"v\":1,\"skripte\":[{\"wenn\":{\"typ\":\"start\"},\"tue\":[{\"b\":\"sage\",\"text\":\"Hallo!\"},{\"b\":\"gehe\",\"n\":4},{\"b\":\"sage\",\"text\":\"Ich bin da!\"}]}]}}],\"zaehler\":[],\"karte\":{\"id\":\"s1a\",\"erledigt\":[]}},\"studio\":{\"liste\":[\"1\"],\"karten\":{},\"n\":2,\"gelaufen\":{}}},\"lastMode\":\"studio\"}",
+  "ggs-coding:v1:s1:profiles": "{\"v\":1,\"profiles\":[{\"id\":\"pmxll3jpkit\",\"name\":\"Ada\",\"animal\":\"katze\",\"lp\":\"S\",\"locked\":[],\"klasse\":3},{\"id\":\"pmxll3jpkck\",\"name\":\"Ben\",\"animal\":\"hund\",\"lp\":\"F\",\"locked\":[],\"klasse\":2}],\"settings\":{\"roundF\":5,\"roundS\":8,\"roundFuchs\":6,\"speech\":true,\"autoSpeakF\":true,\"sound\":false,\"numpadSide\":\"right\",\"timedModes\":true,\"fConfirmLevelUp\":false,\"modesOff\":[],\"noreadK1\":true,\"recordings\":false,\"guestKlasse\":null,\"guestNoread\":null,\"app\":{\"blockStufe\":0,\"freigabe\":1,\"karte\":\"\",\"startprojekt\":\"\",\"auftrag\":\"\",\"maxFiguren\":8}},\"guestLp\":\"S\",\"last\":\"pmxll3jpkck\"}"
+ }
+}
