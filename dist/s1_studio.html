@@ -3771,7 +3771,7 @@ var LA_DATA = {
         check('Kinder der Klasse 1 automatisch im Nichtleser-Modus (alles wird vorgelesen, Knöpfe mit Symbolen; je Kind im Reiter „Kinder“ änderbar)', () => s.noreadK1, v => { s.noreadK1 = v; }),
         check('Sprachaufnahmen für Begründungen erlauben (bleiben auf diesem Gerät, werden nicht exportiert)', () => s.recordings, v => { s.recordings = v; }),
         check('Töne an (im Klassenraum besser aus; kein Ton bei falschen Antworten)', () => s.sound, v => { s.sound = v; }),
-        LA.speech.available ? null : h('p', { class: 't-mute', text: 'Die Vorlese-Knöpfe sind ausgeblendet, solange keine deutsche Stimme da ist.' }));
+        ...(LA.speech.available ? [] : [h('p', { class: 't-mute', text: 'Die Vorlese-Knöpfe sind ausgeblendet, solange keine deutsche Stimme da ist.' })]));
       teacher.voiceWarning(box, true);
       box.append(h('h3', { text: 'Bedienung' }), h('div', { class: 't-row' }, h('span', { text: 'Ziffernblock:' }),
         teacher.select([['right', 'rechts'], ['left', 'links (für Linkshänder)']], s.numpadSide, v => { s.numpadSide = v; save(); }, 'Seite des Ziffernblocks')));

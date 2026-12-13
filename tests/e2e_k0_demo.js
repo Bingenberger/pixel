@@ -309,6 +309,28 @@ async function run(browser, name, tmp) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
+  section('Einstellungen mit deutscher Stimme (wie auf Schulgeräten)');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await ctx.addInitScript(() => {
+    if (!window.speechSynthesis) return;
+    const v = { lang: 'de-DE', name: 'Deutsch', localService: true, default: true, voiceURI: 'de-DE' };
+    speechSynthesis.getVoices = () => [v];
+    speechSynthesis.speak = () => {};
+  });
+  await page.goto(URL0);
+  await openTeacher(page);
+  await tab(page, 'Einstellungen');
+  const leer = await page.evaluate(() => {
+    const w = document.createTreeWalker(document.querySelector('.t-panel'), NodeFilter.SHOW_TEXT);
+    const f = []; for (let n; (n = w.nextNode());) if (/^\s*(null|undefined)\s*$/.test(n.data)) f.push(n.parentElement.className || n.parentElement.tagName);
+    return f;
+  });
+  eq(leer, [], 'Einstellungen zeigen kein „null“ oder „undefined“');
+  ok(!(await page.locator('.t-voice').count()), 'mit deutscher Stimme kein Stimmen-Hinweis');
+  await closeTeacher(page);
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
   section('URL-Parameter: profil, modus, stufe, runde, embed, lock, seed');
   ctx = await newContext(browser); page = await newPage(ctx);
   const q = '?profil=F&modus=befehl&stufe=3&runde=3&embed=1&lock=1&seed=klasse2a';
