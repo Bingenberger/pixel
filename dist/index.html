@@ -211,6 +211,8 @@ details li small{ color:var(--mute); }
 .hb-body .std-tbl{ width:100%; border-collapse:collapse; font-size:.92rem; margin:.5rem 0 1rem; }
 .hb-body .std-tbl th, .hb-body .std-tbl td{ padding:.35rem .45rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
 .hb-body .std-tbl .std-code{ font-weight:700; white-space:nowrap; }
+.hb-body h4{ font-size:1rem; margin:1rem 0 .3rem; }
+.hb-body .hb-tbl td:empty{ height:1.8rem; }
 .btn.link-open{ grid-column:1 / -1; }
 .btn .ico-svg svg, .btn > svg{ width:1.1em; height:1.1em; }
 
@@ -611,7 +613,7 @@ const DATA = {
    "present": true,
    "size": 556664,
    "hefte": [
-    "Heft 1 „Abläufe im Alltag“"
+    "Heft 1 S. 4–9 „Abläufe im Alltag“"
    ],
    "standards": [
     "GI-I2-K2",
@@ -743,7 +745,7 @@ const DATA = {
    ],
    "scorm": "scorm/a1_alltag_scorm.zip",
    "scormSize": 202438,
-   "shot": null,
+   "shot": "vorschau/a1_alltag.jpg",
    "partner": true,
    "modes": [
     {
@@ -765,7 +767,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Ein Ablauf besteht aus Schritten, und die Reihenfolge ist wichtig. Ein Computer macht genau, was in der Anleitung steht – nicht mehr und nicht weniger, und er errät nichts. Die App bleibt ganz im Alltag (Modul 0, Klasse 2 bis 4): Zähne putzen, Kakao machen, sich anziehen, ein Geschenk einpacken. Danach legt das Kind nach einer Anleitung ein Bild aus Formen und schreibt selbst eine Anleitung, die Pixel genau befolgen kann (D1: Spiel im Raum und Heft zuerst).<\/p>",
-    "unterricht": "<p>Beginnt im Raum: Ein Kind spielt den Roboter und macht nur, was gesagt wird („Nimm den Becher.“ – „Welchen?“). Ordnet Bildkarten an der Tafel. Danach die App in dieser Reihenfolge (D2): „Bilder ordnen“ und „Anleitung befolgen“ (Phase 1), „Welcher Schritt fehlt?“ (Phase 2), „Zu zweit: eine genaue Anleitung schreiben“ (Phase 4).<\/p>\n<p>Geprüft wird das Ergebnis (D7): Jede Reihenfolge, die im Alltag funktioniert, ist richtig. Socken und Hose dürfen in beliebiger Reihenfolge angezogen werden, aber die Schuhe kommen danach. Beim Schreiben ist jede Anleitung richtig, mit der Pixel genau das Bild legt, ob mit „oben links“ oder mit „rechts daneben“. Fehler sind Lerngegenstand (D5): Pixel führt die Anleitung Satz für Satz sichtbar aus und bleibt stehen, wo ein Satz ungenau ist („daneben – rechts oder links?“).<\/p>\n<p>Heftbezug: Heft 1, Modul 0 „Abläufe ordnen, Anleitungen schreiben“. Die Seitenzahlen folgen mit den Heften (Auftrag 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: richtige Schritte in falscher Reihenfolge (REIHENFOLGE), einen Schritt übersehen oder in der Anleitung vergessen (BEFEHL_FEHLT), und die Erwartung, der Computer wisse schon, was gemeint ist (COMPUTER_VERSTEHT: „Lege es daneben.“, ein Teil, das gar nicht in der Anleitung steht).<\/p>\n<p>Bilder: Die Bildkarten zeigen Bild und Text des Schritts. Die Bilder stammen von symbole.urff.app (CC BY 4.0, Nachweis über ⓘ im Startbildschirm).<\/p>",
+    "unterricht": "<p>Beginnt im Raum: Ein Kind spielt den Roboter und macht nur, was gesagt wird („Nimm den Becher.“ – „Welchen?“). Ordnet Bildkarten an der Tafel. Danach die App in dieser Reihenfolge (D2): „Bilder ordnen“ und „Anleitung befolgen“ (Phase 1), „Welcher Schritt fehlt?“ (Phase 2), „Zu zweit: eine genaue Anleitung schreiben“ (Phase 4).<\/p>\n<p>Geprüft wird das Ergebnis (D7): Jede Reihenfolge, die im Alltag funktioniert, ist richtig. Socken und Hose dürfen in beliebiger Reihenfolge angezogen werden, aber die Schuhe kommen danach. Beim Schreiben ist jede Anleitung richtig, mit der Pixel genau das Bild legt, ob mit „oben links“ oder mit „rechts daneben“. Fehler sind Lerngegenstand (D5): Pixel führt die Anleitung Satz für Satz sichtbar aus und bleibt stehen, wo ein Satz ungenau ist („daneben – rechts oder links?“).<\/p>\n<p>Heftbezug: Heft 1, Modul 0 „Abläufe im Alltag“, S. 4–9: Roboter-Frühstück im Raum (S. 4), Abläufe ordnen (S. 5–6), Am Tablet (S. 7), Knobelseite (S. 8), Rückblick (S. 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: richtige Schritte in falscher Reihenfolge (REIHENFOLGE), einen Schritt übersehen oder in der Anleitung vergessen (BEFEHL_FEHLT), und die Erwartung, der Computer wisse schon, was gemeint ist (COMPUTER_VERSTEHT: „Lege es daneben.“, ein Teil, das gar nicht in der Anleitung steht).<\/p>\n<p>Bilder: Die Bildkarten zeigen Bild und Text des Schritts. Die Bilder stammen von symbole.urff.app (CC BY 4.0, Nachweis über ⓘ im Startbildschirm).<\/p>",
     "stufen": [
      "1 Kurze Abläufe (3 Schritte), Legebild in einer Reihe",
      "2 4 Schritte, Legebild 3 × 3 mit Ortsangaben",
@@ -777,7 +779,7 @@ const DATA = {
      "GI-P5 Darstellen und Interpretieren",
      "MKR-6.2 Algorithmen erkennen"
     ],
-    "page": null,
+    "page": 14,
     "modes": [
      {
       "id": "ordnen",
@@ -788,7 +790,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bilder eines Ablaufs ordnen (Phase 1). Die Karten liegen gemischt im Vorrat. Das Kind tippt sie der Reihe nach an, sie wandern auf die Plätze 1, 2, 3 …; Antippen auf einem Platz legt eine Karte zurück. Stufe 1 und 2 haben genau eine richtige Reihenfolge, ab Stufe 3 sind manchmal zwei Schritte vertauschbar (beide Reihenfolgen sind richtig). Hilfe 1 markiert die erste Stelle, ab der es nicht mehr stimmt, und zeigt, was bis dahin richtig ist. Hilfe 2 legt eine richtige Reihenfolge.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/a1_alltag_ordnen.jpg",
       "start": "a1_alltag.html?modus=ordnen"
      },
      {
@@ -800,7 +802,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Anleitung befolgen (Phase 1): „Du bist der Computer.“ Das Kind legt Formen (roter Kreis, blaues Quadrat, gelbes Dreieck, grüner Stern, lila Herz, orange Raute) nach einer Anleitung auf ein Brett: Teil antippen, dann Feld. Stufe 1: eine Reihe mit drei Feldern, Stufe 2: 3 × 3 Felder mit festen Ortsangaben („oben links“), Stufe 3: dazu „rechts daneben, links daneben, darüber, darunter“ (vom zuletzt gelegten Teil aus), Stufe 4: auch „unter das blaue Quadrat“. Ab Stufe 2 liegt ein Teil mehr bereit, als gebraucht wird. Hilfe 1 markiert den ersten Satz, der nicht befolgt wurde (oder das Teil, das nicht in der Anleitung steht). Hilfe 2 legt das Bild Satz für Satz.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/a1_alltag_befolgen.jpg",
       "start": "a1_alltag.html?modus=befolgen"
      },
      {
@@ -812,7 +814,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Welcher Schritt fehlt? (Phase 2). Stufe 1 und 2: Die Lücke ist zu sehen, das Kind wählt die passende Karte. Stufe 3 und 4: ohne Lücke – das Kind wählt die Karte und tippt die Stelle an, an die sie gehört; jede Stelle, an der der Ablauf stimmt, ist richtig. Die anderen Karten stammen aus anderen Abläufen, im Lernweg Forscher ist auch ein Schritt dabei, der schon da ist. Hilfe 1 markiert die Nachbarn der Lücke bzw. die Stelle. Hilfe 2 zeigt den fehlenden Schritt.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/a1_alltag_fehlt.jpg",
       "start": "a1_alltag.html?modus=fehlt"
      },
      {
@@ -825,7 +827,7 @@ const DATA = {
        "zu zweit"
       ],
       "html": "<p>Zu zweit eine genaue Anleitung schreiben (Phase 4, D11). Oben links steht das Bild, das entstehen soll. Ein Kind setzt die Sätze aus Bausteinen zusammen (Teil antippen, dann Ortsangabe), das andere prüft mit dem Finger auf dem Bild mit; nach jeder Aufgabe tauschen die Rollen. „Ausprobieren“: Pixel legt auf dem eigenen Brett genau, was dasteht, Satz für Satz. Bei ungenauen Bausteinen („daneben“, „oben“) bleibt Pixel stehen und sagt, warum. Ab Stufe 3 gibt es „rechts daneben, darüber …“ (vom zuletzt gelegten Teil aus) – dann kommt es auf die Reihenfolge der Sätze an. Hilfe 1 lässt Pixel bis zum ersten falschen Satz legen und markiert ihn. Hilfe 2 zeigt eine Anleitung und führt sie vor.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/a1_alltag_anleitung.jpg",
       "start": "a1_alltag.html?modus=anleitung"
      }
     ]
@@ -846,7 +848,7 @@ const DATA = {
    "present": true,
    "size": 490765,
    "hefte": [
-    "Heft 1 „Befehl und Reihenfolge“"
+    "Heft 1 S. 10–16 „Befehl und Reihenfolge“"
    ],
    "standards": [
     "GI-I2-K2",
@@ -1044,7 +1046,7 @@ const DATA = {
    "requiredSettings": [],
    "scorm": "scorm/r1_wege_scorm.zip",
    "scormSize": 157258,
-   "shot": null,
+   "shot": "vorschau/r1_wege.jpg",
    "partner": true,
    "modes": [
     {
@@ -1074,7 +1076,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Ein Programm ist eine Folge von Befehlen, und die Reihenfolge entscheidet, wo Pixel ankommt. Die App greift das Roboterspiel und die Wege im Raster aus dem Heft auf (D1): dieselben Pfeilkarten, dasselbe Raster, gezählt ab 1 von links unten. Erst stehen die Befehle in der Draufsicht (nach oben, unten, links, rechts), ab Stufe 3 aus Sicht von Pixel (vor, links drehen, rechts drehen; D8). Die Blickrichtung von Pixel ist immer zu sehen: Kopf und Fühler zeigen nach vorn.<\/p>",
-    "unterricht": "<p>Arbeitet zuerst im Raum und im Heft: Ein Kind ist der Roboter, eines legt die Befehlskarten, eines prüft (Rollenkarten). Danach die App in dieser Reihenfolge (D2): „Wo kommt Pixel an?“ (vorhersagen), „Welches Programm passt zum Weg?“ (untersuchen), dann „Programm legen“ und „Sammle alles ein“ (bauen). Geprüft wird immer, ob Pixel ankommt, nicht der Wortlaut: Jedes Programm, das zum Ziel führt, ist richtig (D7). Kürzere Programme sind die Forscheraufgabe „Kürzester Weg“.<\/p>\n<p>Beim Bauen läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, und Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl, das Tempo ist einstellbar. Fehler sind Lerngegenstand (D5): Hilfe 1 lässt das Programm Schritt für Schritt bis zu der Stelle laufen, an der Pixel nicht mehr näher zum Ziel kommt oder an eine Wand stößt, und markiert diesen Befehl. Hilfe 2 legt eine Lösung und führt sie vor.<\/p>\n<p>Heftbezug: Heft 1, Modul 1 „Befehl und Reihenfolge“ (Roboterspiel, Wege im Raster). Die Seitenzahlen folgen mit den Heften (Auftrag 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: links und rechts aus eigener Sicht statt aus Sicht von Pixel (vor allem, wenn Pixel nach unten schaut, also zum Kind), Drehrichtung vertauscht, Drehen als Schritt gedeutet, ein Schritt zu viel oder zu wenig (Startfeld mitgezählt), richtige Befehle in falscher Reihenfolge.<\/p>",
+    "unterricht": "<p>Arbeitet zuerst im Raum und im Heft: Ein Kind ist der Roboter, eines legt die Befehlskarten, eines prüft (Rollenkarten). Danach die App in dieser Reihenfolge (D2): „Wo kommt Pixel an?“ (vorhersagen), „Welches Programm passt zum Weg?“ (untersuchen), dann „Programm legen“ und „Sammle alles ein“ (bauen). Geprüft wird immer, ob Pixel ankommt, nicht der Wortlaut: Jedes Programm, das zum Ziel führt, ist richtig (D7). Kürzere Programme sind die Forscheraufgabe „Kürzester Weg“.<\/p>\n<p>Beim Bauen läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, und Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl, das Tempo ist einstellbar. Fehler sind Lerngegenstand (D5): Hilfe 1 lässt das Programm Schritt für Schritt bis zu der Stelle laufen, an der Pixel nicht mehr näher zum Ziel kommt oder an eine Wand stößt, und markiert diesen Befehl. Hilfe 2 legt eine Lösung und führt sie vor.<\/p>\n<p>Heftbezug: Heft 1, Modul 1 „Befehl und Reihenfolge“, S. 10–16: Roboterspiel (S. 10), Wege im Raster (S. 11–13), Am Tablet (S. 14), Knobelseite (S. 15), Rückblick (S. 16).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: links und rechts aus eigener Sicht statt aus Sicht von Pixel (vor allem, wenn Pixel nach unten schaut, also zum Kind), Drehrichtung vertauscht, Drehen als Schritt gedeutet, ein Schritt zu viel oder zu wenig (Startfeld mitgezählt), richtige Befehle in falscher Reihenfolge.<\/p>",
     "stufen": [
      "1 Pfeile, bis 4 Befehle",
      "2 Pfeile, bis 8 Befehle, mit Wänden",
@@ -1087,7 +1089,7 @@ const DATA = {
      "MKR-6.3 Modellieren und Programmieren",
      "LP-M-WEG Nach einem Wegeplan im Raum orientieren"
     ],
-    "page": null,
+    "page": 16,
     "modes": [
      {
       "id": "ankommen",
@@ -1098,7 +1100,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Das Kind liest ein fertiges Programm und tippt auf das Feld, auf dem Pixel ankommt. Ohne Ziel auf dem Spielfeld: Das Programm muss gelesen werden. Falsche Felder werden einer Fehlvorstellung zugeordnet, wenn sie genau dort liegen, wo Pixel mit dieser Fehlvorstellung ankäme. Hilfe 1 lässt Pixel die erste Hälfte des Programms gehen.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_ankommen.jpg",
       "start": "r1_wege.html?modus=ankommen"
      },
      {
@@ -1110,7 +1112,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Ein Weg ist eingezeichnet; das Kind wählt das Programm, mit dem Pixel genau diesen Weg geht. Die falschen Karten sind gezielt gebaut: links und rechts vertauscht, aus der eigenen Sicht gedreht, Drehen als Schritt, ein Schritt mehr oder weniger, vertauschte Reihenfolge. Hilfe 1 nummeriert die Schritte auf dem Weg und zeigt in Stufe 3 und 4, was für Pixel links und rechts ist.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_welches.jpg",
       "start": "r1_wege.html?modus=welches"
      },
      {
@@ -1122,7 +1124,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Pixel will zum Stern. Das Kind legt Befehlskarten (Antippen oder Ziehen) und startet das Programm. In Stufe 2 stehen Wände im Weg.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_legen.jpg",
       "start": "r1_wege.html?modus=legen"
      },
      {
@@ -1134,7 +1136,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Auf dem Weg liegen Blätter, Beeren und Münzen; Pixel sammelt sie ein, wenn es auf das Feld kommt. Das Ziel ist erst erreicht, wenn alles eingesammelt ist.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_sammeln.jpg",
       "start": "r1_wege.html?modus=sammeln"
      },
      {
@@ -1146,7 +1148,7 @@ const DATA = {
        "nur Forscher"
       ],
       "html": "<p>Bauen, Forscheraufgabe (Phase 4, nur Lernweg Forscher). Pixel soll mit möglichst wenigen Blöcken zum Stern; die Aufgabe nennt die kleinste Zahl. Ein Programm, das ankommt, aber länger ist, gilt hier noch nicht als gelöst. Hilfe 1 zeigt den ersten Umweg.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_kurz.jpg",
       "start": "r1_wege.html?modus=kurz&profil=Fuchs"
      },
      {
@@ -1159,7 +1161,7 @@ const DATA = {
        "zu zweit"
       ],
       "html": "<p>Zu zweit (Phase 4, D11). Der Weg ist eingezeichnet. Ein Kind sagt den Weg mit den Wörtern der Befehle an, das andere legt das Programm. Nach jeder Aufgabe tauschen die Rollen (die App zeigt, wer dran ist).<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r1_wege_partner.jpg",
       "start": "r1_wege.html?modus=partner"
      }
     ]
@@ -1180,7 +1182,7 @@ const DATA = {
    "present": true,
    "size": 486265,
    "hefte": [
-    "Heft 1 „Fehler suchen“"
+    "Heft 1 S. 17–22 „Fehler suchen“"
    ],
    "standards": [
     "GI-I2-K4",
@@ -1319,7 +1321,7 @@ const DATA = {
    "requiredSettings": [],
    "scorm": "scorm/r2_fehlersuche_scorm.zip",
    "scormSize": 156144,
-   "shot": null,
+   "shot": "vorschau/r2_fehlersuche.jpg",
    "partner": false,
    "modes": [
     {
@@ -1341,7 +1343,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Testen heißt: ein Programm laufen lassen und genau hinschauen, ob es tut, was es soll. Fehler sind dabei kein Makel, sondern der Gegenstand der Arbeit (D5). Die App zeigt Programme, in die gezielt ein Fehler eingebaut ist: ein Befehl fehlt, ein Befehl ist zu viel, ein Befehl ist falsch, zwei Befehle sind vertauscht oder eine Zahl stimmt nicht. Die Kinder sagen voraus, ob Pixel ankommt, finden die Stelle und reparieren das Programm. Raster, Pfeilkarten und die Sicht von Pixel sind dieselben wie in „Wege programmieren“ (Modul 1).<\/p>",
-    "unterricht": "<p>Beginnt im Raum oder im Heft: Ein Kind legt ein Programm mit einem absichtlichen Fehler, ein anderes läuft es ab, die Gruppe findet die Stelle („Wege prüfen und reparieren“). Danach die App in dieser Reihenfolge (D2): „Läuft das Programm zum Ziel?“ (vorhersagen und begründen), „Zeige den Befehl, der nicht stimmt“ (untersuchen), „Repariere das Programm“ (verändern), für Forscherkinder „Zwei Fehler“.<\/p>\n<p>Geprüft wird immer das Ergebnis (D7): Beim Zeigen zählt jeder Befehl, an dem eine einzige Änderung Pixel zum Stern bringt; beim Reparieren jedes Programm, mit dem Pixel ankommt, auch wenn es anders aussieht als das ursprüngliche. Stößt Pixel an eine Wand oder an den Rand, ist das Programm nicht in Ordnung, auch wenn Pixel dabei auf dem Stern steht.<\/p>\n<p>Ab Stufe 2 tragen die Pfeile Zahlen („→ 3“: drei Felder nach rechts), ab Stufe 3 gelten die Befehle aus Sicht von Pixel. In der Rasterwelt läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl; das ist die Arbeitsweise, die die Kinder beim Fehlersuchen lernen sollen.<\/p>\n<p>Heftbezug: Heft 1, Modul 2 „Fehler suchen“ (Wege prüfen und reparieren). Die Seitenzahlen folgen mit den Heften (Auftrag 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: Die Fehlercodes nennen die Art des Fehlers, die das Kind übersehen oder nicht repariert hat: fehlender Befehl, überzähliger Befehl, falscher Befehl, vertauschte Reihenfolge, Zahl um eins daneben (oft: Startfeld mitgezählt). Häufen sich bei einem Kind die „übersehenen“ Fehler einer Art, lohnt ein gemeinsamer Schritt-Lauf.<\/p>",
+    "unterricht": "<p>Beginnt im Raum oder im Heft: Ein Kind legt ein Programm mit einem absichtlichen Fehler, ein anderes läuft es ab, die Gruppe findet die Stelle („Wege prüfen und reparieren“). Danach die App in dieser Reihenfolge (D2): „Läuft das Programm zum Ziel?“ (vorhersagen und begründen), „Zeige den Befehl, der nicht stimmt“ (untersuchen), „Repariere das Programm“ (verändern), für Forscherkinder „Zwei Fehler“.<\/p>\n<p>Geprüft wird immer das Ergebnis (D7): Beim Zeigen zählt jeder Befehl, an dem eine einzige Änderung Pixel zum Stern bringt; beim Reparieren jedes Programm, mit dem Pixel ankommt, auch wenn es anders aussieht als das ursprüngliche. Stößt Pixel an eine Wand oder an den Rand, ist das Programm nicht in Ordnung, auch wenn Pixel dabei auf dem Stern steht.<\/p>\n<p>Ab Stufe 2 tragen die Pfeile Zahlen („→ 3“: drei Felder nach rechts), ab Stufe 3 gelten die Befehle aus Sicht von Pixel. In der Rasterwelt läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl; das ist die Arbeitsweise, die die Kinder beim Fehlersuchen lernen sollen.<\/p>\n<p>Heftbezug: Heft 1, Modul 2 „Fehler suchen“, S. 17–22: Einstieg (S. 17), Wege prüfen und reparieren (S. 18–19), Am Tablet (S. 20), Knobelseite (S. 21), Rückblick (S. 22).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: Die Fehlercodes nennen die Art des Fehlers, die das Kind übersehen oder nicht repariert hat: fehlender Befehl, überzähliger Befehl, falscher Befehl, vertauschte Reihenfolge, Zahl um eins daneben (oft: Startfeld mitgezählt). Häufen sich bei einem Kind die „übersehenen“ Fehler einer Art, lohnt ein gemeinsamer Schritt-Lauf.<\/p>",
     "stufen": [
      "1 Pfeile, bis 5 Befehle, eine oder zwei Wände",
      "2 Pfeile mit Zahlen, bis 6 Befehle, mit Wänden",
@@ -1353,7 +1355,7 @@ const DATA = {
      "GI-P2 Begründen und Bewerten",
      "MKR-6.3 Modellieren und Programmieren"
     ],
-    "page": null,
+    "page": 19,
     "modes": [
      {
       "id": "laeuft",
@@ -1364,7 +1366,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen und begründen (Phase 1). Das Kind liest ein fertiges Programm und entscheidet, ob Pixel zum Stern kommt. Die Begründung steckt in der Antwort: „Ja“, „Nein, Pixel stößt an“, „Nein, Pixel geht über den Stern hinaus“, „Nein, Pixel kommt gar nicht zum Stern“. Stimmen zwei Begründungen (Pixel stößt an und war nie am Stern), zählt jede. Etwa jedes dritte Programm ist richtig. Hilfe 1 lässt Pixel die erste Hälfte des Programms gehen, Hilfe 2 das ganze Programm.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r2_fehlersuche_laeuft.jpg",
       "start": "r2_fehlersuche.html?modus=laeuft"
      },
      {
@@ -1376,7 +1378,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Das Programm hat genau einen Fehler; das Kind tippt auf den Befehl, der nicht stimmt (ein fehlender Befehl kommt hier nicht vor, er lässt sich nicht antippen). Bei vertauschten Befehlen zählt jeder der beiden. Aufgaben, bei denen jeder Befehl richtig wäre, werden verworfen. Hilfe 1 zeigt den richtigen Weg gestrichelt und lässt Pixel das fehlerhafte Programm gehen; Hilfe 2 markiert den Befehl, nennt die Fehlerart und führt den richtigen Weg vor.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r2_fehlersuche_zeigen.jpg",
       "start": "r2_fehlersuche.html?modus=zeigen"
      },
      {
@@ -1388,7 +1390,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Verändern (Phase 3). Das fehlerhafte Programm liegt schon da. Das Kind ändert es (Befehle einfügen, löschen, verschieben; ab Stufe 2 die Zahl auf der Karte antippen und ändern) und startet. Hilfe 1 lässt das Programm Schritt für Schritt bis zur Stelle laufen, an der Pixel anstößt oder nicht mehr näher zum Stern kommt, und markiert den Befehl. Hilfe 2 legt eine Lösung und führt sie vor.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r2_fehlersuche_reparieren.jpg",
       "start": "r2_fehlersuche.html?modus=reparieren"
      },
      {
@@ -1400,7 +1402,7 @@ const DATA = {
        "nur Forscher"
       ],
       "html": "<p>Verändern, Forscheraufgabe (Phase 3, nur Lernweg Forscher). Im Programm stecken zwei Fehler, und keine einzelne Änderung reicht. Wer nach der ersten Reparatur wieder startet, sieht, dass noch etwas fehlt: Das ist das Testen in kleinen Schritten.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r2_fehlersuche_zwei.jpg",
       "start": "r2_fehlersuche.html?modus=zwei&profil=Fuchs"
      }
     ]
@@ -1421,7 +1423,7 @@ const DATA = {
    "present": true,
    "size": 494848,
    "hefte": [
-    "Heft 1 „Wiederholung“"
+    "Heft 1 S. 23–29 „Wiederholung“"
    ],
    "standards": [
     "GI-I2-K4",
@@ -1589,7 +1591,7 @@ const DATA = {
    "requiredSettings": [],
    "scorm": "scorm/r3_wiederholung_scorm.zip",
    "scormSize": 158530,
-   "shot": null,
+   "shot": "vorschau/r3_wiederholung.jpg",
    "partner": false,
    "modes": [
     {
@@ -1615,7 +1617,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Eine Wiederholung fasst Befehle zusammen, die immer wieder in derselben Reihenfolge vorkommen. In dieser App malt Pixel beim Gehen einen Strich (Malspur). So wird das Muster sichtbar: Treppen, Zacken, Quadrate und Rahmen entstehen aus wenigen Befehlen, die mehrmals ausgeführt werden. Die Kinder lesen Programme mit Wiederholung, finden das Muster in einem langen Programm, machen Programme kürzer und bauen selbst. Raster, Pfeilkarten und die Sicht von Pixel sind dieselben wie in „Wege programmieren“ (Modul 1).<\/p>",
-    "unterricht": "<p>Beginnt im Raum oder im Heft (D1): Ein Kind sagt ein langes Programm an („rechts, hoch, rechts, hoch, rechts, hoch“), die anderen hören das Muster heraus und sagen es kürzer („dreimal: rechts, hoch“). Im Heft werden Muster gefunden und Programme verkürzt („Muster finden und verkürzen“). Danach die App in dieser Reihenfolge (D2): „Was malt Pixel?“ (vorhersagen), „Finde das Muster im langen Programm“ (untersuchen), „Mach es kürzer“ (verändern), „Baue mit Wiederholung“ (bauen), für Forscherkinder „Wiederholung in der Wiederholung“.<\/p>\n<p>Geprüft wird immer das Bild, das Pixel malt (D7): Jedes Programm, das genau die vorgezeichneten Striche malt, ist richtig, auch wenn es anders aufgebaut ist als die Musterlösung. Beim Bauen begrenzt die Zahl der Blöcke („3 von 5 Blöcken“) die Länge: Ohne Wiederholung passt das Bild nicht hinein. Beim Kürzen zählt das Ziel „höchstens … Blöcke“; ein Programm, das das richtige Bild malt, aber zu lang ist, bekommt den Hinweis „Das Bild stimmt. Es geht aber kürzer“.<\/p>\n<p>Die Programme bestehen aus denselben Befehlskarten wie in Modul 1 und 2. Neu ist die Karte „wiederhole“ (⟳ mit Zahl) mit einer Klammer: Die Karten in der Klammer werden so oft ausgeführt, wie die Zahl sagt; danach geht es mit der Karte hinter der Klammer weiter. Die Zahl auf der Karte lässt sich antippen und ändern. Beim Lauf leuchtet die Wiederholungskarte zu Beginn jeder Runde auf (D4). So sehen die Kinder, wie oft Pixel die Befehle schon gemacht hat. Mit „Schritt“ geht es Befehl für Befehl.<\/p>\n<p>Stufen: 1 Pfeile, zwei Befehle werden wiederholt (6 × 6 Felder) · 2 Pfeile mit Zahlen, bis drei Befehle, dazu ein Befehl davor oder danach (7 × 7) · 3 Sicht von Pixel (gehen und drehen), Pixel schaut nach oben · 4 Sicht von Pixel, bis vier Befehle, Befehle davor und danach, Pixel schaut in jede Richtung. Im Lernweg „Kleine Schritte“ kürzere Muster und weniger Wiederholungen, im Lernweg „Forscher“ längere.<\/p>\n<p>Heftbezug: Heft 1, Modul 3 „Wiederholung“ (Muster finden und verkürzen). Die Seitenzahlen folgen mit den Heften (Auftrag 9).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Anzahl um eins daneben<\/strong> (einmal zu oft oder zu selten wiederholt, oft weil die Runden nicht gezählt, sondern geschätzt werden). <strong>Nur der letzte Befehl wird wiederholt<\/strong> (das Kind meint, „wiederhole“ gelte nur für den Befehl direkt davor oder darunter). <strong>Befehl in oder außerhalb der Wiederholung<\/strong> (ein Befehl, der nur einmal vorkommt, steht in der Klammer, oder einer, der sich wiederholt, steht davor oder danach). Ein gemeinsamer Schritt-Lauf, bei dem laut mitgezählt wird („erste Runde, zweite Runde …“), hilft bei allen drei.<\/p>",
+    "unterricht": "<p>Beginnt im Raum oder im Heft (D1): Ein Kind sagt ein langes Programm an („rechts, hoch, rechts, hoch, rechts, hoch“), die anderen hören das Muster heraus und sagen es kürzer („dreimal: rechts, hoch“). Im Heft werden Muster gefunden und Programme verkürzt („Muster finden und verkürzen“). Danach die App in dieser Reihenfolge (D2): „Was malt Pixel?“ (vorhersagen), „Finde das Muster im langen Programm“ (untersuchen), „Mach es kürzer“ (verändern), „Baue mit Wiederholung“ (bauen), für Forscherkinder „Wiederholung in der Wiederholung“.<\/p>\n<p>Geprüft wird immer das Bild, das Pixel malt (D7): Jedes Programm, das genau die vorgezeichneten Striche malt, ist richtig, auch wenn es anders aufgebaut ist als die Musterlösung. Beim Bauen begrenzt die Zahl der Blöcke („3 von 5 Blöcken“) die Länge: Ohne Wiederholung passt das Bild nicht hinein. Beim Kürzen zählt das Ziel „höchstens … Blöcke“; ein Programm, das das richtige Bild malt, aber zu lang ist, bekommt den Hinweis „Das Bild stimmt. Es geht aber kürzer“.<\/p>\n<p>Die Programme bestehen aus denselben Befehlskarten wie in Modul 1 und 2. Neu ist die Karte „wiederhole“ (⟳ mit Zahl) mit einer Klammer: Die Karten in der Klammer werden so oft ausgeführt, wie die Zahl sagt; danach geht es mit der Karte hinter der Klammer weiter. Die Zahl auf der Karte lässt sich antippen und ändern. Beim Lauf leuchtet die Wiederholungskarte zu Beginn jeder Runde auf (D4). So sehen die Kinder, wie oft Pixel die Befehle schon gemacht hat. Mit „Schritt“ geht es Befehl für Befehl.<\/p>\n<p>Stufen: 1 Pfeile, zwei Befehle werden wiederholt (6 × 6 Felder) · 2 Pfeile mit Zahlen, bis drei Befehle, dazu ein Befehl davor oder danach (7 × 7) · 3 Sicht von Pixel (gehen und drehen), Pixel schaut nach oben · 4 Sicht von Pixel, bis vier Befehle, Befehle davor und danach, Pixel schaut in jede Richtung. Im Lernweg „Kleine Schritte“ kürzere Muster und weniger Wiederholungen, im Lernweg „Forscher“ längere.<\/p>\n<p>Heftbezug: Heft 1, Modul 3 „Wiederholung“, S. 23–29: Einstieg (S. 23), Muster finden und verkürzen (S. 24–26), Am Tablet (S. 27), Knobelseite (S. 28), Rückblick (S. 29).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Anzahl um eins daneben<\/strong> (einmal zu oft oder zu selten wiederholt, oft weil die Runden nicht gezählt, sondern geschätzt werden). <strong>Nur der letzte Befehl wird wiederholt<\/strong> (das Kind meint, „wiederhole“ gelte nur für den Befehl direkt davor oder darunter). <strong>Befehl in oder außerhalb der Wiederholung<\/strong> (ein Befehl, der nur einmal vorkommt, steht in der Klammer, oder einer, der sich wiederholt, steht davor oder danach). Ein gemeinsamer Schritt-Lauf, bei dem laut mitgezählt wird („erste Runde, zweite Runde …“), hilft bei allen drei.<\/p>",
     "stufen": [
      "1 Pfeile, zwei Befehle werden wiederholt",
      "2 Pfeile mit Zahlen, bis drei Befehle werden wiederholt, ein Befehl davor oder danach",
@@ -1627,7 +1629,7 @@ const DATA = {
      "MKR-6.2 Algorithmen erkennen",
      "MKR-6.3 Modellieren und Programmieren"
     ],
-    "page": null,
+    "page": 21,
     "modes": [
      {
       "id": "malt",
@@ -1638,7 +1640,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Das Kind liest ein Programm mit Wiederholung und wählt eines von vier kleinen Bildern. Der Kreis zeigt, wo Pixel startet. Die drei falschen Bilder entstehen aus den typischen Fehlvorstellungen: einmal mehr oder weniger wiederholt, nur der letzte Befehl wiederholt, ein Befehl in statt vor oder nach der Wiederholung. Die Wahl verrät deshalb, welche Vorstellung das Kind hat (Fehlercode). Hilfe 1 lässt Pixel die Befehle in der Wiederholung einmal malen, Hilfe 2 das ganze Programm.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r3_wiederholung_malt.jpg",
       "start": "r3_wiederholung.html?modus=malt"
      },
      {
@@ -1650,7 +1652,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Ein langes Programm ohne Wiederholung steht da. Das Kind sucht das Muster und wählt das kurze Programm, das dasselbe Bild malt. Die falschen Programme sind wie oben gebaut. Hilfe 1 lässt Pixel das erste Muster malen und hebt die Befehle hervor, die immer wiederkommen; Hilfe 2 zeigt das lange Programm im Lauf.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r3_wiederholung_muster.jpg",
       "start": "r3_wiederholung.html?modus=muster"
      },
      {
@@ -1662,7 +1664,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Verändern (Phase 3). Das lange Programm liegt schon im Blockeditor. Das Kind holt eine Karte „wiederhole“, legt die Befehle des Musters in die Klammer, stellt die Zahl ein und wirft den Rest weg. Über dem Programm steht, wie viele Blöcke es gerade sind und wie viele es höchstens sein dürfen. Hilfe 1 lässt das Programm bis zur Stelle laufen, an der Pixel einen falschen Strich malt oder an den Rand stößt, und markiert den Befehl; ist das Bild richtig, aber zu lang, sagt sie das. Hilfe 2 legt eine Lösung und führt sie vor.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r3_wiederholung_kuerzer.jpg",
       "start": "r3_wiederholung.html?modus=kuerzer"
      },
      {
@@ -1674,7 +1676,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Das Bild ist gestrichelt vorgezeichnet, der Blockeditor ist leer. Die Zahl der Blöcke ist so knapp, dass das Bild nur mit Wiederholung hineinpasst (Lernweg „Kleine Schritte“: zwei Blöcke Spielraum, sonst einer). Hilfen wie beim Kürzen.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r3_wiederholung_baue.jpg",
       "start": "r3_wiederholung.html?modus=baue"
      },
      {
@@ -1686,7 +1688,7 @@ const DATA = {
        "nur Forscher"
       ],
       "html": "<p>Bauen, Forscheraufgabe (Phase 4, nur Lernweg Forscher). Das Bild besteht aus einem Muster, das selbst wieder ein Muster enthält, zum Beispiel eine Treppe aus kleinen Treppen. Die Zahl der Blöcke reicht nur für eine Wiederholung in der Wiederholung. Spielfeld 7 × 7 Felder, kleine Zahlen.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r3_wiederholung_doppelt.jpg",
       "start": "r3_wiederholung.html?modus=doppelt&profil=Fuchs"
      }
     ]
@@ -1706,7 +1708,7 @@ const DATA = {
    "present": true,
    "size": 516325,
    "hefte": [
-    "Heft 2 „Ereignisse“"
+    "Heft 2 S. 4–10 „Ereignisse“"
    ],
    "standards": [
     "GI-I3-K4",
@@ -1868,7 +1870,7 @@ const DATA = {
    ],
    "scorm": "scorm/r4_ereignisse_scorm.zip",
    "scormSize": 164972,
-   "shot": null,
+   "shot": "vorschau/r4_ereignisse.jpg",
    "partner": false,
    "modes": [
     {
@@ -1894,7 +1896,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Ein Programm muss nicht sofort loslaufen. Es kann warten, bis etwas passiert: bis jemand Start drückt, eine Figur antippt oder einen Knopf drückt. So ein Auslöser heißt <strong>Ereignis<\/strong>. Jeder Programmteil beginnt mit einem Kopf „Wenn …“, darunter stehen die Befehle, die bei diesem Ereignis laufen. Andere Programmteile bleiben still. Hören zwei Programmteile auf dasselbe Ereignis, laufen sie <strong>gleichzeitig<\/strong>, nicht nacheinander.<\/p>\n<p>Die App zeigt das in der Sprache von Eingabe, Verarbeitung und Ausgabe (EVA): Die <strong>Eingabe<\/strong> (Start, Antippen, Knopf A und B) liegt neben der Bühne, die <strong>Verarbeitung<\/strong> ist das Programm, die <strong>Ausgabe<\/strong> ist das, was auf der Bühne passiert (Bewegung, Sprechblase, Ton). Alle drei Bereiche tragen ihren Namen. Die Bühne ist dieselbe wie im Studio (Modul 6), nur kleiner (8 × 6 Felder). Pixel und die Tiere sind dieselben Figuren.<\/p>",
-    "unterricht": "<p>Beginnt im Raum (D1): Die Lehrkraft verteilt Rollen und Kärtchen. „Wenn ich klatsche, steht Lena auf.“ „Wenn ich pfeife, setzt sich Lena und Tom winkt.“ Die Kinder warten, bis ihr Ereignis kommt. Danach dasselbe mit zwei Kindern, die beim gleichen Ereignis gleichzeitig etwas tun. Im Gespräch: Was ist hier die Eingabe, was die Verarbeitung, was die Ausgabe? Was passiert, wenn für ein Ereignis keine Karte da ist? (Der Computer rät nicht.)<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Was passiert, wenn …?“ (vorhersagen), „Zwei Figuren, zwei Programme“ (vorhersagen, Gleichzeitigkeit), „Welches Ereignis startet das?“ (untersuchen und ausprobieren), „Eingabe, Verarbeitung, Ausgabe zuordnen“ (übertragen auf Geräte aus dem Alltag), zum Schluss „Baue“.<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt, was bei jeder Eingabe passiert: Start, Pixel antippen, Knopf A, Knopf B. Die Reihenfolge der Programmteile und die Tonhöhe sind egal; „2 Schritte nach oben“ als eine Karte oder als zwei Karten ist dasselbe.<\/p>\n<p>Die Programme stehen als Befehlskarten da wie in Modul 1 bis 3 (Symbol und Zahl, der volle Wortlaut wird vorgelesen). Der Kopf jedes Programmteils nennt das Ereignis in Worten („Wenn Start“, „Wenn angetippt“, „Wenn Knopf A“). Beim Lauf leuchten die Karten, die gerade dran sind (D4); bei zwei Figuren leuchten zwei Karten zugleich. Mit „Tempo“ lässt sich der Lauf langsamer stellen. Eine Figur wird angetippt, indem man sie auf der Bühne antippt; die Tippfläche ist etwas größer als die Figur.<\/p>\n<p>Stufen: 1 Pixel allein, Start und Antippen, je ein Befehl · 2 dazu die Knöpfe A und B, bis zwei Befehle · 3 Pixel und ein Tier, jede Figur hat ihr eigenes Programm; beim Bauen wählen die Kinder das Ereignis selbst · 4 wie 3, dazu dürfen zwei Programmteile einer Figur auf dasselbe Ereignis hören; beim Bauen drei Aufträge. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 4 „Ereignisse“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Falsches Ereignis<\/strong> (das Kind meint, ein Programmteil laufe von selbst oder bei jedem Ereignis, oder es vertauscht Antippen und Knopf). <strong>Nacheinander statt gleichzeitig<\/strong> (das Kind lässt erst die eine Figur alles machen, dann die andere). <strong>Der Computer versteht schon<\/strong> (das Kind erwartet, dass Pixel weiß, was gemeint ist, und lässt einen Programmteil leer). Hilfreich ist bei allen dreien, gemeinsam langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet.<\/p>",
+    "unterricht": "<p>Beginnt im Raum (D1): Die Lehrkraft verteilt Rollen und Kärtchen. „Wenn ich klatsche, steht Lena auf.“ „Wenn ich pfeife, setzt sich Lena und Tom winkt.“ Die Kinder warten, bis ihr Ereignis kommt. Danach dasselbe mit zwei Kindern, die beim gleichen Ereignis gleichzeitig etwas tun. Im Gespräch: Was ist hier die Eingabe, was die Verarbeitung, was die Ausgabe? Was passiert, wenn für ein Ereignis keine Karte da ist? (Der Computer rät nicht.)<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Was passiert, wenn …?“ (vorhersagen), „Zwei Figuren, zwei Programme“ (vorhersagen, Gleichzeitigkeit), „Welches Ereignis startet das?“ (untersuchen und ausprobieren), „Eingabe, Verarbeitung, Ausgabe zuordnen“ (übertragen auf Geräte aus dem Alltag), zum Schluss „Baue“.<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt, was bei jeder Eingabe passiert: Start, Pixel antippen, Knopf A, Knopf B. Die Reihenfolge der Programmteile und die Tonhöhe sind egal; „2 Schritte nach oben“ als eine Karte oder als zwei Karten ist dasselbe.<\/p>\n<p>Die Programme stehen als Befehlskarten da wie in Modul 1 bis 3 (Symbol und Zahl, der volle Wortlaut wird vorgelesen). Der Kopf jedes Programmteils nennt das Ereignis in Worten („Wenn Start“, „Wenn angetippt“, „Wenn Knopf A“). Beim Lauf leuchten die Karten, die gerade dran sind (D4); bei zwei Figuren leuchten zwei Karten zugleich. Mit „Tempo“ lässt sich der Lauf langsamer stellen. Eine Figur wird angetippt, indem man sie auf der Bühne antippt; die Tippfläche ist etwas größer als die Figur.<\/p>\n<p>Stufen: 1 Pixel allein, Start und Antippen, je ein Befehl · 2 dazu die Knöpfe A und B, bis zwei Befehle · 3 Pixel und ein Tier, jede Figur hat ihr eigenes Programm; beim Bauen wählen die Kinder das Ereignis selbst · 4 wie 3, dazu dürfen zwei Programmteile einer Figur auf dasselbe Ereignis hören; beim Bauen drei Aufträge. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 4 „Ereignisse“, S. 4–10: Wenn-dann-Spiel im Raum (S. 4), Entdecken und Üben auf der Bühne (S. 5–6), Eingabe, Verarbeitung, Ausgabe an Klingel, Ampel und Toaster (S. 7), Am Tablet (S. 8), Knobelseite (S. 9), Rückblick (S. 10).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Falsches Ereignis<\/strong> (das Kind meint, ein Programmteil laufe von selbst oder bei jedem Ereignis, oder es vertauscht Antippen und Knopf). <strong>Nacheinander statt gleichzeitig<\/strong> (das Kind lässt erst die eine Figur alles machen, dann die andere). <strong>Der Computer versteht schon<\/strong> (das Kind erwartet, dass Pixel weiß, was gemeint ist, und lässt einen Programmteil leer). Hilfreich ist bei allen dreien, gemeinsam langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet.<\/p>",
     "stufen": [
      "1 Eine Figur: Start und Antippen",
      "2 Eine Figur: dazu die Knöpfe A und B",
@@ -1907,7 +1909,7 @@ const DATA = {
      "MKR-6.1 Prinzipien der digitalen Welt",
      "MKR-6.3 Modellieren und Programmieren"
     ],
-    "page": null,
+    "page": 24,
     "modes": [
      {
       "id": "wasPassiert",
@@ -1918,7 +1920,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Das Kind liest die Programme und wählt, was bei einer Eingabe passiert (zum Beispiel „wenn du Knopf B drückst“). Die Eingabe ist gesperrt, es wird nur gelesen. Die falschen Antworten beschreiben, was bei einer anderen Eingabe passiert, nur einen Teil davon (eine Figur fehlt) oder „Es passiert nichts“. Hilfe 1 lässt die Karten unter dem passenden „Wenn …“ leuchten, Hilfe 2 führt die Eingabe auf der Bühne vor. Nach der richtigen Antwort wird die Eingabe ebenfalls vorgeführt.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r4_ereignisse_wasPassiert.jpg",
       "start": "r4_ereignisse.html?modus=wasPassiert"
      },
      {
@@ -1930,7 +1932,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Die Köpfe der Programmteile sind verdeckt („Wenn … ?“). Gesagt wird, was passieren soll; das Kind sucht das Ereignis. Dazu darf es ausprobieren: Start drücken, die Figuren auf der Bühne antippen, die Knöpfe drücken. Dabei leuchten die Karten, die laufen. Hilfe 1 ermuntert zum Ausprobieren, Hilfe 2 deckt die Köpfe auf und führt das richtige Ereignis vor.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r4_ereignisse_welches.jpg",
       "start": "r4_ereignisse.html?modus=welches"
      },
      {
@@ -1942,7 +1944,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Übertragen (Phase 2). Karten von Geräten aus dem Alltag (Ampel, Taschenrechner, Fotoapparat, Mikrowelle, Getränkeautomat, Spielkonsole) und von Pixel auf der Bühne werden den Kästen Eingabe, Verarbeitung und Ausgabe zugeordnet: Karte antippen, dann den Kasten. Stufe 1 ein Gerät, Stufe 2 zwei Geräte, Stufe 3 Pixel und ein Gerät, Stufe 4 Pixel mit Knopf und Pixel mit Antippen. Im Lernweg „Kleine Schritte“ eine Quelle weniger. Falsch gelegte Karten kommen zurück. Hilfe 1 hebt die Erklärungen unter den Kästen hervor („Was du tust“ …), Hilfe 2 legt alle Karten richtig.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r4_ereignisse_eva.jpg",
       "start": "r4_ereignisse.html?modus=eva"
      },
      {
@@ -1954,7 +1956,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Pixel und ein Tier starten gleichzeitig. Gefragt wird, wo eine Figur ist, wenn die andere fertig ist. Die möglichen Felder sind auf der Bühne mit Buchstaben markiert. Ein falsches Feld ist immer das, auf dem die Figur stünde, wenn die Programme nacheinander liefen (Fehlercode „nacheinander statt gleichzeitig“). Hilfe 1 sagt, wie viele Takte die eine Figur braucht, und lässt beide bis dahin laufen; Hilfe 2 hält dort an und zeigt das Feld.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r4_ereignisse_gleichzeitig.jpg",
       "start": "r4_ereignisse.html?modus=gleichzeitig"
      },
      {
@@ -1966,7 +1968,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Pixel soll auf verschiedene Eingaben verschieden reagieren („Wenn du Pixel antippst, soll Pixel …“). Der Blockeditor hat für jeden Auftrag eine Zeile; auf Stufe 1 und 2 stehen die Köpfe schon da, ab Stufe 3 tippt das Kind auf „Wenn … ▾“ und wählt das Ereignis selbst. Während des Bauens darf es jederzeit ausprobieren. „Fertig“ prüft alle Eingaben. Hilfe 1 sucht eine Eingabe, bei der etwas nicht stimmt, sagt den Auftrag noch einmal und führt sie vor; Hilfe 2 legt eine Lösung.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r4_ereignisse_baue.jpg",
       "start": "r4_ereignisse.html?modus=baue"
      }
     ]
@@ -1986,7 +1988,7 @@ const DATA = {
    "present": true,
    "size": 518584,
    "hefte": [
-    "Heft 2 „Bedingungen“"
+    "Heft 2 S. 11–17 „Bedingungen“"
    ],
    "standards": [
     "GI-I2-K4",
@@ -2146,7 +2148,7 @@ const DATA = {
    ],
    "scorm": "scorm/r5_bedingungen_scorm.zip",
    "scormSize": 164651,
-   "shot": null,
+   "shot": "vorschau/r5_bedingungen.jpg",
    "partner": false,
    "modes": [
     {
@@ -2172,7 +2174,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Ein Programm kann unterwegs entscheiden. Der Block <strong>„falls … sonst …“<\/strong> stellt eine Frage, die mit ja oder nein beantwortet wird („das Feld vorn ist frei“). Bei ja läuft der falls-Teil, bei nein der sonst-Teil. So eine Frage heißt <strong>Bedingung<\/strong>. In dieser App ist eine Bedingung immer genau eine Frage: Ist das Feld vorn, links oder rechts frei? Berührt Pixel den Rand?<\/p>\n<p>Wichtig ist der Zeitpunkt: Pixel prüft die Bedingung <strong>genau dann, wenn der Block dran ist<\/strong>, nicht vorher und nicht danach. Soll Pixel an jeder Stelle des Weges neu entscheiden, gehört das „falls“ in eine Wiederholung. <strong>„wiederhole bis …“<\/strong> wiederholt so lange, bis die Bedingung erfüllt ist; vorher weiß niemand, wie oft das sein wird. Darum passt ein solches Programm zu mehreren Welten.<\/p>\n<p>„Vorn“, „links“ und „rechts“ sind immer aus Pixels Sicht gemeint, nicht vom Bildschirm aus. Beim Lesen und in der ersten Welt zeigen Pfeile mit Wörtern, was für Pixel gerade vorn, links und rechts ist.<\/p>",
-    "unterricht": "<p>Beginnt im Raum (D1): Ein Kind ist „Pixel“ und geht durch einen Parcours aus Stühlen. Die anderen halten Karten hoch: „Falls vor dir frei ist: geh einen Schritt. Sonst: dreh dich nach rechts.“ Das Kind prüft an jeder Stelle neu. Danach die Sortiermaschine im Sitzkreis: Dinge (Bauklötze, Stifte) wandern durch einen Entscheidungsbaum aus Fragekarten auf dem Boden. Im Gespräch: Wann wird die Frage gestellt? Was passiert, wenn die Frage nur einmal am Anfang gestellt wird?<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Welchen Weg nimmt Pixel?“ und „Sortiermaschine“ (vorhersagen), „Welche Bedingung fehlt?“ (untersuchen), zum Schluss „Ein Programm für drei Welten“ und „Wiederhole bis …“ (bauen).<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt nur, ob Pixel in allen drei Welten den Stern erreicht, ohne an eine Wand zu stoßen. Wie das Programm aussieht, ist egal; es gibt oft mehrere Lösungen. Bei der Sortiermaschine zählt, ob jedes Ding in der richtigen Kiste liegt.<\/p>\n<p>Die Programme stehen als Befehlskarten da wie in Modul 1 bis 4. Der Kopf von „falls“ und „wiederhole bis“ ist ein Sechseck mit der Bedingung in Worten. Beim Bauen tippt das Kind auf das Bedingungsfeld und wählt die Frage. Beim Lauf leuchtet die Karte, die gerade dran ist (D4), auch der falls- oder sonst-Teil, der gewählt wurde. Mit „Tempo“ lässt sich der Lauf langsamer stellen.<\/p>\n<p>Stufen: 1 „falls das Feld vorn frei ist“ ohne sonst · 2 „falls … sonst …“, das Feld vorn, links oder rechts · 3 „falls … sonst …“ in einer Wiederholung · 4 „wiederhole bis …“, dazu die Frage „Berührst du den Rand?“. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 5 „Entscheidungsbäume, Sortiermaschine“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Bedingung umgekehrt<\/strong> (das Kind vertauscht falls- und sonst-Teil oder dreht die Antwort auf eine Frage um). <strong>Einmal geprüft heißt immer<\/strong> (das Kind meint, „falls“ gelte für den ganzen Weg; es prüft aber nur in dem Moment, in dem der Block dran ist). <strong>Falscher Körper der Wiederholung<\/strong> (ein Block steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt). Hilfreich ist bei allen dreien, langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet und was Pixel in diesem Moment sieht.<\/p>",
+    "unterricht": "<p>Beginnt im Raum (D1): Ein Kind ist „Pixel“ und geht durch einen Parcours aus Stühlen. Die anderen halten Karten hoch: „Falls vor dir frei ist: geh einen Schritt. Sonst: dreh dich nach rechts.“ Das Kind prüft an jeder Stelle neu. Danach die Sortiermaschine im Sitzkreis: Dinge (Bauklötze, Stifte) wandern durch einen Entscheidungsbaum aus Fragekarten auf dem Boden. Im Gespräch: Wann wird die Frage gestellt? Was passiert, wenn die Frage nur einmal am Anfang gestellt wird?<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Welchen Weg nimmt Pixel?“ und „Sortiermaschine“ (vorhersagen), „Welche Bedingung fehlt?“ (untersuchen), zum Schluss „Ein Programm für drei Welten“ und „Wiederhole bis …“ (bauen).<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt nur, ob Pixel in allen drei Welten den Stern erreicht, ohne an eine Wand zu stoßen. Wie das Programm aussieht, ist egal; es gibt oft mehrere Lösungen. Bei der Sortiermaschine zählt, ob jedes Ding in der richtigen Kiste liegt.<\/p>\n<p>Die Programme stehen als Befehlskarten da wie in Modul 1 bis 4. Der Kopf von „falls“ und „wiederhole bis“ ist ein Sechseck mit der Bedingung in Worten. Beim Bauen tippt das Kind auf das Bedingungsfeld und wählt die Frage. Beim Lauf leuchtet die Karte, die gerade dran ist (D4), auch der falls- oder sonst-Teil, der gewählt wurde. Mit „Tempo“ lässt sich der Lauf langsamer stellen.<\/p>\n<p>Stufen: 1 „falls das Feld vorn frei ist“ ohne sonst · 2 „falls … sonst …“, das Feld vorn, links oder rechts · 3 „falls … sonst …“ in einer Wiederholung · 4 „wiederhole bis …“, dazu die Frage „Berührst du den Rand?“. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 5 „Bedingungen“, S. 11–17: Sortierspiel im Raum (S. 11), Entscheidungsbaum (S. 12), Wege mit „falls“ (S. 13), Bedingungen an Automatiktür, Straßenlaterne und Waschmaschine (S. 14), Am Tablet (S. 15), Knobelseite (S. 16), Rückblick (S. 17).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Bedingung umgekehrt<\/strong> (das Kind vertauscht falls- und sonst-Teil oder dreht die Antwort auf eine Frage um). <strong>Einmal geprüft heißt immer<\/strong> (das Kind meint, „falls“ gelte für den ganzen Weg; es prüft aber nur in dem Moment, in dem der Block dran ist). <strong>Falscher Körper der Wiederholung<\/strong> (ein Block steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt). Hilfreich ist bei allen dreien, langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet und was Pixel in diesem Moment sieht.<\/p>",
     "stufen": [
      "1 falls das Feld vorn frei ist (ohne sonst)",
      "2 falls … sonst …, das Feld vorn, links oder rechts",
@@ -2183,7 +2185,7 @@ const DATA = {
      "GI-I2-K4 Algorithmen, Ende Klasse 4",
      "MKR-6.3 Modellieren und Programmieren"
     ],
-    "page": null,
+    "page": 27,
     "modes": [
      {
       "id": "weg",
@@ -2194,7 +2196,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Das Kind liest ein Programm mit „falls“ und wählt unter drei oder vier kleinen Karten den Weg, den Pixel nimmt. Die falschen Wege entstehen, wenn falls- und sonst-Teil vertauscht wären, wenn die Bedingung nur einmal geprüft würde oder wenn die Wiederholung einen anderen Körper hätte. Hilfe 1 lässt Pixel bis zum ersten „falls“ laufen und hält dort an: Ist das Feld frei? Hilfe 2 zeigt den ganzen Weg. Nach der richtigen Antwort geht Pixel den Weg.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r5_bedingungen_weg.jpg",
       "start": "r5_bedingungen.html?modus=weg"
      },
      {
@@ -2206,7 +2208,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Eine Sortiermaschine stellt ja-nein-Fragen zu Farbe, Form und Größe und schickt jedes Ding in eine Kiste. Das Kind tippt ein Ding an, dann die Kiste; „Fertig“ prüft, falsch gelegte Dinge kommen zurück. Stufe 1 eine Frage und zwei Kisten, Stufe 2 zwei Fragen nacheinander, Stufe 3 und 4 ein voller Baum mit vier Kisten (Stufe 4 mit mehr Dingen). Hilfe 1 zeigt für ein Ding den Weg durch die Fragen, Hilfe 2 sortiert alles.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r5_bedingungen_sortier.jpg",
       "start": "r5_bedingungen.html?modus=sortier"
      },
      {
@@ -2218,7 +2220,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Im Programm ist eine Bedingung verdeckt („… ?“). Das Kind wählt die Frage, mit der Pixel zum Stern kommt. Die falschen Fragen führen an eine Wand oder am Stern vorbei; die umgekehrte Frage ist dabei, wenn es einen sonst-Teil gibt. Hilfe 1 zeigt den Weg, den Pixel gehen soll, Hilfe 2 setzt die richtige Frage ein und lässt Pixel laufen.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r5_bedingungen_fehlt.jpg",
       "start": "r5_bedingungen.html?modus=fehlt"
      },
      {
@@ -2230,7 +2232,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Drei Welten mit gleichem Start, aber verschiedenen Wänden: Ein Programm soll in allen dreien zum Stern führen. Ohne „falls“ gelingt das nicht. Pixel läuft in allen drei Welten zugleich. Hilfe 1 nennt die Welt, in der Pixel an eine Wand stößt oder den Stern verfehlt, und lässt dort laufen; Hilfe 2 legt eine Lösung. Die Anzahl der Blöcke ist begrenzt (Lösung und etwas Spielraum).<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r5_bedingungen_welten.jpg",
       "start": "r5_bedingungen.html?modus=welten"
      },
      {
@@ -2242,7 +2244,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Wie „Ein Programm für drei Welten“, nur mit „wiederhole bis …“. Auf Stufe 1 und 2 sind die Welten verschieden groß, Pixel soll bis zum Rand gehen. Ab Stufe 3 geht es bis zu einer Lücke in der Wand links oder rechts, auf Stufe 4 mit zwei Wiederholungen hintereinander. Die Hilfen sind dieselben wie bei „Ein Programm für drei Welten“.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r5_bedingungen_bis.jpg",
       "start": "r5_bedingungen.html?modus=bis"
      }
     ]
@@ -2262,7 +2264,7 @@ const DATA = {
    "present": true,
    "size": 515234,
    "hefte": [
-    "Heft 2 „Zähler“"
+    "Heft 2 S. 18–24 „Zähler“"
    ],
    "standards": [
     "GI-I1",
@@ -2393,7 +2395,7 @@ const DATA = {
    ],
    "scorm": "scorm/r6_zaehler_scorm.zip",
    "scormSize": 163354,
-   "shot": null,
+   "shot": "vorschau/r6_zaehler.jpg",
    "partner": false,
    "modes": [
     {
@@ -2415,7 +2417,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Ein Programm kann sich etwas merken. Ein <strong>Zähler<\/strong> ist ein Kästchen mit einem Namen („Punkte“, „Schritte“) und einer Zahl darin. Zwei Blöcke ändern die Zahl: <strong>„setze Punkte auf 3“<\/strong> schreibt eine neue Zahl hinein, die alte ist dann weg. <strong>„ändere Punkte um 2“<\/strong> zählt zur Zahl, die schon drin ist, 2 dazu. Der Unterschied ist der Kern des Moduls: Neu hinschreiben oder dazuzählen?<\/p>\n<p>Ein Zähler hat immer genau eine Zahl, nämlich die, die zuletzt hineingeschrieben wurde. Steht „ändere um“ in einer Wiederholung, zählt jede Runde dazu. So kann Pixel mitzählen, wie viele Schritte es gegangen ist oder wie viele Punkte es gesammelt hat, auch wenn vorher niemand weiß, wie viele es werden. Ein Zähler kann auch selbst die Bedingung einer Wiederholung sein: „wiederhole bis Punkte = 9“.<\/p>",
-    "unterricht": "<p>Beginnt im Raum (D1) mit einem Punktezettel: Ein Kind ist „Pixel“ und geht durch die Klasse, ein anderes führt den Zettel. Auf Zuruf „setze auf 5“ wird die alte Zahl durchgestrichen und 5 hingeschrieben, auf „ändere um 2“ wird gerechnet und die neue Zahl darunter geschrieben. Im Gespräch: Was steht nach „setze auf 0“ auf dem Zettel, egal was vorher dort stand? Was passiert, wenn statt „ändere um 1“ immer „setze auf 1“ gerufen wird?<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Was zeigt der Zähler am Ende?“ (vorhersagen, mit Zettel zum Mitschreiben), „Setzen oder ändern?“ (untersuchen), „Punkte zählen beim Einsammeln“ und „Baue ein Zählprogramm“ (bauen).<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt, ob Pixel am Stern ankommt (oder am Rand) und der Zähler am Ende die richtige Zahl zeigt; wie das Programm aussieht, ist egal. Beim Einsammeln muss der Zähler nach jedem Einsammeln stimmen, nicht nur am Ende.<\/p>\n<p>Über jeder Welt steht der Zähler mit seinem Namen und seiner Zahl. Läuft das Programm, leuchtet die Karte, die dran ist (D4), und der Zähler zeigt jede Änderung sofort. Die Zähler-Karten tragen die Wörter „setze … auf“ und „ändere … um“, damit sie nicht verwechselt werden; der Name des Zählers steht über der Welt und im Auftrag. Mit „Tempo“ lässt sich der Lauf langsamer stellen.<\/p>\n<p>Stufen: 1 einmal setzen, dann ein paar Mal ändern · 2 zwischendurch noch einmal setzen · 3 ändern in einer Wiederholung · 4 „wiederhole bis“ mit dem Zähler als Bedingung (beim Bauen: bis zum Rand, in drei verschieden großen Welten). Im Lernweg „Kleine Schritte“ kleinere Zahlen, drei Antworten und mehr Blöcke Spielraum; im Lernweg „Forscher“ größere Zahlen, vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 6 „Punktezettel führen, Werte verfolgen“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Setzen und ändern verwechselt<\/strong> (das Kind zählt bei „setze auf“ dazu oder schreibt bei „ändere um“ die Zahl neu hin). <strong>Alter Wert<\/strong> (das Kind rechnet bei „ändere um“ von der Zahl aus, die beim letzten „setze“ hingeschrieben wurde, statt von der Zahl, die gerade drinsteht). <strong>Eine Runde zu viel oder zu wenig<\/strong> (das Kind zählt die Runden einer Wiederholung falsch, besonders bei „wiederhole bis“). Hilfreich ist bei allen dreien der Zettel: nach jeder Zähler-Karte die Zahl aufschreiben, die jetzt drinsteht.<\/p>",
+    "unterricht": "<p>Beginnt im Raum (D1) mit einem Punktezettel: Ein Kind ist „Pixel“ und geht durch die Klasse, ein anderes führt den Zettel. Auf Zuruf „setze auf 5“ wird die alte Zahl durchgestrichen und 5 hingeschrieben, auf „ändere um 2“ wird gerechnet und die neue Zahl darunter geschrieben. Im Gespräch: Was steht nach „setze auf 0“ auf dem Zettel, egal was vorher dort stand? Was passiert, wenn statt „ändere um 1“ immer „setze auf 1“ gerufen wird?<\/p>\n<p>Danach die App in dieser Reihenfolge (D2): „Was zeigt der Zähler am Ende?“ (vorhersagen, mit Zettel zum Mitschreiben), „Setzen oder ändern?“ (untersuchen), „Punkte zählen beim Einsammeln“ und „Baue ein Zählprogramm“ (bauen).<\/p>\n<p>Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt, ob Pixel am Stern ankommt (oder am Rand) und der Zähler am Ende die richtige Zahl zeigt; wie das Programm aussieht, ist egal. Beim Einsammeln muss der Zähler nach jedem Einsammeln stimmen, nicht nur am Ende.<\/p>\n<p>Über jeder Welt steht der Zähler mit seinem Namen und seiner Zahl. Läuft das Programm, leuchtet die Karte, die dran ist (D4), und der Zähler zeigt jede Änderung sofort. Die Zähler-Karten tragen die Wörter „setze … auf“ und „ändere … um“, damit sie nicht verwechselt werden; der Name des Zählers steht über der Welt und im Auftrag. Mit „Tempo“ lässt sich der Lauf langsamer stellen.<\/p>\n<p>Stufen: 1 einmal setzen, dann ein paar Mal ändern · 2 zwischendurch noch einmal setzen · 3 ändern in einer Wiederholung · 4 „wiederhole bis“ mit dem Zähler als Bedingung (beim Bauen: bis zum Rand, in drei verschieden großen Welten). Im Lernweg „Kleine Schritte“ kleinere Zahlen, drei Antworten und mehr Blöcke Spielraum; im Lernweg „Forscher“ größere Zahlen, vier Antworten und knapper Spielraum.<\/p>\n<p>Heftbezug: Heft 2, Modul 6 „Zähler“, S. 18–24: Punktezettel im Raum (S. 18), „setze“ und „ändere“ mit Wertetabelle (S. 19), Werte verfolgen (S. 20), Zähler an Anzeigetafel, Aufzug und Kasse (S. 21), Am Tablet (S. 22), Knobelseite (S. 23), Rückblick (S. 24).<\/p>\n<p>Typische Fehlvorstellungen, die die Auswertung zeigt: <strong>Setzen und ändern verwechselt<\/strong> (das Kind zählt bei „setze auf“ dazu oder schreibt bei „ändere um“ die Zahl neu hin). <strong>Alter Wert<\/strong> (das Kind rechnet bei „ändere um“ von der Zahl aus, die beim letzten „setze“ hingeschrieben wurde, statt von der Zahl, die gerade drinsteht). <strong>Eine Runde zu viel oder zu wenig<\/strong> (das Kind zählt die Runden einer Wiederholung falsch, besonders bei „wiederhole bis“). Hilfreich ist bei allen dreien der Zettel: nach jeder Zähler-Karte die Zahl aufschreiben, die jetzt drinsteht.<\/p>",
     "stufen": [
      "1 setze auf und ändere um, gerade Wege",
      "2 neu setzen mitten im Programm, Wege mit Kurve",
@@ -2426,7 +2428,7 @@ const DATA = {
      "GI-I1 Information und Daten",
      "GI-I2-K4 Algorithmen, Ende Klasse 4"
     ],
-    "page": null,
+    "page": 30,
     "modes": [
      {
       "id": "ende",
@@ -2437,7 +2439,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Vorhersagen (Phase 1). Das Kind liest ein Programm mit Zähler-Karten und wählt unter drei oder vier Zahlen die, die der Zähler am Ende zeigt. Auf dem Zettel kann es mitschreiben (Zeile „Du“, Ziffernblock; nicht gewertet). Die falschen Zahlen entstehen, wenn „setze“ und „ändere“ vertauscht wären, wenn vom alten Wert aus gerechnet würde oder wenn eine Wiederholung eine Runde mehr oder weniger liefe. Hilfe 1 lässt Pixel bis zur zweiten Zähler-Karte laufen; die Werte stehen in der Zeile „Pixel“ des Zettels. Hilfe 2 zeigt den ganzen Lauf. Nach der richtigen Antwort läuft das Programm und füllt die Zeile „Pixel“.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r6_zaehler_ende.jpg",
       "start": "r6_zaehler.html?modus=ende"
      },
      {
@@ -2449,7 +2451,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Untersuchen (Phase 2). Im Programm fehlt eine Zähler-Karte. Der Auftrag sagt, welche Zahl am Ende herauskommen soll. Das Kind wählt unter drei oder vier Karten („setze auf …“, „ändere um …“) die passende; genau eine passt. Unter den falschen ist immer dieselbe Zahl mit dem anderen Block. Hilfe 1 lässt Pixel bis zur Lücke laufen und nennt die Zahl, die der Zähler dort zeigt. Hilfe 2 setzt die richtige Karte ein und lässt Pixel laufen.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r6_zaehler_setzen.jpg",
       "start": "r6_zaehler.html?modus=setzen"
      },
      {
@@ -2461,7 +2463,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Pixels Weg liegt fest (Karten mit Schloss), unterwegs liegen Münzen (Stufe 4: Beeren für 1 Punkt und Münzen für 2 Punkte). Das Kind legt Zähler-Karten dazu, sodass der Zähler „Punkte“ immer zeigt, wie viele Punkte Pixel hat. Erst am Ende zu zählen reicht nicht: Vor jedem neuen Schritt muss die Zahl stimmen. Ab Stufe 2 gibt es auch „setze auf 0“. Hilfe 1 lässt Pixel bis zu der Stelle laufen, an der Punkte und Zähler zum ersten Mal nicht zusammenpassen, und nennt beide Zahlen. Hilfe 2 legt eine Lösung.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r6_zaehler_sammeln.jpg",
       "start": "r6_zaehler.html?modus=sammeln"
      },
      {
@@ -2473,7 +2475,7 @@ const DATA = {
        "alle Profile"
       ],
       "html": "<p>Bauen (Phase 4). Das Kind baut ein Programm, das Pixel zum Stern bringt und dabei die Schritte zählt (Stufe 1 und 2: eine Welt; „Drehen ist kein Schritt“). Ab Stufe 3 drei verschieden große Welten mit gleichem Start: Pixel geht mit „wiederhole bis Rand“ bis zum Rand; eine feste Zahl passt dann nicht für alle Welten, der Zähler muss mitzählen. Auf Stufe 4 beginnt der Zähler bei einer Zahl und jeder Schritt bringt mehrere Punkte. Hilfe 1 nennt die Welt, in der Pixel den Stern verfehlt oder der Zähler nicht stimmt, mit Soll und Ist, und lässt dort laufen. Hilfe 2 legt eine Lösung. Die Anzahl der Blöcke ist begrenzt (Lösung und etwas Spielraum).<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/r6_zaehler_baue.jpg",
       "start": "r6_zaehler.html?modus=baue"
      }
     ]
@@ -2494,7 +2496,7 @@ const DATA = {
    "present": true,
    "size": 576139,
    "hefte": [
-    "Heft 2 „Eigene App“"
+    "Heft 2 S. 25–30 „Eigene App“"
    ],
    "standards": [
     "GI-I2-K4",
@@ -2769,7 +2771,7 @@ const DATA = {
    "requiredSettings": [],
    "scorm": "scorm/s1_studio_scorm.zip",
    "scormSize": 179377,
-   "shot": null,
+   "shot": "vorschau/s1_studio.jpg",
    "partner": false,
    "modes": [
     {
@@ -2779,7 +2781,7 @@ const DATA = {
    ],
    "hb": {
     "kern": "<p>Im Studio programmieren die Kinder frei: Figuren auf einer Bühne (16 × 12 Felder) bekommen je ein eigenes Programm, das mit „Wenn Start gedrückt“ beginnt. Alle Figuren starten gleichzeitig, ihre Blöcke laufen im selben Takt (D4: Der aktive Block der gewählten Figur leuchtet). So entstehen kleine Geschichten, Tonfolgen und Tänze. Es gibt sechs Blockstufen: 1 Befehle (gehen, drehen, gehe zu Feld, sagen, Ton, warten, zeigen, verstecken), 2 Wiederholung mit Anzahl und „wiederhole immer“, 3 Ereignisse (Figur antippen, Knöpfe, Pfeiltasten, Nachrichten zwischen Figuren, Szenen), 4 Entscheidungen („falls“, „falls … sonst“, „wiederhole bis“ mit „berühre ich …?“ und „Münze zeigt Kopf?“), 5 Zähler (Punkte, Schritte, Würfel; Zufall), 6 kleine Apps (eine Figur stellt eine Frage, das Programm prüft die Antwort, Textfelder zeigen Text oder Zahlen). Jede Stufe schaltet sich frei, sobald ein Kind alle sechs Auftragskarten der vorigen Stufe geschafft hat.<\/p>",
-    "unterricht": "<p>Das Studio folgt Benutzen, Verändern, Erfinden (D3). Die Auftragskarten gibt es in drei Arten: *Ausprobieren* (fertiges Projekt, vor dem Start eine Vorhersage-Frage, dann laufen lassen), *Verändern* (fertiges Projekt mit zwei oder drei Aufträgen) und *Erfinden* (leeres oder halb leeres Projekt mit Ziel und Verweis auf den Planungsbogen im Heft). Je Stufe gibt es sechs Karten. Aufträge, die sich eindeutig am Programm oder am Lauf prüfen lassen, hakt das Studio selbst ab (zum Beispiel „Pixel geht doppelt so weit“: geprüft wird, wo Pixel ankommt, nicht wie das Programm aussieht, D7). Offene Aufträge („Die Geschichte hat einen Anfang und ein Ende“) hakt das Kind selbst ab. Ein einmal geschaffter Auftrag bleibt abgehakt.<\/p>\n<p>Der Bildschirm ist in drei Bereiche geteilt (D13): *Programm* (Blöcke und Programm der gewählten Figur), *Ausgabe: Bühne* und *Eingabe* (Start, Stopp, Schritt, Tempo, Zurück auf Anfang; ab Stufe 3 Knöpfe auf der Bühne, Antippen von Figuren und das Steuerkreuz). Projekte mit Knöpfen, Antippen oder Pfeilen laufen nach dem Start weiter und warten auf Eingaben, bis Stopp gedrückt wird. Fragt eine Figur etwas, erscheint unter der Bühne ein Antwortfeld; das Studio vergleicht ohne Groß- und Kleinschreibung. Unter der Bühne stehen auch die Zähler mit ihrem Wert. Eine Figur stellt man durch Antippen der Bühne auf ihren Startplatz, die Startrichtung dreht ein eigener Knopf. Beim Block „gehe zu“ tippt das Kind das Zielfeld auf der Bühne an. Am Rand bleibt eine Figur stehen; das ist auf der Bühne kein Fehler.<\/p>\n<p>Projekte: Jedes Kind hat bis zu 12 Projekte. Sie werden bei jeder Änderung gespeichert, in der Einzeldatei im Browser, in LearningView im Speicherstand der Aufgabe. Im Moodle- oder Logineo-Paket (SCORM) bleiben Projekte auf dem Gerät (K4); die Kinder sehen dazu beim ersten Öffnen einen Hinweis und sollten am selben Gerät weiterarbeiten. „Speichern als Datei“ legt eine Datei <code>&lt;Titel&gt;.codingprojekt<\/code> ab, „Projekt laden“ holt sie wieder herein, auch auf einem anderen Gerät. „Als App“ speichert ein Projekt als eigene kleine App (<code>&lt;Titel&gt;.html<\/code>): Sie öffnet sich per Doppelklick in jedem Browser, auch ohne Internet, und spielt nur dieses Projekt ab, ohne Blöcke zum Ändern. So nimmt ein Kind sein Spiel oder Quiz mit nach Hause. Dateien über 200 KB, kaputte Dateien und Projekte mit mehr als 200 Blöcken werden mit einem freundlichen Hinweis abgewiesen; Unbekanntes in einer Datei wird verworfen.<\/p>\n<p>In der Auswertung eines Kindes (Lehrkraftbereich, LearningView-Einzelansicht) stehen alle Projekte mit Vorschaubild. Ein Projekt lässt sich dort abspielen, die Blöcke jeder Figur sind sichtbar, ändern lässt sich nichts. Darüber steht, wie viele Auftragskarten das Kind geschafft hat; die Fertig-Meldung an LearningView und die Lernplattform ist der Anteil der geschafften Karten.<\/p>\n<p>Bausteine-Nachweis: Zu jedem Projekt liest das Studio ab, welche Grundbausteine darin vorkommen (Reihenfolge, Wiederholung, Ereignisse, Entscheidung, Zähler) und ob das Kind das Projekt laufen ließ. Er steht in der Auswertung des Kindes und in der Klassenansicht (Lehrkraftbereich, Reiter „Klasse“; in LearningView die Klassenübersicht der Aufgabe). Dort hat jedes Projekt eine Zeile; ein Tipp auf den Projektnamen öffnet es zum Ansehen und Abspielen. Der Nachweis ist eine Beobachtungshilfe, keine Bewertung: Ein Häkchen sagt nur, dass ein Baustein vorkommt, nicht, dass er sinnvoll eingesetzt ist. Im Moodle-Paket steht eine Kurzfassung in den Versuchsdaten (<code>Re Wi Er En Zä<\/code>, <code>g: 1<\/code> = gelaufen).<\/p>\n<p>Vorgaben (Lehrkraftbereich „Einstellungen“, LearningView-Einstellungen der Aufgabe, Kursbaukasten):<\/p>\n<ul><li>*Blockstufe:* eine Stufe festhalten. Die Kinder bauen nur mit den Blöcken dieser Stufe, andere Stufen sind gesperrt.<\/li><li>*Stufen vorab freigeben:* zum Beispiel Stufen 1 bis 3 sofort offen. Danach schaltet das Studio wie immer weiter frei.<\/li><li>*Auftragskarte zum Start* oder *eigenes Startprojekt:* Das Studio öffnet beim Start gleich dieses Projekt, als eigene Kopie für jedes Kind. Ein Startprojekt ist eine mit „Speichern als Datei“ gesicherte <code>.codingprojekt<\/code>-Datei (bis 20 000 Zeichen). Für LearningView heißt das: eine Aufgabe je Projekt (5.11).<\/li><li>*Auftrag an die Kinder:* ein kurzer Text mit Vorlese-Knopf, über dem Projekt der Vorgabe oder, ohne Karte und Startprojekt, über allen Projekten.<\/li><li>*Höchstzahl der Figuren:* weniger Figuren, zum Beispiel für die ersten Stunden.<\/li><\/ul>",
+    "unterricht": "<p>Das Studio folgt Benutzen, Verändern, Erfinden (D3). Die Auftragskarten gibt es in drei Arten: *Ausprobieren* (fertiges Projekt, vor dem Start eine Vorhersage-Frage, dann laufen lassen), *Verändern* (fertiges Projekt mit zwei oder drei Aufträgen) und *Erfinden* (leeres oder halb leeres Projekt mit Ziel und Verweis auf den Planungsbogen im Heft). Je Stufe gibt es sechs Karten. Aufträge, die sich eindeutig am Programm oder am Lauf prüfen lassen, hakt das Studio selbst ab (zum Beispiel „Pixel geht doppelt so weit“: geprüft wird, wo Pixel ankommt, nicht wie das Programm aussieht, D7). Offene Aufträge („Die Geschichte hat einen Anfang und ein Ende“) hakt das Kind selbst ab. Ein einmal geschaffter Auftrag bleibt abgehakt.<\/p>\n<p>Der Bildschirm ist in drei Bereiche geteilt (D13): *Programm* (Blöcke und Programm der gewählten Figur), *Ausgabe: Bühne* und *Eingabe* (Start, Stopp, Schritt, Tempo, Zurück auf Anfang; ab Stufe 3 Knöpfe auf der Bühne, Antippen von Figuren und das Steuerkreuz). Projekte mit Knöpfen, Antippen oder Pfeilen laufen nach dem Start weiter und warten auf Eingaben, bis Stopp gedrückt wird. Fragt eine Figur etwas, erscheint unter der Bühne ein Antwortfeld; das Studio vergleicht ohne Groß- und Kleinschreibung. Unter der Bühne stehen auch die Zähler mit ihrem Wert. Eine Figur stellt man durch Antippen der Bühne auf ihren Startplatz, die Startrichtung dreht ein eigener Knopf. Beim Block „gehe zu“ tippt das Kind das Zielfeld auf der Bühne an. Am Rand bleibt eine Figur stehen; das ist auf der Bühne kein Fehler.<\/p>\n<p>Projekte: Jedes Kind hat bis zu 12 Projekte. Sie werden bei jeder Änderung gespeichert, in der Einzeldatei im Browser, in LearningView im Speicherstand der Aufgabe. Im Moodle- oder Logineo-Paket (SCORM) bleiben Projekte auf dem Gerät (K4); die Kinder sehen dazu beim ersten Öffnen einen Hinweis und sollten am selben Gerät weiterarbeiten. „Speichern als Datei“ legt eine Datei <code>&lt;Titel&gt;.codingprojekt<\/code> ab, „Projekt laden“ holt sie wieder herein, auch auf einem anderen Gerät. „Als App“ speichert ein Projekt als eigene kleine App (<code>&lt;Titel&gt;.html<\/code>): Sie öffnet sich per Doppelklick in jedem Browser, auch ohne Internet, und spielt nur dieses Projekt ab, ohne Blöcke zum Ändern. So nimmt ein Kind sein Spiel oder Quiz mit nach Hause. Dateien über 200 KB, kaputte Dateien und Projekte mit mehr als 200 Blöcken werden mit einem freundlichen Hinweis abgewiesen; Unbekanntes in einer Datei wird verworfen.<\/p>\n<p>In der Auswertung eines Kindes (Lehrkraftbereich, LearningView-Einzelansicht) stehen alle Projekte mit Vorschaubild. Ein Projekt lässt sich dort abspielen, die Blöcke jeder Figur sind sichtbar, ändern lässt sich nichts. Darüber steht, wie viele Auftragskarten das Kind geschafft hat; die Fertig-Meldung an LearningView und die Lernplattform ist der Anteil der geschafften Karten.<\/p>\n<p>Bausteine-Nachweis: Zu jedem Projekt liest das Studio ab, welche Grundbausteine darin vorkommen (Reihenfolge, Wiederholung, Ereignisse, Entscheidung, Zähler) und ob das Kind das Projekt laufen ließ. Er steht in der Auswertung des Kindes und in der Klassenansicht (Lehrkraftbereich, Reiter „Klasse“; in LearningView die Klassenübersicht der Aufgabe). Dort hat jedes Projekt eine Zeile; ein Tipp auf den Projektnamen öffnet es zum Ansehen und Abspielen. Der Nachweis ist eine Beobachtungshilfe, keine Bewertung: Ein Häkchen sagt nur, dass ein Baustein vorkommt, nicht, dass er sinnvoll eingesetzt ist. Im Moodle-Paket steht eine Kurzfassung in den Versuchsdaten (<code>Re Wi Er En Zä<\/code>, <code>g: 1<\/code> = gelaufen).<\/p>\n<p>Heftbezug: Heft 2, Modul 7 „Eigene App“, S. 25–30: Einstieg mit QR-Code zum Studio (S. 25), Planungsbogen 1 und 2 (Idee, Figuren, Was passiert wann?; S. 26–27), Testprotokoll (S. 28), Rückmeldebogen für ein Partnerkind (S. 29), Vorstellkarte (S. 30). Die Blockstufen passen zu den Modulen: Stufe 1 zu Modul 1 und 2, Stufe 2 zu Modul 3, Stufe 3 zu Modul 4, Stufe 4 zu Modul 5, Stufe 5 zu Modul 6, Stufe 6 und freie Projekte zu Modul 7.<\/p>\n<p>Vorgaben (Lehrkraftbereich „Einstellungen“, LearningView-Einstellungen der Aufgabe, Kursbaukasten):<\/p>\n<ul><li>*Blockstufe:* eine Stufe festhalten. Die Kinder bauen nur mit den Blöcken dieser Stufe, andere Stufen sind gesperrt.<\/li><li>*Stufen vorab freigeben:* zum Beispiel Stufen 1 bis 3 sofort offen. Danach schaltet das Studio wie immer weiter frei.<\/li><li>*Auftragskarte zum Start* oder *eigenes Startprojekt:* Das Studio öffnet beim Start gleich dieses Projekt, als eigene Kopie für jedes Kind. Ein Startprojekt ist eine mit „Speichern als Datei“ gesicherte <code>.codingprojekt<\/code>-Datei (bis 20 000 Zeichen). Für LearningView heißt das: eine Aufgabe je Projekt (5.11).<\/li><li>*Auftrag an die Kinder:* ein kurzer Text mit Vorlese-Knopf, über dem Projekt der Vorgabe oder, ohne Karte und Startprojekt, über allen Projekten.<\/li><li>*Höchstzahl der Figuren:* weniger Figuren, zum Beispiel für die ersten Stunden.<\/li><\/ul>",
     "stufen": [
      "1 Studio"
     ],
@@ -2789,7 +2791,7 @@ const DATA = {
      "LP-SU-EVA EVA-Prinzip",
      "MKR-6.3 Modellieren und Programmieren"
     ],
-    "page": null,
+    "page": 33,
     "modes": [
      {
       "id": "studio",
@@ -2802,7 +2804,7 @@ const DATA = {
        "Werkzeug"
       ],
       "html": "<p>Freies Bauen (Phase 4). Startbildschirm ist die Projektliste mit „Neues Projekt“, „Auftragskarten“ und „Projekt laden“. Ein neues Projekt beginnt mit Pixel auf der Wiese; weitere Figuren (bis zu 8) kommen über „+ Figur“ dazu, ab Stufe 3 dort auch Knöpfe, ab Stufe 6 Textfelder. Bis Stufe 2 lässt sich der Hintergrund wählen, ab Stufe 3 gibt es bis zu vier Szenen mit Namen und Hintergrund. Ab Stufe 3 bekommt eine Figur mit „+ Neuer Programmteil“ weitere Programmteile, etwa „Wenn Knopf Los gedrückt“. Ausprobieren-Karten fragen vor dem ersten Start nach einer Vermutung und sagen nach dem Lauf, wie es war. Verändern- und Erfinden-Karten zeigen die Aufträge als Liste mit Haken über dem Programm.<\/p>\n<p>Beispielprojekte zum Verändern (je eine Karte): *Klick-Spiel* (Stufe 3: Tiere antippen, ein Knopf schickt allen eine Nachricht), *Fang-Spiel* (Stufe 4: Pixel mit den Pfeilen steuern, der Ball merkt, wenn er Pixel berührt), *Zähl-App* (Stufe 5: Knöpfe „+1“ und „0“), *Würfel-App* und *Quiz* (Stufe 6: Zufall im Textfeld; Rechenfrage mit Punkten). Gut für die Partnerarbeit: Ein Kind baut, das andere probiert aus und sagt, was passiert ist.<\/p>",
-      "img": null,
+      "img": "handbuch/bilder/s1_studio_studio.jpg",
       "start": "s1_studio.html?modus=studio"
      }
     ]
@@ -2819,6 +2821,31 @@ const DATA = {
    "file": "pakete/pixel_scorm.zip",
    "label": "Alle SCORM-Pakete",
    "size": 1347696
+  },
+  {
+   "file": "hefte/heft1.pdf",
+   "label": "Heft 1",
+   "size": 1516330
+  },
+  {
+   "file": "hefte/loesungsheft1.pdf",
+   "label": "Lösungsheft 1",
+   "size": 1573805
+  },
+  {
+   "file": "hefte/heft2.pdf",
+   "label": "Heft 2",
+   "size": 1714832
+  },
+  {
+   "file": "hefte/loesungsheft2.pdf",
+   "label": "Lösungsheft 2",
+   "size": 1276998
+  },
+  {
+   "file": "pakete/pixel_material.zip",
+   "label": "Unplugged-Material (PDF)",
+   "size": 415258
   }
  ],
  "kidAreas": [
@@ -2860,19 +2887,51 @@ const DATA = {
   "grundlagen": [
    {
     "title": "Worum es geht",
-    "html": "<p>Pixel ist eine Lernumgebung für erste Erfahrungen mit dem Programmieren in den Klassen 2 bis 4. Die Kinder erleben, dass ein Computer genau das tut, was im Programm steht, und dass sie selbst kleine Programme bauen können. Arbeitshefte, Lernapps und das Studio greifen dieselbe Figur, dieselben Befehle und dieselben Fachwörter auf.<\/p>"
+    "html": "<p>Pixel ist eine Lernumgebung für erste Erfahrungen mit dem Programmieren in den Klassen 2 bis 4. Die Kinder erleben, dass ein Computer genau das tut, was im Programm steht, und dass sie selbst kleine Programme bauen können. Zwei Arbeitshefte mit Lösungsheften, Unplugged-Material für den Raum, sieben Lernapps und das Studio greifen dieselbe Figur, dieselben Befehle und dieselben Fachwörter auf.<\/p>\n<p>Die Leitfigur heißt Pixel und ist ein Käfer. Pixel ist kein Junge und kein Mädchen; in allen Texten heißt Pixel einfach „Pixel“. Kopf und Fühler zeigen immer, wohin Pixel schaut. Eule und Fuchs begleiten die Lernwege.<\/p>\n<p>Jede App ist eine einzelne HTML-Datei. Sie läuft offline im Browser, auf dem iPad wie am Laptop, als Paket in Moodle und Logineo LMS (SCORM 1.2) und als Aufgabe in LearningView. Es gibt keine Konten und keinen Server. Alle Daten bleiben auf dem Gerät oder in der Lernplattform der Schule.<\/p>"
+   },
+   {
+    "title": "Warum Programmieren in der Grundschule",
+    "html": "<p>Programme stecken in vielen Dingen, die Kinder täglich nutzen: in der Ampel, der Waschmaschine, der Kasse im Supermarkt, im Tablet. Wer einmal selbst ein Programm gebaut hat, weiß, dass diese Geräte nicht „denken“, sondern Schritt für Schritt Befehle ausführen, die Menschen geschrieben haben. Diese Einsicht gehört zur Medienbildung (Medienkompetenzrahmen NRW, Bereich 6 „Problemlösen und Modellieren“) und zum Sachunterricht (Lehrplan NRW 2021: eine Sequenz programmieren, das EVA-Prinzip an einem Beispiel beschreiben).<\/p>\n<p>Programmieren ist dabei kein Selbstzweck. Die Kinder üben, ein Problem in kleine Schritte zu zerlegen, genau zu beschreiben, Vermutungen zu prüfen und Fehler als Teil der Arbeit zu sehen. Das sind Denkweisen, die auch in anderen Fächern tragen: beim Wegeplan und bei Mustern, beim strukturierten Vorgehen und beim Schreiben genauer Anleitungen.<\/p>\n<p>Die Gesellschaft für Informatik empfiehlt für das Ende der Klasse 2, Abläufe aus der Lebenswelt auszuführen und mit Grundbausteinen zu beschreiben, und für das Ende der Klasse 4, eigene Algorithmen zu entwerfen, umzusetzen und zu testen. Pixel folgt dieser Stufung: Heft 1 mit den Modulen 0 bis 3 (Abläufe, Befehle, Fehler, Wiederholung) ab Klasse 2, Heft 2 mit den Modulen 4 bis 7 (Ereignisse, Bedingungen, Zähler, eigene App) in Klasse 3 und 4.<\/p>\n<p>Wichtig ist der Grundsatz „Ich kann das!“: Alle Kinder, unabhängig von Geschlecht, Vorerfahrung und Lesefähigkeit, sollen erleben, dass sie einen Computer steuern können. Deshalb gibt es drei Lernwege, Vorlesen, Antippen statt Ziehen und keinen Zeitdruck als Voreinstellung.<\/p>"
+   },
+   {
+    "title": "Fachwörter",
+    "html": "<p>Heft, Apps und Studio benutzen denselben Wortspeicher. Bitte im Unterricht dieselben Wörter verwenden, auch an der Tafel.<\/p>\n<table class=\"std-tbl hb-tbl\"><thead><tr><th>Wort für die Kinder<\/th><th>Bedeutung<\/th><th>Fachwort der Informatik<\/th><\/tr><\/thead><tbody><tr><td>Befehl<\/td><td>eine einzelne Anweisung an Pixel („gehe 1 Schritt“)<\/td><td>Anweisung<\/td><\/tr><tr><td>Programm<\/td><td>Befehle in einer festen Reihenfolge<\/td><td>Algorithmus, Programm<\/td><\/tr><tr><td>Reihenfolge<\/td><td>welcher Befehl zuerst kommt<\/td><td>Sequenz<\/td><\/tr><tr><td>Schritt, Start, Ziel<\/td><td>Pixel geht ein Feld; wo es losgeht; wo Pixel hin soll<\/td><td><\/td><\/tr><tr><td>testen, Fehler suchen<\/td><td>ausprobieren, ob das Programm tut, was es soll; den Fehler finden und reparieren<\/td><td>Testen, Debugging<\/td><\/tr><tr><td>Wiederholung (ab Klasse 3 auch Schleife)<\/td><td>Befehle mehrmals ausführen<\/td><td>Schleife<\/td><\/tr><tr><td>Ereignis („Wenn …“)<\/td><td>etwas passiert, und ein Programmteil startet<\/td><td>Ereignis, Event<\/td><\/tr><tr><td>Bedingung („Falls … sonst …“)<\/td><td>Pixel prüft etwas und entscheidet<\/td><td>Verzweigung, Bedingung<\/td><\/tr><tr><td>Zähler<\/td><td>eine Zahl, die sich das Programm merkt<\/td><td>Variable<\/td><\/tr><tr><td>Figur, Bühne<\/td><td>wer etwas tut; wo es zu sehen ist<\/td><td>Sprite, Stage (in Scratch)<\/td><\/tr><tr><td>Block<\/td><td>ein Baustein im Programm<\/td><td>Block<\/td><\/tr><tr><td>Programmteil<\/td><td>ein Stück Programm, das mit einem „Wenn …“ beginnt<\/td><td>Skript<\/td><\/tr><\/tbody><\/table>\n<p>Die englischen Wörter Code, Bug, Sprite, Loop und Script kommen in den Kindertexten nicht vor. Kinder, die Scratch kennen, bringen sie manchmal mit; dann lohnt es sich, die Wörter nebeneinanderzustellen.<\/p>"
+   },
+   {
+    "title": "Didaktische Prinzipien",
+    "html": "<p>Vierzehn Prinzipien gelten für Hefte, Apps und Studio gleichermaßen.<\/p>\n<table class=\"std-tbl hb-tbl\"><thead><tr><th>Nr.<\/th><th>Prinzip<\/th><th>So setzt Pixel es um<\/th><\/tr><\/thead><tbody><tr><td>D1<\/td><td>Erst ohne Gerät, dann am Gerät<\/td><td>Jedes Modul beginnt im Raum und im Heft (Roboterspiel, Befehlskarten, Wenn-dann-Spiel, Sortierspiel, Punktezettel). Die App greift genau diese Darstellung auf.<\/td><\/tr><tr><td>D2<\/td><td>Lesen vor Schreiben<\/td><td>Die Übungsformen jeder App folgen der Reihe Vorhersagen, Untersuchen, Verändern, Bauen (PRIMM). Im Handbuch steht bei jeder Spielvariante ihre Phase.<\/td><\/tr><tr><td>D3<\/td><td>Benutzen, Verändern, Erfinden<\/td><td>Die Auftragskarten im Studio gibt es in drei Arten: Ausprobieren, Verändern, Erfinden.<\/td><\/tr><tr><td>D4<\/td><td>Sichtbare Ausführung<\/td><td>Beim Lauf leuchtet der aktuelle Block, Pixel bewegt sich im selben Takt. Schritt-Knopf und Tempo gibt es überall.<\/td><\/tr><tr><td>D5<\/td><td>Fehler sind Lerngegenstand<\/td><td>Ein eigenes Modul zur Fehlersuche. Rückmeldungen sind nie rot und sagen nie „falsch“, sondern „Schau noch einmal genau hin“.<\/td><\/tr><tr><td>D6<\/td><td>Fehlvorstellungen aufdecken<\/td><td>Ablenker sind auf bekannte Fehlvorstellungen gebaut; die Auswertung nennt sie (Kapitel „Fehlvorstellungen erkennen“).<\/td><\/tr><tr><td>D7<\/td><td>Mehrere Lösungen sind richtig<\/td><td>Geprüft wird, was das Programm bewirkt, nicht der Wortlaut. Kürzere Lösungen sind eine Forscheraufgabe, kein Fehler.<\/td><\/tr><tr><td>D8<\/td><td>Vom Absoluten zum Relativen<\/td><td>Erst Pfeile in der Draufsicht (nach oben, rechts …), ab Stufe 3 Befehle aus Sicht von Pixel (vor, links drehen, rechts drehen).<\/td><\/tr><tr><td>D9<\/td><td>Niedrige Schwelle, hohe Decke, breite Wände<\/td><td>Drei Lernwege; im Studio eine gestufte Blockpalette; Themen von Geschichte über Spiel bis Quiz.<\/td><\/tr><tr><td>D10<\/td><td>Fachsprache aufbauen<\/td><td>Ein fester Wortspeicher in Heft, App und Handbuch; Begründen mit antippbaren Satzbausteinen.<\/td><\/tr><tr><td>D11<\/td><td>Zusammen programmieren<\/td><td>Partnerformen: Ein Kind sagt an, eines legt; nach jeder Aufgabe wird getauscht.<\/td><\/tr><tr><td>D12<\/td><td>Lebensweltbezug und Reflexion<\/td><td>Abläufe im Alltag (Zähneputzen, Brot schmieren); in Heft 2 die Seiten „Wo stecken Programme?“.<\/td><\/tr><tr><td>D13<\/td><td>Eingabe, Verarbeitung, Ausgabe sichtbar machen<\/td><td>In Studio und Ereignis-App sind Eingabe, Programm und Bühne räumlich getrennt und so beschriftet.<\/td><\/tr><tr><td>D14<\/td><td>Zugang für alle<\/td><td>Antippen statt Ziehen, Vorlesen, große Knöpfe, kein Zeitdruck, Farbe nie allein bedeutungstragend, eine Figur ohne Geschlecht.<\/td><\/tr><\/tbody><\/table>"
+   },
+   {
+    "title": "Module im Überblick",
+    "html": "<table class=\"std-tbl hb-tbl\"><thead><tr><th>Modul<\/th><th>Konzept<\/th><th>Klasse<\/th><th>Heft<\/th><th>App<\/th><th>Studio-Stufe<\/th><\/tr><\/thead><tbody><tr><td>0<\/td><td>Algorithmen im Alltag<\/td><td>2–4<\/td><td>Heft 1, S. 4–9<\/td><td>A1 Abläufe im Alltag<\/td><td>–<\/td><\/tr><tr><td>1<\/td><td>Befehl und Reihenfolge<\/td><td>2–4<\/td><td>Heft 1, S. 10–16<\/td><td>R1 Wege programmieren<\/td><td>1<\/td><\/tr><tr><td>2<\/td><td>Fehler suchen<\/td><td>2–4<\/td><td>Heft 1, S. 17–22<\/td><td>R2 Fehler suchen<\/td><td>1 (Schritt-Lauf)<\/td><\/tr><tr><td>3<\/td><td>Wiederholung<\/td><td>2–4<\/td><td>Heft 1, S. 23–29<\/td><td>R3 Wiederholung<\/td><td>2<\/td><\/tr><tr><td>4<\/td><td>Ereignisse<\/td><td>3–4<\/td><td>Heft 2, S. 4–10<\/td><td>R4 Ereignisse<\/td><td>3<\/td><\/tr><tr><td>5<\/td><td>Bedingungen<\/td><td>3–4<\/td><td>Heft 2, S. 11–17<\/td><td>R5 Bedingungen<\/td><td>4<\/td><\/tr><tr><td>6<\/td><td>Zähler<\/td><td>3–4<\/td><td>Heft 2, S. 18–24<\/td><td>R6 Zähler<\/td><td>5<\/td><\/tr><tr><td>7<\/td><td>Eigene App<\/td><td>3–4<\/td><td>Heft 2, S. 25–30<\/td><td>S1 Studio<\/td><td>6, freies Projekt<\/td><\/tr><\/tbody><\/table>\n<p>Heft 1 beginnt mit „So arbeitest du mit dem Heft“ (S. 2) und „Pixel und die Befehle“ (S. 3) und endet mit dem Wortspeicher (S. 30). Heft 2 beginnt mit „So arbeitest du mit dem Heft“ (S. 2) und „Pixel auf der Bühne“ (S. 3) und endet mit dem Rückblick auf das ganze Heft (S. 31) und dem Wortspeicher (S. 32). Jede Heftseite trägt oben das Modul und einen „Ich kann …“-Satz. Die „Am Tablet“-Seiten haben QR-Codes, die direkt in die passende Übung führen.<\/p>\n<p>Das Unplugged-Material (Befehlskarten, Bodenraster, Rollenkarten Roboter, Programmierer und Prüfer, Blockkarten für die Tafel, Wortspeicher-Plakat) gibt es oben in der Übersicht als PDF zum Herunterladen, ebenso die Hefte und Lösungshefte.<\/p>"
+   },
+   {
+    "title": "Reihenplanung je Modul",
+    "html": "<p>Jedes Modul folgt derselben Stundenfolge: erst im Raum und im Heft, dann in der App, zum Schluss im Studio. Die Zeiten sind Richtwerte für Unterrichtsstunden von 45 Minuten; die Übungsseiten und die App lassen sich gut in Freiarbeit oder Lernzeit legen.<\/p>\n<h4>Modul 0: Abläufe im Alltag (3 Stunden, ab Klasse 2)<\/h4>\n<ul><li>Stunde 1, im Raum: Roboter-Frühstück (Heft 1, S. 4). Ein Kind ist der Roboter und macht nur genau das, was das andere Kind sagt: „Nimm den Teller.“ Gespräch: Wann hat es nicht geklappt? Was muss eine gute Anleitung haben?<\/li><li>Stunde 2, im Heft: In der richtigen Reihenfolge (S. 5) und Üben (S. 6), zum Beispiel Zähneputzen und Schlafengehen. Was kommt zuerst? Was fehlt?<\/li><li>Stunde 3, App A1 (S. 7): „Bilder eines Ablaufs ordnen“, „Welcher Schritt fehlt?“, „Anleitung befolgen“ und zu zweit „eine genaue Anleitung schreiben“. Knobelseite (S. 8) für schnelle Kinder, Rückblick (S. 9) zum Abschluss.<\/li><\/ul>\n<h4>Modul 1: Befehl und Reihenfolge (4 bis 5 Stunden)<\/h4>\n<ul><li>Stunde 1, im Raum: Roboterspiel auf dem Bodenraster mit Befehlskarten und Rollenkarten (Heft 1, S. 10). Ein Kind ist Roboter, eines programmiert, eines prüft.<\/li><li>Stunde 2, im Heft: Wo kommt Pixel an? (S. 11) und Aus Sicht von Pixel (S. 12).<\/li><li>Stunde 3, im Heft und in der App R1: Programme schreiben (S. 13), dann „Wo kommt Pixel an?“ und „Welches Programm passt zum Weg?“.<\/li><li>Stunde 4, App R1 (S. 14): „Programm legen“, „Sammle alles ein“, „Zu zweit: ansagen und legen“, für Forscher „Kürzester Weg“. Knobelseite (S. 15).<\/li><li>Stunde 5, Studio Stufe 1: die Auftragskarten „Ausprobieren“ und „Verändern“ der Stufe 1. Rückblick (S. 16).<\/li><\/ul>\n<h4>Modul 2: Fehler suchen (3 bis 4 Stunden)<\/h4>\n<ul><li>Stunde 1, im Raum: Prüfer-Spiel (Heft 1, S. 17). Ein Programm zum Stern hat eine falsche Karte; das Roboter-Kind geht es ab, das Prüf-Kind findet die Stelle, dann wird getauscht und noch einmal getestet.<\/li><li>Stunde 2, im Heft: Kommt Pixel zum Stern? (S. 18) und Fehler suchen (S. 19).<\/li><li>Stunde 3, App R2 (S. 20): „Läuft das Programm zum Ziel?“, „Zeige den Befehl, der nicht stimmt“, „Repariere das Programm“; der Schritt-Lauf zeigt, wo Pixel vom Weg abkommt.<\/li><li>Stunde 4, Knobelseite mit zwei Fehlern (S. 21) und für Forscher „Zwei Fehler“ in der App; im Studio eigene Programme mit „Schritt“ prüfen. Rückblick (S. 22).<\/li><\/ul>\n<h4>Modul 3: Wiederholung (4 Stunden)<\/h4>\n<ul><li>Stunde 1, im Raum: Muster-Tanz (Heft 1, S. 23). Alle machen ein Muster dreimal: klatschen, stampfen. Das ist eine Wiederholung.<\/li><li>Stunde 2, im Heft: Was malt Pixel? (S. 24), Finde das Muster (S. 25), Baue mit Wiederholung (S. 26).<\/li><li>Stunde 3, App R3 (S. 27): „Was malt Pixel?“, „Finde das Muster im langen Programm“, „Mach es kürzer“, „Baue mit Wiederholung“.<\/li><li>Stunde 4, Studio Stufe 2 mit Wiederholung; Knobelseite und für Forscher „Wiederholung in der Wiederholung“ (S. 28), Rückblick (S. 29).<\/li><\/ul>\n<h4>Modul 4: Ereignisse (4 Stunden, ab Klasse 3)<\/h4>\n<ul><li>Stunde 1, im Raum: Wenn-dann-Spiel (Heft 2, S. 4). Ein Kind sagt eine Regel an: „Wenn ich klatsche, dann steht ihr auf.“ Alle warten, bis das Ereignis passiert.<\/li><li>Stunde 2, im Heft: Pixel auf der Bühne (S. 3), Wer tut etwas? (S. 5), Was passiert, wenn …? (S. 6).<\/li><li>Stunde 3, im Heft und App R4: Eingabe, Verarbeitung, Ausgabe an Klingel, Ampel und Toaster (S. 7), in der App die passende Übung „Eingabe, Verarbeitung, Ausgabe zuordnen“; dann die übrigen Übungen der App (S. 8).<\/li><li>Stunde 4, Studio Stufe 3 (Klick-Spiel): Figuren antippen, Knöpfe, Nachrichten. Knobelseite (S. 9), Rückblick (S. 10).<\/li><\/ul>\n<h4>Modul 5: Bedingungen (4 Stunden)<\/h4>\n<ul><li>Stunde 1, im Raum: Sortierspiel (Heft 2, S. 11). Ein Kind sagt eine Regel mit „falls“ und „sonst“ an, alle prüfen für sich und gehen in die richtige Ecke.<\/li><li>Stunde 2, im Heft: Die Sortiermaschine mit Entscheidungsbaum (S. 12) und Welchen Weg nimmt Pixel? (S. 13).<\/li><li>Stunde 3, im Heft und App R5: Bedingungen in Geräten (S. 14), dann in der App „Welchen Weg nimmt Pixel?“, „Sortiermaschine“, „Welche Bedingung fehlt?“, „Ein Programm für drei Welten“, „Wiederhole bis …“ (S. 15).<\/li><li>Stunde 4, Studio Stufe 4 (Fang-Spiel); Knobelseite (S. 16), Rückblick (S. 17).<\/li><\/ul>\n<h4>Modul 6: Zähler (4 Stunden)<\/h4>\n<ul><li>Stunde 1, im Raum: Der Punktezettel (Heft 2, S. 18). Die Kinder werfen einen Ball in den Eimer, ein Kind setzt die Punkte am Anfang auf 0 und ändert sie bei jedem Treffer um 1.<\/li><li>Stunde 2, im Heft: Setzen und ändern mit Wertetabelle (S. 19), Was zeigt der Zähler? (S. 20).<\/li><li>Stunde 3, im Heft und App R6: Zähler in Geräten (S. 21), in der App „Was zeigt der Zähler am Ende?“, „Setzen oder ändern?“, „Punkte zählen beim Einsammeln“, „Baue ein Zählprogramm“ (S. 22).<\/li><li>Stunde 4, Studio Stufe 5 (Zähl-App); Knobelseite (S. 23), Rückblick (S. 24).<\/li><\/ul>\n<h4>Modul 7: Eigene App (6 bis 8 Stunden)<\/h4>\n<ul><li>Stunde 1: Meine eigene App (Heft 2, S. 25), Beispielprojekte im Studio ansehen (Auftragskarten der Stufe 6: Würfel-App, Quiz).<\/li><li>Stunde 2: Planungsbogen 1 und 2 (S. 26–27): Idee, Figuren, Was passiert wann? Am besten zu zweit.<\/li><li>Stunden 3 bis 5: im Studio bauen. Nach jeder größeren Änderung testen und das Testprotokoll (S. 28) führen.<\/li><li>Stunde 6: Partnerkinder probieren die Apps gegenseitig aus und füllen den Rückmeldebogen (S. 29) aus; danach wird überarbeitet.<\/li><li>Stunden 7 bis 8: Vorstellen mit der Vorstellkarte (S. 30). „Als App“ speichert ein Projekt als eigene kleine Datei, die die Kinder mit nach Hause nehmen. Rückblick Heft 2 (S. 31).<\/li><\/ul>"
+   },
+   {
+    "title": "Fehlvorstellungen erkennen",
+    "html": "<p>Viele Fehler beim Programmieren sind keine Flüchtigkeitsfehler, sondern folgen einer Vorstellung, die für das Kind schlüssig ist. Die Apps erkennen typische Fehlvorstellungen an der gewählten Antwort: Jeder Ablenker ist so gebaut, dass er genau zu einer Fehlvorstellung passt. In der Auswertung eines Kindes steht dann, welche Fehlvorstellung wie oft vorkam. Das Kapitel „Fehlercodes“ am Ende der Grundlagen listet alle mit den Apps, die sie erkennen.<\/p>\n<p>Eine einzelne Nennung sagt wenig. Erst wenn dieselbe Fehlvorstellung mehrmals auftaucht, lohnt sich ein Gespräch: Lass das Kind das Programm laut vorlesen und mit dem Finger oder einer Figur nachgehen.<\/p>\n<h4>Richtung und Zählen (Module 1 bis 3)<\/h4>\n<ul><li><strong>Perspektive:<\/strong> Das Kind verwechselt links und rechts, wenn Pixel nach unten schaut, also zum Kind hin. Hilfe: Das Heft drehen oder sich selbst in Blickrichtung von Pixel stellen.<\/li><li><strong>Drehrichtung vertauscht<\/strong> und <strong>Drehen als Gehen:<\/strong> Das Kind denkt, „drehe dich nach links“ bewegt Pixel auch ein Feld. Hilfe: im Raum vormachen, Drehen geschieht auf der Stelle.<\/li><li><strong>Ein Schritt zu viel oder zu wenig:<\/strong> Das Startfeld wird mitgezählt. Hilfe: Schritte als Sprünge über die Grenze zum nächsten Feld zählen.<\/li><li><strong>Reihenfolge:<\/strong> Die richtigen Befehle stehen in der falschen Reihenfolge. Hilfe: das Programm Befehl für Befehl im Schritt-Lauf verfolgen.<\/li><\/ul>\n<h4>Fehlersuche (Modul 2)<\/h4>\n<ul><li><strong>Befehl fehlt, zu viel, falsch:<\/strong> Die Auswertung zeigt, welche Art von Fehler das Kind übersieht. Kinder, die fehlende Befehle nicht finden, vergleichen oft nur, was da ist, nicht, was fehlt.<\/li><li><strong>Der Computer versteht schon, was ich meine:<\/strong> Das Programm hört zu früh auf, weil das Kind erwartet, dass Pixel den Rest „errät“. Hilfe: im Roboterspiel genau das tun, was angesagt wird, und nichts mehr.<\/li><\/ul>\n<h4>Wiederholung (Modul 3)<\/h4>\n<ul><li><strong>Wiederholungszahl um eins daneben:<\/strong> oft beim Zählen der Ecken oder Stufen.<\/li><li><strong>Nur der letzte Befehl wird wiederholt:<\/strong> Das Kind sieht die Klammer nicht als Ganzes. Hilfe: die Klammer mit dem Finger umfahren und alles darin laut lesen.<\/li><li><strong>Befehl in oder außerhalb der Wiederholung:<\/strong> Ein Befehl gehört nur einmal ans Ende, steht aber in der Klammer, oder umgekehrt.<\/li><\/ul>\n<h4>Ereignisse (Modul 4)<\/h4>\n<ul><li><strong>Falsches Ereignis, Programme laufen von selbst:<\/strong> Das Kind erwartet, dass ein Programmteil ohne sein Ereignis startet. Hilfe: im Wenn-dann-Spiel nur auf das eigene Zeichen reagieren.<\/li><li><strong>Gleichzeitig:<\/strong> Das Kind meint, zwei Programmteile laufen nacheinander. In Pixel laufen sie im Wechsel, Block für Block, also gleichzeitig.<\/li><\/ul>\n<h4>Bedingungen (Modul 5)<\/h4>\n<ul><li><strong>Falls und sonst vertauscht.<\/strong> Hilfe: Die Bedingung als Frage lesen, „ja“ führt zu „dann“, „nein“ zu „sonst“.<\/li><li><strong>Falls prüft immer:<\/strong> Das Kind meint, „falls“ passt dauerhaft auf. Es prüft aber nur in dem Moment, in dem es an der Reihe ist. Hilfe: Schritt-Lauf, auf den Moment achten, in dem der Falls-Block leuchtet.<\/li><\/ul>\n<h4>Zähler (Modul 6)<\/h4>\n<ul><li><strong>„setze auf“ und „ändere um“ verwechselt:<\/strong> Das ist die häufigste Schwierigkeit mit Zählern. Hilfe: im Punktezettel unterscheiden, ob die alte Zahl durchgestrichen und eine neue hingeschrieben wird (setze) oder dazugezählt wird (ändere).<\/li><li><strong>Mit dem alten Wert weitergerechnet:<\/strong> Das Kind übersieht, dass der Zähler sich schon geändert hat. Hilfe: Wertetabelle führen, nach jeder Karte eine Zeile.<\/li><\/ul>"
    },
    {
     "title": "Lernwege",
-    "html": "<p>Jede App kennt drei Lernwege: Kleine Schritte (lila Eule, mit gelöstem Beispiel und weniger Auswahl), Standard (graue Eule) und Forscher (Fuchs). Die Lehrkraft legt den Lernweg je Kind fest; ein Gast wählt selbst.<\/p>"
+    "html": "<p>Jede App kennt drei Lernwege: Kleine Schritte (lila Eule, mit gelöstem Beispiel und weniger Auswahl), Standard (graue Eule) und Forscher (Fuchs). Die Lehrkraft legt den Lernweg je Kind fest; ein Gast wählt selbst. Im Heft stehen dieselben Symbole bei den drei Niveaus der Übungsseiten.<\/p>\n<p>Innerhalb eines Lernwegs gibt es Stufen. Wer eine Stufe sicher kann, steigt auf; wer mehrmals Hilfe braucht, bleibt länger. Einige Übungsformen gibt es nur für Forscher, zum Beispiel „Kürzester Weg“ in R1.<\/p>"
    },
    {
     "title": "Rückmeldung und Hilfe",
-    "html": "<p>Nach einer falschen Antwort heißt es zuerst „Schau noch einmal genau hin.“, beim zweiten Mal kommt Hilfe 1 am Material, beim dritten Mal Hilfe 2 mit der Lösung und ihrem Weg. Rückmeldungen sind nie rot. Geprüft wird das Ergebnis eines Programms, nicht sein Wortlaut.<\/p>"
+    "html": "<p>Nach einer falschen Antwort heißt es zuerst „Schau noch einmal genau hin.“, beim zweiten Mal kommt Hilfe 1 am Material, beim dritten Mal Hilfe 2 mit der Lösung und ihrem Weg. Rückmeldungen sind nie rot. Geprüft wird das Ergebnis eines Programms, nicht sein Wortlaut.<\/p>\n<p>Hilfe 1 zeigt meist den Lauf bis zu der Stelle, an der etwas schiefgeht, und markiert den Block dort. Hilfe 2 führt eine Lösung vor. Alle Texte lassen sich vorlesen (Lautsprecher-Knopf); die Stimme ist die deutsche Stimme des Geräts.<\/p>"
    },
    {
     "title": "Bereich für Lehrkräfte",
-    "html": "<p>Das Zahnrad drei Sekunden halten, dann eine kleine Rechenaufgabe lösen. Dort legt die Lehrkraft Kinder an, sieht die Auswertung mit Fehlvorstellungen, stellt die App ein und sichert die Daten. Alle Daten bleiben auf dem Gerät.<\/p>"
+    "html": "<p>Das Zahnrad drei Sekunden halten, dann eine kleine Rechenaufgabe lösen. Dort legt die Lehrkraft Kinder an (Vorname oder Spitzname genügt), sieht die Auswertung mit Fehlvorstellungen, stellt die App ein und sichert die Daten. In der Einzeldatei bleiben alle Daten im Browser des Geräts. Bitte regelmäßig im Reiter „Daten“ exportieren, besonders vor dem Löschen des Browserverlaufs. Dort lässt sich eine Sicherung auch wieder einspielen.<\/p>\n<p>Die Einstellungen (Stufe festhalten, Übungsformen auswählen, Anzahl der Aufgaben, im Studio die Blockstufe und eine Auftragskarte zum Start) gelten für alle Kinder auf diesem Gerät. Mit dem Kursbaukasten in der Übersicht lassen sich dieselben Einstellungen fest in eine Datei, ein SCORM-Paket oder einen Link schreiben.<\/p>"
+   },
+   {
+    "title": "Einsatz in LearningView und Moodle",
+    "html": "<h4>LearningView<\/h4>\n<ul><li>Jede App als einzelne HTML-Datei hochladen (Download in der Übersicht oder Kursbaukasten). Bei der Aufgabe die Abgabeform „keine“ wählen, sonst speichert LearningView den Stand nicht.<\/li><li>Jede Lernapp und jedes Studio-Projekt ist eine eigene Aufgabe. Für ein Studio-Projekt die Aufgabe im Kursbaukasten mit einer Auftragskarte oder einem eigenen Startprojekt anlegen.<\/li><li>Lernweg, Stufe und Übungsformen stellt die Lehrkraft in den Einstellungen der Aufgabe ein. Einen Bereich für Lehrkräfte gibt es in LearningView nicht.<\/li><li>Ein Ergebnis meldet die App erst, wenn eine Runde geschafft ist; im Studio erst nach „Ich bin fertig“. LearningView wertet jede Meldung als Abschluss; nur 100 % gilt als erledigt.<\/li><li>Die Klassenübersicht der Aufgabe zeigt die Einstufung jedes Kindes, im Studio je Projekt den Bausteine-Nachweis. LearningView fragt vorher nach der Freigabe der Klassendaten.<\/li><li>Ein Tipp auf ein Kind öffnet seine Auswertung zum Ansehen; dabei wird nichts geändert.<\/li><\/ul>\n<h4>Moodle und Logineo LMS<\/h4>\n<ul><li>Das SCORM-Paket (ZIP) als Lernpaket hochladen. Bewertung „höchste Bewertung“, Abschluss „Status: abgeschlossen“.<\/li><li>Gespeichert werden Stufen, Sterne, Fehlvorstellungen und der Bausteine-Nachweis (höchstens 4000 Zeichen, so verlangt es SCORM 1.2).<\/li><li>Projekte im Studio bleiben auf dem Gerät. Die Kinder sehen beim ersten Öffnen einen Hinweis; sie sollten am selben Gerät weiterarbeiten oder ihre Projekte mit „Speichern als Datei“ sichern.<\/li><\/ul>\n<h4>Einzeldatei und Regal<\/h4>\n<ul><li>Die Übersicht (<code>index.html<\/code>) zeigt allen Kindern die Apps nach Bereichen. Die Lehrkraftansicht (Zahnrad) hat Karten, Tabelle, Standards, Heftbezug, Suche und den Link-Generator mit QR-Code.<\/li><li>Oben in der Übersicht stehen die Downloads: alle Apps als HTML-Dateien oder als SCORM-Pakete (je ein ZIP), Heft 1 und 2 mit Lösungsheften, das Unplugged-Material und dieses Handbuch als PDF und als bearbeitbare DOCX-Datei.<\/li><\/ul>"
+   },
+   {
+    "title": "Beobachtungsbogen zum Bausteine-Nachweis",
+    "html": "<p>Das Studio liest aus jedem Projekt ab, welche Grundbausteine darin vorkommen, und ob das Kind das Projekt laufen ließ. Der Nachweis steht in der Auswertung des Kindes und in der Klassenansicht (Lehrkraftbereich, Reiter „Klasse“; in LearningView die Klassenübersicht der Aufgabe).<\/p>\n<table class=\"std-tbl hb-tbl\"><thead><tr><th>Baustein<\/th><th>Wann das Studio ihn anzeigt<\/th><\/tr><\/thead><tbody><tr><td>Reihenfolge<\/td><td>mindestens zwei Blöcke nacheinander, auch in einer Klammer<\/td><\/tr><tr><td>Wiederholung<\/td><td>„wiederhole … mal“, „wiederhole immer“ oder „wiederhole bis“<\/td><\/tr><tr><td>Ereignisse<\/td><td>ein Programmteil mit Blöcken, der nicht mit „Wenn Start gedrückt“ beginnt<\/td><\/tr><tr><td>Entscheidung<\/td><td>„falls“, „falls … sonst“ oder „wiederhole bis“<\/td><\/tr><tr><td>Zähler<\/td><td>„setze“ oder „ändere“, oder ein Zähler in einer Bedingung oder als Wert<\/td><\/tr><tr><td>gelaufen<\/td><td>das Projekt wurde mindestens einmal gestartet<\/td><\/tr><\/tbody><\/table>\n<p>Der Nachweis ist eine Beobachtungshilfe, keine Bewertung. Ein Häkchen sagt nur, dass ein Baustein vorkommt, nicht, dass er sinnvoll eingesetzt ist. Was das Kind verstanden hat, zeigt sich im Gespräch: Lass dir das Projekt vorführen und frage nach. Der folgende Bogen hilft, diese Beobachtungen festzuhalten. Je Kind und Projekt eine Zeile; ✓ für „im Projekt“, ✓✓ für „kann erklären, was der Baustein hier tut“.<\/p>\n<table class=\"std-tbl hb-tbl\"><thead><tr><th>Kind<\/th><th>Projekt<\/th><th>Reihen­folge<\/th><th>Wieder­holung<\/th><th>Ereig­nisse<\/th><th>Entschei­dung<\/th><th>Zähler<\/th><th>getestet<\/th><th>Beobachtung im Gespräch<\/th><\/tr><\/thead><tbody><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><tr><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr><\/tbody><\/table>\n<p>Mögliche Fragen im Gespräch:<\/p>\n<ul><li>Was passiert, wenn du auf Start drückst? Zeig mir den Block, der das macht.<\/li><li>Warum steht dieser Block in der Wiederholung und nicht davor?<\/li><li>Was prüft Pixel hier? Was passiert, wenn das nicht stimmt?<\/li><li>Welche Zahl steht am Ende im Zähler? Woher weißt du das?<\/li><li>Was hat beim Testen nicht geklappt, und wie hast du es repariert?<\/li><\/ul>"
    },
    {
     "title": "Standards",
@@ -2883,7 +2942,18 @@ const DATA = {
     "html": "<p>Aufgaben und Ablenker sind auf bekannte Fehlvorstellungen gebaut. Erkennt eine App eine davon, steht der Code im Protokoll und in der Auswertung für Lehrkräfte.<\/p>\n<table class=\"std-tbl\"><thead><tr><th>Code<\/th><th>Fehlvorstellung<\/th><th>Apps<\/th><\/tr><\/thead><tbody>\n<tr id=\"fc-PERSPEKTIVE\"><td class=\"std-code\">PERSPEKTIVE<\/td><td>Links und rechts aus eigener Sicht statt aus Sicht der Figur<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-LINKS_RECHTS\"><td class=\"std-code\">LINKS_RECHTS<\/td><td>Drehrichtung vertauscht<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-DREHEN_ALS_GEHEN\"><td class=\"std-code\">DREHEN_ALS_GEHEN<\/td><td>Drehen wird als Schritt in die neue Richtung gedeutet<\/td><td>R1<\/td><\/tr>\n<tr id=\"fc-ZAEHLEN±1\"><td class=\"std-code\">ZAEHLEN±1<\/td><td>Ein Schritt zu viel oder zu wenig (Startfeld mitgezählt)<\/td><td>R1, R2<\/td><\/tr>\n<tr id=\"fc-REIHENFOLGE\"><td class=\"std-code\">REIHENFOLGE<\/td><td>Richtige Befehle, falsche Reihenfolge<\/td><td>A1, R1, R2<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FEHLT\"><td class=\"std-code\">BEFEHL_FEHLT<\/td><td>Fehlersuche: Im Programm fehlt ein Befehl<\/td><td>A1, R2<\/td><\/tr>\n<tr id=\"fc-BEFEHL_ZUVIEL\"><td class=\"std-code\">BEFEHL_ZUVIEL<\/td><td>Fehlersuche: Im Programm steht ein Befehl zu viel<\/td><td>R2<\/td><\/tr>\n<tr id=\"fc-BEFEHL_FALSCH\"><td class=\"std-code\">BEFEHL_FALSCH<\/td><td>Fehlersuche: Im Programm steht ein falscher Befehl<\/td><td>R2<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_ANZAHL±1\"><td class=\"std-code\">SCHLEIFE_ANZAHL±1<\/td><td>Wiederholungszahl um eins daneben<\/td><td>R3, R6<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_NUR_LETZTER\"><td class=\"std-code\">SCHLEIFE_NUR_LETZTER<\/td><td>Meint, nur der letzte Befehl werde wiederholt<\/td><td>R3<\/td><\/tr>\n<tr id=\"fc-SCHLEIFE_KOERPER\"><td class=\"std-code\">SCHLEIFE_KOERPER<\/td><td>Befehl steht fälschlich in oder außerhalb der Wiederholung<\/td><td>R3, R5<\/td><\/tr>\n<tr id=\"fc-EREIGNIS_FALSCH\"><td class=\"std-code\">EREIGNIS_FALSCH<\/td><td>Falsches Ereignis gewählt; meint, Programme laufen „von selbst“<\/td><td>R4<\/td><\/tr>\n<tr id=\"fc-GLEICHZEITIG\"><td class=\"std-code\">GLEICHZEITIG<\/td><td>Meint, zwei Programme der Figur liefen nacheinander statt nebeneinander<\/td><td>R4<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_UMGEKEHRT\"><td class=\"std-code\">BEDINGUNG_UMGEKEHRT<\/td><td>Falls- und Sonst-Zweig vertauscht<\/td><td>R5<\/td><\/tr>\n<tr id=\"fc-BEDINGUNG_EINMAL\"><td class=\"std-code\">BEDINGUNG_EINMAL<\/td><td>Meint, „falls“ prüfe dauerhaft; prüft aber nur im Moment der Ausführung<\/td><td>R5<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_SETZEN_AENDERN\"><td class=\"std-code\">ZAEHLER_SETZEN_AENDERN<\/td><td>„Setze auf“ und „ändere um“ verwechselt<\/td><td>R6<\/td><\/tr>\n<tr id=\"fc-ZAEHLER_ALT\"><td class=\"std-code\">ZAEHLER_ALT<\/td><td>Rechnet mit dem alten Wert weiter<\/td><td>R6<\/td><\/tr>\n<tr id=\"fc-COMPUTER_VERSTEHT\"><td class=\"std-code\">COMPUTER_VERSTEHT<\/td><td>Erwartet, dass der Computer die Absicht errät (unvollständiges Programm)<\/td><td>A1, R4<\/td><\/tr>\n<\/tbody><\/table>"
    }
   ],
-  "files": []
+  "files": [
+   {
+    "file": "handbuch/pixel_lehrerhandbuch.pdf",
+    "label": "PDF",
+    "size": 2545925
+   },
+   {
+    "file": "handbuch/pixel_lehrerhandbuch.docx",
+    "label": "DOCX, bearbeitbar",
+    "size": 1432892
+   }
+  ]
  },
  "standards": {
   "rahmen": [
@@ -3088,8 +3158,9 @@ const DATA = {
   { const ks = [...new Set(PRESENT.flatMap(a => a.klassen))].sort(); if (ks.length) $('kl-range').textContent = ks[0] === ks[ks.length - 1] ? String(ks[0]) : ks[0] + ' bis ' + ks[ks.length - 1]; }
   /* Heftnummern („K4-15“, „K1-13F“, „FuchsK1-3“) werden genau gesucht, damit „K1-1“ nicht auch K1-16 findet; K1-13 findet auch das F-Heft K1-13F. */
   const heftNr = l => norm(l.split(' „')[0]).replace(/\s+/g, '');
-  const heftTokens = app => new Set(app.hefte.flatMap(l => [heftNr(l), heftNr(l).replace(/f$/, '')]));
-  const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w);
+  const heftTokens = app => new Set(app.hefte.flatMap(l => /^Heft \d+/.test(l) ? ['heft' + l.match(/^Heft (\d+)/)[1]] : [heftNr(l), heftNr(l).replace(/f$/, '')]));
+  /* Pixel-Hefte: „Heft 2“ wird zu einem Suchwort „heft2“ und findet nur die Apps mit Seiten in Heft 2. */
+  const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w) || /^heft\d+$/.test(w);
   /* Standard-Kürzel („MKR-6.3“, „GI-I2“) finden alle Standards, die so beginnen: „GI-I2“ findet GI-I2-K2 und GI-I2-K4, nicht GI-I3-K4. */
   const isStdWord = w => /^(gi|lp|mkr|kmk)-/.test(w);
   const stdTokens = app => (app.standards || []).map(norm);
@@ -3203,7 +3274,7 @@ const DATA = {
   $('v-std').addEventListener('click', setView('standards'));
 
   function apply(skipHash) {
-    const words = norm(state.q).split(/\s+/).filter(Boolean);
+    const words = norm(state.q).replace(/\bheft\s+(\d+)\b/g, 'heft$1').split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const c of cards) {
       const ok = (!state.k || c.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(c.app.area)) && match(c, words);
