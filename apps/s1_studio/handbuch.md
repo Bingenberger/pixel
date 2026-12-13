@@ -14,6 +14,8 @@ In der Auswertung eines Kindes (Lehrkraftbereich, LearningView-Einzelansicht) st
 
 Bausteine-Nachweis: Zu jedem Projekt liest das Studio ab, welche Grundbausteine darin vorkommen (Reihenfolge, Wiederholung, Ereignisse, Entscheidung, Zähler) und ob das Kind das Projekt laufen ließ. Er steht in der Auswertung des Kindes und in der Klassenansicht (Lehrkraftbereich, Reiter „Klasse“; in LearningView die Klassenübersicht der Aufgabe). Dort hat jedes Projekt eine Zeile; ein Tipp auf den Projektnamen öffnet es zum Ansehen und Abspielen. Der Nachweis ist eine Beobachtungshilfe, keine Bewertung: Ein Häkchen sagt nur, dass ein Baustein vorkommt, nicht, dass er sinnvoll eingesetzt ist. Im Moodle-Paket steht eine Kurzfassung in den Versuchsdaten (`Re Wi Er En Zä`, `g: 1` = gelaufen).
 
+Heftbezug: Heft 2, Modul 7 „Eigene App“, S. 25–30: Einstieg mit QR-Code zum Studio (S. 25), Planungsbogen 1 und 2 (Idee, Figuren, Was passiert wann?; S. 26–27), Testprotokoll (S. 28), Rückmeldebogen für ein Partnerkind (S. 29), Vorstellkarte (S. 30). Die Blockstufen passen zu den Modulen: Stufe 1 zu Modul 1 und 2, Stufe 2 zu Modul 3, Stufe 3 zu Modul 4, Stufe 4 zu Modul 5, Stufe 5 zu Modul 6, Stufe 6 und freie Projekte zu Modul 7.
+
 Vorgaben (Lehrkraftbereich „Einstellungen“, LearningView-Einstellungen der Aufgabe, Kursbaukasten):
 - *Blockstufe:* eine Stufe festhalten. Die Kinder bauen nur mit den Blöcken dieser Stufe, andere Stufen sind gesperrt.
 - *Stufen vorab freigeben:* zum Beispiel Stufen 1 bis 3 sofort offen. Danach schaltet das Studio wie immer weiter frei.

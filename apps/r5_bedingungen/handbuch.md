@@ -18,7 +18,7 @@ Die Programme stehen als Befehlskarten da wie in Modul 1 bis 4. Der Kopf von „
 
 Stufen: 1 „falls das Feld vorn frei ist“ ohne sonst · 2 „falls … sonst …“, das Feld vorn, links oder rechts · 3 „falls … sonst …“ in einer Wiederholung · 4 „wiederhole bis …“, dazu die Frage „Berührst du den Rand?“. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.
 
-Heftbezug: Heft 2, Modul 5 „Entscheidungsbäume, Sortiermaschine“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).
+Heftbezug: Heft 2, Modul 5 „Bedingungen“, S. 11–17: Sortierspiel im Raum (S. 11), Entscheidungsbaum (S. 12), Wege mit „falls“ (S. 13), Bedingungen an Automatiktür, Straßenlaterne und Waschmaschine (S. 14), Am Tablet (S. 15), Knobelseite (S. 16), Rückblick (S. 17).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: **Bedingung umgekehrt** (das Kind vertauscht falls- und sonst-Teil oder dreht die Antwort auf eine Frage um). **Einmal geprüft heißt immer** (das Kind meint, „falls“ gelte für den ganzen Weg; es prüft aber nur in dem Moment, in dem der Block dran ist). **Falscher Körper der Wiederholung** (ein Block steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt). Hilfreich ist bei allen dreien, langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet und was Pixel in diesem Moment sieht.
 

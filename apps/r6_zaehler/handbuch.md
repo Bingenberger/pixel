@@ -16,7 +16,7 @@ Geprüft wird immer das Ergebnis (D7). Beim Bauen zählt, ob Pixel am Stern anko
 
 Stufen: 1 einmal setzen, dann ein paar Mal ändern · 2 zwischendurch noch einmal setzen · 3 ändern in einer Wiederholung · 4 „wiederhole bis“ mit dem Zähler als Bedingung (beim Bauen: bis zum Rand, in drei verschieden großen Welten). Im Lernweg „Kleine Schritte“ kleinere Zahlen, drei Antworten und mehr Blöcke Spielraum; im Lernweg „Forscher“ größere Zahlen, vier Antworten und knapper Spielraum.
 
-Heftbezug: Heft 2, Modul 6 „Punktezettel führen, Werte verfolgen“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).
+Heftbezug: Heft 2, Modul 6 „Zähler“, S. 18–24: Punktezettel im Raum (S. 18), „setze“ und „ändere“ mit Wertetabelle (S. 19), Werte verfolgen (S. 20), Zähler an Anzeigetafel, Aufzug und Kasse (S. 21), Am Tablet (S. 22), Knobelseite (S. 23), Rückblick (S. 24).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: **Setzen und ändern verwechselt** (das Kind zählt bei „setze auf“ dazu oder schreibt bei „ändere um“ die Zahl neu hin). **Alter Wert** (das Kind rechnet bei „ändere um“ von der Zahl aus, die beim letzten „setze“ hingeschrieben wurde, statt von der Zahl, die gerade drinsteht). **Eine Runde zu viel oder zu wenig** (das Kind zählt die Runden einer Wiederholung falsch, besonders bei „wiederhole bis“). Hilfreich ist bei allen dreien der Zettel: nach jeder Zähler-Karte die Zahl aufschreiben, die jetzt drinsteht.
 

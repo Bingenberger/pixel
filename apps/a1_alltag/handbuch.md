@@ -8,7 +8,7 @@ Beginnt im Raum: Ein Kind spielt den Roboter und macht nur, was gesagt wird („
 
 Geprüft wird das Ergebnis (D7): Jede Reihenfolge, die im Alltag funktioniert, ist richtig. Socken und Hose dürfen in beliebiger Reihenfolge angezogen werden, aber die Schuhe kommen danach. Beim Schreiben ist jede Anleitung richtig, mit der Pixel genau das Bild legt, ob mit „oben links“ oder mit „rechts daneben“. Fehler sind Lerngegenstand (D5): Pixel führt die Anleitung Satz für Satz sichtbar aus und bleibt stehen, wo ein Satz ungenau ist („daneben – rechts oder links?“).
 
-Heftbezug: Heft 1, Modul 0 „Abläufe ordnen, Anleitungen schreiben“. Die Seitenzahlen folgen mit den Heften (Auftrag 9).
+Heftbezug: Heft 1, Modul 0 „Abläufe im Alltag“, S. 4–9: Roboter-Frühstück im Raum (S. 4), Abläufe ordnen (S. 5–6), Am Tablet (S. 7), Knobelseite (S. 8), Rückblick (S. 9).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: richtige Schritte in falscher Reihenfolge (REIHENFOLGE), einen Schritt übersehen oder in der Anleitung vergessen (BEFEHL_FEHLT), und die Erwartung, der Computer wisse schon, was gemeint ist (COMPUTER_VERSTEHT: „Lege es daneben.“, ein Teil, das gar nicht in der Anleitung steht).
 

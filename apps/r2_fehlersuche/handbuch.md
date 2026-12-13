@@ -10,7 +10,7 @@ Geprüft wird immer das Ergebnis (D7): Beim Zeigen zählt jeder Befehl, an dem e
 
 Ab Stufe 2 tragen die Pfeile Zahlen („→ 3“: drei Felder nach rechts), ab Stufe 3 gelten die Befehle aus Sicht von Pixel. In der Rasterwelt läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl; das ist die Arbeitsweise, die die Kinder beim Fehlersuchen lernen sollen.
 
-Heftbezug: Heft 1, Modul 2 „Fehler suchen“ (Wege prüfen und reparieren). Die Seitenzahlen folgen mit den Heften (Auftrag 9).
+Heftbezug: Heft 1, Modul 2 „Fehler suchen“, S. 17–22: Einstieg (S. 17), Wege prüfen und reparieren (S. 18–19), Am Tablet (S. 20), Knobelseite (S. 21), Rückblick (S. 22).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: Die Fehlercodes nennen die Art des Fehlers, die das Kind übersehen oder nicht repariert hat: fehlender Befehl, überzähliger Befehl, falscher Befehl, vertauschte Reihenfolge, Zahl um eins daneben (oft: Startfeld mitgezählt). Häufen sich bei einem Kind die „übersehenen“ Fehler einer Art, lohnt ein gemeinsamer Schritt-Lauf.
 

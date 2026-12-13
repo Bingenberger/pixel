@@ -16,7 +16,7 @@ Die Programme stehen als Befehlskarten da wie in Modul 1 bis 3 (Symbol und Zahl,
 
 Stufen: 1 Pixel allein, Start und Antippen, je ein Befehl · 2 dazu die Knöpfe A und B, bis zwei Befehle · 3 Pixel und ein Tier, jede Figur hat ihr eigenes Programm; beim Bauen wählen die Kinder das Ereignis selbst · 4 wie 3, dazu dürfen zwei Programmteile einer Figur auf dasselbe Ereignis hören; beim Bauen drei Aufträge. Im Lernweg „Kleine Schritte“ drei Antworten und mehr Blöcke Spielraum, im Lernweg „Forscher“ vier Antworten und knapper Spielraum.
 
-Heftbezug: Heft 2, Modul 4 „Ereignisse“. Die Seitenzahlen folgen mit Heft 2 (Auftrag 18).
+Heftbezug: Heft 2, Modul 4 „Ereignisse“, S. 4–10: Wenn-dann-Spiel im Raum (S. 4), Entdecken und Üben auf der Bühne (S. 5–6), Eingabe, Verarbeitung, Ausgabe an Klingel, Ampel und Toaster (S. 7), Am Tablet (S. 8), Knobelseite (S. 9), Rückblick (S. 10).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: **Falsches Ereignis** (das Kind meint, ein Programmteil laufe von selbst oder bei jedem Ereignis, oder es vertauscht Antippen und Knopf). **Nacheinander statt gleichzeitig** (das Kind lässt erst die eine Figur alles machen, dann die andere). **Der Computer versteht schon** (das Kind erwartet, dass Pixel weiß, was gemeint ist, und lässt einen Programmteil leer). Hilfreich ist bei allen dreien, gemeinsam langsam laufen zu lassen und laut zu sagen, welche Karte gerade leuchtet.
 

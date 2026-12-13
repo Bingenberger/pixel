@@ -48,8 +48,18 @@ def inline(s: str) -> str:
 FIG = re.compile(r"^!\[(.+)\]\(([\w.-]+\.jpg)\)$")
 
 
+def table(block: str) -> str:
+    """Tabelle aus Zeilen "| a | b |"; die zweite Zeile "|---|---|" trennt den Kopf ab. Leere Zellen bleiben leer (Bögen zum Ausfüllen)."""
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in block.strip().splitlines()]
+    if len(rows) < 2 or not all(re.fullmatch(r":?-+:?", c) for c in rows[1]):
+        raise SystemExit("Tabelle ohne Trennzeile |---|: " + block.strip().splitlines()[0])
+    head = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+    body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[2:])
+    return f'<table class="std-tbl hb-tbl"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
 def md(text: str) -> str:
-    """Kleiner Markdown-Leser: Absätze, Listen mit "- ", **fett**, `code`.
+    """Kleiner Markdown-Leser: Absätze, Listen mit "- ", **fett**, `code`, Zwischenüberschriften "### ", Tabellen "| … |".
     Ein Absatz aus nur "![Bildunterschrift](datei.jpg)" wird zur Abbildung (Datei in dist/handbuch/bilder/)."""
     out = []
     for block in re.split(r"\n\s*\n", text.strip()):
@@ -57,6 +67,15 @@ def md(text: str) -> str:
         if fig:
             out.append(f'<figure class="shot"><img src="hbimg:{fig.group(2)}" alt=""><figcaption>{inline(fig.group(1))}</figcaption></figure>')
             continue
+        if block.strip().startswith("|"):
+            out.append(table(block))
+            continue
+        if block.strip().startswith("### "):
+            first, _, rest = block.strip().partition("\n")
+            out.append(f"<h4>{inline(first[4:].strip())}</h4>")
+            if not rest.strip():
+                continue
+            block = rest
         para, items = [], []
         for line in block.splitlines():
             if line.startswith("- "):
@@ -312,6 +331,9 @@ strong{ font-weight:700; }
 .std-tbl tr{ break-inside:avoid; }
 .std-tbl .std-rahmen th{ background:#f3f5f7; font-size:9pt; padding-top:2mm; }
 .std-tbl .std-code{ font-weight:700; white-space:nowrap; }
+.basics h4{ font-size:11pt; margin:4mm 0 1.2mm; break-after:avoid; }
+.basics table + p, .basics table + ul{ margin-top:2mm; }
+.hb-tbl td:empty{ height:7mm; }
 .shot{ margin:3mm 0 4.5mm; max-width:150mm; break-inside:avoid; }
 .shot img{ display:block; width:100%; border:.3mm solid #b9c1c7; border-radius:1.2mm; }
 .shot figcaption{ font-size:8.8pt; color:var(--mute); margin-top:1.3mm; line-height:1.35; }
@@ -396,7 +418,7 @@ def print_html(apps: list[dict], chapters: list[dict], pages: dict) -> str:
     n_modes = sum(len(a["modes"]) for a in apps)
     cover = f'''<section class="cover"><div class="owl">{owl}</div>
 <h1>Lehrerhandbuch</h1><p class="sub">Pixel – Programmieren für die Klassen 2 bis 4</p>
-<p class="lead">{len(apps)} Apps und {n_modes} Spielvarianten, jede mit Bildschirmfoto und didaktischer Funktion. Dazu Grundlagen zu Lernprofilen, Rückmeldung, Diagnose und dem Bereich für Lehrkräfte.</p>
+<p class="lead">{len(apps)} Apps und {n_modes} Spielvarianten, jede mit Bildschirmfoto und didaktischer Funktion. Dazu Grundlagen: didaktische Prinzipien, Reihenplanung je Modul mit Heft und Studio, Fehlvorstellungen, Einsatz in LearningView und Moodle und ein Beobachtungsbogen.</p>
 <div class="dots">{"".join(f'<span style="background:var(--{aid})"></span>' for aid, _ in B.AREAS)}</div>
 <p class="foot">Stand {today} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p></section>'''
     css = CSS.replace("__FONT400__", B.b64(B.ASSETS / "fonts" / "andika-400.woff2")).replace("__FONT700__", B.b64(B.ASSETS / "fonts" / "andika-700.woff2"))

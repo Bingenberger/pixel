@@ -8,7 +8,7 @@ Arbeitet zuerst im Raum und im Heft: Ein Kind ist der Roboter, eines legt die Be
 
 Beim Bauen läuft jedes Programm sichtbar ab: Der Befehl, der gerade dran ist, leuchtet, und Pixel geht im selben Takt (D4). Mit „Schritt“ geht es Befehl für Befehl, das Tempo ist einstellbar. Fehler sind Lerngegenstand (D5): Hilfe 1 lässt das Programm Schritt für Schritt bis zu der Stelle laufen, an der Pixel nicht mehr näher zum Ziel kommt oder an eine Wand stößt, und markiert diesen Befehl. Hilfe 2 legt eine Lösung und führt sie vor.
 
-Heftbezug: Heft 1, Modul 1 „Befehl und Reihenfolge“ (Roboterspiel, Wege im Raster). Die Seitenzahlen folgen mit den Heften (Auftrag 9).
+Heftbezug: Heft 1, Modul 1 „Befehl und Reihenfolge“, S. 10–16: Roboterspiel (S. 10), Wege im Raster (S. 11–13), Am Tablet (S. 14), Knobelseite (S. 15), Rückblick (S. 16).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: links und rechts aus eigener Sicht statt aus Sicht von Pixel (vor allem, wenn Pixel nach unten schaut, also zum Kind), Drehrichtung vertauscht, Drehen als Schritt gedeutet, ein Schritt zu viel oder zu wenig (Startfeld mitgezählt), richtige Befehle in falscher Reihenfolge.
 

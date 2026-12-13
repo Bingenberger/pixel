@@ -12,7 +12,7 @@ Die Programme bestehen aus denselben Befehlskarten wie in Modul 1 und 2. Neu ist
 
 Stufen: 1 Pfeile, zwei Befehle werden wiederholt (6 × 6 Felder) · 2 Pfeile mit Zahlen, bis drei Befehle, dazu ein Befehl davor oder danach (7 × 7) · 3 Sicht von Pixel (gehen und drehen), Pixel schaut nach oben · 4 Sicht von Pixel, bis vier Befehle, Befehle davor und danach, Pixel schaut in jede Richtung. Im Lernweg „Kleine Schritte“ kürzere Muster und weniger Wiederholungen, im Lernweg „Forscher“ längere.
 
-Heftbezug: Heft 1, Modul 3 „Wiederholung“ (Muster finden und verkürzen). Die Seitenzahlen folgen mit den Heften (Auftrag 9).
+Heftbezug: Heft 1, Modul 3 „Wiederholung“, S. 23–29: Einstieg (S. 23), Muster finden und verkürzen (S. 24–26), Am Tablet (S. 27), Knobelseite (S. 28), Rückblick (S. 29).
 
 Typische Fehlvorstellungen, die die Auswertung zeigt: **Anzahl um eins daneben** (einmal zu oft oder zu selten wiederholt, oft weil die Runden nicht gezählt, sondern geschätzt werden). **Nur der letzte Befehl wird wiederholt** (das Kind meint, „wiederhole“ gelte nur für den Befehl direkt davor oder darunter). **Befehl in oder außerhalb der Wiederholung** (ein Befehl, der nur einmal vorkommt, steht in der Klammer, oder einer, der sich wiederholt, steht davor oder danach). Ein gemeinsamer Schritt-Lauf, bei dem laut mitgezählt wird („erste Runde, zweite Runde …“), hilft bei allen drei.
 
