@@ -194,7 +194,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
             raise SystemExit(f"{app}: Komponente {comp} fehlt ({rel(cpath)})")
         core_js += "\n" + module(cpath)
 
-    css = read(CORE / "core.css")
+    css = "/* ===== core/core.css ===== */\n" + read(CORE / "core.css")     # Kennzeilen: Spieler-Datei des Studios (core/components/spieler.js)
     for comp in manifest.get("components", []):          # Gestaltung der Komponenten (falls vorhanden)
         ccss = CORE / "components" / f"{comp}.css"
         if ccss.exists():

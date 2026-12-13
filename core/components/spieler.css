@@ -1,0 +1,35 @@
+/* spieler.css – Spieler-Ansicht (core/components/spieler.js): Steuerkreuz, Antwortfeld, Zähleranzeige; Seite der App-Datei („Als App speichern“). */
+.st-buehne-feld{ display:flex; justify-content:center; align-items:flex-start; }
+.st-buehne-feld .bu-wrap{ max-width:100%; aspect-ratio:4 / 3; }
+.st-eingabe{ display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; }
+.st-eingabe .btn{ flex:1 1 auto; padding-left:.6rem; padding-right:.6rem; }
+.st-steuer{ display:flex; gap:.3rem; flex:none; }
+.st-steuer[hidden]{ display:none; }
+.st-eingabe .st-steuer .btn.st-pfeil{ flex:none; width:3rem; min-height:3rem; padding:0; display:grid; place-items:center; }
+.st-frage-box{ display:flex; flex-direction:column; gap:.3rem; padding:.4rem .6rem; border-radius:.8rem; background:#eef6ff; border:.15rem solid #2a62b8; }
+.st-frage-box[hidden]{ display:none; }
+.st-frage-t{ margin:0; font-weight:700; }
+.st-antwort-zeile{ display:flex; gap:.4rem; }
+.st-antwort-in{ flex:1; min-width:0; min-height:3rem; padding:.2rem .6rem; font:inherit; font-size:1.2rem; border:.12rem solid #8a9399; border-radius:.5rem; }
+.st-zaehler{ display:flex; flex-wrap:wrap; gap:.3rem .5rem; }
+.st-zaehler[hidden]{ display:none; }
+.st-z{ display:inline-flex; align-items:baseline; gap:.4rem; padding:.1rem .6rem; border-radius:.4rem; background:#7a4f24; color:#fff; }
+.st-z-wert{ min-width:1.6em; padding:0 .3rem; border-radius:.3rem; background:#fff; color:#2f3437; text-align:center; }
+
+/* App-Datei: Titel, Bühne so groß wie möglich, darunter Antwortfeld, Zähler und Knöpfe */
+body.sp-body{ height:auto; min-height:100%; overflow:auto; }
+.sp-app{ box-sizing:border-box; width:100%; max-width:min(100%, calc((100vh - 19rem) * 4 / 3 + 2rem)); margin:0 auto; padding:.8rem 1rem 1.2rem; display:flex; flex-direction:column; gap:.6rem; }
+.sp-titel{ margin:0; font-size:1.6rem; text-align:center; overflow-wrap:anywhere; }
+.sp-spieler{ display:flex; flex-direction:column; gap:.6rem; }
+.sp-spieler .st-buehne-feld .bu-wrap{ width:100%; }
+.sp-fehler{ margin:2rem; font-size:1.3rem; }
+/* Querformat: Bühne links so hoch wie möglich, rechts Knöpfe, Antwortfeld und Zähler */
+@media (orientation: landscape) and (min-width: 700px){
+  .sp-app{ max-width:none; }
+  .sp-spieler{ display:grid; grid-template-columns:minmax(0, min(calc((100vh - 6.5rem) * 4 / 3), calc(100vw - 17rem))) minmax(13rem, 16rem);
+    grid-template-rows:auto auto minmax(0, 1fr); grid-template-areas:"buehne eingabe" "buehne antwort" "buehne zaehler"; justify-content:center; align-items:start; gap:.6rem .9rem; }
+  .sp-spieler .st-buehne-feld{ grid-area:buehne; }
+  .sp-spieler .st-eingabe{ grid-area:eingabe; }
+  .sp-spieler .st-frage-box{ grid-area:antwort; }
+  .sp-spieler .st-zaehler{ grid-area:zaehler; }
+}
