@@ -21,7 +21,8 @@ Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft
 |---|---|
 | Heft 1 (Module 0–3, 30 Seiten) und Lösungsheft 1 (15 Seiten) | fertig (Auftrag 9): Quellen `heft/heft1/*.ablatt`, mit abgen gesetzt nach `dist/hefte/heft1.pdf` und `loesungsheft1.pdf` |
 | Heft 2 (Module 4–7, 32 Seiten) und Lösungsheft 2 (12 Seiten) | fertig (Auftrag 18): Quellen `heft/heft2/*.ablatt`, mit abgen gesetzt nach `dist/hefte/heft2.pdf` und `loesungsheft2.pdf`; acht Gerätebilder von symbole.urff.app (freigegeben) |
-| Unplugged-Material | fertig (Auftrag 9): `dist/material/` Befehlskarten, Bodenraster, Rollenkarten, Tafelkarten, Wortspeicher-Plakat |
+| Unplugged-Material | fertig (Auftrag 9): `dist/material/` Befehlskarten, Bodenraster, Rollenkarten, Tafelkarten, Wortspeicher-Plakat; im Regal als `pakete/pixel_material.zip` (Auftrag 19) |
+| Lehrerhandbuch | fertig (Auftrag 19): `dist/handbuch/pixel_lehrerhandbuch.pdf` und `.docx`, Grundlagen (Warum Programmieren, Fachwörter, 14 Prinzipien, Module, Reihenplanung, Fehlvorstellungen, LearningView und Moodle, Beobachtungsbogen, Standards, Fehlercodes), je App Kern, Unterricht mit Heftseiten und ein Bildschirmfoto je Übungsform; im Regal zum Aufklappen |
 
 | Kern | Stand |
 |---|---|
@@ -41,6 +42,10 @@ python3 build.py k0_demo --scorm     # dist/k0_demo.html, dist/scorm/k0_demo_sco
 python3 build.py --all --scorm       # alle Apps, Regal (dist/index.html), Kursbaukasten, Sammel-ZIPs
 ./test.sh k0_demo --webkit --kern    # bauen + alle Tests in Chromium und WebKit, mit den Kern-Tests
 ./test.sh r1_wege --webkit          # dasselbe für eine App
+./test.sh --alle --webkit            # Regressionstest über alle Apps: alle bauen, alle Tests, dazu tests/regression.js
+node tests/vorschau.js               # Vorschaubilder für das Regal (dist/vorschau/), danach build.py --index
+node tests/handbuch_bilder.js        # Bildschirmfotos je Übungsform (dist/handbuch/bilder/)
+python3 build.py --handbuch          # Lehrerhandbuch PDF und DOCX (dist/handbuch/), danach die Übersicht
 python3 build.py --heftbilder        # Heftaufgaben nachrechnen, Heftbilder aus dist/ zeichnen (heft/bilder/)
 python3 build.py --hefte --material  # dazu .ablatt-Dateien, Heftverweise, Satz mit abgen (dist/hefte/), Material (dist/material/)
 ```
@@ -86,6 +91,9 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Browser, Kern | `node tests/e2e_regal.js`, `e2e_index.js`, `e2e_baukasten.js`, `e2e_learningview.js`, `e2e_link.js`, `e2e_grid.js`, `e2e_blocks.js` (je `[--webkit]`) | Regal, Übersicht, Kursbaukasten, LearningView-Fenster (dazu das Studio: Projekt im Stand, wieder öffnen, ansehen; Klassenansicht mit Nachweis, mit und ohne Freigabe; Einstellungen der Aufgabe mit Karte, Auftrag und Startprojekt), Text- und Datei-Einstellungen im Kursbaukasten, Link und QR-Code – gegen das Test-Regal |
 | Hefte | `node tests/heft.test.js` | alle Lösungen aus `heft/aufgaben.json` nachgerechnet (und eine falsche erkannt, in Heft 2 je Aufgabenart: Bühne, Bedingung, Sortiermaschine, Zähler), Heft 1 mit 30 und Heft 2 mit 32 Seiten ohne Layoutproblem, Heftbilder vollständig und mit Prüfsumme, Block- und Weltbilder = neu aus `dist/` gezeichnet, QR-Ziele (App, Modus, Adresse), `core/hefte.json` ↔ `seiten.js` ↔ Manifeste in beiden Richtungen, Standards bekannt, Kindertexte (verbotene Wörter, kein „er“/„sie“ für Pixel), `.ablatt` aktuell und von abgen angenommen, PDF in `dist/` |
 | QR-Encoder | `python3 tests/qr_vergleich.py` | `core/qr.js` Modul für Modul gegen die Python-Bibliothek `qrcode` |
+| Kindertexte | `node tests/kindertexte.test.js` | alle `texts.json` (Kern, Apps, Hefte, Material): keine verbotenen Wörter (Code, Bug, Sprite, Loop, Script, Skript; „QR-Code“ als Bildname erlaubt), „Variable“ nie, „Schleife“ erst ab Klasse 3, Pixel nie „er“ oder „sie“, alle Wortspeicher-Begriffe kommen vor |
+| Handbuch | `python3 tests/handbuch_test.py` | Markdown mit Zwischenüberschriften und Tabellen, alle Kapitel aus 5.13 (14 Prinzipien, Module mit Heftseiten aus `core/hefte.json`, Beobachtungsbogen mit den fünf Bausteinen), Heftbezug jeder App mit Seiten, Bild je Übungsform und Vorschaubild je App, PDF/DOCX mit Seitenzahlen, Regal mit Heftseiten und allen Downloads |
+| Regression | `node tests/regression.js [--webkit] [app …]` | jede Übungsform jeder App in jeder Stufe im Browser durchgespielt (133 Runden, Lernwege reihum, Antwort = Lösung, Runde endet mit Ergebnis, Stand gespeichert, keine Fehler, kein Netz); Lernstände aus Version 1.0 (`tests/fixtures/v1_0/`: zwei Kinder, je eine Runde jeder Übungsform, ein Studio-Projekt) laden ohne Verlust; Regal mit allen Apps, Downloads und Heftsuche („Heft 2“) |
 
 **Test-Regal** (`tests/regal_fixture.js`): Die Kern-Tests bauen vier Abwandlungen von `k0_demo` (verschiedene Klassen und Bereiche,
 eine Forscher-Übung, App-Einstellungen, eine Pflicht-Einstellung) mit `PIXEL_APPS`/`PIXEL_DIST` in einen temporären Ordner.
@@ -98,7 +106,8 @@ So hängen sie nicht davon ab, welche Apps es gerade gibt. Das echte `dist/` ble
 - `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `handbuch.md`, `README.md`.
 - `assets/svg/pixel/` – Pixel als 16 SVG-Dateien (4 Zustände × 4 Richtungen) für Heft und Handbuch, erzeugt mit `node tools/pixel_svg.js` aus `core/components/pixel.js`.
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL), Eulen und Fuchs als Begleiter der Lernwege, Symbole der Bedienung.
-- `handbuch/grundlagen.md` – allgemeine Kapitel des Lehrerhandbuchs (vorläufig, vollständig mit Auftrag 19).
+- `handbuch/grundlagen.md` – Grundlagen-Kapitel des Lehrerhandbuchs (`## ` Kapitel, `### ` Zwischenüberschrift, Listen, Tabellen).
+- `tests/fixtures/v1_0/` – Gerätespeicher von Version 1.0 je App für den Regressionstest (aufgenommen mit `node tests/regression.js --neu`; nur bei einem bewussten Versionssprung neu aufnehmen).
 - `heft/` – Hefte: `aufgaben.json` (Aufgaben mit Welt, Programm, Lösung), `bilder/` (erzeugt), `grafik/` (eigene Grafiken), `heft1/` und `heft2/` (je `seiten.js` Seitenbau, `texts.json` Kindertexte, erzeugte `.ablatt`-Dateien und `loesung/`), `material/texts.json`.
   `tools/heft/`: `pruefen.js` (Lösungen nachrechnen), `heft.js` (Bilder, `.ablatt`, Verweise, Satz mit abgen), `layout.js` (Seitenelemente im abgen-Format), `kern.js` (Kern in Node), `material.js`, `messen.js` (Hilfe: zu kleine Textfelder in abgen finden).
 - `dist/` – fertige Dateien (eingecheckt, für GitHub Pages). `tests/` – Tests.
@@ -167,7 +176,7 @@ Neu in Pixel (Auftrag 0):
 - **Falsche Karten bleiben wählbar.** Sie werden orange gestrichelt markiert, aber nicht gesperrt, damit die Rückmeldestufen des Kerns (nochmal, Hilfe 1, Hilfe 2) gleich bleiben.
 - **Pixel-Zeichnung:** `k0_demo` nutzt seit Auftrag 3 die Figur aus `core/components/pixel.js` (Komponente `pixel`, ohne Rasterwelt).
 - **Hefte:** `core/hefte.json` ist leer. Format und Heftsuche im Regal werden mit Auftrag 9 an die Pixel-Hefte angepasst (erledigt, siehe Auftrag 9).
-- **Handbuch:** `handbuch/grundlagen.md` ist eine vorläufige Kurzfassung. PDF/DOCX und Vorschaubilder kommen mit Auftrag 19.
+- **Handbuch:** `handbuch/grundlagen.md` war bis Auftrag 18 eine vorläufige Kurzfassung; das vollständige Kapitel, PDF/DOCX und Vorschaubilder kamen mit Auftrag 19.
 
 Neu in Auftrag 1:
 
@@ -444,3 +453,14 @@ Neu in Auftrag 18 (Heft 2, Lösungsheft 2):
 - **Heftverweise:** Themen `P2.m4` bis `P2.m7` in `core/hefte.json`. Die Manifeste von `r4`, `r5`, `r6` und `s1_studio` nennen ihre Heftseiten. Dafür bekamen die Kompetenzen von `r4` bis `r6` das Feld `hefte` (bisher fehlte es; Inhalt wie in den anderen Apps). Beim Schreiben bleiben Verweise anderer Hefte stehen.
 - **Kleine Erweiterungen der Heft-Werkzeuge:** `layout.js` kann Formen aus abgen (`form`) und Tabellen (`tabelle`) zeichnen. Der Bildzeichner kann jede gebaute App laden, `bilder` nimmt mehrere Hefte. Die Symbol-Grafik für „Wo stecken Programme?“ (`heft/grafik/lupe.svg`) ist selbst gezeichnet.
 - **Gegenlesen:** `heft/heft2/texts.json` (Heft und Lösungsheft), besonders die Spielanleitungen (S. 4, 11, 18), die E-V-A-Sätze (S. 7), die Falls-dann-sonst-Sätze (S. 14), die Geräte-Lösungen (S. 21) und Modul 7 (S. 25–30).
+
+Neu in Auftrag 19 (Handbuch, Regal, Abschluss):
+
+- **Grundlagen-Kapitel** (`handbuch/grundlagen.md`) nach 5.13: Worum es geht, Warum Programmieren in der Grundschule, Fachwörter (Wortspeicher mit den Fachwörtern der Informatik; Code, Bug, Sprite, Loop, Script nur hier erklärt), Didaktische Prinzipien D1 bis D14 mit ihrer Umsetzung, Module im Überblick mit Heftseiten, Reihenplanung je Modul (Stundenfolge Raum und Heft → App → Studio, mit Seitenzahlen und Übungsnamen), Fehlvorstellungen erkennen (nach Modulen, mit Hilfen), Lernwege, Rückmeldung und Hilfe, Bereich für Lehrkräfte, Einsatz in LearningView und Moodle, Beobachtungsbogen zum Bausteine-Nachweis (wann das Studio welchen Baustein zeigt, Bogen zum Ausfüllen, Gesprächsfragen). Die Kapitel „Standards“ und „Fehlercodes“ erzeugt `handbuch.py` wie bisher.
+- **Heftbezug in jedem App-Kapitel** mit Seitenzahlen statt „folgen mit den Heften“; das Studio nennt Modul 7 und welche Blockstufe zu welchem Modul passt.
+- **`handbuch.py`:** Der kleine Markdown-Leser kann jetzt Zwischenüberschriften (`### ` → `<h4>`) und Tabellen (`| … |` mit Trennzeile; leere Zellen bleiben als Zeilen zum Ausfüllen). Ohne Trennzeile bricht der Build ab. Titelseite nennt die neuen Grundlagen.
+- **Bilder:** `tests/vorschau.js` (je App die erste Übungsform, beim Studio das Beispiel der ersten Auftragskarte, 512 × 384) und `tests/handbuch_bilder.js` (je Übungsform Tablet quer, Lernweg Standard oder Forscher, mittlere Stufe, fester Zufall), gemeinsamer Teil `tests/lib/bilder.js`. Die Bilder liegen in `dist/` und werden mit eingecheckt (GitHub Pages baut nicht selbst).
+- **Regal:** oben zusätzlich Heft 1 und 2, Lösungsheft 1 und 2 und das Unplugged-Material als ZIP (`pakete/pixel_material.zip`). Der Heftbezug nennt die Seiten („Heft 1 S. 10–16 „Befehl und Reihenfolge““). Die Suche „Heft 2“ findet genau die Apps mit Seiten in Heft 2 (vorher fand sie über „2“ fast alles).
+- **Regressionstest über alle Apps** (`tests/regression.js`, `./test.sh --alle`): siehe Testtabelle. Die Lernstände von Version 1.0 sind eingefroren; ändert sich das Speicherformat, muss eine Migration sie weiter laden.
+- **Durchsicht der Kindertexte** (`tests/kindertexte.test.js`): alle 13 `texts.json`, 1603 Texte. Gefunden und so gelassen: „QR-Code“ im Link-Dialog (Bildname, Lehrkraft), „Schleife“ nur in Heft 2 (Klasse 3/4) und als Geschenkschleife in `a1_alltag`.
+- **Gegenlesen:** `handbuch/grundlagen.md` (ganz), die Heftbezug-Absätze in `apps/*/handbuch.md`, die Titelseite des Handbuchs.
