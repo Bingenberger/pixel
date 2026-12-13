@@ -1,0 +1,76 @@
+{
+ "nummer": "",
+ "titel": "Pixel – Programmieren in der Grundschule",
+ "untertitel": "Hefte, sieben Lernapps und ein Studio für die Klassen 2 bis 4",
+ "adresse": "bingenberger.github.io/pixel",
+ "weiter": "Viel Spaß mit Pixel!",
+ "hinweis": "Kostenlos, ohne Anmeldung, ohne Werbung · gemeinfrei (CC0)",
+ "intro": "Pixel ist ein Lernpaket für erste Erfahrungen mit dem Programmieren in den Klassen zwei bis vier. Dazu gehören zwei Arbeitshefte, Material für den Raum, sieben Lernapps und ein Studio für eigene Programme. Alles ist kostenlos und läuft ohne Anmeldung. In diesem Video zeige ich dir, wie die Apps funktionieren, was du als Lehrkraft einstellen kannst und welche Wege es gibt, Pixel mit deiner Klasse zu nutzen.",
+ "kapitel": [
+  {
+   "titel": "Überblick",
+   "ab": "k1-regal"
+  },
+  {
+   "titel": "Eine App bedienen",
+   "ab": "k2-oeffnen"
+  },
+  {
+   "titel": "Die Lernapps",
+   "ab": "k3-a1"
+  },
+  {
+   "titel": "Das Studio",
+   "ab": "k4-karten"
+  },
+  {
+   "titel": "Bereich für Lehrkräfte",
+   "ab": "k5-zugang"
+  },
+  {
+   "titel": "Pixel in der Klasse",
+   "ab": "k6-regal"
+  }
+ ],
+ "szenen": {
+  "k1-regal": "Alles beginnt auf der Übersichtsseite. Die Kinder tippen ihre Klasse an und sehen dann die Apps, die zu ihnen passen, sortiert nach Bereichen: Alltag, Wege, Fehler suchen, Wiederholen, Ereignisse, Entscheiden, Zählen und das Studio. Mit dem Lautsprecher lassen sich die Namen vorlesen.",
+  "k2-oeffnen": "Ein Tipp auf eine Karte öffnet die App. Ohne jede Einrichtung üben die Kinder als Gast. Wie du feste Profile für deine Klasse anlegst, zeige ich später.",
+  "k2-lernweg": "Jede App kennt drei Lernwege. Kleine Schritte mit der lila Eule zeigt zuerst ein gelöstes Beispiel und bietet weniger Auswahl. Standard ist die graue Eule. Der Fuchs steht für Forscher, mit zusätzlichen, kniffligeren Aufgaben.",
+  "k2-uebung": "Danach wählen die Kinder eine Übung und eine Stufe. Die Übungen folgen einer festen Reihe: Erst lesen die Kinder fertige Programme und sagen voraus, was passiert. Später verändern und bauen sie eigene.",
+  "k2-legen": "Hier soll Pixel zum Stern. Die Kinder tippen einen Befehl an und dann die Stelle im Programm. Ziehen geht auch, aber Antippen ist ein gleichwertiger Weg, gerade auf dem Tablet.",
+  "k2-fehler": "Dieses Programm ist noch nicht richtig. Nach dem Start leuchtet immer der Befehl, der gerade dran ist, und Pixel geht im selben Takt. Rückmeldungen sind nie rot und sagen nie falsch. Zuerst heißt es nur: Schau noch einmal genau hin.",
+  "k2-hilfe": "Beim zweiten Versuch hilft die App: Pixel läuft bis zu der Stelle, an der es schiefgeht, und genau dieser Befehl wird markiert. Erst beim dritten Mal zeigt die App eine Lösung und führt sie vor.",
+  "k2-geschafft": "Jetzt stimmt das Programm. Geprüft wird immer, ob Pixel ankommt, nicht der genaue Wortlaut. Jeder Weg, der zum Ziel führt, ist richtig. Mit Schritt geht es Befehl für Befehl, und das Tempo lässt sich einstellen.",
+  "k3-a1": "Sieben Lernapps begleiten die Module der Hefte. Abläufe im Alltag ist der Einstieg ganz ohne Programmiersprache: Die Kinder ordnen Bilder eines Ablaufs, finden einen fehlenden Schritt und legen ein Bild nach einer genauen Anleitung.",
+  "k3-r2": "In Fehler suchen prüfen die Kinder fremde Programme. Sie sagen voraus, ob Pixel ankommt, zeigen den Befehl, der nicht stimmt, und reparieren ihn. Fehler sind hier ausdrücklich der Lerngegenstand.",
+  "k3-r3": "Wiederholung macht aus langen Programmen kurze. Die Kinder entdecken Muster und fassen sie mit dem Block wiederhole zusammen.",
+  "k3-r4": "Ab Klasse drei kommen mehrere Figuren auf eine Bühne. In Ereignisse startet ein Programmteil erst, wenn etwas passiert, zum Beispiel wenn ein Knopf gedrückt oder eine Figur angetippt wird. Dazu gehört das Zuordnen von Eingabe, Verarbeitung und Ausgabe.",
+  "k3-r5": "In Bedingungen entscheidet Pixel selbst, mit falls und sonst. Die Sortiermaschine übt dasselbe Denken mit Formen und Farben: Ist es ein Dreieck? Ist es rot?",
+  "k3-r6": "In Zähler merkt sich das Programm eine Zahl, etwa Punkte oder Schritte. Die Kinder verfolgen den Wert wie auf einem Punktezettel und lernen den Unterschied zwischen setze auf und ändere um.",
+  "k4-karten": "Im Studio programmieren die Kinder ihre eigenen Projekte. Auftragskarten führen hinein, in drei Arten: Ausprobieren, Verändern und Erfinden. Die Blöcke kommen in sechs Stufen dazu, passend zu den Modulen der Hefte.",
+  "k4-vorhersage": "Bei einer Ausprobieren-Karte sagen die Kinder vor dem Start voraus, was passieren wird. Danach sehen sie, ob sie recht hatten.",
+  "k4-bereiche": "Der Bildschirm ist dreigeteilt: links das Programm der Figur, rechts die Bühne als Ausgabe und darunter die Eingabe mit Start, Stopp und Schritt. So wird sichtbar, wie Eingabe, Verarbeitung und Ausgabe zusammenhängen.",
+  "k4-fang": "Mit höheren Stufen entstehen echte kleine Spiele. Hier steuert ein Kind Pixel mit den Pfeiltasten. Die Karte schlägt Veränderungen vor, zum Beispiel soll ein Ton erklingen, wenn der Ball Pixel berührt. Als Lehrkraft kannst du Stufen vorab freigeben, damit die Kinder gleich damit arbeiten können.",
+  "k4-als-app": "Projekte speichern sich von selbst. Mit Speichern als Datei lassen sie sich sichern und auf einem anderen Gerät wieder laden. Und mit Als App wird ein Projekt zu einer eigenen kleinen Datei, die die Kinder zu Hause im Browser abspielen und vorführen können.",
+  "k5-zugang": "Den Bereich für Lehrkräfte öffnet das Zahnrad. Du hältst es drei Sekunden lang gedrückt und löst eine kleine Rechenaufgabe. So landen die Kinder dort nicht aus Versehen.",
+  "k5-kinder": "Unter Kinder legst du deine Klasse an, mit Vorname oder Spitzname, Lernweg und Klasse. Danach findet jedes Kind sein Tiersymbol auf dem Startbildschirm. Alle Daten bleiben auf diesem Gerät.",
+  "k5-auswertung": "Die Auswertung zeigt für jedes Kind, wie sicher es in jeder Kompetenz ist, und sie nennt typische Fehlvorstellungen. Zum Beispiel ein Schritt zu viel, weil das Startfeld mitgezählt wurde, oder vertauschtes links und rechts. Dazu gibt es Seitenzahlen im Heft zum Wiederholen.",
+  "k5-klasse": "Die Klassenübersicht fasst alles in einer Tabelle zusammen. So siehst du auf einen Blick, wer sicher ist und wer noch Unterstützung braucht.",
+  "k5-einstellungen": "Unter Einstellungen legst du fest, wie viele Aufgaben eine Runde hat, ob vorgelesen wird und welche Übungen die Kinder sehen. Stufen sperrst oder öffnest du für jedes Kind im Reiter Kinder.",
+  "k5-daten": "Unter Daten exportierst du alles als Sicherungsdatei und spielst sie bei Bedarf wieder ein, auch auf einem anderen Gerät oder in einer anderen Pixel-App. Bitte sichere regelmäßig, vor allem bevor der Browserverlauf gelöscht wird.",
+  "k6-regal": "Und wie kommt Pixel zu deinen Kindern? Der einfachste Weg: Die Übersichtsseite im Browser öffnen, am Tablet, am Laptop oder am Whiteboard. Als Lehrkraft siehst du dort zu jeder App die Downloads. Als HTML-Datei läuft jede App auch ganz ohne Internet, zum Beispiel vom USB-Stick oder aus dem Schulnetz.",
+  "k6-link": "Mit Link und QR-Code stellst du eine Übung genau ein, etwa Programm legen auf Stufe zwei. Den QR-Code scannen die Kinder mit dem Tablet und landen direkt in dieser Übung. Genauso führen die QR-Codes im Heft zur passenden Übung.",
+  "k6-baukasten": "Der Kursbaukasten schreibt solche Vorgaben fest in eine Datei. Du wählst App, Übungen, Stufe und Lernweg und erhältst ein Moodle-Lernpaket, eine HTML-Datei oder einen Link. Die Kinder können die Vorgabe dann nicht ändern.",
+  "k6-material": "Oben auf der Übersichtsseite liegen außerdem die beiden Arbeitshefte mit Lösungsheften und das Unplugged-Material zum Ausdrucken: Befehlskarten, ein Bodenraster und Rollenkarten für das Roboterspiel im Raum. Jedes Modul beginnt dort, im Raum und im Heft, und erst danach geht es an das Tablet.",
+  "k6-handbuch": "Das Lehrerhandbuch gibt es als PDF und als bearbeitbare Datei. Es enthält eine Reihenplanung für jedes Modul, Hinweise zu Fehlvorstellungen, einen Beobachtungsbogen und zu jeder App alle Übungen mit Bildschirmfoto. Die Grundlagen lassen sich auch direkt auf der Seite lesen."
+ },
+ "grafiken": {
+  "k6-learningview": "In LearningView lädst du eine App als HTML-Datei in eine Aufgabe und wählst als Abgabeform keine. Nur dann speichert LearningView den Lernstand. Lernweg, Stufe und Übungen stellst du in den Einstellungen der Aufgabe ein. Die Klassenübersicht zeigt dir die Einstufung jedes Kindes, im Studio den Bausteine-Nachweis.",
+  "k6-moodle": "Für Moodle und Logineo LMS gibt es jede App als SCORM-Paket. Du lädst es als Lernpaket in deinen Kurs. Gespeichert werden Stufen, Sterne, Fehlvorstellungen und der Bausteine-Nachweis. Projekte im Studio bleiben auf dem Gerät, die Kinder sichern sie mit Speichern als Datei."
+ },
+ "grafikNach": {
+  "k6-learningview": "k6-baukasten",
+  "k6-moodle": "k6-learningview"
+ },
+ "outro": "Alle Apps, die Hefte und das Lehrerhandbuch findest du unter bingenberger.github.io/pixel. Probier am besten selbst eine App aus, bevor du sie mit deiner Klasse nutzt. Viel Spaß beim Programmieren mit Pixel!"
+}

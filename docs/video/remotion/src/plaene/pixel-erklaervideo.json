@@ -1,0 +1,1257 @@
+{
+  "name": "pixel-erklaervideo",
+  "nummer": "",
+  "titel": "Pixel – Programmieren in der Grundschule",
+  "untertitel": "Hefte, sieben Lernapps und ein Studio für die Klassen 2 bis 4",
+  "adresse": "bingenberger.github.io/pixel",
+  "kontakt": null,
+  "weiter": "Viel Spaß mit Pixel!",
+  "hinweis": "Kostenlos, ohne Anmeldung, ohne Werbung · gemeinfrei (CC0)",
+  "video": "pixel-erklaervideo/aufnahme.mp4",
+  "geraet": {
+    "geraet": "desktop",
+    "breite": 1920,
+    "hoehe": 1080
+  },
+  "intro": {
+    "id": "intro",
+    "ton": "pixel-erklaervideo/ton/intro.wav",
+    "geschaetzt": false,
+    "dauer": 754,
+    "untertitel": [
+      {
+        "text": "Pixel ist ein Lernpaket für erste Erfahrungen mit dem Programmieren in den Klassen zwei bis vier.",
+        "von": 12,
+        "bis": 184
+      },
+      {
+        "text": "Dazu gehören zwei Arbeitshefte, Material für den Raum, sieben Lernapps und ein Studio für eigene Programme.",
+        "von": 184,
+        "bis": 374
+      },
+      {
+        "text": "Alles ist kostenlos und läuft ohne Anmeldung.",
+        "von": 374,
+        "bis": 454
+      },
+      {
+        "text": "In diesem Video zeige ich dir, wie die Apps funktionieren, was du als Lehrkraft einstellen kannst und welche Wege es gibt, Pixel mit deiner Klasse zu nutzen.",
+        "von": 454,
+        "bis": 733
+      }
+    ]
+  },
+  "szenen": [
+    {
+      "id": "k1-regal",
+      "ton": "pixel-erklaervideo/ton/k1-regal.wav",
+      "geschaetzt": false,
+      "dauer": 536,
+      "untertitel": [
+        {
+          "text": "Alles beginnt auf der Übersichtsseite.",
+          "von": 12,
+          "bis": 80
+        },
+        {
+          "text": "Die Kinder tippen ihre Klasse an und sehen dann die Apps, die zu ihnen passen, sortiert nach Bereichen: Alltag, Wege, Fehler suchen, Wiederholen, Ereignisse, Entscheiden, Zählen und das Studio.",
+          "von": 80,
+          "bis": 423
+        },
+        {
+          "text": "Mit dem Lautsprecher lassen sich die Namen vorlesen.",
+          "von": 423,
+          "bis": 515
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 18,
+        "laenge": 387,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 0,
+        "y": 105,
+        "b": 1920,
+        "h": 159,
+        "ab": 97,
+        "bis": 298
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-oeffnen",
+      "ton": "pixel-erklaervideo/ton/k2-oeffnen.wav",
+      "geschaetzt": false,
+      "dauer": 296,
+      "untertitel": [
+        {
+          "text": "Ein Tipp auf eine Karte öffnet die App.",
+          "von": 12,
+          "bis": 80
+        },
+        {
+          "text": "Ohne jede Einrichtung üben die Kinder als Gast.",
+          "von": 80,
+          "bis": 163
+        },
+        {
+          "text": "Wie du feste Profile für deine Klasse anlegst, zeige ich später.",
+          "von": 163,
+          "bis": 275
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 405,
+        "laenge": 225,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 764,
+        "y": 249,
+        "b": 392,
+        "h": 383,
+        "ab": 87,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-lernweg",
+      "ton": "pixel-erklaervideo/ton/k2-lernweg.wav",
+      "geschaetzt": false,
+      "dauer": 434,
+      "untertitel": [
+        {
+          "text": "Jede App kennt drei Lernwege.",
+          "von": 12,
+          "bis": 64
+        },
+        {
+          "text": "Kleine Schritte mit der lila Eule zeigt zuerst ein gelöstes Beispiel und bietet weniger Auswahl.",
+          "von": 64,
+          "bis": 237
+        },
+        {
+          "text": "Standard ist die graue Eule.",
+          "von": 237,
+          "bis": 287
+        },
+        {
+          "text": "Der Fuchs steht für Forscher, mit zusätzlichen, kniffligeren Aufgaben.",
+          "von": 287,
+          "bis": 413
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 629,
+        "laenge": 267,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 425,
+        "y": 206,
+        "b": 1070,
+        "h": 323,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-uebung",
+      "ton": "pixel-erklaervideo/ton/k2-uebung.wav",
+      "geschaetzt": false,
+      "dauer": 380,
+      "untertitel": [
+        {
+          "text": "Danach wählen die Kinder eine Übung und eine Stufe.",
+          "von": 12,
+          "bis": 101
+        },
+        {
+          "text": "Die Übungen folgen einer festen Reihe: Erst lesen die Kinder fertige Programme und sagen voraus, was passiert.",
+          "von": 101,
+          "bis": 293
+        },
+        {
+          "text": "Später verändern und bauen sie eigene.",
+          "von": 293,
+          "bis": 359
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 897,
+        "laenge": 302,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k2-legen",
+      "ton": "pixel-erklaervideo/ton/k2-legen.wav",
+      "geschaetzt": false,
+      "dauer": 338,
+      "untertitel": [
+        {
+          "text": "Hier soll Pixel zum Stern.",
+          "von": 12,
+          "bis": 58
+        },
+        {
+          "text": "Die Kinder tippen einen Befehl an und dann die Stelle im Programm.",
+          "von": 58,
+          "bis": 173
+        },
+        {
+          "text": "Ziehen geht auch, aber Antippen ist ein gleichwertiger Weg, gerade auf dem Tablet.",
+          "von": 173,
+          "bis": 317
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1199,
+        "laenge": 340,
+        "schnitt": null,
+        "tempo": 1.003
+      },
+      "zoom": {
+        "x": 46,
+        "y": 294,
+        "b": 1828,
+        "h": 486,
+        "ab": 0,
+        "bis": 336
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-fehler",
+      "ton": "pixel-erklaervideo/ton/k2-fehler.wav",
+      "geschaetzt": false,
+      "dauer": 435,
+      "untertitel": [
+        {
+          "text": "Dieses Programm ist noch nicht richtig.",
+          "von": 12,
+          "bis": 80
+        },
+        {
+          "text": "Nach dem Start leuchtet immer der Befehl, der gerade dran ist, und Pixel geht im selben Takt.",
+          "von": 80,
+          "bis": 244
+        },
+        {
+          "text": "Rückmeldungen sind nie rot und sagen nie falsch.",
+          "von": 244,
+          "bis": 328
+        },
+        {
+          "text": "Zuerst heißt es nur: Schau noch einmal genau hin.",
+          "von": 328,
+          "bis": 414
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1539,
+        "laenge": 210,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 59,
+        "y": 308,
+        "b": 1801,
+        "h": 459,
+        "ab": 118,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k2-hilfe",
+      "ton": "pixel-erklaervideo/ton/k2-hilfe.wav",
+      "geschaetzt": false,
+      "dauer": 363,
+      "untertitel": [
+        {
+          "text": "Beim zweiten Versuch hilft die App: Pixel läuft bis zu der Stelle, an der es schiefgeht, und genau dieser Befehl wird markiert.",
+          "von": 12,
+          "bis": 229
+        },
+        {
+          "text": "Erst beim dritten Mal zeigt die App eine Lösung und führt sie vor.",
+          "von": 229,
+          "bis": 342
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1749,
+        "laenge": 239,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k2-geschafft",
+      "ton": "pixel-erklaervideo/ton/k2-geschafft.wav",
+      "geschaetzt": false,
+      "dauer": 400,
+      "untertitel": [
+        {
+          "text": "Jetzt stimmt das Programm.",
+          "von": 12,
+          "bis": 58
+        },
+        {
+          "text": "Geprüft wird immer, ob Pixel ankommt, nicht der genaue Wortlaut.",
+          "von": 58,
+          "bis": 171
+        },
+        {
+          "text": "Jeder Weg, der zum Ziel führt, ist richtig.",
+          "von": 171,
+          "bis": 246
+        },
+        {
+          "text": "Mit Schritt geht es Befehl für Befehl, und das Tempo lässt sich einstellen.",
+          "von": 246,
+          "bis": 379
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 1988,
+        "laenge": 414,
+        "schnitt": null,
+        "tempo": 1.035
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k3-a1",
+      "ton": "pixel-erklaervideo/ton/k3-a1.wav",
+      "geschaetzt": false,
+      "dauer": 447,
+      "untertitel": [
+        {
+          "text": "Sieben Lernapps begleiten die Module der Hefte.",
+          "von": 12,
+          "bis": 96
+        },
+        {
+          "text": "Abläufe im Alltag ist der Einstieg ganz ohne Programmiersprache: Die Kinder ordnen Bilder eines Ablaufs, finden einen fehlenden Schritt und legen ein Bild nach einer genauen Anleitung.",
+          "von": 96,
+          "bis": 426
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 2402,
+        "laenge": 268,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 59,
+        "y": 308,
+        "b": 1801,
+        "h": 472,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-r2",
+      "ton": "pixel-erklaervideo/ton/k3-r2.wav",
+      "geschaetzt": false,
+      "dauer": 377,
+      "untertitel": [
+        {
+          "text": "In Fehler suchen prüfen die Kinder fremde Programme.",
+          "von": 12,
+          "bis": 105
+        },
+        {
+          "text": "Sie sagen voraus, ob Pixel ankommt, zeigen den Befehl, der nicht stimmt, und reparieren ihn.",
+          "von": 105,
+          "bis": 269
+        },
+        {
+          "text": "Fehler sind hier ausdrücklich der Lerngegenstand.",
+          "von": 269,
+          "bis": 356
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 2756,
+        "laenge": 340,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 59,
+        "y": 308,
+        "b": 1801,
+        "h": 511,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-r3",
+      "ton": "pixel-erklaervideo/ton/k3-r3.wav",
+      "geschaetzt": false,
+      "dauer": 246,
+      "untertitel": [
+        {
+          "text": "Wiederholung macht aus langen Programmen kurze.",
+          "von": 12,
+          "bis": 93
+        },
+        {
+          "text": "Die Kinder entdecken Muster und fassen sie mit dem Block wiederhole zusammen.",
+          "von": 93,
+          "bis": 225
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 3182,
+        "laenge": 340,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1.379
+      },
+      "zoom": {
+        "x": 59,
+        "y": 308,
+        "b": 1801,
+        "h": 459,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-r4",
+      "ton": "pixel-erklaervideo/ton/k3-r4.wav",
+      "geschaetzt": false,
+      "dauer": 481,
+      "untertitel": [
+        {
+          "text": "Ab Klasse drei kommen mehrere Figuren auf eine Bühne.",
+          "von": 12,
+          "bis": 107
+        },
+        {
+          "text": "In Ereignisse startet ein Programmteil erst, wenn etwas passiert, zum Beispiel wenn ein Knopf gedrückt oder eine Figur angetippt wird.",
+          "von": 107,
+          "bis": 347
+        },
+        {
+          "text": "Dazu gehört das Zuordnen von Eingabe, Verarbeitung und Ausgabe.",
+          "von": 347,
+          "bis": 460
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 3608,
+        "laenge": 342,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 22,
+        "y": 154,
+        "b": 1398,
+        "h": 766,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-r5",
+      "ton": "pixel-erklaervideo/ton/k3-r5.wav",
+      "geschaetzt": false,
+      "dauer": 300,
+      "untertitel": [
+        {
+          "text": "In Bedingungen entscheidet Pixel selbst, mit falls und sonst.",
+          "von": 12,
+          "bis": 118
+        },
+        {
+          "text": "Die Sortiermaschine übt dasselbe Denken mit Formen und Farben: Ist es ein Dreieck?",
+          "von": 118,
+          "bis": 260
+        },
+        {
+          "text": "Ist es rot?",
+          "von": 260,
+          "bis": 279
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 4036,
+        "laenge": 340,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1.133
+      },
+      "zoom": {
+        "x": 22,
+        "y": 154,
+        "b": 1482,
+        "h": 766,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k3-r6",
+      "ton": "pixel-erklaervideo/ton/k3-r6.wav",
+      "geschaetzt": false,
+      "dauer": 367,
+      "untertitel": [
+        {
+          "text": "In Zähler merkt sich das Programm eine Zahl, etwa Punkte oder Schritte.",
+          "von": 12,
+          "bis": 138
+        },
+        {
+          "text": "Die Kinder verfolgen den Wert wie auf einem Punktezettel und lernen den Unterschied zwischen setze auf und ändere um.",
+          "von": 138,
+          "bis": 346
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 4462,
+        "laenge": 341,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 86
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 22,
+        "y": 154,
+        "b": 1482,
+        "h": 766,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k4-karten",
+      "ton": "pixel-erklaervideo/ton/k4-karten.wav",
+      "geschaetzt": false,
+      "dauer": 413,
+      "untertitel": [
+        {
+          "text": "Im Studio programmieren die Kinder ihre eigenen Projekte.",
+          "von": 12,
+          "bis": 114
+        },
+        {
+          "text": "Auftragskarten führen hinein, in drei Arten: Ausprobieren, Verändern und Erfinden.",
+          "von": 114,
+          "bis": 261
+        },
+        {
+          "text": "Die Blöcke kommen in sechs Stufen dazu, passend zu den Modulen der Hefte.",
+          "von": 261,
+          "bis": 392
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 4889,
+        "laenge": 367,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 182
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 24,
+        "y": 384,
+        "b": 1871,
+        "h": 410,
+        "ab": 90,
+        "bis": 284
+      },
+      "blatt": null
+    },
+    {
+      "id": "k4-vorhersage",
+      "ton": "pixel-erklaervideo/ton/k4-vorhersage.wav",
+      "geschaetzt": false,
+      "dauer": 245,
+      "untertitel": [
+        {
+          "text": "Bei einer Ausprobieren-Karte sagen die Kinder vor dem Start voraus, was passieren wird.",
+          "von": 12,
+          "bis": 159
+        },
+        {
+          "text": "Danach sehen sie, ob sie recht hatten.",
+          "von": 159,
+          "bis": 224
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 5438,
+        "laenge": 363,
+        "schnitt": null,
+        "tempo": 1.485
+      },
+      "zoom": {
+        "x": 307,
+        "y": 194,
+        "b": 1306,
+        "h": 692,
+        "ab": 81,
+        "bis": 141
+      },
+      "blatt": null
+    },
+    {
+      "id": "k4-bereiche",
+      "ton": "pixel-erklaervideo/ton/k4-bereiche.wav",
+      "geschaetzt": false,
+      "dauer": 416,
+      "untertitel": [
+        {
+          "text": "Der Bildschirm ist dreigeteilt: links das Programm der Figur, rechts die Bühne als Ausgabe und darunter die Eingabe mit Start, Stopp und Schritt.",
+          "von": 12,
+          "bis": 269
+        },
+        {
+          "text": "So wird sichtbar, wie Eingabe, Verarbeitung und Ausgabe zusammenhängen.",
+          "von": 269,
+          "bis": 395
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 5801,
+        "laenge": 274,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k4-fang",
+      "ton": "pixel-erklaervideo/ton/k4-fang.wav",
+      "geschaetzt": false,
+      "dauer": 559,
+      "untertitel": [
+        {
+          "text": "Mit höheren Stufen entstehen echte kleine Spiele.",
+          "von": 12,
+          "bis": 100
+        },
+        {
+          "text": "Hier steuert ein Kind Pixel mit den Pfeiltasten.",
+          "von": 100,
+          "bis": 186
+        },
+        {
+          "text": "Die Karte schlägt Veränderungen vor, zum Beispiel soll ein Ton erklingen, wenn der Ball Pixel berührt.",
+          "von": 186,
+          "bis": 369
+        },
+        {
+          "text": "Als Lehrkraft kannst du Stufen vorab freigeben, damit die Kinder gleich damit arbeiten können.",
+          "von": 369,
+          "bis": 538
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6075,
+        "laenge": 382,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 198
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k4-als-app",
+      "ton": "pixel-erklaervideo/ton/k4-als-app.wav",
+      "geschaetzt": false,
+      "dauer": 480,
+      "untertitel": [
+        {
+          "text": "Projekte speichern sich von selbst.",
+          "von": 12,
+          "bis": 73
+        },
+        {
+          "text": "Mit Speichern als Datei lassen sie sich sichern und auf einem anderen Gerät wieder laden.",
+          "von": 73,
+          "bis": 229
+        },
+        {
+          "text": "Und mit Als App wird ein Projekt zu einer eigenen kleinen Datei, die die Kinder zu Hause im Browser abspielen und vorführen können.",
+          "von": 229,
+          "bis": 459
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6655,
+        "laenge": 286,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 36,
+        "y": 329,
+        "b": 395,
+        "h": 749,
+        "ab": 66,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k5-zugang",
+      "ton": "pixel-erklaervideo/ton/k5-zugang.wav",
+      "geschaetzt": false,
+      "dauer": 328,
+      "untertitel": [
+        {
+          "text": "Den Bereich für Lehrkräfte öffnet das Zahnrad.",
+          "von": 12,
+          "bis": 93
+        },
+        {
+          "text": "Du hältst es drei Sekunden lang gedrückt und löst eine kleine Rechenaufgabe.",
+          "von": 93,
+          "bis": 227
+        },
+        {
+          "text": "So landen die Kinder dort nicht aus Versehen.",
+          "von": 227,
+          "bis": 307
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 6941,
+        "laenge": 302,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 205
+        },
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-kinder",
+      "ton": "pixel-erklaervideo/ton/k5-kinder.wav",
+      "geschaetzt": false,
+      "dauer": 368,
+      "untertitel": [
+        {
+          "text": "Unter Kinder legst du deine Klasse an, mit Vorname oder Spitzname, Lernweg und Klasse.",
+          "von": 12,
+          "bis": 166
+        },
+        {
+          "text": "Danach findet jedes Kind sein Tiersymbol auf dem Startbildschirm.",
+          "von": 166,
+          "bis": 283
+        },
+        {
+          "text": "Alle Daten bleiben auf diesem Gerät.",
+          "von": 283,
+          "bis": 347
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7448,
+        "laenge": 204,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 160,
+        "y": 0,
+        "b": 1600,
+        "h": 1080,
+        "ab": 0,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k5-auswertung",
+      "ton": "pixel-erklaervideo/ton/k5-auswertung.wav",
+      "geschaetzt": false,
+      "dauer": 518,
+      "untertitel": [
+        {
+          "text": "Die Auswertung zeigt für jedes Kind, wie sicher es in jeder Kompetenz ist, und sie nennt typische Fehlvorstellungen.",
+          "von": 12,
+          "bis": 219
+        },
+        {
+          "text": "Zum Beispiel ein Schritt zu viel, weil das Startfeld mitgezählt wurde, oder vertauschtes links und rechts.",
+          "von": 219,
+          "bis": 408
+        },
+        {
+          "text": "Dazu gibt es Seitenzahlen im Heft zum Wiederholen.",
+          "von": 408,
+          "bis": 497
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7652,
+        "laenge": 304,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-klasse",
+      "ton": "pixel-erklaervideo/ton/k5-klasse.wav",
+      "geschaetzt": false,
+      "dauer": 263,
+      "untertitel": [
+        {
+          "text": "Die Klassenübersicht fasst alles in einer Tabelle zusammen.",
+          "von": 12,
+          "bis": 110
+        },
+        {
+          "text": "So siehst du auf einen Blick, wer sicher ist und wer noch Unterstützung braucht.",
+          "von": 110,
+          "bis": 242
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 7956,
+        "laenge": 183,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-einstellungen",
+      "ton": "pixel-erklaervideo/ton/k5-einstellungen.wav",
+      "geschaetzt": false,
+      "dauer": 366,
+      "untertitel": [
+        {
+          "text": "Unter Einstellungen legst du fest, wie viele Aufgaben eine Runde hat, ob vorgelesen wird und welche Übungen die Kinder sehen.",
+          "von": 12,
+          "bis": 234
+        },
+        {
+          "text": "Stufen sperrst oder öffnest du für jedes Kind im Reiter Kinder.",
+          "von": 234,
+          "bis": 345
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 8139,
+        "laenge": 265,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k5-daten",
+      "ton": "pixel-erklaervideo/ton/k5-daten.wav",
+      "geschaetzt": false,
+      "dauer": 439,
+      "untertitel": [
+        {
+          "text": "Unter Daten exportierst du alles als Sicherungsdatei und spielst sie bei Bedarf wieder ein, auch auf einem anderen Gerät oder in einer anderen Pixel-App.",
+          "von": 12,
+          "bis": 284
+        },
+        {
+          "text": "Bitte sichere regelmäßig, vor allem bevor der Browserverlauf gelöscht wird.",
+          "von": 284,
+          "bis": 418
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 8403,
+        "laenge": 237,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k6-regal",
+      "ton": "pixel-erklaervideo/ton/k6-regal.wav",
+      "geschaetzt": false,
+      "dauer": 553,
+      "untertitel": [
+        {
+          "text": "Und wie kommt Pixel zu deinen Kindern?",
+          "von": 12,
+          "bis": 78
+        },
+        {
+          "text": "Der einfachste Weg: Die Übersichtsseite im Browser öffnen, am Tablet, am Laptop oder am Whiteboard.",
+          "von": 78,
+          "bis": 251
+        },
+        {
+          "text": "Als Lehrkraft siehst du dort zu jeder App die Downloads.",
+          "von": 251,
+          "bis": 349
+        },
+        {
+          "text": "Als HTML-Datei läuft jede App auch ganz ohne Internet, zum Beispiel vom USB-Stick oder aus dem Schulnetz.",
+          "von": 349,
+          "bis": 532
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 8640,
+        "laenge": 505,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 19
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 474,
+        "y": 241,
+        "b": 499,
+        "h": 839,
+        "ab": 262,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k6-link",
+      "ton": "pixel-erklaervideo/ton/k6-link.wav",
+      "geschaetzt": false,
+      "dauer": 425,
+      "untertitel": [
+        {
+          "text": "Mit Link und QR-Code stellst du eine Übung genau ein, etwa Programm legen auf Stufe zwei.",
+          "von": 12,
+          "bis": 167
+        },
+        {
+          "text": "Den QR-Code scannen die Kinder mit dem Tablet und landen direkt in dieser Übung.",
+          "von": 167,
+          "bis": 307
+        },
+        {
+          "text": "Genauso führen die QR-Codes im Heft zur passenden Übung.",
+          "von": 307,
+          "bis": 404
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 9164,
+        "laenge": 305,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 425,
+        "y": 10,
+        "b": 1069,
+        "h": 1059,
+        "ab": 103,
+        "bis": null
+      },
+      "blatt": null
+    },
+    {
+      "id": "k6-baukasten",
+      "ton": "pixel-erklaervideo/ton/k6-baukasten.wav",
+      "geschaetzt": false,
+      "dauer": 424,
+      "untertitel": [
+        {
+          "text": "Der Kursbaukasten schreibt solche Vorgaben fest in eine Datei.",
+          "von": 12,
+          "bis": 123
+        },
+        {
+          "text": "Du wählst App, Übungen, Stufe und Lernweg und erhältst ein Moodle-Lernpaket, eine HTML-Datei oder einen Link.",
+          "von": 123,
+          "bis": 317
+        },
+        {
+          "text": "Die Kinder können die Vorgabe dann nicht ändern.",
+          "von": 317,
+          "bis": 403
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 9469,
+        "laenge": 557,
+        "schnitt": null,
+        "tempo": 1.313
+      },
+      "zoom": null,
+      "blatt": null
+    },
+    {
+      "id": "k6-learningview",
+      "ton": "pixel-erklaervideo/ton/k6-learningview.wav",
+      "geschaetzt": false,
+      "dauer": 594,
+      "untertitel": [
+        {
+          "text": "In LearningView lädst du eine App als HTML-Datei in eine Aufgabe und wählst als Abgabeform keine.",
+          "von": 12,
+          "bis": 187
+        },
+        {
+          "text": "Nur dann speichert LearningView den Lernstand.",
+          "von": 187,
+          "bis": 270
+        },
+        {
+          "text": "Lernweg, Stufe und Übungen stellst du in den Einstellungen der Aufgabe ein.",
+          "von": 270,
+          "bis": 405
+        },
+        {
+          "text": "Die Klassenübersicht zeigt dir die Einstufung jedes Kindes, im Studio den Bausteine-Nachweis.",
+          "von": 405,
+          "bis": 573
+        }
+      ],
+      "art": "grafik"
+    },
+    {
+      "id": "k6-moodle",
+      "ton": "pixel-erklaervideo/ton/k6-moodle.wav",
+      "geschaetzt": false,
+      "dauer": 515,
+      "untertitel": [
+        {
+          "text": "Für Moodle und Logineo LMS gibt es jede App als SCORM-Paket.",
+          "von": 12,
+          "bis": 119
+        },
+        {
+          "text": "Du lädst es als Lernpaket in deinen Kurs.",
+          "von": 119,
+          "bis": 192
+        },
+        {
+          "text": "Gespeichert werden Stufen, Sterne, Fehlvorstellungen und der Bausteine-Nachweis.",
+          "von": 192,
+          "bis": 335
+        },
+        {
+          "text": "Projekte im Studio bleiben auf dem Gerät, die Kinder sichern sie mit Speichern als Datei.",
+          "von": 335,
+          "bis": 494
+        }
+      ],
+      "art": "grafik"
+    },
+    {
+      "id": "k6-material",
+      "ton": "pixel-erklaervideo/ton/k6-material.wav",
+      "geschaetzt": false,
+      "dauer": 554,
+      "untertitel": [
+        {
+          "text": "Oben auf der Übersichtsseite liegen außerdem die beiden Arbeitshefte mit Lösungsheften und das Unplugged-Material zum Ausdrucken: Befehlskarten, ein Bodenraster und Rollenkarten für das Roboterspiel im Raum.",
+          "von": 12,
+          "bis": 382
+        },
+        {
+          "text": "Jedes Modul beginnt dort, im Raum und im Heft, und erst danach geht es an das Tablet.",
+          "von": 382,
+          "bis": 533
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 10026,
+        "laenge": 384,
+        "schnitt": {
+          "ab": 0,
+          "laenge": 19
+        },
+        "tempo": 1
+      },
+      "zoom": {
+        "x": 7,
+        "y": 234,
+        "b": 1906,
+        "h": 247,
+        "ab": 1,
+        "bis": null
+      },
+      "blatt": {
+        "datei": "pixel-erklaervideo/heft1-s10.png",
+        "ab": 201
+      }
+    },
+    {
+      "id": "k6-handbuch",
+      "ton": "pixel-erklaervideo/ton/k6-handbuch.wav",
+      "geschaetzt": false,
+      "dauer": 524,
+      "untertitel": [
+        {
+          "text": "Das Lehrerhandbuch gibt es als PDF und als bearbeitbare Datei.",
+          "von": 12,
+          "bis": 124
+        },
+        {
+          "text": "Es enthält eine Reihenplanung für jedes Modul, Hinweise zu Fehlvorstellungen, einen Beobachtungsbogen und zu jeder App alle Übungen mit Bildschirmfoto.",
+          "von": 124,
+          "bis": 397
+        },
+        {
+          "text": "Die Grundlagen lassen sich auch direkt auf der Seite lesen.",
+          "von": 397,
+          "bis": 503
+        }
+      ],
+      "art": "aufnahme",
+      "bild": {
+        "von": 10429,
+        "laenge": 385,
+        "schnitt": null,
+        "tempo": 1
+      },
+      "zoom": null,
+      "blatt": null
+    }
+  ],
+  "outro": {
+    "id": "outro",
+    "ton": "pixel-erklaervideo/ton/outro.wav",
+    "geschaetzt": false,
+    "dauer": 443,
+    "untertitel": [
+      {
+        "text": "Alle Apps, die Hefte und das Lehrerhandbuch findest du unter bingenberger.github.io/pixel.",
+        "von": 12,
+        "bis": 192
+      },
+      {
+        "text": "Probier am besten selbst eine App aus, bevor du sie mit deiner Klasse nutzt.",
+        "von": 192,
+        "bis": 344
+      },
+      {
+        "text": "Viel Spaß beim Programmieren mit Pixel!",
+        "von": 344,
+        "bis": 422
+      }
+    ]
+  },
+  "kapitel": [
+    {
+      "titel": "Überblick",
+      "szene": "k1-regal",
+      "frame": 754
+    },
+    {
+      "titel": "Eine App bedienen",
+      "szene": "k2-oeffnen",
+      "frame": 1290
+    },
+    {
+      "titel": "Die Lernapps",
+      "szene": "k3-a1",
+      "frame": 3936
+    },
+    {
+      "titel": "Das Studio",
+      "szene": "k4-karten",
+      "frame": 6154
+    },
+    {
+      "titel": "Bereich für Lehrkräfte",
+      "szene": "k5-zugang",
+      "frame": 8267
+    },
+    {
+      "titel": "Pixel in der Klasse",
+      "szene": "k6-regal",
+      "frame": 10549
+    }
+  ],
+  "dauer": 14581
+}
