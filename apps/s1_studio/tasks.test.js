@@ -235,7 +235,7 @@ test('Freischaltung: Stufe 2 erst, wenn alle Karten der Stufe 1 geschafft sind',
 });
 
 test('Inhaltsverzeichnis: robust gegen fremde Daten, höchstens 12 Projekte', () => {
-  assert.deepStrictEqual(A.leseIndex(undefined), { liste: [], karten: {}, n: 1 });
+  assert.deepStrictEqual(A.leseIndex(undefined), { liste: [], karten: {}, n: 1, gelaufen: {} });
   const r = A.leseIndex({ liste: ['1', 2, '3', ...Array.from({ length: 20 }, (_, i) => 'x' + i)], karten: { s1a: 1, fremd: 1, s1b: 0 }, n: 'x' });
   assert.strictEqual(r.liste.length, A.MAX_PROJEKTE);
   assert.ok(r.liste.every(x => typeof x === 'string'));
@@ -258,6 +258,123 @@ test('Kindertexte: keine verbotenen Wörter, Platzhalter nur bekannte Namen', ()
     for (const m of s.matchAll(/\{(\w+)/g)) assert.ok(['n', 'max', 'titel', 'name', 'x', 'y', 's', 'a', 'k', 'alle', 'f', 'b'].includes(m[1]), k + ': ' + m[1]);
   }
   assert.ok(manifest.modes.length === 1 && manifest.modes[0].free && manifest.modes[0].projekte);
+});
+
+/* ---------- Auftrag 16: Bausteine-Nachweis, Vorgaben ---------- */
+test('Inhaltsverzeichnis: „gelaufen“ nur für Projekte der Liste', () => {
+  const r = A.leseIndex({ liste: ['1', '2'], karten: {}, n: 3, gelaufen: { 1: 1, 2: 0, 9: 1, x: 'ja' } });
+  assert.deepStrictEqual(r.gelaufen, { 1: 1 });
+  assert.deepStrictEqual(A.leseIndex({ liste: ['1'], gelaufen: 'kaputt' }).gelaufen, {});
+  assert.deepStrictEqual(A.leseIndex({ liste: ['1', '2'], vorgabe: { k: 'karte:s3c', id: '2' } }).vorgabe, { k: 'karte:s3c', id: '2' }, 'Projekt aus der Vorgabe');
+  assert.ok(!('vorgabe' in A.leseIndex({ liste: ['1'], vorgabe: { k: 'karte:s3c', id: '7' } })), 'gelöschtes Projekt');
+  assert.ok(!('vorgabe' in A.leseIndex({ liste: ['1'], vorgabe: 'x' })));
+});
+
+test('Bausteine-Nachweis: Reihenfolge, Wiederholung, Ereignisse, Entscheidung, Zähler', () => {
+  assert.deepStrictEqual(A.BAUSTEINE, ['reihenfolge', 'wiederholung', 'ereignisse', 'entscheidung', 'zaehler']);
+  const p = Bu.neu('Test', 6);
+  Bu.figur(p, 'pixel');
+  const leer = A.bausteine(p);
+  assert.deepStrictEqual(leer, { reihenfolge: false, wiederholung: false, ereignisse: false, entscheidung: false, zaehler: false }, 'leeres Projekt');
+  setze(p, 'pixel', [B('gehe', { n: 1 })]);
+  assert.strictEqual(A.bausteine(p).reihenfolge, false, 'ein Block ist noch keine Reihenfolge');
+  setze(p, 'pixel', [B('gehe', { n: 1 }), B('sage', { text: 'Hallo' })]);
+  assert.deepStrictEqual(A.bausteine(p), Object.assign({}, leer, { reihenfolge: true }));
+  setze(p, 'pixel', [B('wiederhole', { n: 2 }, [B('gehe', { n: 1 }), B('drehe', { r: 'links' })])]);
+  assert.deepStrictEqual(A.bausteine(p), Object.assign({}, leer, { reihenfolge: true, wiederholung: true }), 'Reihenfolge auch in der Klammer');
+  setze(p, 'pixel', [B('immer', {}, [B('gehe', { n: 1 })])]);
+  assert.strictEqual(A.bausteine(p).wiederholung, true, 'wiederhole immer');
+  // Ereignisse: ein Programmteil, der nicht mit Start beginnt, und Blöcke hat
+  teile(p, 'pixel', T(W.start, []), T(W.tipp, []));
+  assert.strictEqual(A.bausteine(p).ereignisse, false, 'leerer Programmteil zählt nicht');
+  teile(p, 'pixel', T(W.tipp, [B('sage', { text: 'Au' })]));
+  assert.strictEqual(A.bausteine(p).ereignisse, true);
+  teile(p, 'pixel', T(W.start, [falls({ t: 'muenze' }, [B('gehe', { n: 1 })])]));
+  assert.strictEqual(A.bausteine(p).entscheidung, true, 'falls');
+  teile(p, 'pixel', T(W.start, [B('bis', { bed: { t: 'beruehrt', was: 'rand' } }, [B('gehe', { n: 1 })])]));
+  const bis = A.bausteine(p);
+  assert.ok(bis.entscheidung && bis.wiederholung, '„wiederhole bis“ zählt zu beiden');
+  teile(p, 'pixel', T(W.start, [B('aendere', { z: 'Punkte', n: 1 })]));
+  assert.strictEqual(A.bausteine(p).zaehler, true, 'ändere Zähler');
+  teile(p, 'pixel', T(W.start, [falls({ t: 'zaehler', z: 'Punkte', op: '>', n: 2 }, [B('sage', { text: 'Gut' })])]));
+  assert.strictEqual(A.bausteine(p).zaehler, true, 'Zähler in einer Bedingung');
+  // Beispielprojekte
+  const quiz = A.karteProjekt('s6c');
+  assert.deepStrictEqual(A.BAUSTEINE.filter(k => A.bausteine(quiz)[k]), ['reihenfolge', 'entscheidung', 'zaehler']);
+  const fang = A.bausteine(A.karteProjekt('s4c'));
+  assert.ok(fang.wiederholung && fang.ereignisse && fang.entscheidung);
+});
+
+test('Nachweis je Projekt: Titel, Stufe, Bausteine, gelaufen; kaputte Projekte fallen weg', () => {
+  const p1 = A.karteProjekt('s5c'), p2 = Bu.neu('Leer', 2);
+  const daten = { studio: { liste: ['2', '1', '3'], karten: { s1a: 1 }, n: 4, gelaufen: { 1: 1 } }, 'p:1': p1, 'p:2': p2, 'p:3': { kaputt: true } };
+  const n = A.nachweis(daten);
+  assert.deepStrictEqual(n.projekte.map(x => [x.id, x.titel, x.stufe, x.gelaufen]), [['2', 'Leer', 2, false], ['1', p1.titel, 5, true]]);
+  assert.deepStrictEqual(n.projekte[1].bausteine, A.BAUSTEINE.filter(k => A.bausteine(p1)[k]));
+  assert.strictEqual(n.karten, 1);
+  assert.deepStrictEqual(A.nachweis(undefined), { projekte: [], karten: 0 });
+});
+
+test('SCORM: Nachweis kompakt (unter 1500 Zeichen auch bei 12 langen Titeln)', () => {
+  const daten = { studio: { liste: [], karten: { s1a: 1, s1b: 1 }, n: 13, gelaufen: {} } };
+  for (let i = 1; i <= 12; i++) {
+    const p = A.karteProjekt('s6c'); p.titel = 'Ein sehr langer Projekttitel mit vielen Wörtern ' + i;
+    daten['p:' + i] = p; daten.studio.liste.push(String(i)); if (i % 2) daten.studio.gelaufen[i] = 1;
+  }
+  const a = A.scormInfo({ app: daten });
+  assert.ok(JSON.stringify(a).length < 1500, JSON.stringify(a).length);
+  assert.strictEqual(a.karten, 2);
+  assert.strictEqual(a.projekte.length, 12);
+  assert.deepStrictEqual(a.projekte[0], { t: 'Ein sehr langer Projekttitel', s: 6, b: 'Re En Zä', g: 1 });
+  assert.strictEqual(a.projekte[1].g, 0);
+  assert.deepStrictEqual(A.scormInfo({}), { karten: 0, projekte: [] });
+});
+
+test('Vorgabe lesen: Werte prüfen, Unbekanntes und Kaputtes fällt weg', () => {
+  assert.deepStrictEqual(A.vorgabe({}), { kennung: '', stufe: 0, freigabe: 1, karte: '', start: null, auftrag: '', maxFiguren: 8 });
+  assert.deepStrictEqual(A.vorgabe(undefined), A.vorgabe({}));
+  const v = A.vorgabe({ blockStufe: 4, freigabe: 3, karte: 's3c', auftrag: '  Baue ein Spiel  ', maxFiguren: 3 });
+  assert.deepStrictEqual(v, { kennung: 'karte:s3c', stufe: 4, freigabe: 3, karte: 's3c', start: null, auftrag: 'Baue ein Spiel', maxFiguren: 3 });
+  const w = A.vorgabe({ blockStufe: 9, freigabe: 0, karte: 'gibtsnicht', auftrag: 'x'.repeat(500), maxFiguren: 20 });
+  assert.deepStrictEqual([w.stufe, w.freigabe, w.karte, w.auftrag.length, w.maxFiguren], [0, 1, '', 200, 8]);
+  assert.strictEqual(A.vorgabe({ maxFiguren: 0 }).maxFiguren, 1);
+  // eigenes Startprojekt: als Text (JSON), geprüft wie ein Import; die Karte hat Vorrang
+  const sp = A.karteProjekt('s2a'); sp.titel = 'Unser Tanz'; delete sp.karte;
+  const s = A.vorgabe({ startprojekt: JSON.stringify(sp) });
+  assert.strictEqual(s.start.titel, 'Unser Tanz');
+  assert.ok(/^start:[0-9a-f]{8}$/.test(s.kennung), 'Kennung aus dem Inhalt');
+  assert.notStrictEqual(A.vorgabe({ startprojekt: JSON.stringify(Object.assign({}, sp, { titel: 'Anders' })) }).kennung, s.kennung, 'anderes Startprojekt, andere Kennung');
+  assert.strictEqual(s.start.figuren.length, sp.figuren.length);
+  assert.strictEqual(A.vorgabe({ startprojekt: '{kaputt' }).start, null);
+  assert.strictEqual(A.vorgabe({ startprojekt: JSON.stringify(sp), karte: 's1a' }).start, null, 'Karte vor Startprojekt');
+  assert.strictEqual(A.vorgabe({ startprojekt: 'x'.repeat(A.START_MAX + 1) }).start, null, 'zu groß');
+  assert.ok(A.vorgabe({ startprojekt: JSON.stringify(Object.assign(sp, { karte: { id: 's1a', erledigt: [] } })) }).start.karte === undefined, 'keine Karte im Startprojekt');
+});
+
+test('Vorgabe: Stufe festhalten und Stufen vorab freigeben', () => {
+  const idx = A.leseIndex(null);
+  assert.deepStrictEqual(A.freiStufen(idx, A.vorgabe({ blockStufe: 4 })), [4], 'festgehaltene Stufe');
+  assert.deepStrictEqual(A.freiStufen(idx, A.vorgabe({ freigabe: 3 })), [1, 2, 3], 'vorab bis Stufe 3');
+  for (const k of A.KARTEN.filter(x => x.stufe <= 3)) idx.karten[k.id] = 1;
+  assert.deepStrictEqual(A.freiStufen(idx, A.vorgabe({ freigabe: 2 })), [1, 2, 3, 4], 'automatisch geht weiter');
+  assert.deepStrictEqual(A.freiStufen(idx, A.vorgabe({ freigabe: 6 })), [1, 2, 3, 4, 5, 6]);
+  assert.deepStrictEqual(A.freiStufen(idx, A.vorgabe({ blockStufe: 2 })), [2], 'Festhalten gilt auch nach geschafften Karten');
+});
+
+test('Manifest: Einstellungen der Vorgabe passen zu Karten und Stufen', () => {
+  const s = manifest.settings, i = manifest.settingsInfo;
+  assert.deepStrictEqual(Object.keys(s).sort(), ['auftrag', 'blockStufe', 'freigabe', 'karte', 'maxFiguren', 'startprojekt']);
+  for (const k of Object.keys(s)) assert.ok(i[k] && i[k].label, k);
+  assert.deepStrictEqual(i.karte.options.map(o => o[0]), [''].concat(A.KARTEN.map(k => k.id)));
+  for (const [id, label] of i.karte.options.slice(1)) {
+    const k = A.karte(id);
+    assert.strictEqual(label, 'Stufe ' + k.stufe + ' · ' + LA.t('art.' + k.art) + ': ' + LA.t('karte.' + id + '.titel'), id);
+  }
+  assert.deepStrictEqual(i.blockStufe.options.map(o => o[0]), [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepStrictEqual(i.freigabe.options.map(o => o[0]), [1, 2, 3, 4, 5, 6]);
+  assert.deepStrictEqual([s.maxFiguren, i.maxFiguren.min, i.maxFiguren.max], [8, 1, 8]);
+  assert.deepStrictEqual([s.auftrag, i.auftrag.text, i.auftrag.max], ['', true, 200]);
+  assert.deepStrictEqual([s.startprojekt, i.startprojekt.datei, i.startprojekt.max], ['', '.codingprojekt', A.START_MAX]);
 });
 
 console.log(`${n} Tests bestanden (s1_studio).`);

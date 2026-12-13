@@ -26,6 +26,8 @@
   "st.stufe.5": "Stufe 5: Zähler",
   "st.stufe.6": "Stufe 6: Apps mit Fragen und Textfeldern",
   "st.gesperrt": "Schaffe zuerst alle Karten von Stufe {s}.",
+  "st.gesperrt.fest": "Für dich ist Stufe {s} eingestellt.",
+  "st.lk": "Auftrag:",
   "st.gesperrt.kurz": "noch gesperrt",
   "st.freigeschaltet": "Super! Jetzt kannst du mit Stufe {s} bauen.",
   "st.karte.geschafft": "Karte geschafft!",

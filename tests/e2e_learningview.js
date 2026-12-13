@@ -179,6 +179,40 @@ async function playRound(frame) {
   fr = await open('app=s1_studio&mode=studentReview&sid=5');
   await fr.waitForSelector('.lv-view .t-review[data-mode="studio"] .st-r-p');
   eq([await fr.locator('.lv-view .st-r-p').count(), await fr.locator('.lv-view .bl-palette').count()], [1, 0], 'K3: Projekt im Ansehen-Modus, ohne Palette');
+  // Klassenansicht des Studios (Auftrag 16, 5.11): Tabelle mit Projektname, Stufe, Bausteine-Nachweis, „gelaufen“; Antippen öffnet den Ansehen-Modus
+  await page.evaluate(() => { const a = JSON.parse(localStorage.getItem('ans:s1_studio')); a['1'] = a['5']; localStorage.setItem('ans:s1_studio', JSON.stringify(a)); });
+  fr = await open('app=s1_studio&mode=class');
+  await fr.waitForSelector('.lv-view .st-klasse');
+  const kz = await fr.locator('.lv-view .st-klasse tbody tr').evaluateAll(l => l.map(r => [...r.cells].map(c => c.textContent.trim())));
+  eq(kz.length, 3, 'Studio-Klassenansicht: je Projekt eine Zeile, Kinder ohne Projekt eine');
+  eq(kz[0].slice(1), ['Projekt 1', '1', '–', '–', '–', '–', '–', 'nein'], 'Projekt mit Stufe, Bausteine-Nachweis und „gelaufen“');
+  ok(/noch nicht bearbeitet/.test(kz[1].join(' ')) && /nicht lesbar/.test(kz[2].join(' ')), 'Kinder ohne Stand und mit kaputtem Stand');
+  eq(await fr.locator('.lv-view .st-klasse b').count(), 0, 'Namen als Text');
+  await fr.locator('.lv-view .st-k-p').click();
+  await fr.waitForSelector('.lv-view .t-review[data-mode="studio"] .st-r-p[aria-pressed="true"]');
+  ok(/Ada Müller/.test(await fr.locator('.lv-view h3').first().textContent()), 'Antippen öffnet den Ansehen-Modus des Kindes');
+  await fr.locator('.t-back').click();
+  await fr.waitForSelector('.lv-view .st-klasse');
+  ok(true, 'zurück zur Klassenansicht');
+  fr = await open('app=s1_studio&mode=class&consent=deny');
+  await fr.waitForSelector('.lv-view .t-warn');
+  eq(await fr.locator('.lv-view .st-klasse').count(), 0, 'Studio ohne Freigabe: Erklärung statt leerer Klasse');
+  // Einstellungen der Studio-Aufgabe: Karte, Auftrag (Text), Startprojekt (Datei)
+  fr = await open('app=s1_studio&mode=settings');
+  await fr.waitForSelector('.lv-view [data-set="karte"]');
+  await fr.selectOption('.lv-view [data-set="karte"]', 's3c');
+  await fr.locator('.lv-view .t-textset input').fill('Ändert das Spiel!');
+  await fr.locator('.lv-view .t-textset input').dispatchEvent('change');
+  await fr.locator('.lv-view .t-dateiset .t-datei').setInputFiles({ name: 'x.codingprojekt', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ v: 1, titel: 'Start' })) });
+  await fr.waitForFunction(() => /Start/.test(document.querySelector('.t-datei-info').textContent));
+  await page.waitForTimeout(700);
+  const stpl = await page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('tpl:s1_studio'))).preset.app_settings);
+  eq(stpl, { karte: 's3c', startprojekt: '{"v":1,"titel":"Start"}', auftrag: 'Ändert das Spiel!' }, 'Studio-Vorgabe in der Vorlage der Aufgabe');
+  fr = await open('app=s1_studio&mode=student&sid=6');
+  await fr.locator('.lp-tile[data-lp="S"]').click();
+  if (await fr.locator('.btn-go').count()) await fr.locator('.btn-go').click();
+  await fr.locator('.st-werk').waitFor();
+  eq([await fr.locator('.st-titel-k').textContent(), (await fr.locator('.st-lk-in').textContent()).includes('Ändert das Spiel!')], ['Klick-Spiel', true], 'Kind startet mit der Karte und dem Auftrag der Aufgabe');
 
   console.log('• Vorschau: üben ohne Speichern');
   await clearLog();

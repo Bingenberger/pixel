@@ -12,6 +12,15 @@ Projekte: Jedes Kind hat bis zu 12 Projekte. Sie werden bei jeder Änderung gesp
 
 In der Auswertung eines Kindes (Lehrkraftbereich, LearningView-Einzelansicht) stehen alle Projekte mit Vorschaubild. Ein Projekt lässt sich dort abspielen, die Blöcke jeder Figur sind sichtbar, ändern lässt sich nichts. Darüber steht, wie viele Auftragskarten das Kind geschafft hat; die Fertig-Meldung an LearningView und die Lernplattform ist der Anteil der geschafften Karten.
 
+Bausteine-Nachweis: Zu jedem Projekt liest das Studio ab, welche Grundbausteine darin vorkommen (Reihenfolge, Wiederholung, Ereignisse, Entscheidung, Zähler) und ob das Kind das Projekt laufen ließ. Er steht in der Auswertung des Kindes und in der Klassenansicht (Lehrkraftbereich, Reiter „Klasse“; in LearningView die Klassenübersicht der Aufgabe). Dort hat jedes Projekt eine Zeile; ein Tipp auf den Projektnamen öffnet es zum Ansehen und Abspielen. Der Nachweis ist eine Beobachtungshilfe, keine Bewertung: Ein Häkchen sagt nur, dass ein Baustein vorkommt, nicht, dass er sinnvoll eingesetzt ist. Im Moodle-Paket steht eine Kurzfassung in den Versuchsdaten (`Re Wi Er En Zä`, `g: 1` = gelaufen).
+
+Vorgaben (Lehrkraftbereich „Einstellungen“, LearningView-Einstellungen der Aufgabe, Kursbaukasten):
+- *Blockstufe:* eine Stufe festhalten. Die Kinder bauen nur mit den Blöcken dieser Stufe, andere Stufen sind gesperrt.
+- *Stufen vorab freigeben:* zum Beispiel Stufen 1 bis 3 sofort offen. Danach schaltet das Studio wie immer weiter frei.
+- *Auftragskarte zum Start* oder *eigenes Startprojekt:* Das Studio öffnet beim Start gleich dieses Projekt, als eigene Kopie für jedes Kind. Ein Startprojekt ist eine mit „Speichern als Datei“ gesicherte `.codingprojekt`-Datei (bis 20 000 Zeichen). Für LearningView heißt das: eine Aufgabe je Projekt (5.11).
+- *Auftrag an die Kinder:* ein kurzer Text mit Vorlese-Knopf, über dem Projekt der Vorgabe oder, ohne Karte und Startprojekt, über allen Projekten.
+- *Höchstzahl der Figuren:* weniger Figuren, zum Beispiel für die ersten Stunden.
+
 ## Übung: studio
 
 Freies Bauen (Phase 4). Startbildschirm ist die Projektliste mit „Neues Projekt“, „Auftragskarten“ und „Projekt laden“. Ein neues Projekt beginnt mit Pixel auf der Wiese; weitere Figuren (bis zu 8) kommen über „+ Figur“ dazu, ab Stufe 3 dort auch Knöpfe, ab Stufe 6 Textfelder. Bis Stufe 2 lässt sich der Hintergrund wählen, ab Stufe 3 gibt es bis zu vier Szenen mit Namen und Hintergrund. Ab Stufe 3 bekommt eine Figur mit „+ Neuer Programmteil“ weitere Programmteile, etwa „Wenn Knopf Los gedrückt“. Ausprobieren-Karten fragen vor dem ersten Start nach einer Vermutung und sagen nach dem Lauf, wie es war. Verändern- und Erfinden-Karten zeigen die Aufträge als Liste mit Haken über dem Programm.

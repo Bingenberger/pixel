@@ -279,14 +279,82 @@
   /** Hat das Projekt Programmteile, die auf Eingaben warten (Antippen, Knopf, Pfeiltaste)? */
   const wartetAufEingabe = p => p.figuren.some(f => f.programm.skripte.some(s => ['angetippt', 'knopf', 'taste'].includes(s.wenn.typ)));
 
-  /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9). */
-  function freiStufen(index) {
+  /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9),
+      oder bis zur vorab freigegebenen Stufe der Lehrkraft. Eine festgehaltene Stufe (Vorgabe blockStufe) ist die einzige. */
+  function freiStufen(index, vg) {
+    if (vg && vg.stufe) return [vg.stufe];
+    const bis = (vg && vg.freigabe) || 1;
     const out = [STUFEN[0]];
     for (let i = 1; i < STUFEN.length; i++) {
       const vorige = KARTEN.filter(k => k.stufe === STUFEN[i - 1]);
-      if (vorige.every(k => index.karten[k.id])) out.push(STUFEN[i]); else break;
+      if (STUFEN[i] <= bis || vorige.every(k => index.karten[k.id])) out.push(STUFEN[i]); else break;
     }
     return out;
+  }
+
+  /* ---------- Vorgabe der Lehrkraft (Auftrag 16): Einstellungen der App, gesetzt über Kursbaukasten, LearningView oder Lehrkraftbereich ---------- */
+  const pruefsumme = str => { let x = 0x811c9dc5; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16).padStart(8, '0'); };
+  const START_MAX = 20000;                                          // eigenes Startprojekt als Text: höchstens 20 000 Zeichen (Link, LearningView-Vorlage)
+  const ganz = (v, min, max, sonst) => { const n = Number(v); return Number.isInteger(n) && n >= min && n <= max ? n : sonst; };
+  /** settings (ctx.settings) → { stufe: 0 frei | 1–6 fest, freigabe: 1–6, karte: id | '', start: Projekt | null, auftrag: Text, maxFiguren: 1–8 } */
+  function vorgabe(settings) {
+    const s = settings && typeof settings === 'object' ? settings : {};
+    const karteId = typeof s.karte === 'string' && karte(s.karte) ? s.karte : '';
+    let start = null;
+    if (!karteId && typeof s.startprojekt === 'string' && s.startprojekt.trim() && s.startprojekt.length <= START_MAX) {
+      start = Bu().pruefe(s.startprojekt).projekt || null;
+      if (start) delete start.karte;
+    }
+    const mf = Number(s.maxFiguren);
+    return {
+      kennung: karteId ? 'karte:' + karteId : start ? 'start:' + pruefsumme(s.startprojekt) : '',
+      stufe: ganz(s.blockStufe, 1, 6, 0),
+      freigabe: ganz(s.freigabe, 1, 6, 1),
+      karte: karteId,
+      start,
+      auftrag: typeof s.auftrag === 'string' ? s.auftrag.trim().slice(0, 200) : '',
+      maxFiguren: Number.isFinite(mf) && s.maxFiguren !== '' && s.maxFiguren != null ? Math.max(1, Math.min(Bu().GRENZEN.figuren, Math.round(mf))) : Bu().GRENZEN.figuren
+    };
+  }
+
+  /* ---------- Bausteine-Nachweis (5.9, Beobachtungshilfe, keine Bewertung) ---------- */
+  const BAUSTEINE = ['reihenfolge', 'wiederholung', 'ereignisse', 'entscheidung', 'zaehler'];
+  const KURZ = { reihenfolge: 'Re', wiederholung: 'Wi', ereignisse: 'Er', entscheidung: 'En', zaehler: 'Zä' };
+  /** Welche Grundbausteine kommen im Projekt vor? Reihenfolge: zwei Blöcke nacheinander (auch in einer Klammer) · Wiederholung:
+      wiederhole, immer, wiederhole bis · Ereignisse: ein Programmteil mit Blöcken, der nicht mit Start beginnt · Entscheidung: falls,
+      wiederhole bis · Zähler: setze, ändere, Zähler in einer Bedingung oder als Wert. */
+  function bausteine(p) {
+    const r = { reihenfolge: false, wiederholung: false, ereignisse: false, entscheidung: false, zaehler: false };
+    const folge = liste => { if (Array.isArray(liste) && liste.length >= 2) r.reihenfolge = true; };
+    for (const f of p.figuren) {
+      for (const sk of f.programm.skripte) { folge(sk.tue); if (sk.wenn.typ !== 'start' && sk.tue.length) r.ereignisse = true; }
+      LA.Programm.jeder(f.programm, b => {
+        folge(b.tue); folge(b.sonst);
+        if (['wiederhole', 'immer', 'bis'].includes(b.b)) r.wiederholung = true;
+        if (['falls', 'bis'].includes(b.b)) r.entscheidung = true;
+        if (['setze', 'aendere'].includes(b.b) || (b.bed && b.bed.t === 'zaehler')) r.zaehler = true;
+        for (const v of Object.values(b)) if (v && typeof v === 'object' && typeof v.z === 'string') r.zaehler = true;
+      });
+    }
+    return r;
+  }
+  /** Nachweis aus dem Projektspeicher eines Kindes: { projekte: [{ id, titel, stufe, bausteine: [...], gelaufen, projekt }], karten } */
+  function nachweis(daten) {
+    const d = daten && typeof daten === 'object' ? daten : {};
+    const index = leseIndex(d.studio);
+    const projekte = [];
+    for (const id of index.liste) {
+      const p = Bu().pruefe(d['p:' + id]).projekt;
+      if (!p) continue;
+      const b = bausteine(p);
+      projekte.push({ id, titel: p.titel, stufe: p.stufe, bausteine: BAUSTEINE.filter(k => b[k]), gelaufen: !!index.gelaufen[id], projekt: p });
+    }
+    return { projekte, karten: Object.keys(index.karten).length };
+  }
+  /** K4: kurzer Nachweis für cmi.suspend_data (in der Lernplattform bei den Versuchsdaten lesbar), ohne Projekte. */
+  function scormInfo(pdata) {
+    const n = nachweis(pdata && pdata.app);
+    return { karten: n.karten, projekte: n.projekte.map(x => ({ t: x.titel.slice(0, 28).trim(), s: x.stufe, b: x.bausteine.map(k => KURZ[k]).join(' '), g: x.gelaufen ? 1 : 0 })) };
   }
 
   /** Inhaltsverzeichnis des Projektspeichers, robust gegen fehlende oder fremde Daten. */
@@ -295,7 +363,12 @@
     const liste = Array.isArray(d.liste) ? d.liste.filter(x => typeof x === 'string').slice(0, MAX_PROJEKTE) : [];
     const karten = {};
     if (d.karten && typeof d.karten === 'object') for (const k of KARTEN) if (d.karten[k.id]) karten[k.id] = 1;
-    return { liste, karten, n: Number.isInteger(d.n) && d.n > 0 ? d.n : liste.length + 1 };
+    const gelaufen = {};
+    if (d.gelaufen && typeof d.gelaufen === 'object') for (const id of liste) if (d.gelaufen[id] === 1) gelaufen[id] = 1;
+    const out = { liste, karten, n: Number.isInteger(d.n) && d.n > 0 ? d.n : liste.length + 1, gelaufen };
+    const v = d.vorgabe;                                            // Projekt aus der Vorgabe der Lehrkraft: { k: Kennung der Vorgabe, id }
+    if (v && typeof v === 'object' && typeof v.k === 'string' && liste.includes(v.id)) out.vorgabe = { k: v.k.slice(0, 40), id: v.id };
+    return out;
   }
   const anteil = index => Object.keys(index.karten).length / KARTEN.length;
 
@@ -346,6 +419,10 @@
   function studio(box, ctx) {
     const st = ctx.store;
     const S = { index: leseIndex(st.get('studio')), aufraeumen: null };
+    const VG = vorgabe(ctx.settings);                               // Vorgabe der Lehrkraft (Auftrag 16)
+    const frei = () => freiStufen(S.index, VG);
+    /** Gilt der Auftrag der Lehrkraft für dieses Projekt? Mit Karte oder Startprojekt nur dort, sonst überall. */
+    const lkAuftrag = id => (VG.auftrag && (!VG.kennung || (S.index.vorgabe && S.index.vorgabe.id === id)) ? VG.auftrag : '');
     const root = h('div', { class: 'st' });
     box.append(root);
     if (ctx.onLeave) ctx.onLeave(() => { if (S.aufraeumen) S.aufraeumen(); });
@@ -377,6 +454,7 @@
         const kopf = h('div', { class: 'st-listenkopf' },
           h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.projekte') }), sprich(t('st.projekte.sprich'))),
           h('p', { class: 'st-zahl', text: t('st.anzahl', { n, max: MAX_PROJEKTE }) }),
+          VG.auftrag && !VG.kennung ? h('div', { class: 'prompt-row st-lk' }, h('p', { class: 'st-lk-t' }, h('strong', { text: t('st.lk') }), ' ', h('span', { text: VG.auftrag })), sprich(t('st.lk') + ' ' + VG.auftrag)) : null,
           h('div', { class: 'st-aktionen' },
             knopf('btn-primary st-neu', 'play', t('st.neu'), () => neuWahl()),
             knopf('st-karten-k', 'star', t('st.karten'), () => kartenListe()),
@@ -400,9 +478,9 @@
       });
     }
     function neuWahl() {
-      const frei = freiStufen(S.index);
-      if (frei.length === 1) return neuAnlegen(frei[0]);
-      const body = h('div', { class: 'st-wahl' }, frei.map(s => h('button', { type: 'button', class: 'btn st-stufe-w', 'data-stufe': s, text: t('st.stufe.' + s), onclick: () => { dlg.close(); neuAnlegen(s); } })));
+      const fs = frei();
+      if (fs.length === 1) return neuAnlegen(fs[0]);
+      const body = h('div', { class: 'st-wahl' }, fs.map(s => h('button', { type: 'button', class: 'btn st-stufe-w', 'data-stufe': s, text: t('st.stufe.' + s), onclick: () => { dlg.close(); neuAnlegen(s); } })));
       const dlg = LA.shell.dialog({ title: t('st.stufe.frage'), body, actions: [{ label: t('st.abbrechen'), esc: true }] });
     }
     function neuAnlegen(stufe) {
@@ -414,7 +492,7 @@
     function loesche(id, p) {
       LA.shell.dialog({ title: t('st.loeschen.frage', { titel: p.titel }), actions: [
         { label: t('st.loeschen.nein'), esc: true },
-        { label: t('st.loeschen.ja'), primary: true, onclick: () => { st.set('p:' + id, undefined); S.index.liste = S.index.liste.filter(x => x !== id); sichereIndex(); liste(); } }] });
+        { label: t('st.loeschen.ja'), primary: true, onclick: () => { st.set('p:' + id, undefined); S.index.liste = S.index.liste.filter(x => x !== id); delete S.index.gelaufen[id]; if (S.index.vorgabe && S.index.vorgabe.id === id) delete S.index.vorgabe; sichereIndex(); liste(); } }] });
     }
     function exportiere(p) { LA.storage.download(dateiName(p.titel), JSON.stringify(p, null, 1), 'application/json'); }
     function importiere(datei) {
@@ -439,14 +517,14 @@
         freigeschaltete Stufe mit offenen Karten. */
     function kartenListe(stufe) {
       wechsle(() => {
-        const frei = freiStufen(S.index);
-        if (!STUFEN.includes(stufe)) stufe = frei.find(x => KARTEN.some(k => k.stufe === x && !S.index.karten[k.id])) || frei[frei.length - 1];
-        const offen = frei.includes(stufe);
+        const fs = frei();
+        if (!STUFEN.includes(stufe)) stufe = fs.find(x => KARTEN.some(k => k.stufe === x && !S.index.karten[k.id])) || fs[fs.length - 1];
+        const offen = fs.includes(stufe);
         const reiter = h('div', { class: 'st-stufen-reiter', role: 'group', 'aria-label': t('st.stufe') }, h('span', { class: 'st-stufe-l', 'aria-hidden': 'true', text: t('st.stufe') }),
           ...STUFEN.map(x => {
             const alle = KARTEN.filter(k => k.stufe === x), fertig = alle.every(k => S.index.karten[k.id]);
-            return h('button', { type: 'button', class: 'btn st-stufe-r' + (frei.includes(x) ? '' : ' is-gesperrt'), 'data-stufe': x, 'aria-pressed': x === stufe ? 'true' : 'false',
-              'aria-label': t('st.stufe.' + x) + (fertig ? ', ' + t('st.erledigt') : frei.includes(x) ? '' : ', ' + t('st.gesperrt.kurz')), title: t('st.stufe.' + x),
+            return h('button', { type: 'button', class: 'btn st-stufe-r' + (fs.includes(x) ? '' : ' is-gesperrt'), 'data-stufe': x, 'aria-pressed': x === stufe ? 'true' : 'false',
+              'aria-label': t('st.stufe.' + x) + (fertig ? ', ' + t('st.erledigt') : fs.includes(x) ? '' : ', ' + t('st.gesperrt.kurz')), title: t('st.stufe.' + x),
               text: String(x) + (fertig ? ' ✓' : ''), onclick: () => kartenListe(x) });
           }));
         const grid = h('div', { class: 'st-karten', role: 'list' });
@@ -461,7 +539,7 @@
         root.append(h('section', { class: 'st-kartenliste' },
           h('div', { class: 'st-listenkopf' }, knopf('st-zurueck', 'back', t('st.zurListe'), () => liste()),
             h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.karten') }), sprich(t('st.karten.sprich'))), reiter),
-          h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + stufe) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: t('st.gesperrt', { s: stufe - 1 }) })]), grid));
+          h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + stufe) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: VG.stufe ? t('st.gesperrt.fest', { s: VG.stufe }) : t('st.gesperrt', { s: stufe - 1 }) })]), grid));
       });
     }
     function karteOeffnen(kid) {
@@ -472,13 +550,13 @@
     }
     function karteErledigt(kid) {
       if (S.index.karten[kid]) return;
-      const vorher = freiStufen(S.index).length;
+      const vorher = frei().length;
       S.index.karten[kid] = 1;
       sichereIndex();
       ctx.done({ anteil: anteil(S.index) });
       LA.feedback.tone();
-      const neuFrei = freiStufen(S.index).length > vorher;
-      LA.shell.toast(t(neuFrei ? 'st.freigeschaltet' : 'st.karte.geschafft', { s: freiStufen(S.index).slice(-1)[0] }));
+      const neuFrei = frei().length > vorher;
+      LA.shell.toast(t(neuFrei ? 'st.freigeschaltet' : 'st.karte.geschafft', { s: frei().slice(-1)[0] }));
     }
 
     /* ---------- Editor ---------- */
@@ -489,7 +567,7 @@
     }
     function bearbeite(id, p) {
       const E = { sel: p.figuren[0] ? p.figuren[0].id : null, ip: null, schrittIp: null, ortFertig: null, gefragt: false, antwort: null, wahl: [], beds: [], eingabe: false };
-      const frei = freiStufen(S.index);
+      const fs = frei();
       const sichern = () => speichere(id, p);
       const selFig = () => p.figuren.find(f => f.id === E.sel) || null;
 
@@ -498,7 +576,7 @@
       const stufeK = h('div', { class: 'st-stufen', role: 'group', 'aria-label': t('st.stufe') });
       // Stufe: ein Knopf „Stufe 3“; antippen zeigt die freigeschalteten Stufen zur Wahl
       const zeigeStufen = () => {
-        const l = STUFEN.filter(s => frei.includes(s) || s === p.stufe);
+        const l = STUFEN.filter(s => fs.includes(s) || s === p.stufe);
         stufeK.replaceChildren(...(l.length > 1 ? [h('button', { type: 'button', class: 'btn st-stufe-wahl', 'aria-label': t('st.stufe.wechseln', { s: p.stufe }), text: t('st.stufe.kurz', { s: p.stufe }), onclick: () => {
           const body = h('div', { class: 'st-wahl' }, l.map(s => h('button', { type: 'button', class: 'btn st-stufe-k', 'data-stufe': s, 'aria-pressed': s === p.stufe ? 'true' : 'false', text: t('st.stufe.' + s),
             onclick: () => { dlg.close(); if (s !== p.stufe) { halt(); p.stufe = s; sichern(); baueEditor(); zeigeStufen(); zeigeFiguren(); zeigeSteuer(); } } })));
@@ -627,7 +705,7 @@
           'aria-label': Bu().figurName(p, f), onclick: () => { E.sel = f.id; zeigeFiguren(); baueEditor(); zustand(); } },
         h('span', { class: 'st-figbild', html: figurSvg(f) }), h('span', { class: 'st-figname', text: f.art === 'bild' ? Bu().figurName(p, f) : f.name }))));
         if (E.ip) return;                               // während des Laufs nur die Figuren (Platz für das Steuerkreuz)
-        const voll = p.figuren.length >= Bu().GRENZEN.figuren;
+        const voll = p.figuren.length >= Math.min(Bu().GRENZEN.figuren, VG.maxFiguren);
         figuren.append(h('button', { type: 'button', class: 'btn st-fig-neu', disabled: voll, 'aria-label': t('st.figur.neu'), text: '+ ' + t('st.figur'), onclick: () => figurWahl() }));
         const f = selFig();
         figuren.append(...(f ? [
@@ -759,6 +837,7 @@
             zustand();
             nachLauf(e);
           } });
+        if (!S.index.gelaufen[id]) { S.index.gelaufen[id] = 1; sichereIndex(); }   // Bausteine-Nachweis: das Projekt ist gelaufen
         ip.start({ typ: 'start' });                     // erst jetzt: ohne „Wenn Start“ endet der Lauf sofort (onEnde braucht E.ip)
         if (einzeln && E.ip === ip) { E.schrittIp = ip; ip.schritt(); }
         zustand();
@@ -811,9 +890,12 @@
       }
       function zeigeKarte() {
         kartenBox.replaceChildren();
-        const k = p.karte && karte(p.karte.id);
-        if (!k) { kartenBox.hidden = true; return; }
+        const k = p.karte && karte(p.karte.id), lk = lkAuftrag(id);
+        if (!k && !lk) { kartenBox.hidden = true; return; }
         kartenBox.hidden = false;
+        // Auftrag der Lehrkraft: ohne Karte eine eigene Zeile, mit Karte vorn im Kartentext (spart im Hochformat eine Zeile)
+        const lkTeil = lk ? h('span', { class: 'st-lk-in' }, h('strong', { text: t('st.lk') }), ' ', h('span', { class: 'st-lk-text', text: lk }), ' ') : null;
+        if (!k) { kartenBox.classList.remove('is-zu'); kartenBox.append(h('div', { class: 'prompt-row st-lk' }, h('p', { class: 'st-lk-t' }, lkTeil), sprich(t('st.lk') + ' ' + lk))); return; }
         const text = t('karte.' + k.id + '.text');
         if (E.kartAuf == null) E.kartAuf = !S.index.karten[k.id];
         const n = k.auftraege ? p.karte.erledigt.length : 0;
@@ -828,7 +910,7 @@
           return;
         }
         kartenBox.append(h('div', { class: 'prompt-row st-auftrag-zeile' },
-          h('p', { class: 'st-auftrag-t' }, h('span', { class: 'st-art', text: t('art.' + k.art) }), ' ', h('strong', { text: t('karte.' + k.id + '.titel') }), ' ', h('span', { text: text })), sprich(text), umschalten));
+          h('p', { class: 'st-auftrag-t' }, lkTeil, h('span', { class: 'st-art', text: t('art.' + k.art) }), ' ', h('strong', { text: t('karte.' + k.id + '.titel') }), ' ', h('span', { text: text })), sprich(lk ? t('st.lk') + ' ' + lk + ' ' + text : text), umschalten));
         if (k.frage) {
           kartenBox.append(h('p', { class: 'st-vorhersage', text: E.antwort == null ? t('st.vorhersage') : t('st.deine', { a: t('karte.' + k.id + '.a' + E.antwort) }) }));
           if (E.rueck) kartenBox.append(h('p', { class: 'st-rueck', text: E.rueck }));
@@ -868,17 +950,57 @@
       S.aufraeumen = () => { halt(); document.removeEventListener('keydown', tasten); if (ed) ed.destroy(); if (E.ortFertig) E.ortFertig = null; LA.Blocks.figurNamen({}); };
     }
 
-    liste();
+    /** Start: Mit Karte oder Startprojekt aus der Vorgabe öffnet sich gleich dieses Projekt (beim ersten Mal als Kopie angelegt,
+        nach dem Löschen wieder neu); sonst die Projektliste. */
+    function vorgabeProjekt() {
+      const v = S.index.vorgabe;
+      if (v && v.k === VG.kennung) return v.id;
+      const vorhanden = VG.karte && S.index.liste.find(x => { const q = projekt(x); return q && q.karte && q.karte.id === VG.karte; });
+      const pid = vorhanden || neuesProjekt(VG.karte ? karteProjekt(VG.karte) : kopie(VG.start));
+      if (!pid) return null;
+      S.index.vorgabe = { k: VG.kennung, id: pid };
+      sichereIndex();
+      return pid;
+    }
+    const vid = VG.kennung ? vorgabeProjekt() : null;
+    if (vid) editor(vid); else liste();
   }
 
   /* ================================================================ Ansehen-Modus (K3) */
   /** Projekte des Kindes zeigen: Bühne läuft, Blöcke sind sichtbar, nichts ist änderbar. */
+  /* Texte für die Lehrkraft (wie im Lehrkraftbereich des Kerns direkt hier, keine Kindertexte) */
+  const LK = { reihenfolge: 'Reihenfolge', wiederholung: 'Wiederholung', ereignisse: 'Ereignisse', entscheidung: 'Entscheidung', zaehler: 'Zähler' };
+  const nachweisText = x => (x.bausteine.length ? 'Bausteine: ' + x.bausteine.map(k => LK[k]).join(', ') : 'noch keine Grundbausteine') + ' · ' + (x.gelaufen ? 'gelaufen' : 'noch nicht gelaufen');
+  const HINWEIS = 'Bausteine-Nachweis: welche Grundbausteine in einem Projekt vorkommen und ob das Kind es laufen ließ. Eine Beobachtungshilfe, keine Bewertung.';
+
+  /** Klassenansicht (Lehrkraftbereich und LearningView, 5.11): je Projekt Name, Stufe, Bausteine-Nachweis, „gelaufen“; Antippen öffnet den Ansehen-Modus.
+      kinder: [{ name, pdata | null, note, open(projektId) | null }] */
+  function classView(box, kinder) {
+    const kopf = ['Kind', 'Projekt', 'Stufe'].concat(BAUSTEINE.map(k => LK[k]), ['gelaufen']);
+    const zeilen = [];
+    for (const kind of kinder) {
+      const n = nachweis(kind.pdata && kind.pdata.app);
+      const nameZelle = (erste) => h('td', { class: 'st-k-name' }, h('span', { text: kind.name }), erste ? h('small', { class: 't-mute', text: ' · ' + n.karten + ' von ' + KARTEN.length + ' Karten' }) : null);
+      if (!n.projekte.length) { zeilen.push(h('tr', { class: 'st-k-leer' }, nameZelle(!!kind.pdata), h('td', { colspan: String(kopf.length - 1), class: 't-mute', text: kind.note || 'noch kein Projekt' }))); continue; }
+      n.projekte.forEach((x, i) => zeilen.push(h('tr', { 'data-projekt': x.id },
+        nameZelle(i === 0),
+        h('td', {}, kind.open ? h('button', { type: 'button', class: 'btn btn-small t-pick st-k-p', 'aria-label': 'Ansehen: ' + x.titel + ' von ' + kind.name, text: x.titel, onclick: () => kind.open(x.id) }) : x.titel),
+        h('td', { text: String(x.stufe) }),
+        ...BAUSTEINE.map(k => x.bausteine.includes(k) ? h('td', { class: 'st-k-ja', 'aria-label': LK[k] + ': ja', text: '✓' }) : h('td', { class: 'st-k-nein', 'aria-label': LK[k] + ': nein', text: '–' })),
+        h('td', { class: x.gelaufen ? 'st-k-ja' : 'st-k-nein', text: x.gelaufen ? 'ja' : 'nein' }))));
+    }
+    box.append(h('p', { class: 't-mute st-k-hinweis', text: HINWEIS + ' Auf ein Projekt tippen: ansehen und abspielen.' }),
+      h('div', { class: 't-scroll' }, h('table', { class: 't-table st-klasse' }, h('thead', {}, h('tr', {}, kopf.map(x => h('th', { text: x })))), h('tbody', {}, zeilen))));
+  }
+
   function review(box, daten, ctx) {
     const index = leseIndex(daten && daten.studio);
-    const projekte = index.liste.map(id => Bu().pruefe(daten['p:' + id]).projekt).filter(Boolean);
+    const nw = nachweis(daten);
+    const projekte = nw.projekte.map(x => x.projekt);
     const erledigt = KARTEN.filter(k => index.karten[k.id]);
-    box.append(h('p', { class: 'st-r-zahl', text: t('st.r.zahl', { n: projekte.length, k: erledigt.length, alle: KARTEN.length, s: freiStufen(index).slice(-1)[0] }) }));
+    box.append(h('p', { class: 'st-r-zahl', text: t('st.r.zahl', { n: projekte.length, k: erledigt.length, alle: KARTEN.length, s: freiStufen(index, vorgabe(ctx && ctx.settings)).slice(-1)[0] }) }));
     if (!projekte.length) return;
+    box.append(h('p', { class: 't-mute st-r-hinweis', text: HINWEIS }));
     const liste = h('div', { class: 'st-r-liste', role: 'list' });
     const spieler = h('div', { class: 'st-r-spieler' });
     let aufraeumen = null;
@@ -886,16 +1008,20 @@
       if (aufraeumen) aufraeumen();
       spieler.replaceChildren();
       aufraeumen = spielen(spieler, p);
-      for (const b of liste.querySelectorAll('.st-r-p')) b.setAttribute('aria-pressed', b.dataset.titel === p.titel ? 'true' : 'false');
+      for (const b of liste.querySelectorAll('.st-r-p')) b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false');
     };
-    for (const p of projekte) {
-      const k = p.karte && karte(p.karte.id);
-      liste.append(h('button', { type: 'button', class: 'btn st-r-p', role: 'listitem', 'data-titel': p.titel, 'aria-pressed': 'false', onclick: () => zeige(p) },
+    for (const x of nw.projekte) {
+      const p = x.projekt, k = p.karte && karte(p.karte.id);
+      p.id = x.id;                                                   // nur für die Ansicht (Kopie aus dem Speicher)
+      liste.append(h('button', { type: 'button', class: 'btn st-r-p', role: 'listitem', 'data-titel': p.titel, 'data-id': x.id, 'aria-pressed': 'false', onclick: () => zeige(p) },
         h('span', { class: 'st-vorschau', html: Bu().vorschau(p) }), h('span', { class: 'st-titel', text: p.titel }),
-        h('span', { class: 'st-r-info', text: t('st.r.info', { f: p.figuren.length, b: Bu().bloeckeIn(p), s: p.stufe }) + (k ? ' · ' + t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') : '') })));
+        h('span', { class: 'st-r-info', text: t('st.r.info', { f: p.figuren.length, b: Bu().bloeckeIn(p), s: p.stufe }) + (k ? ' · ' + t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') : '') }),
+        h('span', { class: 'st-r-nachweis', text: nachweisText(x) })));
     }
     box.append(liste, spieler);
-    zeige(projekte[0]);
+    const erstes = (ctx && ctx.oeffne && projekte.find(p => p.id === ctx.oeffne)) || projekte[0];
+    zeige(erstes);
+    if (erstes !== projekte[0] && spieler.scrollIntoView) setTimeout(() => liste.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'start' }), 0);
     if (ctx && ctx.onLeave) ctx.onLeave(() => { if (aufraeumen) aufraeumen(); });
   }
   /** Spieler-Ansicht mit Bühne, Start, Stopp, Zurück auf Anfang und den Blöcken jeder Figur (nur lesen). */
@@ -935,7 +1061,8 @@
 
   LA.app = {
     KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN, MAX_SZENEN,   // für Tests
-    zaehlerIn, nachrichtenIn, wartetAufEingabe,
+    zaehlerIn, nachrichtenIn, wartetAufEingabe, vorgabe, START_MAX, BAUSTEINE, bausteine, nachweis, scormInfo,
+    classView,
     modes: { studio: { free: studio, review } }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
