@@ -34,6 +34,8 @@ TERMS: dict[str, list[str]] = {
     "Kleidung": ["Socken", "Schuhe", "Hose", "Jacke", "Mütze", "Unterhose", "Pullover"],
     "Unterwegs": ["Ampel", "Helm", "Fahrrad", "Zebrastreifen"],
     "Geschenk": ["Geschenk", "Geschenkpapier", "Schere", "Klebeband", "Schleife"],
+    # Heft 2 (Auftrag 18): Geräte für „Wo stecken Programme?“
+    "Geräte": ["Klingel", "Toaster", "Tür", "Straßenlaterne", "Waschmaschine", "Fußball", "Aufzug", "Kasse"],
 }
 
 

@@ -29,6 +29,26 @@
   "imageUrl": "https://bilder.bildwort.app/images/5751e70651aa03ecc5f59b76a2e49bef24ab04b9f04537da3e2ed2881c775e63.svg",
   "approved": true
  },
+ "aufzug": {
+  "id": "aufzug",
+  "revision": "aufzug-grund-01",
+  "word": "Aufzug",
+  "theme": "Geräte",
+  "label": "Aufzug",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [
+   "aus SVG als PNG gezeichnet",
+   "verkleinert (128 px)",
+   "Farben reduziert",
+   "Farbpalette (pngquant)"
+  ],
+  "file": "aufzug.png",
+  "imageUrl": "https://bilder.bildwort.app/images/f159508e6c81d0d2f65335b83c074a60278300691aead4285cb3178e8b6966f8.svg",
+  "approved": null
+ },
  "backofen": {
   "id": "backofen",
   "revision": "backofen-kueche-01",
@@ -235,6 +255,21 @@
   "imageUrl": "https://bilder.bildwort.app/images/07f2dc0cfd1e8a4f74d73862232793788fcc30938dc348c9e6055c90d56d5da7.svg",
   "approved": true
  },
+ "fussball": {
+  "id": "fussball",
+  "revision": "fussball-grund-01",
+  "word": "Fußball",
+  "theme": "Geräte",
+  "label": "Fußball",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "fussball.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/2b06c429a598987632f105d6c0496984ecb4fe6b0f50bb9e6457cb1188ac16c5.svg",
+  "approved": null
+ },
  "geschenk": {
   "id": "geschenk",
   "revision": "geschenk-grund-01",
@@ -345,6 +380,21 @@
   "imageUrl": "https://bilder.bildwort.app/images/37fa85ec01c9c38b38f96513e76b3a70e4960124221baaa33ab028013cf07ad4.svg",
   "approved": true
  },
+ "kasse": {
+  "id": "kasse",
+  "revision": "kasse-grund-01",
+  "word": "Kasse",
+  "theme": "Geräte",
+  "label": "Kasse",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "kasse.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/040af52583a5524668a994c1a41e86f8159770d2e686c659c620f0f3a8af7b25.svg",
+  "approved": null
+ },
  "klebeband": {
   "id": "klebeband",
   "revision": "klebeband-grund-01",
@@ -359,6 +409,21 @@
   "file": "klebeband.svg",
   "imageUrl": "https://bilder.bildwort.app/images/c5b66e8961f13fa32b69660f5596b30037665fa77fde8f7fe1f8e35a71701ee1.svg",
   "approved": true
+ },
+ "klingel": {
+  "id": "klingel",
+  "revision": "klingel-grund-01",
+  "word": "Klingel",
+  "theme": "Geräte",
+  "label": "Klingel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "klingel.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/bd23a5a001f62dfd85107b650704dcb77fcee85a088483408ae7c3c868423cd2.svg",
+  "approved": null
  },
  "kuchen": {
   "id": "kuchen",
@@ -650,6 +715,21 @@
   "imageUrl": "https://bilder.bildwort.app/images/889afe8218ea77db7099ca0862801adf20acd8e74fb7cc148cc7a494e2764e01.svg",
   "approved": true
  },
+ "strassenlaterne": {
+  "id": "strassenlaterne",
+  "revision": "strassenlaterne-grund-01",
+  "word": "Straßenlaterne",
+  "theme": "Geräte",
+  "label": "Straßenlaterne",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "strassenlaterne.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/74b3ac47a90b8afff4a04cdbc46447145e7e849b15151ccd3c72d82b02282f8e.svg",
+  "approved": null
+ },
  "teller": {
   "id": "teller",
   "revision": "teller-kueche-01",
@@ -664,6 +744,21 @@
   "file": "teller.svg",
   "imageUrl": "https://bilder.bildwort.app/images/b908523c07c23cb4818c20e73b7c85fa35c82ae311f92f73ea774c1952d7290b.svg",
   "approved": true
+ },
+ "toaster": {
+  "id": "toaster",
+  "revision": "toaster-grund-02",
+  "word": "Toaster",
+  "theme": "Geräte",
+  "label": "Toaster",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "toaster.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/b2d0122b5260e5d6bc43ab736621cca1c9c458de3cbaaa5ba0debde66314449f.svg",
+  "approved": null
  },
  "tomate": {
   "id": "tomate",
@@ -680,6 +775,21 @@
   "imageUrl": "https://bilder.bildwort.app/images/7b809ad41931539ce5f1b0f83c1deb8b3dd25d5ffd0dbefb485cc0a80a36ffee.svg",
   "approved": true
  },
+ "tuer": {
+  "id": "tuer",
+  "revision": "tuer-grund-01",
+  "word": "Tür",
+  "theme": "Geräte",
+  "label": "Tür",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "tuer.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/6f1e91c28b2e688ddd2f1876d961b009964f61ba4d95cd39418f5cbf02403b25.svg",
+  "approved": null
+ },
  "unterhose": {
   "id": "unterhose",
   "revision": "unterhose-grund-01",
@@ -694,6 +804,21 @@
   "file": "unterhose.svg",
   "imageUrl": "https://bilder.bildwort.app/images/48a8c67bb6b48a0ff54fba36cff99ebbe0ecd8ef492a8955e357f230a558267a.svg",
   "approved": true
+ },
+ "waschmaschine": {
+  "id": "waschmaschine",
+  "revision": "waschmaschine-grund-01",
+  "word": "Waschmaschine",
+  "theme": "Geräte",
+  "label": "Waschmaschine",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "changes": [],
+  "file": "waschmaschine.svg",
+  "imageUrl": "https://bilder.bildwort.app/images/32d9ae61ef9692a066b9e2933d351942edf835c5506da79ba72433ccf88c943d.svg",
+  "approved": null
  },
  "wasserhahn": {
   "id": "wasserhahn",
