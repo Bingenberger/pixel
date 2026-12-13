@@ -296,7 +296,8 @@ LP_ALL = ["F", "S", "Fuchs"]
 
 
 def heft_labels(m: dict, all_hefte: dict) -> list[str]:
-    """Alle Heftverweise eines Manifests als Heftnummer mit Titel (wie core/hefte.js, ohne Seitenangabe), F- und Fuchs-Hefte eingeschlossen."""
+    """Alle Heftverweise eines Manifests als Heftnummer mit Titel (wie core/hefte.js), F- und Fuchs-Hefte eingeschlossen.
+    Pixel-Hefte (mit eigener Nummer `nr`) nennen dazu die Seiten des Themas, die zu dieser App gehören („Heft 1 S. 10–16 …“)."""
     out = []
     for c in m.get("competences", []):
         for kind, refs in c.get("hefte", {}).items():
@@ -305,6 +306,10 @@ def heft_labels(m: dict, all_hefte: dict) -> list[str]:
                 if not t:
                     continue
                 nr = t["nr"] if t.get("nr") else f"Fuchs K{t['klasse']}-{t['heft']}" if t.get("reihe") == "Fuchs" else f"K{t['klasse']}-{t['heft']}" + ("F" if kind == "F" else "")
+                if t.get("nr"):
+                    pages = sorted(int(p) for p in t.get("seiten", {}))
+                    if pages:
+                        nr += f" S. {pages[0]}–{pages[-1]}" if len(pages) > 1 else f" S. {pages[0]}"
                 lab = f"{nr} „{t['titel']}“"
                 if lab not in out:
                     out.append(lab)
@@ -381,6 +386,15 @@ def build_index() -> Path:
         if files:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
+    for h in HEFTE:                                    # gesetzte Hefte (build.py --hefte), wenn vorhanden
+        n = h[len("heft"):]
+        for name, label in ((f"{h}.pdf", f"Heft {n}"), (f"loesungs{h}.pdf", f"Lösungsheft {n}")):
+            if (DIST / "hefte" / name).exists():
+                bulk.append({"file": f"hefte/{name}", "label": label, "size": (DIST / "hefte" / name).stat().st_size})
+    material = sorted((DIST / "material").glob("*.pdf")) if (DIST / "material").exists() else []
+    if material:                                       # Unplugged-Material (build.py --material) als ein ZIP
+        zip_files(DIST / "pakete" / "pixel_material.zip", material)
+        bulk.append({"file": "pakete/pixel_material.zip", "label": "Unplugged-Material (PDF)", "size": (DIST / "pakete" / "pixel_material.zip").stat().st_size})
     data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps if a["present"])], "apps": apps, "bulk": bulk,
             "kidAreas": [{"id": aid, "title": title} for aid, title in KID_AREAS], "web": WEB, "handbuch": handbuch.index_extra(),
             "standards": {"rahmen": [{"id": r["id"], "titel": r["titel"]} for r in STANDARDS["rahmen"]],

@@ -52,7 +52,7 @@ const want = pred => manifests.filter(pred).map(m => m.id).sort();
     eq(l.target, '_blank', l.id + ': Start in neuem Tab');
   }
   for (const b of await page.$$eval('#bulk a', as => as.map(a => a.getAttribute('href')))) ok(fs.existsSync(path.join(DIST, b)), 'Sammel-ZIP vorhanden ' + b);
-  eq(await page.locator('#bulk a').count(), 2, 'Sammel-ZIPs oben verlinkt (Lehrerhandbuch als PDF/DOCX mit Auftrag 19)');
+  eq(await page.locator('#bulk a').count(), 2, 'Sammel-ZIPs oben verlinkt (Test-Regal ohne Hefte, Material und Handbuch-Dateien)');
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(300);
   eq(await page.$$eval('.app img', is => is.filter(i => i.complete && !i.naturalWidth).length), 0, 'kein Vorschaubild fehlt');
   await page.evaluate(() => scrollTo(0, 0));

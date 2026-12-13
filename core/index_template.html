@@ -211,6 +211,8 @@ details li small{ color:var(--mute); }
 .hb-body .std-tbl{ width:100%; border-collapse:collapse; font-size:.92rem; margin:.5rem 0 1rem; }
 .hb-body .std-tbl th, .hb-body .std-tbl td{ padding:.35rem .45rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
 .hb-body .std-tbl .std-code{ font-weight:700; white-space:nowrap; }
+.hb-body h4{ font-size:1rem; margin:1rem 0 .3rem; }
+.hb-body .hb-tbl td:empty{ height:1.8rem; }
 .btn.link-open{ grid-column:1 / -1; }
 .btn .ico-svg svg, .btn > svg{ width:1.1em; height:1.1em; }
 
@@ -419,8 +421,9 @@ const DATA = __DATA__;
   { const ks = [...new Set(PRESENT.flatMap(a => a.klassen))].sort(); if (ks.length) $('kl-range').textContent = ks[0] === ks[ks.length - 1] ? String(ks[0]) : ks[0] + ' bis ' + ks[ks.length - 1]; }
   /* Heftnummern („K4-15“, „K1-13F“, „FuchsK1-3“) werden genau gesucht, damit „K1-1“ nicht auch K1-16 findet; K1-13 findet auch das F-Heft K1-13F. */
   const heftNr = l => norm(l.split(' „')[0]).replace(/\s+/g, '');
-  const heftTokens = app => new Set(app.hefte.flatMap(l => [heftNr(l), heftNr(l).replace(/f$/, '')]));
-  const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w);
+  const heftTokens = app => new Set(app.hefte.flatMap(l => /^Heft \d+/.test(l) ? ['heft' + l.match(/^Heft (\d+)/)[1]] : [heftNr(l), heftNr(l).replace(/f$/, '')]));
+  /* Pixel-Hefte: „Heft 2“ wird zu einem Suchwort „heft2“ und findet nur die Apps mit Seiten in Heft 2. */
+  const isHeftWord = w => /^(fuchs)?k\d-\d+f?$/.test(w) || /^heft\d+$/.test(w);
   /* Standard-Kürzel („MKR-6.3“, „GI-I2“) finden alle Standards, die so beginnen: „GI-I2“ findet GI-I2-K2 und GI-I2-K4, nicht GI-I3-K4. */
   const isStdWord = w => /^(gi|lp|mkr|kmk)-/.test(w);
   const stdTokens = app => (app.standards || []).map(norm);
@@ -534,7 +537,7 @@ const DATA = __DATA__;
   $('v-std').addEventListener('click', setView('standards'));
 
   function apply(skipHash) {
-    const words = norm(state.q).split(/\s+/).filter(Boolean);
+    const words = norm(state.q).replace(/\bheft\s+(\d+)\b/g, 'heft$1').split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const c of cards) {
       const ok = (!state.k || c.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(c.app.area)) && match(c, words);
