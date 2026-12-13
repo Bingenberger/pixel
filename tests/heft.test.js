@@ -1,4 +1,4 @@
-/* Tests der Hefte (Auftrag 9).   node tests/heft.test.js
+/* Tests der Hefte (Auftrag 9, Heft 2: Auftrag 18).   node tests/heft.test.js
    Lösungen nachgerechnet (heft/aufgaben.json), Seiten ohne Layoutprobleme, Bilder vorhanden und aktuell (aus der App gezeichnet),
    QR-Ziele vorhanden, core/hefte.json und Heftverweise in den Manifesten in beiden Richtungen gleich, Standards bekannt,
    Kindertexte (verbotene Wörter, kein er/sie für Pixel), .ablatt-Dateien aktuell und von abgen angenommen (falls abgen da ist),
@@ -11,14 +11,13 @@ const crypto = require('crypto');
 const ROOT = path.join(__dirname, '..');
 const H = require('../tools/heft/heft.js');
 const { pruefe } = require('../tools/heft/pruefen.js');
-const HEFT = 'heft1';
+const HEFTE = { heft1: { seiten: 30, qr: 16 }, heft2: { seiten: 32, qr: 14 } };
 const ABGEN = process.env.ABGEN_PATH || path.join(require('os').homedir(), 'abgen');
 const WEB = /^WEB = "([^"]+)"/m.exec(fs.readFileSync(path.join(ROOT, 'build.py'), 'utf8'))[1];
 
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 const json = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const { plan, texte } = H.heftLaden(HEFT);
 const bilder = json('heft/bilder/bilder.json');
 const manifest = app => json('apps/' + app + '/manifest.json');
 
@@ -34,10 +33,28 @@ function entpacke(buf) {
   return aus;
 }
 
-test('Alle Heftaufgaben nachgerechnet (LA.Grid.simulate, Abläufe wie in a1_alltag)', () => {
+test('Alle Heftaufgaben nachgerechnet (LA.Grid.simulate, LA.Buehne.simulate, Zähler, Abläufe wie in a1_alltag)', () => {
   const r = pruefe(H.AUFGABEN());
   assert.deepStrictEqual(r.fehler, []);
-  assert.ok(Object.keys(H.AUFGABEN()).length >= 30);
+  assert.ok(Object.keys(H.AUFGABEN()).length >= 55);
+});
+
+test('Heft 2: falsche Lösungen fallen auf (Bühne, Bedingung, Sortiermaschine, Zähler)', () => {
+  const auf = H.AUFGABEN();
+  const aendern = [
+    ['m4.wo.F', t => { t.erwartet.f1 = [t.erwartet.f1[0] + 1, t.erwartet.f1[1]]; }],                 // Pixel stünde woanders
+    ['m4.wer', t => { t.fragen[1].wer = ['f2']; }],                                                       // Katze antippen: Katze hat keinen Programmteil
+    ['m4.welches', t => { t.loesung = 'knopf:B'; }],                                                      // andere Wirkung
+    ['m5.bedingung', t => { t.loesung = 1; }],                                                            // falsche Bedingung
+    ['m5.sortier.2', t => { t.loesung[0] = 'A'; }],                                                       // kleines rotes Quadrat nicht in A
+    ['m6.tabelle', t => { t.erwartet[3] = 6; }],                                                          // setze statt ändere gerechnet
+    ['m6.setzen.1', t => { t.ziel = 3; }],                                                                // mit „setze“ käme 3 heraus
+    ['m6.einsammeln', t => { t.erwartet = [1, 2, 3, 4]; }]
+  ];
+  for (const [id, fn] of aendern) {
+    const kaputt = JSON.parse(JSON.stringify(auf)); fn(kaputt[id]);
+    assert.ok(pruefe(kaputt).fehler.some(f => f.startsWith(id + ':')), 'nicht erkannt: ' + id);
+  }
 });
 
 test('Eine falsche Lösung fällt auf', () => {
@@ -48,14 +65,17 @@ test('Eine falsche Lösung fällt auf', () => {
   assert.ok(pruefe(kaputt).fehler.length > 0, 'geänderte Erwartung bei ' + id + ' nicht erkannt');
 });
 
-test('Heft und Lösungsheft: 30 Seiten, ohne Layoutprobleme, alle Texte und Bilder vorhanden', () => {
-  assert.deepStrictEqual(plan.seiten.map(s => s.nr), Array.from({ length: 30 }, (_, i) => i + 1));
-  assert.deepStrictEqual(plan.dateien.flatMap(d => d[1]).sort((a, b) => a - b), plan.seiten.map(s => s.nr));
-  for (const loes of [false, true]) {
-    const { ctx } = H.bauen(HEFT, loes, bilder);
-    assert.deepStrictEqual(ctx.probleme, [], loes ? 'Lösungsheft' : 'Heft');
-  }
-});
+for (const [HEFT, soll] of Object.entries(HEFTE)) {
+  const { plan } = H.heftLaden(HEFT);
+  test(`${HEFT}: Heft und Lösungsheft: ${soll.seiten} Seiten, ohne Layoutprobleme, alle Texte und Bilder vorhanden`, () => {
+    assert.deepStrictEqual(plan.seiten.map(s => s.nr), Array.from({ length: soll.seiten }, (_, i) => i + 1));
+    assert.deepStrictEqual(plan.dateien.flatMap(d => d[1]).sort((a, b) => a - b), plan.seiten.map(s => s.nr));
+    for (const loes of [false, true]) {
+      const { ctx } = H.bauen(HEFT, loes, bilder);
+      assert.deepStrictEqual(ctx.probleme, [], loes ? 'Lösungsheft' : 'Heft');
+    }
+  });
+}
 
 test('Heftbilder vorhanden, Prüfsummen stimmen, keine übrigen Dateien', () => {
   const dateien = fs.readdirSync(H.BILDER).filter(f => f !== 'bilder.json').sort();
@@ -82,9 +102,31 @@ test('Blockbilder und Rasterwelten sehen aus wie in der App (neu gezeichnet aus 
     const svg = await r.welt(auf['m1.ankommen.1'].welt);
     assert.strictEqual(svg, fs.readFileSync(path.join(H.BILDER, bw.datei), 'utf8'), w);
   } finally { await r.close(); }
+  // Heft 2: Karten aus der App des Moduls (in deren Wurzel, z. B. Wörter auf den Zählerkarten), Bühnen aus r4_ereignisse
+  const proben2 = [{ typ: 'prog', aufgabe: 'm6.tabelle', key: 'programm', app: 'r6_zaehler' }, { typ: 'prog', aufgabe: 'm5.weg.S', key: 'programm', app: 'r5_bedingungen' },
+    { typ: 'prog', aufgabe: 'm4.wer', key: 'programm', figur: 'f1', variante: 's0', app: 'r4_ereignisse', opts: { skript: 0 } }];
+  const auf = H.AUFGABEN();
+  for (const app of ['r4_ereignisse', 'r5_bedingungen', 'r6_zaehler']) {
+    const r2 = await H.bildRenderer(app);
+    try {
+      for (const sp of proben2.filter(x => x.app === app)) {
+        const b = bilder[H.bildName(sp)]; assert.ok(b, 'Probebild fehlt: ' + H.bildName(sp));
+        const png = await r2.karte(H.bildProgramm(sp, auf), false, Object.assign({ wurzel: app.split('_')[0] }, sp.opts));
+        assert.ok(png.equals(fs.readFileSync(path.join(H.BILDER, b.datei))), H.bildName(sp) + ' ist nicht mehr wie in der App – build.py --heftbilder');
+      }
+      if (app === 'r4_ereignisse') {
+        const sp = { typ: 'buehne', aufgabe: 'm4.wo.Fuchs', loesung: true }, b = bilder[H.bildName(sp)];
+        const { laden } = require('../tools/heft/kern.js');
+        const svg = await r2.buehne(H.loesungsBuehne(laden().LA, auf['m4.wo.Fuchs']), { b: 8, h: 6 });
+        assert.strictEqual(svg, fs.readFileSync(path.join(H.BILDER, b.datei), 'utf8'), H.bildName(sp));
+      }
+    } finally { await r2.close(); }
+  }
 });
 
-test('QR-Ziele: App gebaut, Modus im Manifest, Adresse auf der veröffentlichten Fassung', () => {
+for (const [HEFT, soll] of Object.entries(HEFTE)) {
+  const { plan } = H.heftLaden(HEFT);
+  test(`${HEFT}: QR-Ziele: App gebaut, Modus im Manifest, Adresse auf der veröffentlichten Fassung`, () => {
   let n = 0;
   for (const s of plan.seiten) for (const a of s.apps) {
     const m = manifest(a.app);
@@ -94,10 +136,10 @@ test('QR-Ziele: App gebaut, Modus im Manifest, Adresse auf der veröffentlichten
     assert.ok(url.startsWith(WEB + m.file + '?') && url.includes('modus=' + a.modus), url);
     if (s.typ === 'tablet') { assert.ok(Object.keys(bilder).some(k => k === H.bildName({ typ: 'qr', ...a }) || k.startsWith(H.bildName({ typ: 'qr', ...a }) + '_')), 'QR-Bild ' + a.app + '/' + a.modus); n++; }
   }
-  assert.ok(n >= 16, n + ' QR-Codes');
+  assert.ok(n >= soll.qr, n + ' QR-Codes');
 });
 
-test('core/hefte.json passt zu seiten.js, Verweise in beiden Richtungen gleich', () => {
+  test(`${HEFT}: core/hefte.json passt zu seiten.js, Verweise in beiden Richtungen gleich`, () => {
   const hefte = json('core/hefte.json'), STD = json('core/standards.json');
   const themen = Object.keys(hefte).filter(k => k.startsWith('P' + plan.heft + '.'));
   assert.deepStrictEqual(themen.sort(), [...new Set(plan.seiten.filter(s => s.modul != null).map(s => H.thema(plan.heft, s.modul)))].sort());
@@ -121,10 +163,11 @@ test('core/hefte.json passt zu seiten.js, Verweise in beiden Richtungen gleich',
     }
   }
 });
+}
 
 test('Kindertexte: keine verbotenen Wörter, Pixel nie „er“ oder „sie“', () => {
-  const alle = { ...texte, ...json('heft/material/texts.json') };
-  for (const [k, t] of Object.entries(alle)) {
+  const alle = Object.keys(HEFTE).flatMap(h => Object.entries(H.heftLaden(h).texte).map(([k, t]) => [h + ':' + k, t])).concat(Object.entries(json('heft/material/texts.json')));
+  for (const [k, t] of alle) {
     assert.ok(!/\b(Code|Bug|Sprite|Loop|Script)s?\b/i.test(t), k + ': ' + t);
     for (const satz of t.split(/(?<=[.!?:])\s+|\n/)) {
       if (/\bPixel\b/.test(satz)) assert.ok(!/\b(er|sie|ihn|ihm|ihr|sein|seine|seinen|seinem)\b/i.test(satz.replace(/\b(Kreise|Male|Schreibe|Lege|Klebt) sie\b/g, '')), k + ': ' + satz);
@@ -133,7 +176,8 @@ test('Kindertexte: keine verbotenen Wörter, Pixel nie „er“ oder „sie“',
   }
 });
 
-test('.ablatt-Dateien aktuell (wie aus seiten.js gebaut) und von abgen angenommen', async () => {
+for (const HEFT of Object.keys(HEFTE)) test(`${HEFT}: .ablatt-Dateien aktuell (wie aus seiten.js gebaut) und von abgen angenommen`, async () => {
+  const { plan } = H.heftLaden(HEFT);
   const liste = json('heft/' + HEFT + '/dateien.json');
   assert.deepStrictEqual(liste.dateien.filter(d => d.art === 'heft').flatMap(d => d.seiten).sort((a, b) => a - b), plan.seiten.map(s => s.nr));
   let parse = null;
@@ -151,13 +195,15 @@ test('.ablatt-Dateien aktuell (wie aus seiten.js gebaut) und von abgen angenomme
 });
 
 test('Gesetzte Hefte und Unplugged-Material liegen in dist/', () => {
-  for (const f of ['hefte/heft1.pdf', 'hefte/loesungsheft1.pdf', 'material/befehlskarten.pdf', 'material/bodenraster.pdf', 'material/rollenkarten.pdf', 'material/tafelkarten.pdf', 'material/wortspeicher_plakat.pdf']) {
+  for (const f of ['hefte/heft1.pdf', 'hefte/loesungsheft1.pdf', 'hefte/heft2.pdf', 'hefte/loesungsheft2.pdf', 'material/befehlskarten.pdf', 'material/bodenraster.pdf', 'material/rollenkarten.pdf', 'material/tafelkarten.pdf', 'material/wortspeicher_plakat.pdf']) {
     const p = path.join(ROOT, 'dist', f);
     assert.ok(fs.existsSync(p), f);
     assert.strictEqual(fs.readFileSync(p).subarray(0, 5).toString(), '%PDF-', f);
   }
-  const heft = fs.readFileSync(path.join(ROOT, 'dist', 'hefte', 'heft1.pdf'), 'latin1');
-  assert.strictEqual((heft.match(/\/Type\s*\/Page[^s]/g) || []).length, 30, 'heft1.pdf hat 30 Seiten');
+  for (const [h, soll] of Object.entries(HEFTE)) {
+    const heft = fs.readFileSync(path.join(ROOT, 'dist', 'hefte', h + '.pdf'), 'latin1');
+    assert.strictEqual((heft.match(/\/Type\s*\/Page[^s]/g) || []).length, soll.seiten, h + '.pdf hat ' + soll.seiten + ' Seiten');
+  }
 });
 
 (async () => {

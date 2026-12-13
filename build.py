@@ -7,7 +7,7 @@
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
     python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)
     python3 build.py --heftbilder       # Heftaufgaben nachrechnen (heft/aufgaben.json), Heftbilder nach heft/bilder/ (braucht dist/ und Playwright)
-    python3 build.py --hefte            # dazu .ablatt-Dateien (heft/heft1/), Heftverweise, mit abgen gesetzt nach dist/hefte/
+    python3 build.py --hefte            # dazu .ablatt-Dateien (heft/heft1/, heft/heft2/), Heftverweise, mit abgen gesetzt nach dist/hefte/
     python3 build.py --material         # Unplugged-Material (PDF) nach dist/material/
 
 Umgebung: ABGEN_PATH nennt den abgen-Ordner (Vorgabe ~/abgen; --hefte braucht dort apps/web/dist-html/abgen.html).
@@ -33,7 +33,7 @@ DIST = Path(os.environ.get("PIXEL_DIST") or ROOT / "dist").resolve()
 VERSION = "1.0"
 WEB = "https://bingenberger.github.io/pixel/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
 ABGEN = Path(os.environ.get("ABGEN_PATH") or Path.home() / "abgen")   # Satzprogramm für die Hefte (--hefte)
-HEFTE = ["heft1"]
+HEFTE = ["heft1", "heft2"]
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
@@ -453,8 +453,8 @@ def node(*args: str) -> None:
 def build_hefte(flags: set) -> None:
     """Hefte (Auftrag 9): Aufgaben nachrechnen, Bilder aus dist/ rendern, .ablatt schreiben und mit abgen setzen."""
     node("tools/heft/pruefen.js")
+    node("tools/heft/heft.js", "bilder", ",".join(HEFTE), WEB)     # Bilder aller Hefte in einem Lauf (heft/bilder/ ist gemeinsam)
     for h in HEFTE:
-        node("tools/heft/heft.js", "bilder", h, WEB)
         if "--hefte" in flags:
             node("tools/heft/heft.js", "ablatt", h, str(ABGEN))
             node("tools/heft/heft.js", "verweise", h)

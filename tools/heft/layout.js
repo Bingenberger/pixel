@@ -105,6 +105,22 @@ class Seite {
     this.bild(x, y, { typ: 'datei', pfad: 'assets/svg/' + fig + '.svg' }, { h: 13 });
     return this.text(x + 16, y + 2, breite, 9, this.ctx.T('lp.' + lp), { size: 13, farbe: FARBE.grau });
   }
+  /** Form aus abgen (ellipse, polygon mit params.sides, diamond, star …), z. B. für Dinge der Sortiermaschine */
+  form(kind, x, y, w, h, o = {}) {
+    return this.feld({ type: 'shape', kind, x, y, width: w, height: h,
+      stroke: { color: o.farbe || FARBE.text, weight: o.stark || 0.5, dash: o.strich || 'solid', startCap: 'none', endCap: 'none' },
+      fill: o.fuellung ? { kind: 'solid', color: o.fuellung } : { kind: 'none' }, params: o.params || {} });
+  }
+  /** Tabelle aus Rechtecken: spalten = Breiten in mm, zeilen = Anzahl, h = Zeilenhöhe; kopf = Texte der ersten Zeile (fett/farbig) */
+  tabelle(x, y, spalten, zeilen, h, kopf, o = {}) {
+    let cx = x;
+    spalten.forEach((w, i) => {
+      for (let r = 0; r < zeilen; r++) this.rechteck(cx, y + r * h, w, h, { farbe: '#8d969c', rund: false, stark: 0.4, ...(r === 0 && kopf ? { fuellung: FARBE.hell } : {}) });
+      if (kopf && kopf[i]) this.text(cx + 1.5, y + 1, w - 3, h - 2, kopf[i], { size: o.size || 13, farbe: FARBE.blau });
+      cx += w;
+    });
+    return { unten: y + zeilen * h, spalteX: i => x + spalten.slice(0, i).reduce((a, b) => a + b, 0) };
+  }
   trenner(y) { return this.rechteck(0, y, BREITE, 0.4, { farbe: '#c9d1d8', fuellung: '#c9d1d8', rund: false, stark: 0.01 }); }
 }
 

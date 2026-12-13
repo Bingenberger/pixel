@@ -1,17 +1,18 @@
 /* heft.js – Hefte aus diesem Repository (CODING_LERNAPPS.md 5.12). Aufruf über build.py:
-     node tools/heft/heft.js bilder  <heft> <web>          Aufgaben nachrechnen, Heftbilder nach heft/bilder/ (SVG; PNG für HTML-Bausteine)
+     node tools/heft/heft.js bilder  <heft[,heft…]> <web>  Aufgaben nachrechnen, Heftbilder aller genannten Hefte nach heft/bilder/ (SVG; PNG für HTML-Bausteine)
      node tools/heft/heft.js ablatt  <heft> <abgen>        .ablatt-Dateien nach heft/<heft>/ (Heft) und heft/<heft>/loesung/ (Lösungsheft),
                                                            geprüft mit abgen (parseIncomingDocument); core/hefte.json neu
      node tools/heft/heft.js setzen  <heft> <abgen> <aus>  PDF mit abgen setzen (HTML-Fassung in Chromium), je Datei und Fassung
      node tools/heft/heft.js verweise <heft>               Heftverweise in den Manifesten der Apps aus dem Seitenplan neu schreiben
-   Bilder: Rasterwelten und Programme zeichnet das gebaute App-Bündel (dist/r3_wiederholung.html) – so sehen Heft und App gleich aus. */
+   Bilder: Rasterwelten und Programme zeichnet das gebaute App-Bündel (dist/r3_wiederholung.html; Karten von Heft 2 die App des Moduls,
+   Bühnen dist/r4_ereignisse.html) – so sehen Heft und App gleich aus. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
 const { laden, ROOT } = require('./kern.js');
-const { pruefe } = require('./pruefen.js');
+const { pruefe, buehnenProjekt, wirkung, BUEHNE } = require('./pruefen.js');
 const { Seite, doc, KOPF } = require('./layout.js');
 
 const BILDER = path.join(ROOT, 'heft', 'bilder');
@@ -39,6 +40,8 @@ function kontext(heft, loes, bilder) {
     A(key) { if (!(key in texteA1)) probleme.push('fehlender Text (a1_alltag) ' + key); return texteA1[key] || key; },
     aufgabe(id) { if (!auf[id]) probleme.push('unbekannte Aufgabe ' + id); return auf[id] || { welt: { b: 1, h: 1 } }; },
     info(id) { return info[id] || {}; },
+    /** Bild aus der Symbol-Bibliothek freigegeben? (assets/symbole/manifest.json, approved: true – sonst zeigt das Heft das Wort) */
+    symbolFrei(name) { const e = symbolManifest()[name]; return !!(e && e.approved === true); },
     problem(m) { probleme.push(m); },
     bild(spec) {
       const name = bildName(spec); angefordert.set(name, spec);
@@ -50,11 +53,15 @@ function kontext(heft, loes, bilder) {
   return ctx;
 }
 
+let symbolCache = null;
+const symbolManifest = () => symbolCache || (symbolCache = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'symbole', 'manifest.json'), 'utf8')));
+
 function bildName(s) {
   const k = x => String(x).replace(/[^a-zA-Z0-9_-]+/g, '-');
   switch (s.typ) {
-    case 'welt': return s.aufgabe ? 'welt_' + k(s.aufgabe) + (s.loesung ? '_loesung' : '') : 'welt_' + k(s.name);
-    case 'prog': return 'prog_' + k(s.aufgabe) + '_' + s.key;
+    case 'welt': return s.aufgabe ? 'welt_' + k(s.aufgabe) + (s.index != null ? '_' + s.index : '') + (s.loesung ? '_loesung' : '') : 'welt_' + k(s.name);
+    case 'buehne': return 'buehne_' + k(s.aufgabe) + (s.loesung ? '_loesung' : '');
+    case 'prog': return 'prog_' + k(s.aufgabe) + '_' + s.key + (s.figur ? '_' + k(s.figur) : '') + (s.variante ? '_' + k(s.variante) : '');
     case 'karte': return 'karte_' + sha(stabil(s)).slice(0, 10);
     case 'qr': return 'qr_' + s.app + '_' + s.modus + (s.profil ? '_' + s.profil : '');
     case 'symbol': return 'symbol_' + k(s.name);
@@ -85,23 +92,32 @@ function svgMasse(text) {
 }
 const pngMasse = b => ({ w: b.readUInt32BE(16), h: b.readUInt32BE(20) });
 
-/** Welt im Lösungsheft: nach dem Lauf, mit Weg (bzw. Malspur) und Pixel am Ende */
-function loesungsWelt(LA, t) {
-  const key = ['ankommen', 'drehen', 'laeuft', 'malt', 'muster'].includes(t.art) ? 'programm' : 'loesung';
-  const r = LA.Grid.simulate(t.welt, t[key], { maxSchritte: 2000 }), z = r.zustand, d = JSON.parse(JSON.stringify(t.welt));
+/** Welt im Lösungsheft: nach dem Lauf, mit Weg (bzw. Malspur) und Pixel am Ende (index: eine der Welten bei „welten“) */
+function loesungsWelt(LA, t, index) {
+  const key = ['ankommen', 'drehen', 'laeuft', 'malt', 'muster', 'weg', 'bedingung', 'welten', 'zaehlerEnde', 'einsammeln'].includes(t.art) ? 'programm' : 'loesung';
+  const welt = index != null ? t.welten[index] : t.welt;
+  const r = LA.Grid.simulate(welt, t[key], { maxSchritte: 2000 }), z = r.zustand, d = JSON.parse(JSON.stringify(welt));
   d.figur = { x: z.figur.x, y: z.figur.y, r: z.figur.r };
   d.dinge = z.dinge;
-  if (t.welt.malen) d.spur = z.spur;
+  if (welt.malen) d.spur = z.spur;
   else d.spur = r.weg.slice(1).map((p, i) => [r.weg[i][0], r.weg[i][1], p[0], p[1]]).filter(s => s[0] !== s[2] || s[1] !== s[3]);
   return d;
 }
 
-async function bilderBauen(heft, web) {
+/** Bühne im Lösungsheft: jede Figur dort, wo sie nach der Eingabe steht (versteckte Figuren fehlen) */
+function loesungsBuehne(LA, t) {
+  const w = wirkung(LA, t, t.eingabe), p = buehnenProjekt(t);
+  p.figuren = p.figuren.filter(f => w[f.id].sichtbar);
+  for (const f of p.figuren) f.start = { x: w[f.id].x, y: w[f.id].y, r: w[f.id].r };
+  return p;
+}
+
+async function bilderBauen(hefte, web) {
   const { LA } = laden(), auf = AUFGABEN();
   const { fehler } = pruefe(auf);
   if (fehler.length) throw new Error('Heftaufgaben stimmen nicht:\n  ' + fehler.join('\n  '));
   const specs = new Map();
-  for (const loes of [false, true]) for (const [n, s] of bauen(heft, loes, null).ctx.angefordert) specs.set(n, s);
+  for (const heft of [].concat(hefte)) for (const loes of [false, true]) for (const [n, s] of bauen(heft, loes, null).ctx.angefordert) specs.set(n, s);
   fs.mkdirSync(BILDER, { recursive: true });
   const index = {}, schreibe = (name, ext, mime, daten, masse) => {
     fs.writeFileSync(path.join(BILDER, name + '.' + ext), daten);
@@ -111,7 +127,10 @@ async function bilderBauen(heft, web) {
   for (const [name, s] of specs) {
     if (s.typ === 'datei' || s.typ === 'symbol' || s.typ === 'pixel') {
       let p = s.typ === 'datei' ? path.join(ROOT, s.pfad) : s.typ === 'pixel' ? path.join(ROOT, 'assets', 'svg', 'pixel', s.datei + '.svg') : null;
-      if (s.typ === 'symbol') p = ['svg', 'png'].map(e => path.join(ROOT, 'assets', 'symbole', s.name + '.' + e)).find(f => fs.existsSync(f));
+      if (s.typ === 'symbol') {
+        if (!symbolManifest()[s.name] || symbolManifest()[s.name].approved !== true) throw new Error('Bild nicht freigegeben: assets/symbole/' + s.name + ' (Kontaktbogen, approved: true)');
+        p = ['svg', 'png'].map(e => path.join(ROOT, 'assets', 'symbole', s.name + '.' + e)).find(f => fs.existsSync(f));
+      }
       if (!p || !fs.existsSync(p)) throw new Error('Bilddatei fehlt: ' + (p || s.name));
       const b = fs.readFileSync(p), png = p.endsWith('.png');
       schreibe(name, png ? 'png' : 'svg', png ? 'image/png' : 'image/svg+xml', b, png ? pngMasse(b) : svgMasse(b.toString()));
@@ -140,15 +159,15 @@ function qrAdresse(manifest, s, web) {
   finally { LA.data.manifest = alt.manifest; LA.data.build = alt.build; }
 }
 
-/** Zeichnet Rasterwelten (SVG) und Befehlskarten (PNG) mit der gebauten App (dist/r3_wiederholung.html), wie sie dort aussehen */
-async function bildRenderer() {
+/** Zeichnet Rasterwelten (SVG), Bühnen (SVG) und Befehlskarten (PNG) mit einer gebauten App (Standard dist/r3_wiederholung.html), wie sie dort aussehen */
+async function bildRenderer(app = 'r3_wiederholung') {
   const { chromium } = require(process.env.PW_PATH || 'playwright');
   const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const p = await b.newPage({ deviceScaleFactor: 4, viewport: { width: 1800, height: 900 } });
   await p.emulateMedia({ reducedMotion: 'reduce' });
   const fehler = []; p.on('pageerror', e => fehler.push(e));
-  await p.goto('file://' + path.join(ROOT, 'dist', 'r3_wiederholung.html') + '?embed=1');
-  await p.waitForFunction(() => window.LA && LA.Grid && LA.Blocks);
+  await p.goto('file://' + path.join(ROOT, 'dist', app + '.html') + '?embed=1');
+  await p.waitForFunction(() => window.LA && (LA.Grid || LA.Buehne) && LA.Blocks);
   await p.evaluate(() => document.fonts.ready);
   const pruefe = () => { if (fehler.length) throw fehler[0]; };
   return {
@@ -166,16 +185,24 @@ async function bildRenderer() {
       }, welt);
       pruefe(); return svg;
     },
-    async karte(programm, ohneStart) {
-      const box = await p.evaluate(([prog, ohneStart]) => {
-        document.body.innerHTML = '<div id="p" style="width:1700px;background:#fff"></div>';
-        LA.Blocks.editor(document.getElementById('p'), prog, { layout: 'streifen', karten: true, readonly: true });
-        const sk = document.querySelector('#p .bl-skript');
+    /** Bühne als SVG (LA.Buehne.vorschau, wie die Startansicht der App); b, h: Größe wie in r4_ereignisse */
+    async buehne(projekt, masse) {
+      const svg = await p.evaluate(([pr, m]) => LA.Buehne.vorschau(pr, m), [projekt, masse]);
+      pruefe(); return svg;
+    },
+    async karte(programm, ohneStart, extra) {
+      const box = await p.evaluate(([prog, ohneStart, extra]) => {
+        // in der Wurzel der App (z. B. .r4, .r6): dort blendet die App Kurzformen und Wörter auf den Karten ein
+        const wurzel = extra && extra.wurzel;
+        document.body.innerHTML = (wurzel ? '<div class="' + wurzel + '" style="display:block;width:auto;height:auto">' : '') + '<div id="p" style="width:1700px;background:#fff"></div>' + (wurzel ? '</div>' : '');
+        const o = Object.assign({}, extra || {}); delete o.wurzel; delete o.skript;
+        LA.Blocks.editor(document.getElementById('p'), prog, Object.assign({ layout: 'streifen', karten: true, readonly: true }, o));
+        const sk = document.querySelectorAll('#p .bl-skript')[extra && extra.skript || 0];
         let el = [...sk.querySelectorAll(':scope > *, :scope > .bl-liste > *')].filter(e => e.getBoundingClientRect().width && !e.classList.contains('bl-liste'));
         if (ohneStart) el = el.filter(e => !e.classList.contains('bl-ereignis'));
         const r = el.map(e => e.getBoundingClientRect()), x = Math.min(...r.map(q => q.left)), y = Math.min(...r.map(q => q.top));
         return { x: x - 2, y: y - 2, width: Math.max(...r.map(q => q.right)) - x + 4, height: Math.max(...r.map(q => q.bottom)) - y + 4 };
-      }, [programm, ohneStart]);
+      }, [programm, ohneStart, extra || null]);
       const png = await p.screenshot({ clip: box, omitBackground: true });
       pruefe(); return png;
     },
@@ -183,22 +210,41 @@ async function bildRenderer() {
   };
 }
 
+/** Programm eines Bildes: Aufgabe (key, bei Bühnen die Figur), sonst Karten mit Kopf (wenn) oder ohne */
+function bildProgramm(s, auf) {
+  if (s.typ === 'prog') {
+    const t = auf[s.aufgabe];
+    return s.figur ? t.figuren.find(f => f.id === s.figur).programm : t[s.key];
+  }
+  return { v: 1, skripte: [{ wenn: s.wenn || { typ: 'start' }, tue: s.bloecke || [] }] };
+}
+/** App, deren Bündel ein Bild zeichnet: Bühnen r4_ereignisse, Karten die angegebene App, sonst r3_wiederholung (wie Heft 1) */
+const zeichner = s => (s.typ === 'buehne' ? 'r4_ereignisse' : (s.typ === 'prog' || s.typ === 'karte') && s.app ? s.app : 'r3_wiederholung');
+
 async function imBrowser(liste, auf, schreibe) {
   const { LA } = laden();
-  const r = await bildRenderer();
-  try {
-    for (const [name, s] of liste) {
-      if (s.typ === 'welt') {
-        const t = s.aufgabe ? auf[s.aufgabe] : null;
-        const svg = await r.welt(s.welt || (s.loesung ? loesungsWelt(LA, t) : t.welt));
-        schreibe(name, 'svg', 'image/svg+xml', Buffer.from(svg), svgMasse(svg));
-      } else {
-        const programm = s.typ === 'prog' ? auf[s.aufgabe][s.key] : { v: 1, skripte: [{ wenn: { typ: 'start' }, tue: s.bloecke || [] }] };
-        const png = await r.karte(programm, s.typ === 'karte' && !!s.bloecke);
-        schreibe(name, 'png', 'image/png', png, pngMasse(png));
+  const nachApp = new Map();
+  for (const e of liste) { const a = zeichner(e[1]); if (!nachApp.has(a)) nachApp.set(a, []); nachApp.get(a).push(e); }
+  for (const [app, teil] of nachApp) {
+    const r = await bildRenderer(app);
+    try {
+      for (const [name, s] of teil) {
+        if (s.typ === 'welt') {
+          const t = s.aufgabe ? auf[s.aufgabe] : null;
+          const svg = await r.welt(s.welt || (s.loesung ? loesungsWelt(LA, t, s.index) : s.index != null ? t.welten[s.index] : t.welt));
+          schreibe(name, 'svg', 'image/svg+xml', Buffer.from(svg), svgMasse(svg));
+        } else if (s.typ === 'buehne') {
+          const t = auf[s.aufgabe];
+          const svg = await r.buehne(s.loesung ? loesungsBuehne(LA, t) : buehnenProjekt(t), BUEHNE);
+          schreibe(name, 'svg', 'image/svg+xml', Buffer.from(svg), svgMasse(svg));
+        } else {
+          const extra = app === 'r3_wiederholung' ? s.opts : Object.assign({ wurzel: app.split('_')[0] }, s.opts);
+          const png = await r.karte(bildProgramm(s, auf), s.typ === 'karte' ? !!s.bloecke && !s.wenn : !!s.ohneKopf, extra);
+          schreibe(name, 'png', 'image/png', png, pngMasse(png));
+        }
       }
-    }
-  } finally { await r.close(); }
+    } finally { await r.close(); }
+  }
 }
 
 /* ================================================================ .ablatt */
@@ -339,12 +385,15 @@ function sollVerweise(heft) {
   return soll;
 }
 function verweiseSchreiben(heft) {
-  const soll = sollVerweise(heft);
+  const soll = sollVerweise(heft), eigene = 'P' + heftLaden(heft).plan.heft + '.';
+  const nr = r => [+r.slice(1, r.indexOf('.')), +r.split('S. ')[1]];
   for (const app of Object.keys(soll)) {
     const f = path.join(ROOT, 'apps', app, 'manifest.json'), text = fs.readFileSync(f, 'utf8'), m = JSON.parse(text);
     let neu = text;
     for (const c of m.competences) {
-      const refs = (soll[app][c.id] || []).sort((a, b) => +a.split('S. ')[1] - +b.split('S. ')[1]);
+      // Verweise anderer Hefte bleiben stehen; sortiert nach Heft, dann Seite
+      const andere = Object.values(c.hefte || {}).flat().filter(r => !r.startsWith(eigene));
+      const refs = andere.concat(soll[app][c.id] || []).sort((a, b) => nr(a)[0] - nr(b)[0] || nr(a)[1] - nr(b)[1]);
       const fmt = o => JSON.stringify(o).replace(/","/g, '", "').replace(/":\[/g, '": [');      // so wie die Manifeste geschrieben sind
       const alt = fmt(c.hefte || {}), jetzt = fmt(refs.length ? { standard: refs } : {});
       const zeile = new RegExp('("id": "' + c.id + '"[^\\n]*"hefte": )' + alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -401,12 +450,12 @@ async function setzen(heft, abgen, aus) {
   return ergebnis.map(e => ({ datei: path.relative(ROOT, e.pdf), seiten: e.seiten.length }));
 }
 
-module.exports = { bildRenderer, pngMasse, svgMasse, dokument, abgenPruefer, heftLaden, AUFGABEN, BILDER, bauen, bildName, bilderBauen, ablattBauen, setzen, sollVerweise, verweiseSchreiben, heftverzeichnis, qrAdresse, loesungsWelt, hatLoesung, zip, thema };
+module.exports = { bildRenderer, pngMasse, svgMasse, dokument, abgenPruefer, heftLaden, AUFGABEN, BILDER, bauen, bildName, bilderBauen, ablattBauen, setzen, sollVerweise, verweiseSchreiben, heftverzeichnis, qrAdresse, loesungsWelt, loesungsBuehne, bildProgramm, zeichner, hatLoesung, zip, thema };
 
 if (require.main === module) {
   const [cmd, heft, a, b2] = process.argv.slice(2);
   (async () => {
-    if (cmd === 'bilder') console.log(`  ${await bilderBauen(heft, a)} Heftbilder in heft/bilder/`);
+    if (cmd === 'bilder') console.log(`  ${await bilderBauen(heft.split(','), a)} Heftbilder in heft/bilder/ (${heft.split(',').join(', ')})`);
     else if (cmd === 'ablatt') { const r = await ablattBauen(heft, a); console.log(`  ${r.dateien.length} .ablatt-Dateien (von abgen angenommen), Lösungsheft: ${r.loesungsseiten.length} Seiten`); }
     else if (cmd === 'setzen') { for (const e of await setzen(heft, a, b2)) console.log(`  ${e.datei}  ${e.seiten} Seiten (von abgen gesetzt)`); }
     else if (cmd === 'verweise') verweiseSchreiben(heft);
