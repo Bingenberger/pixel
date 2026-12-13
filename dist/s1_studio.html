@@ -284,7 +284,7 @@ body.no-speech .speak{ display:none; }
 .link-sets legend{ font-weight:700; padding:0 .3rem; }
 .link-set{ grid-template-columns:minmax(0,1fr) minmax(0,12rem); }
 .link-set span{ font-weight:400; }
-.link-set input[type=number]{ width:100%; min-height:44px; padding:4px 8px; border:2px solid #8a9399; border-radius:8px; font-size:17px; }
+.link-set input[type=number],.link-set input[type=text]{ width:100%; min-height:44px; padding:4px 8px; border:2px solid #8a9399; border-radius:8px; font-size:17px; }
 .link-hint{ font-size:14px; color:var(--mute); margin:0; }
 .link-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
 .link-qr{ width:14rem; height:14rem; }
@@ -421,6 +421,10 @@ body.embed .top-title{ font-size:1rem; }
 .credits p{ margin:.3rem 0; }
 .t-voice ul{ margin:.3rem 0; padding-left:1.2rem; }
 .t-noread{ display:block; margin-top:.3rem; white-space:nowrap; }
+/* Text- und Datei-Einstellungen im Lehrkraftbereich und in LearningView (Auftrag 16) */
+.t-body input.t-text{ width:min(100%, 34rem); }
+.t-dateiset .t-datei{ min-height:44px; max-width:100%; }
+.t-datei-info{ flex-basis:100%; }
 
 /* ===== core/components/blocks.css ===== */
 /* blocks.css – Blockeditor (core/components/blocks.js). Kategorie = Farbe + Symbol + Form (data-form).
@@ -744,6 +748,9 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
   .st-ausgabe .st-buehne-feld .bu-wrap{ width:100%; height:auto; }
   .st-ausgabe .st-eingabe{ grid-area:eingabe; }
   .st-ausgabe .st-figleiste{ grid-area:figs; }
+  /* lange Karte (mit Auftrag der Lehrkraft): Kartenbox rollt in sich, das Programm behält Platz */
+  .st-prog .st-auftrag{ flex:0 1 auto; min-height:3.4rem; overflow:auto; }
+  .st-prog .st-editor{ min-height:12rem; }
 }
 
 /* Ansehen-Modus (Lehrkraft, LearningView-Einzelansicht) */
@@ -753,6 +760,18 @@ button.bl-feld{ cursor:pointer; touch-action:manipulation; }
 .st-r-buehne{ display:flex; flex-direction:column; gap:.5rem; }
 .st-r-prog{ display:flex; flex-direction:column; gap:.5rem; min-width:0; }
 @media (max-width: 760px){ .st-r-werk{ grid-template-columns:minmax(0, 1fr); } }
+
+/* Auftrag 16: Auftrag der Lehrkraft, Bausteine-Nachweis, Klassenansicht */
+.st-lk{ align-items:center; }
+.st-lk-t{ margin:0; flex:1 1 0; min-width:0; }
+
+.st-liste .st-lk{ padding:.35rem .7rem; border-radius:.8rem; background:#fff8dc; border:.12rem solid #e6cf7a; }
+.st-r-nachweis{ color:var(--ink); font-size:.95em; }
+.st-klasse td,.st-klasse th{ text-align:center; }
+.st-klasse td:first-child,.st-klasse td:nth-child(2),.st-klasse th:first-child,.st-klasse th:nth-child(2){ text-align:left; }
+.st-klasse .st-k-ja{ color:#1b5e20; font-weight:700; }
+.st-klasse .st-k-nein{ color:#8a9399; }
+.st-lk-in{ margin-right:.3rem; padding:0 .3rem; border-radius:.4rem; background:#fdeeb0; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 </style>
 </head>
 <body data-lp="S">
@@ -809,8 +828,246 @@ var LA_DATA = {
     "title": "Studio"
    }
   ],
-  "settings": {},
-  "settingsInfo": {},
+  "settings": {
+   "blockStufe": 0,
+   "freigabe": 1,
+   "karte": "",
+   "startprojekt": "",
+   "auftrag": "",
+   "maxFiguren": 8
+  },
+  "settingsInfo": {
+   "blockStufe": {
+    "label": "Blockstufe",
+    "options": [
+     [
+      0,
+      "frei: Kind wählt unter den freigeschalteten Stufen"
+     ],
+     [
+      1,
+      "Stufe 1 festhalten: Befehle"
+     ],
+     [
+      2,
+      "Stufe 2 festhalten: Wiederholung"
+     ],
+     [
+      3,
+      "Stufe 3 festhalten: Ereignisse"
+     ],
+     [
+      4,
+      "Stufe 4 festhalten: Entscheidungen"
+     ],
+     [
+      5,
+      "Stufe 5 festhalten: Zähler"
+     ],
+     [
+      6,
+      "Stufe 6 festhalten: App-Bausteine"
+     ]
+    ]
+   },
+   "freigabe": {
+    "label": "Stufen vorab freigeben",
+    "options": [
+     [
+      1,
+      "keine (nur automatisch nach den Auftragskarten)"
+     ],
+     [
+      2,
+      "Stufen 1 bis 2 frei"
+     ],
+     [
+      3,
+      "Stufen 1 bis 3 frei"
+     ],
+     [
+      4,
+      "Stufen 1 bis 4 frei"
+     ],
+     [
+      5,
+      "Stufen 1 bis 5 frei"
+     ],
+     [
+      6,
+      "Stufen 1 bis 6 frei"
+     ]
+    ]
+   },
+   "karte": {
+    "label": "Auftragskarte zum Start",
+    "options": [
+     [
+      "",
+      "keine (Projektliste wie immer)"
+     ],
+     [
+      "s1a",
+      "Stufe 1 · Ausprobieren: Hallo, Pixel!"
+     ],
+     [
+      "s1b",
+      "Stufe 1 · Ausprobieren: Zwei Freunde"
+     ],
+     [
+      "s1c",
+      "Stufe 1 · Verändern: Weiter gehen"
+     ],
+     [
+      "s1d",
+      "Stufe 1 · Verändern: Tonleiter"
+     ],
+     [
+      "s1e",
+      "Stufe 1 · Erfinden: Unsere Geschichte"
+     ],
+     [
+      "s1f",
+      "Stufe 1 · Erfinden: Verstecken"
+     ],
+     [
+      "s2a",
+      "Stufe 2 · Ausprobieren: Viermal dasselbe"
+     ],
+     [
+      "s2b",
+      "Stufe 2 · Ausprobieren: Immer weiter"
+     ],
+     [
+      "s2c",
+      "Stufe 2 · Verändern: Trommel"
+     ],
+     [
+      "s2d",
+      "Stufe 2 · Verändern: Treppe"
+     ],
+     [
+      "s2e",
+      "Stufe 2 · Erfinden: Tanz in der Nacht"
+     ],
+     [
+      "s2f",
+      "Stufe 2 · Erfinden: Runde im Park"
+     ],
+     [
+      "s3a",
+      "Stufe 3 · Ausprobieren: Tipp mich an!"
+     ],
+     [
+      "s3b",
+      "Stufe 3 · Ausprobieren: Eine Nachricht für den Hund"
+     ],
+     [
+      "s3c",
+      "Stufe 3 · Verändern: Klick-Spiel"
+     ],
+     [
+      "s3d",
+      "Stufe 3 · Verändern: Steuerkreuz"
+     ],
+     [
+      "s3e",
+      "Stufe 3 · Erfinden: Geschichte in zwei Szenen"
+     ],
+     [
+      "s3f",
+      "Stufe 3 · Erfinden: Meine Knopf-App"
+     ],
+     [
+      "s4a",
+      "Stufe 4 · Ausprobieren: Kopf oder Zahl?"
+     ],
+     [
+      "s4b",
+      "Stufe 4 · Ausprobieren: Ball am Rand"
+     ],
+     [
+      "s4c",
+      "Stufe 4 · Verändern: Fang-Spiel"
+     ],
+     [
+      "s4d",
+      "Stufe 4 · Verändern: Bis zum Rand"
+     ],
+     [
+      "s4e",
+      "Stufe 4 · Erfinden: Mein Fang-Spiel"
+     ],
+     [
+      "s4f",
+      "Stufe 4 · Erfinden: Glück oder Pech?"
+     ],
+     [
+      "s5a",
+      "Stufe 5 · Ausprobieren: Schritte zählen"
+     ],
+     [
+      "s5b",
+      "Stufe 5 · Ausprobieren: Drei Treffer"
+     ],
+     [
+      "s5c",
+      "Stufe 5 · Verändern: Zähl-App"
+     ],
+     [
+      "s5d",
+      "Stufe 5 · Verändern: Punkte sammeln"
+     ],
+     [
+      "s5e",
+      "Stufe 5 · Erfinden: Meine Zähl-App"
+     ],
+     [
+      "s5f",
+      "Stufe 5 · Erfinden: Mein Punkte-Spiel"
+     ],
+     [
+      "s6a",
+      "Stufe 6 · Ausprobieren: Wie heißt du?"
+     ],
+     [
+      "s6b",
+      "Stufe 6 · Ausprobieren: Ein Textfeld"
+     ],
+     [
+      "s6c",
+      "Stufe 6 · Verändern: Quiz"
+     ],
+     [
+      "s6d",
+      "Stufe 6 · Verändern: Würfel-App"
+     ],
+     [
+      "s6e",
+      "Stufe 6 · Erfinden: Mein Quiz"
+     ],
+     [
+      "s6f",
+      "Stufe 6 · Erfinden: Meine App"
+     ]
+    ]
+   },
+   "startprojekt": {
+    "label": "Eigenes Startprojekt (Datei .codingprojekt, gilt ohne Auftragskarte)",
+    "datei": ".codingprojekt",
+    "max": 20000
+   },
+   "auftrag": {
+    "label": "Auftrag an die Kinder (Text, bis 200 Zeichen)",
+    "text": true,
+    "max": 200
+   },
+   "maxFiguren": {
+    "label": "Höchstzahl der Figuren je Projekt (1–8)",
+    "min": 1,
+    "max": 8
+   }
+  },
   "errorCodes": {},
   "competences": [
    {
@@ -1121,6 +1378,8 @@ var LA_DATA = {
   "st.stufe.5": "Stufe 5: Zähler",
   "st.stufe.6": "Stufe 6: Apps mit Fragen und Textfeldern",
   "st.gesperrt": "Schaffe zuerst alle Karten von Stufe {s}.",
+  "st.gesperrt.fest": "Für dich ist Stufe {s} eingestellt.",
+  "st.lk": "Auftrag:",
   "st.gesperrt.kurz": "noch gesperrt",
   "st.freigeschaltet": "Super! Jetzt kannst du mit Stufe {s} bauen.",
   "st.karte.geschafft": "Karte geschafft!",
@@ -1434,7 +1693,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "scorm": false,
   "web": "https://bingenberger.github.io/pixel/"
  }
@@ -2687,7 +2946,11 @@ var LA_DATA = {
           const t = typeof def[k];
           if (t === 'boolean' && typeof v === 'boolean') as[k] = v;
           else if (t === 'number' && Number.isFinite(Number(v)) && v !== '' && typeof v !== 'boolean') as[k] = Number(v);
-          else if (t === 'string' && (typeof v === 'string' || typeof v === 'number')) as[k] = String(v);
+          else if (t === 'string' && (typeof v === 'string' || typeof v === 'number')) {
+            const i = (m.settingsInfo || {})[k] || {}, max = Number.isInteger(i.max) ? i.max : 200, str = String(v);
+            if (str.length <= max) as[k] = str;
+            else if (!i.datei) as[k] = str.slice(0, max);           // Dateiinhalt (z. B. Startprojekt) nie abschneiden: verwerfen
+          }
         }
         if (Object.keys(as).length) out.app_settings = as;
       }
@@ -2803,13 +3066,17 @@ var LA_DATA = {
       return { id: 'lms' + String(id).replace(/[^A-Za-z0-9]/g, '').slice(0, 24), name: first.trim().split(' ')[0].slice(0, 20) || 'Kind' };
     },
 
-    /** Kompakter Arbeitsstand (< 4000 Zeichen): Stufen, Sterne, Kompetenz-Zähler der letzten 20 Aufgaben – keine Rohprotokolle. */
+    /** Kompakter Arbeitsstand (< 4000 Zeichen): Stufen, Sterne, Kompetenz-Zähler der letzten 20 Aufgaben, Nachweis der App (a) – keine Rohprotokolle. */
     pack(pdata, lp, manifest) {
       const k = {};
       for (const c of LA.log.competenceStats(pdata, manifest)) k[c.id] = [c.n, c.ok0, c.recentN, Math.round((c.recentPct || 0) * c.recentN / 100)];
       const state = { v: 1, lp, cur: pdata.cur, st: pdata.stars, r: pdata.rounds, k };
       if (pdata.leitner) state.l = pdata.leitner;
+      if (LA.app && typeof LA.app.scormInfo === 'function') {               // K4: kurzer Nachweis der App (Studio: Bausteine-Nachweis), ohne Projekte
+        try { const a = LA.app.scormInfo(pdata); if (a && typeof a === 'object') state.a = a; } catch (e) { /* ohne Nachweis */ }
+      }
       let s = JSON.stringify(state);
+      if (s.length > MAX_SUSPEND && state.a) { delete state.a; s = JSON.stringify(state); }
       if (s.length > MAX_SUSPEND && state.l) { delete state.l; s = JSON.stringify(state); }
       if (s.length > MAX_SUSPEND) s = JSON.stringify({ v: 1, lp, cur: pdata.cur, st: pdata.stars, r: pdata.rounds });
       return s;
@@ -3256,6 +3523,45 @@ var LA_DATA = {
       s.value = value;
       return s;
     },
+    /** Text- und Datei-Einstellungen einer App (settingsInfo mit text: true oder datei: '.endung', max = Zeichen), für Lehrkraftbereich
+        und LearningView. Den Wert trägt ein Eingabefeld mit data-set (Datei: verstecktes Feld); onval(wert) bei jeder Änderung.
+        Datei: Inhalt muss JSON sein und höchstens max Zeichen haben; ihre Prüfung im Einzelnen macht die App. */
+    textSetting(k, i, val, onval) {
+      const max = i.max || 200;
+      if (!i.datei) {
+        const inp = h('input', { type: 'text', 'data-set': k, maxlength: max, 'aria-label': i.label, class: 't-text', onchange: e => onval(e.target.value.trim()) });
+        inp.value = val || '';
+        return h('label', { class: 't-num t-textset' }, i.label + ' ', inp);
+      }
+      const wert = h('input', { type: 'hidden', 'data-set': k });
+      const info = h('span', { class: 't-mute t-datei-info', role: 'status' });
+      const weg = h('button', { type: 'button', class: 'btn btn-small t-datei-weg', text: 'Entfernen', onclick: () => setze('') });
+      const zeige = msg => {
+        let titel = '';
+        try { const o = JSON.parse(wert.value); titel = o && typeof o.titel === 'string' ? ' „' + o.titel + '“' : ''; } catch (e) { /* leer */ }
+        info.textContent = msg || (wert.value ? 'Gesetzt:' + titel + ' (' + wert.value.length + ' Zeichen).' : 'Keine Datei gesetzt.');
+        weg.hidden = !wert.value;
+      };
+      const setze = v => { wert.value = v; zeige(); onval(v); };
+      const file = h('input', { type: 'file', accept: i.datei + ',.json,application/json', 'aria-label': i.label, class: 't-datei', onchange: () => {
+        const f = file.files && file.files[0];
+        file.value = '';
+        if (!f) return;
+        if (f.size > max * 4) return zeige('Die Datei ist zu groß (höchstens ' + max + ' Zeichen).');
+        const rd = new FileReader();
+        rd.onload = () => {
+          const s = String(rd.result || '');
+          let ok = s.length <= max;
+          try { JSON.parse(s); } catch (e) { ok = false; }
+          if (!ok) return zeige(s.length > max ? 'Die Datei ist zu groß (höchstens ' + max + ' Zeichen).' : 'Die Datei konnte nicht gelesen werden.');
+          setze(JSON.stringify(JSON.parse(s)));              // ohne Einrückung: spart Platz in Vorgabe und Link
+        };
+        rd.readAsText(f);
+      } });
+      wert.value = val || '';
+      zeige();
+      return h('div', { class: 't-row t-dateiset' }, h('span', { text: i.label + ':' }), file, weg, info, wert);
+    },
     /** Q2: deutlicher Hinweis, wenn keine deutsche Vorlesestimme da ist (wichtig für Kinder, die noch nicht lesen). */
     voiceWarning(box, important) {
       if (LA.speech.available || !important) return;
@@ -3332,7 +3638,8 @@ var LA_DATA = {
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Kind:' }),
         teacher.select(kids.map(k => [k.id, k.name]), p.id, v => { teacher.child = v; teacher.show('auswertung'); }, 'Kind'),
         teacher.childSummary(p, pd)));
-      teacher.childReport(box, p, pd, false);
+      const oeffne = teacher.oeffne; teacher.oeffne = null;
+      teacher.childReport(box, p, pd, false, oeffne ? { projekt: oeffne } : null);
       box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
         teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
@@ -3342,20 +3649,20 @@ var LA_DATA = {
         (fertig.length ? ' · fertig gemeldet: ' + fertig.join(', ') : '') });
     },
     /** K3: Ansehen-Modus der freien Modi (mode.review(box, daten, ctx)): Projekte des Kindes, nichts ist änderbar. */
-    reviews(box, pd) {
+    reviews(box, pd, opts) {
       const m = LA.data.manifest, app = LA.app || { modes: {} };
       for (const meta of (m.modes || []).filter(x => x.free && app.modes[x.id] && app.modes[x.id].review)) {
         const f = (pd.fertig || {})[meta.id], rb = h('div', { class: 't-review', 'data-mode': meta.id });
         box.append(h('h3', { text: meta.title }), h('p', { class: 't-mute', text: f ? 'Fertig gemeldet am ' + new Date(f.t * 1000).toLocaleDateString('de-DE') + ' (' + Math.round(f.anteil * 100) + ' %).' : 'Noch nicht fertig gemeldet.' }), rb);
         const kopie = JSON.parse(JSON.stringify(pd));
         try {
-          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null,
+          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null, oeffne: (opts && opts.projekt) || null,
             store: LA.store.make(kopie, { readonly: true }), onLeave: () => {} });
         } catch (e) { rb.append(h('p', { class: 't-warn', text: 'Die Ansicht konnte nicht aufgebaut werden.' })); }
       }
     },
     /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
-    childReport(box, p, pd, readonly) {
+    childReport(box, p, pd, readonly, opts) {
       const m = LA.data.manifest;
       box.append(h('h3', { text: 'Kompetenzen' }));
       for (const c of LA.log.competenceStats(pd, m)) {
@@ -3371,7 +3678,7 @@ var LA_DATA = {
       }
       box.append(h('p', { class: 't-mute', text: 'Einstufung wie in den Diagnosetests: sicher ab 80 % ohne Hilfe (mindestens 10 Aufgaben), teilweise sicher 50–79 %, Förderbedarf unter 50 %. Grundlage sind die letzten 20 Aufgaben je Kompetenz.' }));
 
-      teacher.reviews(box, pd);
+      teacher.reviews(box, pd, opts);
       box.append(h('h3', { text: 'Fehlertypen' }));
       const errs = LA.log.errorStats(pd, m);
       if (!errs.length) box.append(h('p', { text: 'Bisher keine Fehler protokolliert.' }));
@@ -3386,6 +3693,10 @@ var LA_DATA = {
     /* ---------- Klassenübersicht ---------- */
     tab_klasse(box) {
       const P = LA.profiles, m = LA.data.manifest;
+      if (LA.app && typeof LA.app.classView === 'function') {           // eigene Klassenansicht der App (Studio: Projekte mit Bausteine-Nachweis)
+        return LA.app.classView(box, teacher.children().map(p => ({ name: p.name, pdata: P.loadData(p.id),
+          open: projekt => { teacher.child = p.id; teacher.oeffne = projekt; teacher.show('auswertung'); } })));
+      }
       teacher.classTable(box, teacher.children().map(p => ({ name: p.name, lp: p.lp, stats: LA.log.competenceStats(P.loadData(p.id), m) })));
     },
     /** rows: [{ name, lp, stats, pick? }] – mit pick wird der Name zum Knopf (LearningView: Auswertung des Kindes öffnen). */
@@ -3408,7 +3719,7 @@ var LA_DATA = {
         onchange: e => { s[key] = LA.clamp(parseInt(e.target.value, 10) || s[key], min, max); e.target.value = s[key]; save(); } }));
 
       const fixed = (kind, key) => LA.preset && LA.preset.fixed(kind, key);
-      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
+      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select, button').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
       if (LA.preset && LA.preset.active) box.append(h('p', { class: 't-note t-preset', text: 'Diese Datei wurde mit dem Kursbaukasten erstellt. Grau dargestellte Einstellungen sind festgelegt.' }));
       box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
@@ -3438,6 +3749,7 @@ var LA_DATA = {
           else if (typeof m.settings[k] === 'boolean') box.append(lockIf(check(i.label, () => s.app[k], v => { s.app[k] = v; }), fixed('app', k)));
           else if (typeof m.settings[k] === 'number') box.append(lockIf(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
             onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })), fixed('app', k)));
+          else if (i.text || i.datei) box.append(lockIf(teacher.textSetting(k, i, s.app[k], v => { s.app[k] = v; save(); }), fixed('app', k)));
         }
       }
     },
@@ -3556,10 +3868,10 @@ var LA_DATA = {
       if (!st) return box.append(lvui.note(data ? 'Der gespeicherte Stand stammt aus einer anderen App oder Version und kann hier nicht angezeigt werden.' : 'Dieses Kind hat die Übung noch nicht bearbeitet.'));
       lvui.report(box, st);
     },
-    report(box, st) {
+    report(box, st, opts) {
       const p = { id: 'lv', name: '', lp: st.lp || 'S' };
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Lernweg und Umfang:' }), LA.teacher.childSummary(p, st.pdata)));
-      LA.teacher.childReport(box, p, st.pdata, true);
+      LA.teacher.childReport(box, p, st.pdata, true, opts);
       box.append(h('p', { class: 't-mute', text: 'Nur zur Ansicht. Ergebnisse ändern oder löschen ist in LearningView nicht möglich.' }));
     },
 
@@ -3581,6 +3893,17 @@ var LA_DATA = {
           }
           if (!res.data.length) return box.append(lvui.note('Im Kurs sind noch keine Lernenden.'));
           let withData = 0;
+          if (LA.app && typeof LA.app.classView === 'function') {        // eigene Klassenansicht der App; Antippen öffnet den Ansehen-Modus
+            const kids = res.data.map(s => {
+              const name = [s.name, s.surname].filter(x => typeof x === 'string' && x.trim()).join(' ') || 'ohne Namen';
+              const st = lv.unpack(typeof s.data === 'string' ? s.data : '', m.id);
+              if (st) withData++;
+              return { name, pdata: st ? st.pdata : null, note: st ? '' : s.data ? 'Stand nicht lesbar (andere App oder ältere Version)' : 'noch nicht bearbeitet',
+                open: st ? projekt => lvui.showChild(box, name, st, load, { projekt }) : null };
+            });
+            box.append(h('p', { class: 't-mute', text: res.data.length + (res.data.length === 1 ? ' Kind im Kurs, ' : ' Kinder im Kurs, ') + withData + ' mit Lernstand.' }));
+            return LA.app.classView(box, kids);
+          }
           const rows = res.data.map(s => {
             const name = [s.name, s.surname].filter(x => typeof x === 'string' && x.trim()).join(' ') || 'ohne Namen';
             const st = lv.unpack(typeof s.data === 'string' ? s.data : '', m.id);
@@ -3594,9 +3917,9 @@ var LA_DATA = {
       };
       load();
     },
-    showChild(box, name, st, back) {
+    showChild(box, name, st, back, opts) {
       box.replaceChildren(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small t-back', text: '← Zur Klassenübersicht', onclick: back }), h('h3', { text: name })));
-      lvui.report(box, st);
+      lvui.report(box, st, opts);
     },
 
     /* ---------- Einstellungen der Aufgabe ---------- */
@@ -3632,6 +3955,7 @@ var LA_DATA = {
         }
         if (typeof def === 'boolean') { el = h('input', { type: 'checkbox', 'data-set': k, onchange: () => update() }); el.checked = !!val; return h('label', { class: 't-check' }, el, ' ' + i.label); }
         if (typeof def === 'number') return h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: val, onchange: () => update() }));
+        if (i.text || i.datei) return LA.teacher.textSetting(k, i, val, () => update());
         return null;
       }).filter(Boolean);
       const fill = (sel, items, want) => {
@@ -3954,6 +4278,11 @@ var LA_DATA = {
           n.addEventListener('input', () => { const v = Number(n.value); vals[k] = n.value !== '' && Number.isFinite(v) ? Math.max(i.min != null ? i.min : v, Math.min(i.max != null ? i.max : v, v)) : d; onchange(); });
           return h('label', { class: 'link-row link-set' }, h('span', { text: i.label }), n);
         }
+        if (i.text) {                                           // Text (z. B. Auftrag); Dateien (Startprojekt) passen nicht in Link und QR-Code
+          const x = h('input', { type: 'text', 'data-set': k, maxlength: i.max || 200, value: vals[k] || '', 'aria-label': i.label });
+          x.addEventListener('input', () => { vals[k] = x.value.trim(); onchange(); });
+          return h('label', { class: 'link-row link-set' }, h('span', { text: i.label }), x);
+        }
         return null;
       }).filter(Boolean);
     },
@@ -3974,7 +4303,7 @@ var LA_DATA = {
       const warn = h('p', { class: 'link-note', hidden: link.online(), text: 'Ohne Webadresse funktioniert der Link nur auf diesem Gerät.' });
       // Einstellungen der App: Start mit den Einstellungen dieses Geräts
       const cur = (LA.profiles && LA.profiles.settings && LA.profiles.settings.app) || {}, vals = {};
-      for (const k of Object.keys(m.settings || {})) vals[k] = k in cur ? cur[k] : m.settings[k];
+      for (const k of Object.keys(m.settings || {})) if (!((m.settingsInfo || {})[k] || {}).datei) vals[k] = k in cur ? cur[k] : m.settings[k];   // Dateien nicht in Link und QR-Code
       const setRows = link.settingsForm(vals, () => draw());
       const setBox = setRows.length ? h('fieldset', { class: 'link-sets' }, h('legend', { text: 'Einstellungen der App' }), ...setRows,
         h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.' })) : null;
@@ -7270,14 +7599,82 @@ var LA_DATA = {
   /** Hat das Projekt Programmteile, die auf Eingaben warten (Antippen, Knopf, Pfeiltaste)? */
   const wartetAufEingabe = p => p.figuren.some(f => f.programm.skripte.some(s => ['angetippt', 'knopf', 'taste'].includes(s.wenn.typ)));
 
-  /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9). */
-  function freiStufen(index) {
+  /** Freigeschaltete Stufen: Stufe 1 immer, jede weitere, wenn alle Karten der vorigen erledigt sind (automatische Freischaltung, 5.9),
+      oder bis zur vorab freigegebenen Stufe der Lehrkraft. Eine festgehaltene Stufe (Vorgabe blockStufe) ist die einzige. */
+  function freiStufen(index, vg) {
+    if (vg && vg.stufe) return [vg.stufe];
+    const bis = (vg && vg.freigabe) || 1;
     const out = [STUFEN[0]];
     for (let i = 1; i < STUFEN.length; i++) {
       const vorige = KARTEN.filter(k => k.stufe === STUFEN[i - 1]);
-      if (vorige.every(k => index.karten[k.id])) out.push(STUFEN[i]); else break;
+      if (STUFEN[i] <= bis || vorige.every(k => index.karten[k.id])) out.push(STUFEN[i]); else break;
     }
     return out;
+  }
+
+  /* ---------- Vorgabe der Lehrkraft (Auftrag 16): Einstellungen der App, gesetzt über Kursbaukasten, LearningView oder Lehrkraftbereich ---------- */
+  const pruefsumme = str => { let x = 0x811c9dc5; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16).padStart(8, '0'); };
+  const START_MAX = 20000;                                          // eigenes Startprojekt als Text: höchstens 20 000 Zeichen (Link, LearningView-Vorlage)
+  const ganz = (v, min, max, sonst) => { const n = Number(v); return Number.isInteger(n) && n >= min && n <= max ? n : sonst; };
+  /** settings (ctx.settings) → { stufe: 0 frei | 1–6 fest, freigabe: 1–6, karte: id | '', start: Projekt | null, auftrag: Text, maxFiguren: 1–8 } */
+  function vorgabe(settings) {
+    const s = settings && typeof settings === 'object' ? settings : {};
+    const karteId = typeof s.karte === 'string' && karte(s.karte) ? s.karte : '';
+    let start = null;
+    if (!karteId && typeof s.startprojekt === 'string' && s.startprojekt.trim() && s.startprojekt.length <= START_MAX) {
+      start = Bu().pruefe(s.startprojekt).projekt || null;
+      if (start) delete start.karte;
+    }
+    const mf = Number(s.maxFiguren);
+    return {
+      kennung: karteId ? 'karte:' + karteId : start ? 'start:' + pruefsumme(s.startprojekt) : '',
+      stufe: ganz(s.blockStufe, 1, 6, 0),
+      freigabe: ganz(s.freigabe, 1, 6, 1),
+      karte: karteId,
+      start,
+      auftrag: typeof s.auftrag === 'string' ? s.auftrag.trim().slice(0, 200) : '',
+      maxFiguren: Number.isFinite(mf) && s.maxFiguren !== '' && s.maxFiguren != null ? Math.max(1, Math.min(Bu().GRENZEN.figuren, Math.round(mf))) : Bu().GRENZEN.figuren
+    };
+  }
+
+  /* ---------- Bausteine-Nachweis (5.9, Beobachtungshilfe, keine Bewertung) ---------- */
+  const BAUSTEINE = ['reihenfolge', 'wiederholung', 'ereignisse', 'entscheidung', 'zaehler'];
+  const KURZ = { reihenfolge: 'Re', wiederholung: 'Wi', ereignisse: 'Er', entscheidung: 'En', zaehler: 'Zä' };
+  /** Welche Grundbausteine kommen im Projekt vor? Reihenfolge: zwei Blöcke nacheinander (auch in einer Klammer) · Wiederholung:
+      wiederhole, immer, wiederhole bis · Ereignisse: ein Programmteil mit Blöcken, der nicht mit Start beginnt · Entscheidung: falls,
+      wiederhole bis · Zähler: setze, ändere, Zähler in einer Bedingung oder als Wert. */
+  function bausteine(p) {
+    const r = { reihenfolge: false, wiederholung: false, ereignisse: false, entscheidung: false, zaehler: false };
+    const folge = liste => { if (Array.isArray(liste) && liste.length >= 2) r.reihenfolge = true; };
+    for (const f of p.figuren) {
+      for (const sk of f.programm.skripte) { folge(sk.tue); if (sk.wenn.typ !== 'start' && sk.tue.length) r.ereignisse = true; }
+      LA.Programm.jeder(f.programm, b => {
+        folge(b.tue); folge(b.sonst);
+        if (['wiederhole', 'immer', 'bis'].includes(b.b)) r.wiederholung = true;
+        if (['falls', 'bis'].includes(b.b)) r.entscheidung = true;
+        if (['setze', 'aendere'].includes(b.b) || (b.bed && b.bed.t === 'zaehler')) r.zaehler = true;
+        for (const v of Object.values(b)) if (v && typeof v === 'object' && typeof v.z === 'string') r.zaehler = true;
+      });
+    }
+    return r;
+  }
+  /** Nachweis aus dem Projektspeicher eines Kindes: { projekte: [{ id, titel, stufe, bausteine: [...], gelaufen, projekt }], karten } */
+  function nachweis(daten) {
+    const d = daten && typeof daten === 'object' ? daten : {};
+    const index = leseIndex(d.studio);
+    const projekte = [];
+    for (const id of index.liste) {
+      const p = Bu().pruefe(d['p:' + id]).projekt;
+      if (!p) continue;
+      const b = bausteine(p);
+      projekte.push({ id, titel: p.titel, stufe: p.stufe, bausteine: BAUSTEINE.filter(k => b[k]), gelaufen: !!index.gelaufen[id], projekt: p });
+    }
+    return { projekte, karten: Object.keys(index.karten).length };
+  }
+  /** K4: kurzer Nachweis für cmi.suspend_data (in der Lernplattform bei den Versuchsdaten lesbar), ohne Projekte. */
+  function scormInfo(pdata) {
+    const n = nachweis(pdata && pdata.app);
+    return { karten: n.karten, projekte: n.projekte.map(x => ({ t: x.titel.slice(0, 28).trim(), s: x.stufe, b: x.bausteine.map(k => KURZ[k]).join(' '), g: x.gelaufen ? 1 : 0 })) };
   }
 
   /** Inhaltsverzeichnis des Projektspeichers, robust gegen fehlende oder fremde Daten. */
@@ -7286,7 +7683,12 @@ var LA_DATA = {
     const liste = Array.isArray(d.liste) ? d.liste.filter(x => typeof x === 'string').slice(0, MAX_PROJEKTE) : [];
     const karten = {};
     if (d.karten && typeof d.karten === 'object') for (const k of KARTEN) if (d.karten[k.id]) karten[k.id] = 1;
-    return { liste, karten, n: Number.isInteger(d.n) && d.n > 0 ? d.n : liste.length + 1 };
+    const gelaufen = {};
+    if (d.gelaufen && typeof d.gelaufen === 'object') for (const id of liste) if (d.gelaufen[id] === 1) gelaufen[id] = 1;
+    const out = { liste, karten, n: Number.isInteger(d.n) && d.n > 0 ? d.n : liste.length + 1, gelaufen };
+    const v = d.vorgabe;                                            // Projekt aus der Vorgabe der Lehrkraft: { k: Kennung der Vorgabe, id }
+    if (v && typeof v === 'object' && typeof v.k === 'string' && liste.includes(v.id)) out.vorgabe = { k: v.k.slice(0, 40), id: v.id };
+    return out;
   }
   const anteil = index => Object.keys(index.karten).length / KARTEN.length;
 
@@ -7337,6 +7739,10 @@ var LA_DATA = {
   function studio(box, ctx) {
     const st = ctx.store;
     const S = { index: leseIndex(st.get('studio')), aufraeumen: null };
+    const VG = vorgabe(ctx.settings);                               // Vorgabe der Lehrkraft (Auftrag 16)
+    const frei = () => freiStufen(S.index, VG);
+    /** Gilt der Auftrag der Lehrkraft für dieses Projekt? Mit Karte oder Startprojekt nur dort, sonst überall. */
+    const lkAuftrag = id => (VG.auftrag && (!VG.kennung || (S.index.vorgabe && S.index.vorgabe.id === id)) ? VG.auftrag : '');
     const root = h('div', { class: 'st' });
     box.append(root);
     if (ctx.onLeave) ctx.onLeave(() => { if (S.aufraeumen) S.aufraeumen(); });
@@ -7368,6 +7774,7 @@ var LA_DATA = {
         const kopf = h('div', { class: 'st-listenkopf' },
           h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.projekte') }), sprich(t('st.projekte.sprich'))),
           h('p', { class: 'st-zahl', text: t('st.anzahl', { n, max: MAX_PROJEKTE }) }),
+          VG.auftrag && !VG.kennung ? h('div', { class: 'prompt-row st-lk' }, h('p', { class: 'st-lk-t' }, h('strong', { text: t('st.lk') }), ' ', h('span', { text: VG.auftrag })), sprich(t('st.lk') + ' ' + VG.auftrag)) : null,
           h('div', { class: 'st-aktionen' },
             knopf('btn-primary st-neu', 'play', t('st.neu'), () => neuWahl()),
             knopf('st-karten-k', 'star', t('st.karten'), () => kartenListe()),
@@ -7391,9 +7798,9 @@ var LA_DATA = {
       });
     }
     function neuWahl() {
-      const frei = freiStufen(S.index);
-      if (frei.length === 1) return neuAnlegen(frei[0]);
-      const body = h('div', { class: 'st-wahl' }, frei.map(s => h('button', { type: 'button', class: 'btn st-stufe-w', 'data-stufe': s, text: t('st.stufe.' + s), onclick: () => { dlg.close(); neuAnlegen(s); } })));
+      const fs = frei();
+      if (fs.length === 1) return neuAnlegen(fs[0]);
+      const body = h('div', { class: 'st-wahl' }, fs.map(s => h('button', { type: 'button', class: 'btn st-stufe-w', 'data-stufe': s, text: t('st.stufe.' + s), onclick: () => { dlg.close(); neuAnlegen(s); } })));
       const dlg = LA.shell.dialog({ title: t('st.stufe.frage'), body, actions: [{ label: t('st.abbrechen'), esc: true }] });
     }
     function neuAnlegen(stufe) {
@@ -7405,7 +7812,7 @@ var LA_DATA = {
     function loesche(id, p) {
       LA.shell.dialog({ title: t('st.loeschen.frage', { titel: p.titel }), actions: [
         { label: t('st.loeschen.nein'), esc: true },
-        { label: t('st.loeschen.ja'), primary: true, onclick: () => { st.set('p:' + id, undefined); S.index.liste = S.index.liste.filter(x => x !== id); sichereIndex(); liste(); } }] });
+        { label: t('st.loeschen.ja'), primary: true, onclick: () => { st.set('p:' + id, undefined); S.index.liste = S.index.liste.filter(x => x !== id); delete S.index.gelaufen[id]; if (S.index.vorgabe && S.index.vorgabe.id === id) delete S.index.vorgabe; sichereIndex(); liste(); } }] });
     }
     function exportiere(p) { LA.storage.download(dateiName(p.titel), JSON.stringify(p, null, 1), 'application/json'); }
     function importiere(datei) {
@@ -7430,14 +7837,14 @@ var LA_DATA = {
         freigeschaltete Stufe mit offenen Karten. */
     function kartenListe(stufe) {
       wechsle(() => {
-        const frei = freiStufen(S.index);
-        if (!STUFEN.includes(stufe)) stufe = frei.find(x => KARTEN.some(k => k.stufe === x && !S.index.karten[k.id])) || frei[frei.length - 1];
-        const offen = frei.includes(stufe);
+        const fs = frei();
+        if (!STUFEN.includes(stufe)) stufe = fs.find(x => KARTEN.some(k => k.stufe === x && !S.index.karten[k.id])) || fs[fs.length - 1];
+        const offen = fs.includes(stufe);
         const reiter = h('div', { class: 'st-stufen-reiter', role: 'group', 'aria-label': t('st.stufe') }, h('span', { class: 'st-stufe-l', 'aria-hidden': 'true', text: t('st.stufe') }),
           ...STUFEN.map(x => {
             const alle = KARTEN.filter(k => k.stufe === x), fertig = alle.every(k => S.index.karten[k.id]);
-            return h('button', { type: 'button', class: 'btn st-stufe-r' + (frei.includes(x) ? '' : ' is-gesperrt'), 'data-stufe': x, 'aria-pressed': x === stufe ? 'true' : 'false',
-              'aria-label': t('st.stufe.' + x) + (fertig ? ', ' + t('st.erledigt') : frei.includes(x) ? '' : ', ' + t('st.gesperrt.kurz')), title: t('st.stufe.' + x),
+            return h('button', { type: 'button', class: 'btn st-stufe-r' + (fs.includes(x) ? '' : ' is-gesperrt'), 'data-stufe': x, 'aria-pressed': x === stufe ? 'true' : 'false',
+              'aria-label': t('st.stufe.' + x) + (fertig ? ', ' + t('st.erledigt') : fs.includes(x) ? '' : ', ' + t('st.gesperrt.kurz')), title: t('st.stufe.' + x),
               text: String(x) + (fertig ? ' ✓' : ''), onclick: () => kartenListe(x) });
           }));
         const grid = h('div', { class: 'st-karten', role: 'list' });
@@ -7452,7 +7859,7 @@ var LA_DATA = {
         root.append(h('section', { class: 'st-kartenliste' },
           h('div', { class: 'st-listenkopf' }, knopf('st-zurueck', 'back', t('st.zurListe'), () => liste()),
             h('div', { class: 'prompt-row' }, h('h2', { class: 'st-h', text: t('st.karten') }), sprich(t('st.karten.sprich'))), reiter),
-          h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + stufe) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: t('st.gesperrt', { s: stufe - 1 }) })]), grid));
+          h('h3', { class: 'st-stufe-h', text: t('st.stufe.' + stufe) }), ...(offen ? [] : [h('p', { class: 'st-gesperrt', text: VG.stufe ? t('st.gesperrt.fest', { s: VG.stufe }) : t('st.gesperrt', { s: stufe - 1 }) })]), grid));
       });
     }
     function karteOeffnen(kid) {
@@ -7463,13 +7870,13 @@ var LA_DATA = {
     }
     function karteErledigt(kid) {
       if (S.index.karten[kid]) return;
-      const vorher = freiStufen(S.index).length;
+      const vorher = frei().length;
       S.index.karten[kid] = 1;
       sichereIndex();
       ctx.done({ anteil: anteil(S.index) });
       LA.feedback.tone();
-      const neuFrei = freiStufen(S.index).length > vorher;
-      LA.shell.toast(t(neuFrei ? 'st.freigeschaltet' : 'st.karte.geschafft', { s: freiStufen(S.index).slice(-1)[0] }));
+      const neuFrei = frei().length > vorher;
+      LA.shell.toast(t(neuFrei ? 'st.freigeschaltet' : 'st.karte.geschafft', { s: frei().slice(-1)[0] }));
     }
 
     /* ---------- Editor ---------- */
@@ -7480,7 +7887,7 @@ var LA_DATA = {
     }
     function bearbeite(id, p) {
       const E = { sel: p.figuren[0] ? p.figuren[0].id : null, ip: null, schrittIp: null, ortFertig: null, gefragt: false, antwort: null, wahl: [], beds: [], eingabe: false };
-      const frei = freiStufen(S.index);
+      const fs = frei();
       const sichern = () => speichere(id, p);
       const selFig = () => p.figuren.find(f => f.id === E.sel) || null;
 
@@ -7489,7 +7896,7 @@ var LA_DATA = {
       const stufeK = h('div', { class: 'st-stufen', role: 'group', 'aria-label': t('st.stufe') });
       // Stufe: ein Knopf „Stufe 3“; antippen zeigt die freigeschalteten Stufen zur Wahl
       const zeigeStufen = () => {
-        const l = STUFEN.filter(s => frei.includes(s) || s === p.stufe);
+        const l = STUFEN.filter(s => fs.includes(s) || s === p.stufe);
         stufeK.replaceChildren(...(l.length > 1 ? [h('button', { type: 'button', class: 'btn st-stufe-wahl', 'aria-label': t('st.stufe.wechseln', { s: p.stufe }), text: t('st.stufe.kurz', { s: p.stufe }), onclick: () => {
           const body = h('div', { class: 'st-wahl' }, l.map(s => h('button', { type: 'button', class: 'btn st-stufe-k', 'data-stufe': s, 'aria-pressed': s === p.stufe ? 'true' : 'false', text: t('st.stufe.' + s),
             onclick: () => { dlg.close(); if (s !== p.stufe) { halt(); p.stufe = s; sichern(); baueEditor(); zeigeStufen(); zeigeFiguren(); zeigeSteuer(); } } })));
@@ -7618,7 +8025,7 @@ var LA_DATA = {
           'aria-label': Bu().figurName(p, f), onclick: () => { E.sel = f.id; zeigeFiguren(); baueEditor(); zustand(); } },
         h('span', { class: 'st-figbild', html: figurSvg(f) }), h('span', { class: 'st-figname', text: f.art === 'bild' ? Bu().figurName(p, f) : f.name }))));
         if (E.ip) return;                               // während des Laufs nur die Figuren (Platz für das Steuerkreuz)
-        const voll = p.figuren.length >= Bu().GRENZEN.figuren;
+        const voll = p.figuren.length >= Math.min(Bu().GRENZEN.figuren, VG.maxFiguren);
         figuren.append(h('button', { type: 'button', class: 'btn st-fig-neu', disabled: voll, 'aria-label': t('st.figur.neu'), text: '+ ' + t('st.figur'), onclick: () => figurWahl() }));
         const f = selFig();
         figuren.append(...(f ? [
@@ -7750,6 +8157,7 @@ var LA_DATA = {
             zustand();
             nachLauf(e);
           } });
+        if (!S.index.gelaufen[id]) { S.index.gelaufen[id] = 1; sichereIndex(); }   // Bausteine-Nachweis: das Projekt ist gelaufen
         ip.start({ typ: 'start' });                     // erst jetzt: ohne „Wenn Start“ endet der Lauf sofort (onEnde braucht E.ip)
         if (einzeln && E.ip === ip) { E.schrittIp = ip; ip.schritt(); }
         zustand();
@@ -7802,9 +8210,12 @@ var LA_DATA = {
       }
       function zeigeKarte() {
         kartenBox.replaceChildren();
-        const k = p.karte && karte(p.karte.id);
-        if (!k) { kartenBox.hidden = true; return; }
+        const k = p.karte && karte(p.karte.id), lk = lkAuftrag(id);
+        if (!k && !lk) { kartenBox.hidden = true; return; }
         kartenBox.hidden = false;
+        // Auftrag der Lehrkraft: ohne Karte eine eigene Zeile, mit Karte vorn im Kartentext (spart im Hochformat eine Zeile)
+        const lkTeil = lk ? h('span', { class: 'st-lk-in' }, h('strong', { text: t('st.lk') }), ' ', h('span', { class: 'st-lk-text', text: lk }), ' ') : null;
+        if (!k) { kartenBox.classList.remove('is-zu'); kartenBox.append(h('div', { class: 'prompt-row st-lk' }, h('p', { class: 'st-lk-t' }, lkTeil), sprich(t('st.lk') + ' ' + lk))); return; }
         const text = t('karte.' + k.id + '.text');
         if (E.kartAuf == null) E.kartAuf = !S.index.karten[k.id];
         const n = k.auftraege ? p.karte.erledigt.length : 0;
@@ -7819,7 +8230,7 @@ var LA_DATA = {
           return;
         }
         kartenBox.append(h('div', { class: 'prompt-row st-auftrag-zeile' },
-          h('p', { class: 'st-auftrag-t' }, h('span', { class: 'st-art', text: t('art.' + k.art) }), ' ', h('strong', { text: t('karte.' + k.id + '.titel') }), ' ', h('span', { text: text })), sprich(text), umschalten));
+          h('p', { class: 'st-auftrag-t' }, lkTeil, h('span', { class: 'st-art', text: t('art.' + k.art) }), ' ', h('strong', { text: t('karte.' + k.id + '.titel') }), ' ', h('span', { text: text })), sprich(lk ? t('st.lk') + ' ' + lk + ' ' + text : text), umschalten));
         if (k.frage) {
           kartenBox.append(h('p', { class: 'st-vorhersage', text: E.antwort == null ? t('st.vorhersage') : t('st.deine', { a: t('karte.' + k.id + '.a' + E.antwort) }) }));
           if (E.rueck) kartenBox.append(h('p', { class: 'st-rueck', text: E.rueck }));
@@ -7859,17 +8270,57 @@ var LA_DATA = {
       S.aufraeumen = () => { halt(); document.removeEventListener('keydown', tasten); if (ed) ed.destroy(); if (E.ortFertig) E.ortFertig = null; LA.Blocks.figurNamen({}); };
     }
 
-    liste();
+    /** Start: Mit Karte oder Startprojekt aus der Vorgabe öffnet sich gleich dieses Projekt (beim ersten Mal als Kopie angelegt,
+        nach dem Löschen wieder neu); sonst die Projektliste. */
+    function vorgabeProjekt() {
+      const v = S.index.vorgabe;
+      if (v && v.k === VG.kennung) return v.id;
+      const vorhanden = VG.karte && S.index.liste.find(x => { const q = projekt(x); return q && q.karte && q.karte.id === VG.karte; });
+      const pid = vorhanden || neuesProjekt(VG.karte ? karteProjekt(VG.karte) : kopie(VG.start));
+      if (!pid) return null;
+      S.index.vorgabe = { k: VG.kennung, id: pid };
+      sichereIndex();
+      return pid;
+    }
+    const vid = VG.kennung ? vorgabeProjekt() : null;
+    if (vid) editor(vid); else liste();
   }
 
   /* ================================================================ Ansehen-Modus (K3) */
   /** Projekte des Kindes zeigen: Bühne läuft, Blöcke sind sichtbar, nichts ist änderbar. */
+  /* Texte für die Lehrkraft (wie im Lehrkraftbereich des Kerns direkt hier, keine Kindertexte) */
+  const LK = { reihenfolge: 'Reihenfolge', wiederholung: 'Wiederholung', ereignisse: 'Ereignisse', entscheidung: 'Entscheidung', zaehler: 'Zähler' };
+  const nachweisText = x => (x.bausteine.length ? 'Bausteine: ' + x.bausteine.map(k => LK[k]).join(', ') : 'noch keine Grundbausteine') + ' · ' + (x.gelaufen ? 'gelaufen' : 'noch nicht gelaufen');
+  const HINWEIS = 'Bausteine-Nachweis: welche Grundbausteine in einem Projekt vorkommen und ob das Kind es laufen ließ. Eine Beobachtungshilfe, keine Bewertung.';
+
+  /** Klassenansicht (Lehrkraftbereich und LearningView, 5.11): je Projekt Name, Stufe, Bausteine-Nachweis, „gelaufen“; Antippen öffnet den Ansehen-Modus.
+      kinder: [{ name, pdata | null, note, open(projektId) | null }] */
+  function classView(box, kinder) {
+    const kopf = ['Kind', 'Projekt', 'Stufe'].concat(BAUSTEINE.map(k => LK[k]), ['gelaufen']);
+    const zeilen = [];
+    for (const kind of kinder) {
+      const n = nachweis(kind.pdata && kind.pdata.app);
+      const nameZelle = (erste) => h('td', { class: 'st-k-name' }, h('span', { text: kind.name }), erste ? h('small', { class: 't-mute', text: ' · ' + n.karten + ' von ' + KARTEN.length + ' Karten' }) : null);
+      if (!n.projekte.length) { zeilen.push(h('tr', { class: 'st-k-leer' }, nameZelle(!!kind.pdata), h('td', { colspan: String(kopf.length - 1), class: 't-mute', text: kind.note || 'noch kein Projekt' }))); continue; }
+      n.projekte.forEach((x, i) => zeilen.push(h('tr', { 'data-projekt': x.id },
+        nameZelle(i === 0),
+        h('td', {}, kind.open ? h('button', { type: 'button', class: 'btn btn-small t-pick st-k-p', 'aria-label': 'Ansehen: ' + x.titel + ' von ' + kind.name, text: x.titel, onclick: () => kind.open(x.id) }) : x.titel),
+        h('td', { text: String(x.stufe) }),
+        ...BAUSTEINE.map(k => x.bausteine.includes(k) ? h('td', { class: 'st-k-ja', 'aria-label': LK[k] + ': ja', text: '✓' }) : h('td', { class: 'st-k-nein', 'aria-label': LK[k] + ': nein', text: '–' })),
+        h('td', { class: x.gelaufen ? 'st-k-ja' : 'st-k-nein', text: x.gelaufen ? 'ja' : 'nein' }))));
+    }
+    box.append(h('p', { class: 't-mute st-k-hinweis', text: HINWEIS + ' Auf ein Projekt tippen: ansehen und abspielen.' }),
+      h('div', { class: 't-scroll' }, h('table', { class: 't-table st-klasse' }, h('thead', {}, h('tr', {}, kopf.map(x => h('th', { text: x })))), h('tbody', {}, zeilen))));
+  }
+
   function review(box, daten, ctx) {
     const index = leseIndex(daten && daten.studio);
-    const projekte = index.liste.map(id => Bu().pruefe(daten['p:' + id]).projekt).filter(Boolean);
+    const nw = nachweis(daten);
+    const projekte = nw.projekte.map(x => x.projekt);
     const erledigt = KARTEN.filter(k => index.karten[k.id]);
-    box.append(h('p', { class: 'st-r-zahl', text: t('st.r.zahl', { n: projekte.length, k: erledigt.length, alle: KARTEN.length, s: freiStufen(index).slice(-1)[0] }) }));
+    box.append(h('p', { class: 'st-r-zahl', text: t('st.r.zahl', { n: projekte.length, k: erledigt.length, alle: KARTEN.length, s: freiStufen(index, vorgabe(ctx && ctx.settings)).slice(-1)[0] }) }));
     if (!projekte.length) return;
+    box.append(h('p', { class: 't-mute st-r-hinweis', text: HINWEIS }));
     const liste = h('div', { class: 'st-r-liste', role: 'list' });
     const spieler = h('div', { class: 'st-r-spieler' });
     let aufraeumen = null;
@@ -7877,16 +8328,20 @@ var LA_DATA = {
       if (aufraeumen) aufraeumen();
       spieler.replaceChildren();
       aufraeumen = spielen(spieler, p);
-      for (const b of liste.querySelectorAll('.st-r-p')) b.setAttribute('aria-pressed', b.dataset.titel === p.titel ? 'true' : 'false');
+      for (const b of liste.querySelectorAll('.st-r-p')) b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false');
     };
-    for (const p of projekte) {
-      const k = p.karte && karte(p.karte.id);
-      liste.append(h('button', { type: 'button', class: 'btn st-r-p', role: 'listitem', 'data-titel': p.titel, 'aria-pressed': 'false', onclick: () => zeige(p) },
+    for (const x of nw.projekte) {
+      const p = x.projekt, k = p.karte && karte(p.karte.id);
+      p.id = x.id;                                                   // nur für die Ansicht (Kopie aus dem Speicher)
+      liste.append(h('button', { type: 'button', class: 'btn st-r-p', role: 'listitem', 'data-titel': p.titel, 'data-id': x.id, 'aria-pressed': 'false', onclick: () => zeige(p) },
         h('span', { class: 'st-vorschau', html: Bu().vorschau(p) }), h('span', { class: 'st-titel', text: p.titel }),
-        h('span', { class: 'st-r-info', text: t('st.r.info', { f: p.figuren.length, b: Bu().bloeckeIn(p), s: p.stufe }) + (k ? ' · ' + t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') : '') })));
+        h('span', { class: 'st-r-info', text: t('st.r.info', { f: p.figuren.length, b: Bu().bloeckeIn(p), s: p.stufe }) + (k ? ' · ' + t('art.' + k.art) + ': ' + t('karte.' + k.id + '.titel') : '') }),
+        h('span', { class: 'st-r-nachweis', text: nachweisText(x) })));
     }
     box.append(liste, spieler);
-    zeige(projekte[0]);
+    const erstes = (ctx && ctx.oeffne && projekte.find(p => p.id === ctx.oeffne)) || projekte[0];
+    zeige(erstes);
+    if (erstes !== projekte[0] && spieler.scrollIntoView) setTimeout(() => liste.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'start' }), 0);
     if (ctx && ctx.onLeave) ctx.onLeave(() => { if (aufraeumen) aufraeumen(); });
   }
   /** Spieler-Ansicht mit Bühne, Start, Stopp, Zurück auf Anfang und den Blöcken jeder Figur (nur lesen). */
@@ -7926,7 +8381,8 @@ var LA_DATA = {
 
   LA.app = {
     KARTEN, karte, karteProjekt, pruefeKarte, freiStufen, leseIndex, anteil, dateiName, MAX_PROJEKTE, STUFEN, MAX_SZENEN,   // für Tests
-    zaehlerIn, nachrichtenIn, wartetAufEingabe,
+    zaehlerIn, nachrichtenIn, wartetAufEingabe, vorgabe, START_MAX, BAUSTEINE, bausteine, nachweis, scormInfo,
+    classView,
     modes: { studio: { free: studio, review } }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

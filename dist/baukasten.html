@@ -84,6 +84,11 @@ select,.num input{ min-height:48px; padding:.3rem .6rem; border:2px solid var(--
 .set-row select,.grp > select{ width:100%; min-width:0; text-overflow:ellipsis; }
 .set-row span{ min-width:0; }
 .offline a,.linkout input{ overflow-wrap:anywhere; }
+/* Text- und Datei-Einstellungen (Auftrag 16) */
+.set-row input[type="text"]{ flex:1 1 16rem; min-height:48px; padding:.3rem .6rem; border:2px solid var(--ink); border-radius:.4rem; font:inherit; }
+.set-datei input[type="file"]{ min-height:48px; max-width:100%; }
+.datei-weg{ min-height:48px; padding:.3rem .8rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; font:inherit; cursor:pointer; }
+.datei-info{ flex-basis:100%; color:#555; }
 </style>
 </head>
 <body>
@@ -1286,8 +1291,246 @@ var BK_DATA = {
      ]
     }
    ],
-   "settings": {},
-   "settingsInfo": {},
+   "settings": {
+    "blockStufe": 0,
+    "freigabe": 1,
+    "karte": "",
+    "startprojekt": "",
+    "auftrag": "",
+    "maxFiguren": 8
+   },
+   "settingsInfo": {
+    "blockStufe": {
+     "label": "Blockstufe",
+     "options": [
+      [
+       0,
+       "frei: Kind wählt unter den freigeschalteten Stufen"
+      ],
+      [
+       1,
+       "Stufe 1 festhalten: Befehle"
+      ],
+      [
+       2,
+       "Stufe 2 festhalten: Wiederholung"
+      ],
+      [
+       3,
+       "Stufe 3 festhalten: Ereignisse"
+      ],
+      [
+       4,
+       "Stufe 4 festhalten: Entscheidungen"
+      ],
+      [
+       5,
+       "Stufe 5 festhalten: Zähler"
+      ],
+      [
+       6,
+       "Stufe 6 festhalten: App-Bausteine"
+      ]
+     ]
+    },
+    "freigabe": {
+     "label": "Stufen vorab freigeben",
+     "options": [
+      [
+       1,
+       "keine (nur automatisch nach den Auftragskarten)"
+      ],
+      [
+       2,
+       "Stufen 1 bis 2 frei"
+      ],
+      [
+       3,
+       "Stufen 1 bis 3 frei"
+      ],
+      [
+       4,
+       "Stufen 1 bis 4 frei"
+      ],
+      [
+       5,
+       "Stufen 1 bis 5 frei"
+      ],
+      [
+       6,
+       "Stufen 1 bis 6 frei"
+      ]
+     ]
+    },
+    "karte": {
+     "label": "Auftragskarte zum Start",
+     "options": [
+      [
+       "",
+       "keine (Projektliste wie immer)"
+      ],
+      [
+       "s1a",
+       "Stufe 1 · Ausprobieren: Hallo, Pixel!"
+      ],
+      [
+       "s1b",
+       "Stufe 1 · Ausprobieren: Zwei Freunde"
+      ],
+      [
+       "s1c",
+       "Stufe 1 · Verändern: Weiter gehen"
+      ],
+      [
+       "s1d",
+       "Stufe 1 · Verändern: Tonleiter"
+      ],
+      [
+       "s1e",
+       "Stufe 1 · Erfinden: Unsere Geschichte"
+      ],
+      [
+       "s1f",
+       "Stufe 1 · Erfinden: Verstecken"
+      ],
+      [
+       "s2a",
+       "Stufe 2 · Ausprobieren: Viermal dasselbe"
+      ],
+      [
+       "s2b",
+       "Stufe 2 · Ausprobieren: Immer weiter"
+      ],
+      [
+       "s2c",
+       "Stufe 2 · Verändern: Trommel"
+      ],
+      [
+       "s2d",
+       "Stufe 2 · Verändern: Treppe"
+      ],
+      [
+       "s2e",
+       "Stufe 2 · Erfinden: Tanz in der Nacht"
+      ],
+      [
+       "s2f",
+       "Stufe 2 · Erfinden: Runde im Park"
+      ],
+      [
+       "s3a",
+       "Stufe 3 · Ausprobieren: Tipp mich an!"
+      ],
+      [
+       "s3b",
+       "Stufe 3 · Ausprobieren: Eine Nachricht für den Hund"
+      ],
+      [
+       "s3c",
+       "Stufe 3 · Verändern: Klick-Spiel"
+      ],
+      [
+       "s3d",
+       "Stufe 3 · Verändern: Steuerkreuz"
+      ],
+      [
+       "s3e",
+       "Stufe 3 · Erfinden: Geschichte in zwei Szenen"
+      ],
+      [
+       "s3f",
+       "Stufe 3 · Erfinden: Meine Knopf-App"
+      ],
+      [
+       "s4a",
+       "Stufe 4 · Ausprobieren: Kopf oder Zahl?"
+      ],
+      [
+       "s4b",
+       "Stufe 4 · Ausprobieren: Ball am Rand"
+      ],
+      [
+       "s4c",
+       "Stufe 4 · Verändern: Fang-Spiel"
+      ],
+      [
+       "s4d",
+       "Stufe 4 · Verändern: Bis zum Rand"
+      ],
+      [
+       "s4e",
+       "Stufe 4 · Erfinden: Mein Fang-Spiel"
+      ],
+      [
+       "s4f",
+       "Stufe 4 · Erfinden: Glück oder Pech?"
+      ],
+      [
+       "s5a",
+       "Stufe 5 · Ausprobieren: Schritte zählen"
+      ],
+      [
+       "s5b",
+       "Stufe 5 · Ausprobieren: Drei Treffer"
+      ],
+      [
+       "s5c",
+       "Stufe 5 · Verändern: Zähl-App"
+      ],
+      [
+       "s5d",
+       "Stufe 5 · Verändern: Punkte sammeln"
+      ],
+      [
+       "s5e",
+       "Stufe 5 · Erfinden: Meine Zähl-App"
+      ],
+      [
+       "s5f",
+       "Stufe 5 · Erfinden: Mein Punkte-Spiel"
+      ],
+      [
+       "s6a",
+       "Stufe 6 · Ausprobieren: Wie heißt du?"
+      ],
+      [
+       "s6b",
+       "Stufe 6 · Ausprobieren: Ein Textfeld"
+      ],
+      [
+       "s6c",
+       "Stufe 6 · Verändern: Quiz"
+      ],
+      [
+       "s6d",
+       "Stufe 6 · Verändern: Würfel-App"
+      ],
+      [
+       "s6e",
+       "Stufe 6 · Erfinden: Mein Quiz"
+      ],
+      [
+       "s6f",
+       "Stufe 6 · Erfinden: Meine App"
+      ]
+     ]
+    },
+    "startprojekt": {
+     "label": "Eigenes Startprojekt (Datei .codingprojekt, gilt ohne Auftragskarte)",
+     "datei": ".codingprojekt",
+     "max": 20000
+    },
+    "auftrag": {
+     "label": "Auftrag an die Kinder (Text, bis 200 Zeichen)",
+     "text": true,
+     "max": 200
+    },
+    "maxFiguren": {
+     "label": "Höchstzahl der Figuren je Projekt (1–8)",
+     "min": 1,
+     "max": 8
+    }
+   },
    "requiredSettings": []
   }
  ],
@@ -1462,6 +1705,8 @@ var BK_DATA = {
       }
       if (typeof def === 'boolean') { const cb = h('input', { type: 'checkbox', 'data-set': k, onchange: update }); cb.checked = def; return h('label', { class: 'chk' }, cb, ' ' + i.label); }
       if (typeof def === 'number') return h('label', { class: 'num' }, i.label + ' ', h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: def, oninput: update }));
+      if (i.text) return h('label', { class: 'set-row' }, h('span', { text: i.label }), h('input', { type: 'text', 'data-set': k, maxlength: i.max || 200, oninput: update }));
+      if (i.datei) return dateiSetting(k, i);
       return null;
     }).filter(Boolean));
     $('grp-app').hidden = !box.childNodes.length;
@@ -1472,6 +1717,30 @@ var BK_DATA = {
     $('apps').closest('.step').hidden = true;
     update();
     $('form').scrollIntoView({ block: 'start' });
+  }
+
+  /** Datei als Einstellung (z. B. eigenes Startprojekt): Inhalt muss JSON sein, höchstens i.max Zeichen; Wert im versteckten Feld. */
+  function dateiSetting(k, i) {
+    const max = i.max || 200, wert = h('input', { type: 'hidden', 'data-set': k });
+    const info = h('span', { class: 'datei-info', role: 'status', text: 'Keine Datei gesetzt.' });
+    const weg = h('button', { type: 'button', class: 'datei-weg', text: 'Entfernen', hidden: true, onclick: () => setze('', 'Keine Datei gesetzt.') });
+    const setze = (v, msg) => { wert.value = v; info.textContent = msg; weg.hidden = !v; update(); };
+    const file = h('input', { type: 'file', accept: i.datei + ',.json,application/json', 'aria-label': i.label, onchange: () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        let o = null;
+        try { o = JSON.parse(String(rd.result || '')); } catch (e) { o = null; }
+        const s = o ? JSON.stringify(o) : '';
+        if (!o) return setze('', 'Die Datei konnte nicht gelesen werden.');
+        if (s.length > max) return setze('', 'Die Datei ist zu groß (höchstens ' + max + ' Zeichen).');
+        setze(s, 'Gesetzt' + (typeof o.titel === 'string' ? ': „' + o.titel + '“' : '') + ' (' + s.length + ' Zeichen).');
+      };
+      rd.readAsText(f);
+    } });
+    return h('div', { class: 'set-row set-datei' }, h('span', { text: i.label }), file, weg, info, wert);
   }
 
   /* ---------- 2. Vorgabe aus dem Formular ---------- */
@@ -1555,7 +1824,8 @@ var BK_DATA = {
   async function copyLink() {
     const l = BK.link(base(), app, preset());
     $('link').value = l; $('linkout').hidden = false;
-    try { await navigator.clipboard.writeText(l); say('Link kopiert.'); } catch (e) { $('link').select(); say('Link unten markiert – bitte kopieren.'); }
+    const lang = l.length > 8000 ? ' Achtung: Der Link ist sehr lang (' + l.length + ' Zeichen, z. B. wegen eines Startprojekts). Manche Programme kürzen so lange Links; sicherer sind HTML-Datei oder Lernpaket.' : '';
+    try { await navigator.clipboard.writeText(l); say('Link kopiert.' + lang); } catch (e) { $('link').select(); say('Link unten markiert – bitte kopieren.' + lang); }
   }
 
   /* ---------- Start ---------- */
