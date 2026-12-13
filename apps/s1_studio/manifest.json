@@ -78,6 +78,6 @@
   },
   "errorCodes": {},
   "competences": [
-    {"id": "gestalten", "title": "Eigene Programme mit Figuren, Start-Ereignis und Wiederholung gestalten und testen", "modes": ["studio"], "standards": ["GI-I2-K4", "LP-SU-SEQ", "LP-SU-EVA", "MKR-6.3"], "hefte": {}}
+    {"id": "gestalten", "title": "Eigene Programme mit Figuren, Start-Ereignis und Wiederholung gestalten und testen", "modes": ["studio"], "standards": ["GI-I2-K4", "LP-SU-SEQ", "LP-SU-EVA", "MKR-6.3"], "hefte": {"standard": ["P2.m7 S. 25"]}}
   ]
 }

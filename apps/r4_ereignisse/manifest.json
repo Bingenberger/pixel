@@ -30,8 +30,8 @@
     "COMPUTER_VERSTEHT": "erwartet, dass der Computer die Absicht errät: Für ein Ereignis fehlen die Befehle"
   },
   "competences": [
-    {"id": "lesen", "title": "Programme mit Ereignissen lesen: vorhersagen, was ein Ereignis auslöst, das passende Ereignis finden und erklären, was zwei Figuren gleichzeitig tun", "modes": ["wasPassiert", "welches", "gleichzeitig"], "standards": ["GI-I3-K4", "LP-SU-EVA"]},
-    {"id": "eva", "title": "Eingabe, Verarbeitung und Ausgabe an Alltagsgeräten und am eigenen Programm unterscheiden", "modes": ["eva"], "standards": ["LP-SU-EVA", "MKR-6.1"]},
-    {"id": "bauen", "title": "Ein Programm bauen, das auf Antippen und Knöpfe reagiert", "modes": ["baue"], "standards": ["GI-I3-K4", "LP-SU-EVA", "MKR-6.3"]}
+    {"id": "lesen", "title": "Programme mit Ereignissen lesen: vorhersagen, was ein Ereignis auslöst, das passende Ereignis finden und erklären, was zwei Figuren gleichzeitig tun", "modes": ["wasPassiert", "welches", "gleichzeitig"], "standards": ["GI-I3-K4", "LP-SU-EVA"], "hefte": {"standard": ["P2.m4 S. 4", "P2.m4 S. 5", "P2.m4 S. 6", "P2.m4 S. 8", "P2.m4 S. 9"]}},
+    {"id": "eva", "title": "Eingabe, Verarbeitung und Ausgabe an Alltagsgeräten und am eigenen Programm unterscheiden", "modes": ["eva"], "standards": ["LP-SU-EVA", "MKR-6.1"], "hefte": {"standard": ["P2.m4 S. 7", "P2.m4 S. 8"]}},
+    {"id": "bauen", "title": "Ein Programm bauen, das auf Antippen und Knöpfe reagiert", "modes": ["baue"], "standards": ["GI-I3-K4", "LP-SU-EVA", "MKR-6.3"], "hefte": {"standard": ["P2.m4 S. 8", "P2.m4 S. 9"]}}
   ]
 }

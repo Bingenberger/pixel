@@ -1,6 +1,6 @@
 {
  "v": 1,
- "hinweis": "Aufgaben der Hefte (CODING_LERNAPPS.md 5.12): Welt, Programm und Lösung im Programmformat (5.4). Der Build rechnet jede Lösung mit LA.Grid.simulate nach.",
+ "hinweis": "Aufgaben der Hefte (CODING_LERNAPPS.md 5.12): Welt, Programm und Lösung im Programmformat (5.4). Der Build rechnet jede Lösung nach: Rasterwelt mit LA.Grid.simulate, Bühne (Modul 4) mit LA.Buehne.simulate, Zähler mit dem Interpreter.",
  "aufgaben": {
   "m0.einstieg": {
    "art": "ablauf",
@@ -2402,6 +2402,1353 @@
     ]
    },
    "verschachtelt": true
+  },
+  "m4.wer": {
+   "art": "wer",
+   "hintergrund": "wiese",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 2,
+      "y": 3,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "sage",
+          "text": "Hallo!"
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "angetippt"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "f2",
+     "bild": "katze",
+     "start": {
+      "x": 6,
+      "y": 4,
+      "r": "links"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "ton",
+          "ton": "e"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "fragen": [
+    {
+     "eingabe": "start",
+     "wer": [
+      "f1"
+     ]
+    },
+    {
+     "eingabe": "tipp:f2",
+     "wer": []
+    },
+    {
+     "eingabe": "knopf:A",
+     "wer": [
+      "f2"
+     ]
+    },
+    {
+     "eingabe": "tipp:f1",
+     "wer": [
+      "f1"
+     ]
+    }
+   ]
+  },
+  "m4.wo.F": {
+   "art": "wo",
+   "hintergrund": "wiese",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 3
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "eingabe": "knopf:A",
+   "erwartet": {
+    "f1": [
+     5,
+     2
+    ]
+   }
+  },
+  "m4.wo.S": {
+   "art": "wo",
+   "hintergrund": "zimmer",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 3,
+      "y": 2,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "oben",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 2
+         },
+         {
+          "b": "gehenach",
+          "r": "oben",
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "eingabe": "knopf:A",
+   "erwartet": {
+    "f1": [
+     5,
+     3
+    ]
+   }
+  },
+  "m4.wo.Fuchs": {
+   "art": "wo",
+   "hintergrund": "wald",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 2
+         },
+         {
+          "b": "gehenach",
+          "r": "oben",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "f2",
+     "bild": "hund",
+     "start": {
+      "x": 7,
+      "y": 5,
+      "r": "links"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "unten",
+          "n": 3
+         },
+         {
+          "b": "gehenach",
+          "r": "links",
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "eingabe": "start",
+   "erwartet": {
+    "f1": [
+     4,
+     4
+    ],
+    "f2": [
+     6,
+     2
+    ]
+   }
+  },
+  "m4.welches": {
+   "art": "welches",
+   "hintergrund": "wiese",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 3,
+      "y": 2,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "sage",
+          "text": "Los!"
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "oben",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "angetippt"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "f2",
+     "bild": "frosch",
+     "start": {
+      "x": 6,
+      "y": 4,
+      "r": "links"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "ton",
+          "ton": "g"
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "B"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "oben",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "loesung": "knopf:A",
+   "auswahl": [
+    "start",
+    "tipp:f1",
+    "knopf:A",
+    "knopf:B"
+   ],
+   "erwartet": {
+    "f1": {
+     "x": 3,
+     "y": 4
+    },
+    "f2": {
+     "toene": 1,
+     "x": 6,
+     "y": 4
+    }
+   }
+  },
+  "m4.kopf": {
+   "art": "kopf",
+   "hintergrund": "zimmer",
+   "figuren": [
+    {
+     "id": "f1",
+     "bild": "pixel",
+     "start": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "knopf",
+         "name": "A"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "rechts",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "wenn": {
+         "typ": "angetippt"
+        },
+        "tue": [
+         {
+          "b": "sage",
+          "text": "Hallo!"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "f2",
+     "bild": "maus",
+     "start": {
+      "x": 6,
+      "y": 4,
+      "r": "links"
+     },
+     "programm": {
+      "v": 1,
+      "skripte": [
+       {
+        "wenn": {
+         "typ": "start"
+        },
+        "tue": [
+         {
+          "b": "gehenach",
+          "r": "links",
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "m5.weg.F": {
+   "art": "weg",
+   "welt": {
+    "b": 5,
+    "h": 4,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    },
+    "waende": [
+     [
+      3,
+      1,
+      4,
+      1
+     ]
+    ],
+    "ziele": [
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "gehe",
+        "n": 2
+       },
+       {
+        "b": "falls",
+        "bed": {
+         "t": "frei",
+         "wo": "vorn"
+        },
+        "tue": [
+         {
+          "b": "gehe",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "b": "drehe",
+        "r": "links"
+       },
+       {
+        "b": "gehe",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "m5.weg.S": {
+   "art": "weg",
+   "welt": {
+    "b": 5,
+    "h": 3,
+    "figur": {
+     "x": 1,
+     "y": 3,
+     "r": "rechts"
+    },
+    "waende": [
+     [
+      3,
+      3,
+      4,
+      3
+     ]
+    ],
+    "ziele": [
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "wiederhole",
+        "n": 5,
+        "tue": [
+         {
+          "b": "falls",
+          "bed": {
+           "t": "frei",
+           "wo": "vorn"
+          },
+          "tue": [
+           {
+            "b": "gehe",
+            "n": 1
+           }
+          ],
+          "sonst": [
+           {
+            "b": "drehe",
+            "r": "rechts"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "m5.weg.Fuchs": {
+   "art": "weg",
+   "welt": {
+    "b": 6,
+    "h": 5,
+    "figur": {
+     "x": 2,
+     "y": 2,
+     "r": "rechts"
+    },
+    "waende": [
+     [
+      4,
+      2,
+      5,
+      2
+     ]
+    ],
+    "ziele": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "bis",
+        "bed": {
+         "t": "beruehrt",
+         "was": "rand"
+        },
+        "tue": [
+         {
+          "b": "falls",
+          "bed": {
+           "t": "frei",
+           "wo": "vorn"
+          },
+          "tue": [
+           {
+            "b": "gehe",
+            "n": 1
+           }
+          ],
+          "sonst": [
+           {
+            "b": "drehe",
+            "r": "links"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "m5.bedingung": {
+   "art": "bedingung",
+   "welt": {
+    "b": 5,
+    "h": 4,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    },
+    "waende": [
+     [
+      3,
+      1,
+      4,
+      1
+     ]
+    ],
+    "ziele": [
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "wiederhole",
+        "n": 9,
+        "tue": [
+         {
+          "b": "falls",
+          "bed": {
+           "t": "frei",
+           "wo": "vorn"
+          },
+          "tue": [
+           {
+            "b": "gehe",
+            "n": 1
+           }
+          ],
+          "sonst": [
+           {
+            "b": "drehe",
+            "r": "links"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pfad": [
+    0,
+    "tue",
+    0,
+    "tue",
+    0
+   ],
+   "auswahl": [
+    {
+     "t": "frei",
+     "wo": "vorn"
+    },
+    {
+     "t": "frei",
+     "wo": "links"
+    },
+    {
+     "t": "frei",
+     "wo": "rechts"
+    }
+   ],
+   "loesung": 0
+  },
+  "m5.welten": {
+   "art": "welten",
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "bis",
+        "bed": {
+         "t": "beruehrt",
+         "was": "rand"
+        },
+        "tue": [
+         {
+          "b": "falls",
+          "bed": {
+           "t": "frei",
+           "wo": "vorn"
+          },
+          "tue": [
+           {
+            "b": "gehe",
+            "n": 1
+           }
+          ],
+          "sonst": [
+           {
+            "b": "drehe",
+            "r": "links"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "welten": [
+    {
+     "b": 5,
+     "h": 4,
+     "figur": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "waende": [],
+     "ziele": [
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "b": 5,
+     "h": 4,
+     "figur": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "waende": [
+      [
+       3,
+       2,
+       4,
+       2
+      ]
+     ],
+     "ziele": [
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    {
+     "b": 5,
+     "h": 4,
+     "figur": {
+      "x": 2,
+      "y": 2,
+      "r": "rechts"
+     },
+     "waende": [
+      [
+       2,
+       2,
+       3,
+       2
+      ],
+      [
+       2,
+       2,
+       2,
+       3
+      ]
+     ],
+     "ziele": [
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  "m5.sortier.1": {
+   "art": "sortier",
+   "baum": {
+    "frage": {
+     "form": "kreis"
+    },
+    "ja": "A",
+    "nein": "B"
+   },
+   "dinge": [
+    {
+     "form": "kreis",
+     "farbe": "rot",
+     "gross": true
+    },
+    {
+     "form": "dreieck",
+     "farbe": "blau",
+     "gross": false
+    },
+    {
+     "form": "quadrat",
+     "farbe": "gelb",
+     "gross": true
+    },
+    {
+     "form": "kreis",
+     "farbe": "blau",
+     "gross": false
+    },
+    {
+     "form": "dreieck",
+     "farbe": "rot",
+     "gross": true
+    },
+    {
+     "form": "kreis",
+     "farbe": "gelb",
+     "gross": true
+    }
+   ],
+   "loesung": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "B",
+    "A"
+   ]
+  },
+  "m5.sortier.2": {
+   "art": "sortier",
+   "baum": {
+    "frage": {
+     "farbe": "rot"
+    },
+    "ja": {
+     "frage": {
+      "gross": true
+     },
+     "ja": "A",
+     "nein": "B"
+    },
+    "nein": "C"
+   },
+   "dinge": [
+    {
+     "form": "quadrat",
+     "farbe": "rot",
+     "gross": false
+    },
+    {
+     "form": "kreis",
+     "farbe": "gelb",
+     "gross": true
+    },
+    {
+     "form": "dreieck",
+     "farbe": "rot",
+     "gross": true
+    },
+    {
+     "form": "kreis",
+     "farbe": "rot",
+     "gross": false
+    },
+    {
+     "form": "quadrat",
+     "farbe": "blau",
+     "gross": true
+    },
+    {
+     "form": "kreis",
+     "farbe": "rot",
+     "gross": true
+    }
+   ],
+   "loesung": [
+    "B",
+    "C",
+    "A",
+    "B",
+    "C",
+    "A"
+   ]
+  },
+  "m6.tabelle": {
+   "art": "tabelle",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 0
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 2
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 3
+       },
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 1
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 4
+       }
+      ]
+     }
+    ]
+   },
+   "erwartet": [
+    0,
+    2,
+    5,
+    1,
+    5
+   ]
+  },
+  "m6.ende.F": {
+   "art": "zaehlerEnde",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 2
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 3
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 1
+       }
+      ]
+     }
+    ]
+   },
+   "zaehler": "Punkte",
+   "erwartet": 6
+  },
+  "m6.ende.S": {
+   "art": "zaehlerEnde",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 1
+       },
+       {
+        "b": "wiederhole",
+        "n": 3,
+        "tue": [
+         {
+          "b": "aendere",
+          "z": "Punkte",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "zaehler": "Punkte",
+   "erwartet": 7
+  },
+  "m6.ende.Fuchs": {
+   "art": "zaehlerEnde",
+   "welt": {
+    "b": 7,
+    "h": 3,
+    "figur": {
+     "x": 2,
+     "y": 2,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Schritte",
+        "n": 0
+       },
+       {
+        "b": "bis",
+        "bed": {
+         "t": "beruehrt",
+         "was": "rand"
+        },
+        "tue": [
+         {
+          "b": "gehe",
+          "n": 1
+         },
+         {
+          "b": "aendere",
+          "z": "Schritte",
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "zaehler": "Schritte",
+   "erwartet": 5
+  },
+  "m6.setzen.1": {
+   "art": "setzen",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 5
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 3
+       }
+      ]
+     }
+    ]
+   },
+   "pfad": [
+    0,
+    "tue",
+    1
+   ],
+   "loesung": "aendere",
+   "zaehler": "Punkte",
+   "ziel": 8
+  },
+  "m6.setzen.2": {
+   "art": "setzen",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 0
+       },
+       {
+        "b": "aendere",
+        "z": "Punkte",
+        "n": 4
+       },
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   "pfad": [
+    0,
+    "tue",
+    2
+   ],
+   "loesung": "setze",
+   "zaehler": "Punkte",
+   "ziel": 2
+  },
+  "m6.setzen.3": {
+   "art": "setzen",
+   "welt": {
+    "b": 3,
+    "h": 1,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    }
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "setze",
+        "z": "Punkte",
+        "n": 1
+       },
+       {
+        "b": "wiederhole",
+        "n": 3,
+        "tue": [
+         {
+          "b": "aendere",
+          "z": "Punkte",
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "pfad": [
+    0,
+    "tue",
+    1,
+    "tue",
+    0
+   ],
+   "loesung": "aendere",
+   "zaehler": "Punkte",
+   "ziel": 7
+  },
+  "m6.einsammeln": {
+   "art": "einsammeln",
+   "welt": {
+    "b": 6,
+    "h": 3,
+    "figur": {
+     "x": 1,
+     "y": 1,
+     "r": "rechts"
+    },
+    "dinge": [
+     {
+      "x": 3,
+      "y": 1,
+      "art": "muenze"
+     },
+     {
+      "x": 4,
+      "y": 2,
+      "art": "muenze"
+     },
+     {
+      "x": 4,
+      "y": 3,
+      "art": "muenze"
+     },
+     {
+      "x": 6,
+      "y": 3,
+      "art": "muenze"
+     }
+    ]
+   },
+   "programm": {
+    "v": 1,
+    "skripte": [
+     {
+      "wenn": {
+       "typ": "start"
+      },
+      "tue": [
+       {
+        "b": "gehenach",
+        "r": "rechts",
+        "n": 2
+       },
+       {
+        "b": "gehenach",
+        "r": "rechts",
+        "n": 1
+       },
+       {
+        "b": "gehenach",
+        "r": "oben",
+        "n": 2
+       },
+       {
+        "b": "gehenach",
+        "r": "rechts",
+        "n": 2
+       }
+      ]
+     }
+    ]
+   },
+   "erwartet": [
+    1,
+    1,
+    3,
+    4
+   ]
   }
  }
 }

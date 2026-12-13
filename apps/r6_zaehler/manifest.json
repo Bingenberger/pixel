@@ -29,7 +29,7 @@
     "SCHLEIFE_ANZAHL±1": "eine Runde der Wiederholung zu viel oder zu wenig gezählt"
   },
   "competences": [
-    {"id": "lesen", "title": "Programme mit einem Zähler lesen: den Wert Schritt für Schritt verfolgen und „setze auf“ von „ändere um“ unterscheiden", "modes": ["ende", "setzen"], "standards": ["GI-I1", "GI-I2-K4"]},
-    {"id": "bauen", "title": "Mit einem Zähler zählen: Punkte beim Einsammeln mitzählen und ein Zählprogramm bauen, auch in verschiedenen Welten", "modes": ["sammeln", "baue"], "standards": ["GI-I1", "GI-I2-K4"]}
+    {"id": "lesen", "title": "Programme mit einem Zähler lesen: den Wert Schritt für Schritt verfolgen und „setze auf“ von „ändere um“ unterscheiden", "modes": ["ende", "setzen"], "standards": ["GI-I1", "GI-I2-K4"], "hefte": {"standard": ["P2.m6 S. 19", "P2.m6 S. 20", "P2.m6 S. 21", "P2.m6 S. 22", "P2.m6 S. 23"]}},
+    {"id": "bauen", "title": "Mit einem Zähler zählen: Punkte beim Einsammeln mitzählen und ein Zählprogramm bauen, auch in verschiedenen Welten", "modes": ["sammeln", "baue"], "standards": ["GI-I1", "GI-I2-K4"], "hefte": {"standard": ["P2.m6 S. 18", "P2.m6 S. 22", "P2.m6 S. 23"]}}
   ]
 }

@@ -1,0 +1,118 @@
+{
+ "dateien": [
+  {
+   "art": "heft",
+   "datei": "vorspann",
+   "seiten": [
+    1,
+    2,
+    3,
+    31,
+    32
+   ],
+   "pfad": "heft/heft2/vorspann.ablatt"
+  },
+  {
+   "art": "heft",
+   "datei": "modul4",
+   "seiten": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "pfad": "heft/heft2/modul4.ablatt"
+  },
+  {
+   "art": "heft",
+   "datei": "modul5",
+   "seiten": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "pfad": "heft/heft2/modul5.ablatt"
+  },
+  {
+   "art": "heft",
+   "datei": "modul6",
+   "seiten": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "pfad": "heft/heft2/modul6.ablatt"
+  },
+  {
+   "art": "heft",
+   "datei": "modul7",
+   "seiten": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "pfad": "heft/heft2/modul7.ablatt"
+  },
+  {
+   "art": "loesung",
+   "datei": "modul4",
+   "seiten": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "pfad": "heft/heft2/loesung/modul4.ablatt"
+  },
+  {
+   "art": "loesung",
+   "datei": "modul5",
+   "seiten": [
+    12,
+    13,
+    14,
+    16
+   ],
+   "pfad": "heft/heft2/loesung/modul5.ablatt"
+  },
+  {
+   "art": "loesung",
+   "datei": "modul6",
+   "seiten": [
+    19,
+    20,
+    21,
+    23
+   ],
+   "pfad": "heft/heft2/loesung/modul6.ablatt"
+  }
+ ],
+ "loesungsseiten": [
+  5,
+  6,
+  7,
+  9,
+  12,
+  13,
+  14,
+  16,
+  19,
+  20,
+  21,
+  23
+ ]
+}

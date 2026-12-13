@@ -30,7 +30,7 @@
     "SCHLEIFE_KOERPER": "ein Block steht in der Wiederholung, der davor oder danach gehört, oder umgekehrt"
   },
   "competences": [
-    {"id": "lesen", "title": "Programme und Entscheidungsbäume mit Bedingungen lesen: vorhersagen, welchen Weg Pixel nimmt, Dinge sortieren und die fehlende Bedingung finden", "modes": ["weg", "sortier", "fehlt"], "standards": ["GI-I2-K4"]},
-    {"id": "bauen", "title": "Ein Programm mit Bedingungen bauen, das in verschiedenen Welten ans Ziel führt, auch mit „wiederhole bis“", "modes": ["welten", "bis"], "standards": ["GI-I2-K4", "MKR-6.3"]}
+    {"id": "lesen", "title": "Programme und Entscheidungsbäume mit Bedingungen lesen: vorhersagen, welchen Weg Pixel nimmt, Dinge sortieren und die fehlende Bedingung finden", "modes": ["weg", "sortier", "fehlt"], "standards": ["GI-I2-K4"], "hefte": {"standard": ["P2.m5 S. 11", "P2.m5 S. 12", "P2.m5 S. 13", "P2.m5 S. 14", "P2.m5 S. 15", "P2.m5 S. 16"]}},
+    {"id": "bauen", "title": "Ein Programm mit Bedingungen bauen, das in verschiedenen Welten ans Ziel führt, auch mit „wiederhole bis“", "modes": ["welten", "bis"], "standards": ["GI-I2-K4", "MKR-6.3"], "hefte": {"standard": ["P2.m5 S. 13", "P2.m5 S. 15", "P2.m5 S. 16"]}}
   ]
 }

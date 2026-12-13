@@ -360,5 +360,357 @@
     "apps": []
    }
   }
+ },
+ "P2.m4": {
+  "reihe": "Pixel",
+  "heft": "2",
+  "nr": "Heft 2",
+  "titel": "Ereignisse",
+  "modul": 4,
+  "seiten": {
+   "4": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann auf ein Ereignis reagieren.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/wasPassiert"
+    ]
+   },
+   "5": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann ein Programm mit Ereignissen lesen.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/wasPassiert"
+    ]
+   },
+   "6": {
+    "typ": "ueben",
+    "ichkann": "Ich kann vorhersagen, was ein Ereignis auslöst.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/wasPassiert",
+     "r4_ereignisse/gleichzeitig"
+    ]
+   },
+   "7": {
+    "typ": "programme",
+    "ichkann": "Ich kann Eingabe, Verarbeitung und Ausgabe unterscheiden.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/eva"
+    ]
+   },
+   "8": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme mit Ereignissen lesen und bauen.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/wasPassiert",
+     "r4_ereignisse/welches",
+     "r4_ereignisse/eva",
+     "r4_ereignisse/gleichzeitig",
+     "r4_ereignisse/baue"
+    ]
+   },
+   "9": {
+    "typ": "knobel",
+    "ichkann": "Ich kann das passende Ereignis finden.",
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": [
+     "r4_ereignisse/welches",
+     "r4_ereignisse/baue"
+    ]
+   },
+   "10": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I3-K4",
+     "LP-SU-EVA",
+     "MKR-6.1"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P2.m5": {
+  "reihe": "Pixel",
+  "heft": "2",
+  "nr": "Heft 2",
+  "titel": "Bedingungen",
+  "modul": 5,
+  "seiten": {
+   "11": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann einer Regel mit „falls … sonst“ folgen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/sortier"
+    ]
+   },
+   "12": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann eine Bedingung prüfen und entscheiden.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/sortier"
+    ]
+   },
+   "13": {
+    "typ": "ueben",
+    "ichkann": "Ich kann ein Programm mit Bedingungen lesen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/weg",
+     "r5_bedingungen/bis"
+    ]
+   },
+   "14": {
+    "typ": "programme",
+    "ichkann": "Ich finde Bedingungen in Geräten.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/weg"
+    ]
+   },
+   "15": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme mit Bedingungen lesen und bauen.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/weg",
+     "r5_bedingungen/sortier",
+     "r5_bedingungen/fehlt",
+     "r5_bedingungen/welten",
+     "r5_bedingungen/bis"
+    ]
+   },
+   "16": {
+    "typ": "knobel",
+    "ichkann": "Ich kann die passende Bedingung finden.",
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": [
+     "r5_bedingungen/fehlt",
+     "r5_bedingungen/welten"
+    ]
+   },
+   "17": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I2-K4",
+     "MKR-6.3"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P2.m6": {
+  "reihe": "Pixel",
+  "heft": "2",
+  "nr": "Heft 2",
+  "titel": "Zähler",
+  "modul": 6,
+  "seiten": {
+   "18": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann Punkte mit einem Zähler zählen.",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/sammeln"
+    ]
+   },
+   "19": {
+    "typ": "entdecken",
+    "ichkann": "Ich kann einen Zähler setzen und ändern.",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/setzen"
+    ]
+   },
+   "20": {
+    "typ": "ueben",
+    "ichkann": "Ich kann einen Zähler im Programm verfolgen.",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/ende"
+    ]
+   },
+   "21": {
+    "typ": "programme",
+    "ichkann": "Ich finde Zähler in Geräten.",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/ende"
+    ]
+   },
+   "22": {
+    "typ": "tablet",
+    "ichkann": "Ich kann Programme mit Zählern lesen und bauen.",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/ende",
+     "r6_zaehler/setzen",
+     "r6_zaehler/sammeln",
+     "r6_zaehler/baue"
+    ]
+   },
+   "23": {
+    "typ": "knobel",
+    "ichkann": "Ich kann entscheiden: setzen oder ändern?",
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": [
+     "r6_zaehler/setzen",
+     "r6_zaehler/sammeln"
+    ]
+   },
+   "24": {
+    "typ": "rueckblick",
+    "ichkann": null,
+    "standards": [
+     "GI-I1",
+     "GI-I2-K4"
+    ],
+    "apps": []
+   }
+  }
+ },
+ "P2.m7": {
+  "reihe": "Pixel",
+  "heft": "2",
+  "nr": "Heft 2",
+  "titel": "Eigene App",
+  "modul": 7,
+  "seiten": {
+   "25": {
+    "typ": "einstieg",
+    "ichkann": "Ich kann eine Idee für eine App finden.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": [
+     "s1_studio/studio"
+    ]
+   },
+   "26": {
+    "typ": "planung",
+    "ichkann": "Ich kann meine App planen.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": []
+   },
+   "27": {
+    "typ": "planung",
+    "ichkann": "Ich kann planen, was bei welchem Ereignis passiert.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": []
+   },
+   "28": {
+    "typ": "testprotokoll",
+    "ichkann": "Ich kann meine App testen und Fehler finden.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": []
+   },
+   "29": {
+    "typ": "rueckmeldung",
+    "ichkann": "Ich kann eine App ausprobieren und eine Rückmeldung geben.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": []
+   },
+   "30": {
+    "typ": "vorstellen",
+    "ichkann": "Ich kann meine App vorstellen.",
+    "standards": [
+     "GI-P1",
+     "GI-P4",
+     "MKR-6.3",
+     "MKR-6.4"
+    ],
+    "apps": []
+   }
+  }
  }
 }
