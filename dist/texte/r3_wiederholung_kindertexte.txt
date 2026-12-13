@@ -290,6 +290,12 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [bu.hg.zimmer]  Zimmer
 [bu.hg.wald]  Wald
 [bl.kategorien]  Kategorien
+[sp.steuer]  Steuerkreuz
+[sp.pfeil]  Pfeil {name}
+[sp.antwort]  Deine Antwort
+[sp.antwort.ok]  Antworten
+[sp.zaehler]  Zähler
+[sp.kaputt]  Diese App ist leider kaputt. Frag nach einer neuen Datei.
 
 Titel im Manifest
 -----------------
