@@ -490,6 +490,74 @@ async function run(browser, name, tmp) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
+  section('Als App speichern (Auftrag 17): Datei läuft offline per Doppelklick, ohne Editor, unter 800 KB');
+  ctx = await newContext(browser, { reducedMotion: 'reduce', acceptDownloads: true }); page = await newPage(ctx);
+  await page.goto(URL0);
+  await gast(page);
+  await page.evaluate(() => { const a = LA.shell.session.pdata.app; a.studio = { liste: [], karten: {}, n: 1 }; for (const k of LA.app.KARTEN) if (k.stufe <= 5) a.studio.karten[k.id] = 1; LA.shell.save(); });
+  await page.reload(); await gast(page);
+  for (const [st, id] of [['6', 's6c'], ['4', 's4c']]) {
+    await page.locator('.st-karten-k').click();
+    await page.locator(`.st-stufe-r[data-stufe="${st}"]`).click();
+    await page.locator(`.st-karte[data-karte="${id}"]`).click();
+    await page.locator('.st-werk').waitFor();
+    await page.locator('.st-kopf .st-zurueck').click();
+  }
+  if (full) await shotAll(page, 'projektliste');
+  const alsApp = async titel => {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.st-projekt', { hasText: titel }).locator('.st-app').click()]);
+    const f = path.join(TMP, 'app_' + titel.replace(/\W/g, '') + '.html');
+    await dl.saveAs(f);
+    return { f, name: dl.suggestedFilename(), html: fs.readFileSync(f, 'utf8') };
+  };
+  const quiz = await alsApp('Quiz');
+  eq(quiz.name, 'Quiz.html', 'Dateiname aus dem Titel');
+  const kb = Buffer.byteLength(quiz.html) / 1024;
+  ok(kb < 800, 'App-Datei unter 800 KB (' + Math.round(kb) + ' KB)');
+  ok(!/LA\.Blocks|bl-palette|blocks\.js|core\/shell\.js|LA\.shell =|apps\/s1_studio/.test(quiz.html), 'kein Editor, kein Studio in der Datei');
+  eq(page.errors, [], 'keine Fehler beim Speichern');
+  const fang = await alsApp('Fang-Spiel');
+  await ctx.close();
+  // „Doppelklick“: Datei per file:// in einem frischen Browser ohne Netz öffnen
+  ctx = await newContext(browser, { reducedMotion: 'reduce' }); page = await newPage(ctx);
+  await page.goto('file://' + quiz.f);
+  await page.locator('.sp-app .st-buehne-feld .bu').waitFor();
+  eq(await page.locator('.sp-titel').textContent(), 'Quiz', 'App zeigt den Titel');
+  eq([await page.locator('.bl').count(), await page.locator('.st-editor').count()], [0, 0], 'nur der Spieler, keine Blöcke');
+  if (full) await shotAll(page, 'app_quiz');
+  await page.locator('.st-start').click();
+  await page.locator('.st-frage-box').waitFor({ state: 'visible', timeout: 10000 });
+  ok((await page.locator('.st-frage-t').textContent()).includes('3 + 4'), 'Quiz fragt in der App');
+  if (full) await shotAll(page, 'app_quiz_frage');
+  await page.locator('.st-antwort-in').fill('7');
+  await page.locator('.st-antwort-ok').click();
+  await page.waitForFunction(() => { const e = document.querySelector('.st-z[data-z="Punkte"] .st-z-wert'); return e && e.textContent === '1'; }, null, { timeout: 10000 });
+  ok(true, 'richtige Antwort: Punkte 1 in der Zähleranzeige');
+  await page.waitForFunction(() => [...document.querySelectorAll('.bu-blase[visibility="visible"] text')].some(t => t.textContent === 'Richtig!'), null, { timeout: 10000 });
+  ok(true, 'Pixel sagt „Richtig!“');
+  eq(page.errors, [], 'keine Fehler in der App');
+  eq(ctx.network, [], 'keine Netzwerkanfragen (läuft offline)');
+  await page.goto('file://' + fang.f);
+  await page.locator('.sp-app .bu').waitFor();
+  ok(await page.locator('.st-steuer').isVisible(), 'Fang-Spiel: Steuerkreuz');
+  const appPos = () => page.$eval('.bu-figur[data-id="f1"]', g => g.getAttribute('transform'));
+  await page.locator('.st-start').click();
+  await page.waitForTimeout(300);
+  const appVorher = await appPos();
+  await page.locator('.st-pfeil[data-r="oben"]').click();
+  await page.waitForFunction(v => document.querySelector('.bu-figur[data-id="f1"]').getAttribute('transform') !== v, appVorher, { timeout: 5000 });
+  ok(true, 'Pfeil bewegt Pixel');
+  const nachPfeil = await appPos();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(v => document.querySelector('.bu-figur[data-id="f1"]').getAttribute('transform') !== v, nachPfeil, { timeout: 5000 });
+  ok(true, 'Pfeiltaste der Tastatur bewegt Pixel');
+  await page.locator('.st-stopp').click();
+  ok(await page.locator('.st-start').isEnabled(), 'Stopp beendet das Spiel');
+  if (full) await shotAll(page, 'app_fang');
+  eq(page.errors, [], 'keine Fehler im Fang-Spiel');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
   section('SCORM-Paket: Projekte bleiben auf dem Gerät (K4)');
   const sdir = path.join(TMP, 'scorm');
   fs.rmSync(sdir, { recursive: true, force: true });

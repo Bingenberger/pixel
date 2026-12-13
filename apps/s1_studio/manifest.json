@@ -6,7 +6,7 @@
   "subtitle": "Eigene Geschichten, Musik und Spiele mit Figuren auf der Bühne bauen",
   "klassen": [2, 3, 4],
   "leitidee": "Algorithmen",
-  "components": ["programm", "interp", "pixel", "blocks", "buehne"],
+  "components": ["programm", "interp", "pixel", "blocks", "buehne", "spieler"],
   "related": ["r1", "r3"],
   "modes": [
     {"id": "studio", "title": "Studio", "phase": 4, "ab": "III", "free": true, "projekte": true, "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"], "levels": [1], "icon": "star"}

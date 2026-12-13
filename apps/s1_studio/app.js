@@ -383,37 +383,8 @@
   /** Bild einer Figur für Leisten: Tierbild, Knopf oder Textfeld (verkleinert) */
   const figurSvg = f => (f.art === 'knopf' || f.art === 'textfeld'
     ? `<svg viewBox="${-Bu().breite(f) * 50} -50 ${Bu().breite(f) * 100} 100" aria-hidden="true">${Bu().elementSvg(f, '')}</svg>` : bildSvg(f.bild));
-  const RICHTUNG4 = ['links', 'oben', 'unten', 'rechts'];
-  const PFEIL = { oben: 'M12 5l7 9H5z', unten: 'M12 19l7-9H5z', links: 'M5 12l9-7v14z', rechts: 'M19 12l-9-7v14z' };
-  /** Steuerkreuz (Pfeiltasten auf dem Bildschirm, 5.5 Stufe 3): vier große Knöpfe in einer Reihe */
-  function steuerkreuz(fn) {
-    return h('div', { class: 'st-steuer', role: 'group', 'aria-label': t('st.steuer') }, RICHTUNG4.map(r =>
-      h('button', { type: 'button', class: 'btn st-pfeil', 'data-r': r, 'aria-label': t('st.pfeil', { name: t('bl.w.' + r) }), title: t('st.pfeil', { name: t('bl.w.' + r) }),
-        html: `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${PFEIL[r]}" fill="currentColor"/></svg>`, onclick: () => fn(r) })));
-  }
-  /** Antwortfeld für „frage … und merke die Antwort“: steht unter der Bühne, solange eine Figur fragt */
-  function antwortFeld(fn) {
-    const frage = h('p', { class: 'st-frage-t' });
-    const inp = h('input', { type: 'text', class: 'st-antwort-in', maxlength: 40, autocomplete: 'off', spellcheck: 'false', 'aria-label': t('st.antwort') });
-    const ok = h('button', { type: 'submit', class: 'btn btn-primary st-antwort-ok', text: t('st.antwort.ok') });
-    const el = h('form', { class: 'st-frage-box', hidden: true }, frage, h('div', { class: 'st-antwort-zeile' }, inp, ok));
-    el.addEventListener('submit', e => { e.preventDefault(); const v = inp.value; el.hidden = true; fn(v); });
-    return {
-      el,
-      zeige(text) { frage.textContent = text; inp.value = ''; el.hidden = false; inp.focus(); },
-      zu() { el.hidden = true; }
-    };
-  }
-  /** Zähleranzeige unter der Bühne: Name und Wert je Zähler */
-  function zaehlerAnzeige() {
-    const el = h('div', { class: 'st-zaehler', role: 'group', 'aria-label': t('st.zaehler'), hidden: true });
-    let werte = {};
-    const zeige = namen => {
-      el.replaceChildren(...namen.map(n => h('span', { class: 'st-z', 'data-z': n }, h('span', { class: 'st-z-name', text: n }), h('strong', { class: 'st-z-wert', text: String(werte[n] || 0) }))));
-      el.hidden = !namen.length;
-    };
-    return { el, zeige, setze(name, wert, namen) { werte[name] = wert; zeige(namen); }, leer(namen) { werte = {}; zeige(namen); } };
-  }
+  /* Steuerkreuz, Antwortfeld und Zähleranzeige teilt sich der Editor mit der Spieler-Ansicht (core/components/spieler.js) */
+  const steuerkreuz = fn => LA.Spieler.steuerkreuz(fn), antwortFeld = fn => LA.Spieler.antwortFeld(fn), zaehlerAnzeige = () => LA.Spieler.zaehlerAnzeige();
 
   /** Der Arbeitsplatz eines Kindes: wechselt zwischen Projektliste, Karten und Editor. */
   function studio(box, ctx) {
@@ -471,6 +442,7 @@
               k ? h('span', { class: 'st-karte-chip', text: t('art.' + k.art) + (S.index.karten[k.id] ? ' ✓' : '') }) : null),
             h('div', { class: 'st-pknoepfe' },
               h('button', { type: 'button', class: 'btn st-export', text: t('st.export'), onclick: () => exportiere(p) }),
+              h('button', { type: 'button', class: 'btn st-app', 'aria-label': t('st.app.aria', { titel: p.titel }), text: t('st.app'), onclick: () => alsApp(p) }),
               h('button', { type: 'button', class: 'btn st-loeschen', 'aria-label': t('st.loeschen.aria', { titel: p.titel }), text: t('st.loeschen'), onclick: () => loesche(id, p) }))));
         }
         if (!grid.children.length) grid.append(h('p', { class: 'st-leer', text: t('st.leer') }));
@@ -493,6 +465,12 @@
       LA.shell.dialog({ title: t('st.loeschen.frage', { titel: p.titel }), actions: [
         { label: t('st.loeschen.nein'), esc: true },
         { label: t('st.loeschen.ja'), primary: true, onclick: () => { st.set('p:' + id, undefined); S.index.liste = S.index.liste.filter(x => x !== id); delete S.index.gelaufen[id]; if (S.index.vorgabe && S.index.vorgabe.id === id) delete S.index.vorgabe; sichereIndex(); liste(); } }] });
+    }
+    /** Als App speichern (5.9): eigenständige HTML-Datei, die nur das Projekt abspielt (core/components/spieler.js) */
+    function alsApp(p) {
+      let html;
+      try { html = LA.Spieler.datei(LA.Spieler.quellen(document), p); } catch (e) { LA.shell.toast(t('st.app.fehler')); return; }
+      LA.storage.download(LA.Spieler.dateiName(p.titel), html, 'text/html');
     }
     function exportiere(p) { LA.storage.download(dateiName(p.titel), JSON.stringify(p, null, 1), 'application/json'); }
     function importiere(datei) {
@@ -1024,23 +1002,12 @@
     if (erstes !== projekte[0] && spieler.scrollIntoView) setTimeout(() => liste.querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'start' }), 0);
     if (ctx && ctx.onLeave) ctx.onLeave(() => { if (aufraeumen) aufraeumen(); });
   }
-  /** Spieler-Ansicht mit Bühne, Start, Stopp, Zurück auf Anfang und den Blöcken jeder Figur (nur lesen). */
+  /** Ansehen-Modus: Spieler-Ansicht (Bühne, Start, Stopp, Zurück auf Anfang, Eingaben) und die Blöcke jeder Figur (nur lesen). */
   function spielen(host, p) {
-    let ip = null, ed = null, sel = p.figuren[0] ? p.figuren[0].id : null;
-    const feld = h('div', { class: 'st-buehne-feld' }), blHost = h('div', { class: 'st-r-bloecke' }), figs = h('div', { class: 'st-figuren' });
-    const antw = antwortFeld(v => { if (ip) ip.antwort(v); });
-    const eingabe = evs => { if (!ip) return false; for (const ev of evs) ip.start(ev); return true; };
-    const ansicht = Bu().ansicht(feld, p, { tempo: TEMPI[1], ton: false, onFigur: id => eingabe(Bu().antippen(p, id)) });
-    const halt = () => { antw.zu(); if (ip) { const x = ip; ip = null; x.stopp(); } if (ed) ed.aktiv(null); };
-    const start = knopf('btn-primary st-start', 'play', t('k.start'), () => {
-      halt();
-      const x = ip = Bu().lauf(ansicht, p, { start: false, seed: 1 + Math.floor(Math.random() * 1e6), onFrage: e => { if (ip === x) antw.zeige(e.text); },
-        onSchritt: s => { if (ed && ip === x) ed.aktiv(s.aktiv.filter(a => a.figur === sel).map(a => a.pfad)); },
-        onEnde: e => { if (ip === x) { if (ed) ed.aktiv(null); if (!(e.grund === 'fertig' && wartetAufEingabe(p))) ip = null; } } });
-      x.start({ typ: 'start' });
-    });
-    const stopp = knopf('st-stopp', 'stop', t('k.stopp'), halt);
-    const anfang = knopf('st-anfang', 'rewind', t('k.anfang'), () => { halt(); ansicht.set(p); });
+    let ed = null, sel = p.figuren[0] ? p.figuren[0].id : null;
+    const buehne = h('div', { class: 'st-r-buehne' }), blHost = h('div', { class: 'st-r-bloecke' }), figs = h('div', { class: 'st-figuren' });
+    const sp = LA.Spieler.spiele(buehne, p, { tempo: TEMPI[1], ton: false,
+      onSchritt: s => { if (ed) ed.aktiv(s.aktiv.filter(a => a.figur === sel).map(a => a.pfad)); }, onHalt: () => { if (ed) ed.aktiv(null); } });
     const zeigeFig = () => {
       if (ed) ed.destroy();
       blHost.replaceChildren();
@@ -1052,11 +1019,9 @@
       LA.Blocks.figurNamen(namen);
       ed = f ? LA.Blocks.editor(blHost, f.programm, { layout: 'stapel', readonly: true }) : null;
     };
-    const steuer = steuerkreuz(r => eingabe([{ typ: 'taste', richtung: r }]));
-    steuer.hidden = !p.figuren.some(x => x.programm.skripte.some(sk => sk.wenn.typ === 'taste'));
-    host.append(h('div', { class: 'st-r-werk' }, h('div', { class: 'st-r-buehne' }, feld, antw.el, h('div', { class: 'st-eingabe' }, start, stopp, anfang, steuer)), h('div', { class: 'st-r-prog' }, figs, blHost)));
+    host.append(h('div', { class: 'st-r-werk' }, buehne, h('div', { class: 'st-r-prog' }, figs, blHost)));
     zeigeFig();
-    return () => { halt(); if (ed) ed.destroy(); };
+    return () => { sp.aufraeumen(); if (ed) ed.destroy(); };
   }
 
   LA.app = {

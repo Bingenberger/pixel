@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 const texts = Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json'));
 globalThis.LA_DATA = { manifest, texts, assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'components/programm.js', 'components/interp.js', 'components/pixel.js', 'components/buehne.js']
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'components/programm.js', 'components/interp.js', 'components/pixel.js', 'components/buehne.js', 'components/spieler.js']
   .forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, A = LA.app, Bu = LA.Buehne;
@@ -375,6 +375,59 @@ test('Manifest: Einstellungen der Vorgabe passen zu Karten und Stufen', () => {
   assert.deepStrictEqual([s.maxFiguren, i.maxFiguren.min, i.maxFiguren.max], [8, 1, 8]);
   assert.deepStrictEqual([s.auftrag, i.auftrag.text, i.auftrag.max], ['', true, 200]);
   assert.deepStrictEqual([s.startprojekt, i.startprojekt.datei, i.startprojekt.max], ['', '.codingprojekt', A.START_MAX]);
+});
+
+/* ---------- Auftrag 17: Als App speichern ---------- */
+const fs = require('fs');
+/** Bausteine wie in der gebauten Datei: Kennzeile vor jedem Modul (build.py) */
+function quellenAusDateien() {
+  const kennung = f => '/* ===== ' + f + ' ===== */\n' + fs.readFileSync(path.join(root, f), 'utf8');
+  const js = ['base', 'rng', 'speech', 'storage', 'profiles'].map(x => 'core/' + x + '.js').concat(['programm', 'interp', 'pixel', 'blocks', 'buehne', 'spieler'].map(x => 'core/components/' + x + '.js'));
+  const css = ['core/core.css', 'core/components/blocks.css', 'core/components/buehne.css', 'core/components/spieler.css'];
+  const q = { schrift: '@font-face{font-family:"Lernapps Schrift";src:url(data:font/woff2;base64,AAAA)}', css: {}, js: {} };
+  LA.Spieler.zerlege(css.map(kennung).join('\n') + '\n/* ===== apps/s1_studio/app.css ===== */\n.st{}', q.css);
+  LA.Spieler.zerlege(js.map(kennung).join('\n') + '\n/* ===== apps/s1_studio/app.js ===== */\nLA.app = {};', q.js);
+  return q;
+}
+
+test('Als App speichern: eigenständige Datei nur mit Spieler und Projekt', () => {
+  const q = quellenAusDateien();
+  assert.deepStrictEqual(Object.keys(q.css).slice(0, 2), ['core/core.css', 'core/components/blocks.css']);
+  const p = A.karteProjekt('s4c'); p.titel = 'Mein <Fang> & Spiel';
+  const html = LA.Spieler.datei(q, p);
+  assert.ok(html.startsWith('<!DOCTYPE html>') && html.includes('<title>Mein &lt;Fang&gt; &amp; Spiel</title>'), 'Titel maskiert');
+  assert.ok(!/blocks\.js|blocks\.css|LA\.Blocks|bl-palette|apps\/s1_studio/.test(html), 'kein Blockeditor, nichts aus dem Studio');
+  assert.ok(!/<\/script>\s*<script>[\s\S]*<\/script[^>]*>[\s\S]*Mein <Fang>/.test(html), 'Projekt sicher eingebettet');
+  const daten = html.match(/var LA_PROJEKT = (.*);\n/)[1];
+  assert.ok(!daten.includes('<'), 'spitze Klammern im Projekt maskiert');
+  const proj = JSON.parse(daten);
+  assert.strictEqual(proj.titel, p.titel);
+  assert.ok(!('karte' in proj), 'ohne Auftragskarte');
+  assert.deepStrictEqual(proj.figuren, p.figuren);
+  const data = JSON.parse(html.match(/var LA_DATA = (.*);\n/)[1]);
+  assert.ok(Object.keys(data.texts).every(k => /^(bu|ip|sp|bl\.w)\.|^k\.(start|stopp|anfang)$/.test(k)), 'nur Texte des Spielers');
+  assert.ok(data.texts['sp.antwort'] && data.texts['bu.bild.pixel'] !== undefined || data.texts['bu.titel']);
+  assert.deepStrictEqual(Object.keys(data.assets.tiere).sort(), [...new Set(p.figuren.map(f => f.bild).filter(b => ['katze', 'hund', 'hase', 'baer', 'maus', 'frosch', 'pinguin', 'loewe'].includes(b)))].sort(), 'nur die Tiere des Projekts');
+  for (const f of LA.Spieler.JS) assert.ok(html.includes('/* ===== ' + f + ' ===== */'), f);
+  assert.ok(Buffer.byteLength(html) < 300 * 1024, 'klein: ' + Math.round(Buffer.byteLength(html) / 1024) + ' KB');
+  assert.throws(() => LA.Spieler.datei({ schrift: '', css: q.css, js: {} }, p), /Baustein fehlt/);
+  assert.strictEqual(LA.Spieler.dateiName('Mein Quiz?'), 'Mein Quiz.html');
+});
+
+test('App-Datei läuft: Spieler startet in einer nachgebauten Seite ohne Studio', () => {
+  // Skripte der Datei in einer frischen Umgebung ausführen; geprüft wird nur, dass der Spieler aufgebaut wird (Lauf: Browser-Test)
+  const html = LA.Spieler.datei(quellenAusDateien(), A.karteProjekt('s6c'));
+  const vm = require('vm');
+  const skripte = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  assert.strictEqual(skripte.length, 3);
+  const gebaut = [];
+  const el = () => ({ append(...k) { gebaut.push(...k); }, querySelector: () => el(), addEventListener() {}, setAttribute() {}, classList: { add() {}, toggle() {}, remove() {} }, style: {}, dataset: {} });
+  const sandbox = { console, document: { getElementById: () => el(), addEventListener() {} }, Math, JSON, Date, setTimeout, clearTimeout };
+  sandbox.globalThis = sandbox; sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(skripte[0] + skripte[1], sandbox);
+  assert.ok(sandbox.LA.Spieler && sandbox.LA.Buehne && sandbox.LA.Interp && !sandbox.LA.Blocks && !sandbox.LA.shell, 'nur Spieler-Bausteine');
+  assert.strictEqual(sandbox.LA.Buehne.pruefe(sandbox.LA_PROJEKT).projekt.titel, 'Quiz');
 });
 
 console.log(`${n} Tests bestanden (s1_studio).`);
