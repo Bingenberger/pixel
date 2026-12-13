@@ -1,0 +1,35 @@
+{
+  "schlagzeile": "Kinder programmieren ihr eigenes Spiel",
+  "musik": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "clips": [
+    {
+      "video": "pixel-reels",
+      "szene": "s-karten",
+      "tempo": 1.2,
+      "zeile": "Auftragskarten führen hinein"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "s-hallo",
+      "tempo": 1.5,
+      "zeile": "Erst vorhersagen, dann starten"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "s-fang",
+      "tempo": 1.3,
+      "zeile": "Eigene Spiele bauen"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "s-app",
+      "tempo": 1.4,
+      "zeile": "Als App mit nach Hause"
+    }
+  ]
+}

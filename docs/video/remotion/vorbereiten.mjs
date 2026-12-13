@@ -3,6 +3,7 @@
 // Ohne Ton wird die Sprechdauer geschätzt.
 //
 //   node vorbereiten.mjs pixel-erklaervideo
+//   node vorbereiten.mjs --nur-dateien      # nur Schrift und Figuren nach public/pixel (Reels, Slides)
 //
 // Tonspuren (aus sprecher/sprechen.py) liegen in public/<name>/ton/{intro,<szene>,outro}.wav
 
@@ -20,6 +21,19 @@ const VORLAUF = 0.4; // Sekunden Stille vor dem Sprechen
 const NACHLAUF = 0.7; // Sekunden nach dem Sprechen
 const MAX_TEMPO = 1.6; // Aufnahme höchstens so viel schneller abspielen, wenn sie länger ist als der Text
 
+// Schrift und Figuren aus dem Lernpaket (Andika, Eule, Pixel) für Titelkarten und Grafiken
+const PIXEL = join(VIDEOS, "..", "..");
+mkdirSync(join(HIER, "public", "pixel"), { recursive: true });
+for (const [von, nach] of [
+  ["assets/fonts/andika-400.woff2", "andika-400.woff2"],
+  ["assets/fonts/andika-700.woff2", "andika-700.woff2"],
+  ["assets/svg/eule-grau.svg", "eule.svg"],
+  ["assets/svg/pixel/pixel_freut_rechts.svg", "pixel.svg"],
+  ["assets/svg/pixel/pixel_laeuft_rechts.svg", "pixel-laeuft.svg"],
+]) copyFileSync(join(PIXEL, von), join(HIER, "public", "pixel", nach));
+// --nur-dateien: nur Schrift und Figuren bereitstellen (für Reels und Slides)
+if (process.argv[2] === "--nur-dateien") process.exit(0);
+
 const name = process.argv[2];
 if (!name) throw new Error("Aufruf: node vorbereiten.mjs <name>, z. B. pixel-erklaervideo");
 
@@ -31,16 +45,7 @@ const geraet = JSON.parse(readFileSync(join(ausgabe, "geraet.json"), "utf8"));
 const pub = join(HIER, "public", name);
 mkdirSync(join(pub, "ton"), { recursive: true });
 copyFileSync(join(ausgabe, "aufnahme.mp4"), join(pub, "aufnahme.mp4"));
-// Schrift und Figuren aus dem Lernpaket (Andika, Eule, Pixel) für Titelkarten und Grafiken
-const PIXEL = join(VIDEOS, "..", "..");
-mkdirSync(join(HIER, "public", "pixel"), { recursive: true });
-for (const [von, nach] of [
-  ["assets/fonts/andika-400.woff2", "andika-400.woff2"],
-  ["assets/fonts/andika-700.woff2", "andika-700.woff2"],
-  ["assets/svg/eule-grau.svg", "eule.svg"],
-  ["assets/svg/pixel/pixel_freut_rechts.svg", "pixel.svg"],
-  ["assets/svg/pixel/pixel_laeuft_rechts.svg", "pixel-laeuft.svg"],
-]) copyFileSync(join(PIXEL, von), join(HIER, "public", "pixel", nach));
+
 
 function ton(id, satz) {
   const datei = join(pub, "ton", `${id}.wav`);

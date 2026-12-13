@@ -154,11 +154,12 @@ Werte: Zahl, `{ "z": "Name" }` oder `{ "zufall": [von, bis] }`, die beiden letzt
 Der Ordner `dist/` liegt im Repository. `.github/workflows/pages.yml` veröffentlicht ihn bei jedem Push auf `main`, der `dist/` ändert.
 Einmalig einschalten: Repository → Settings → Pages → Source „GitHub Actions“. Die Seite steht dann unter `https://bingenberger.github.io/pixel/`.
 
-## Erklärvideo für Lehrkräfte
+## Erklärvideo, Reels und Slides
 
 `docs/video/` enthält Aufnahme-Skript (Playwright), Sprechertext (VoiceStudio) und Schnitt (Remotion) für ein
-Erklärvideo von etwa zehn Minuten: Übersicht, Bedienung, Lernapps, Studio, Bereich für Lehrkräfte, Wege in die
-Klasse. Video, Ton und Untertitel bleiben lokal (`docs/video/fertig/`). Ablauf und Dateien: `docs/video/README.md`.
+Erklärvideo von etwa acht Minuten: Übersicht, Bedienung, Lernapps, Studio, Bereich für Lehrkräfte, Wege in die
+Klasse. Dazu drei Instagram-Reels (Hochformat, mit Musik) und acht quadratische Slides. Videos, Ton, Musik und
+Bilder bleiben lokal (`docs/video/fertig/`). Ablauf und Dateien: `docs/video/README.md`.
 
 ## Festlegungen im Kern (wo CODING_LERNAPPS.md Spielraum lässt)
 

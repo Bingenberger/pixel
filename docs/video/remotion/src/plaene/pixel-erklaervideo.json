@@ -77,7 +77,7 @@
         "b": 1920,
         "h": 159,
         "ab": 97,
-        "bis": 298
+        "bis": 297
       },
       "blatt": null
     },
@@ -106,7 +106,7 @@
       "art": "aufnahme",
       "bild": {
         "von": 405,
-        "laenge": 225,
+        "laenge": 226,
         "schnitt": null,
         "tempo": 1
       },
@@ -115,7 +115,7 @@
         "y": 249,
         "b": 392,
         "h": 383,
-        "ab": 87,
+        "ab": 88,
         "bis": null
       },
       "blatt": null
@@ -149,8 +149,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 629,
-        "laenge": 267,
+        "von": 631,
+        "laenge": 268,
         "schnitt": null,
         "tempo": 1
       },
@@ -188,7 +188,7 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 897,
+        "von": 899,
         "laenge": 302,
         "schnitt": null,
         "tempo": 1
@@ -220,10 +220,10 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 1199,
-        "laenge": 340,
+        "von": 1201,
+        "laenge": 262,
         "schnitt": null,
-        "tempo": 1.003
+        "tempo": 1
       },
       "zoom": {
         "x": 46,
@@ -231,7 +231,7 @@
         "b": 1828,
         "h": 486,
         "ab": 0,
-        "bis": 336
+        "bis": 260
       },
       "blatt": null
     },
@@ -264,8 +264,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 1539,
-        "laenge": 210,
+        "von": 1463,
+        "laenge": 198,
         "schnitt": null,
         "tempo": 1
       },
@@ -274,7 +274,7 @@
         "y": 308,
         "b": 1801,
         "h": 459,
-        "ab": 118,
+        "ab": 106,
         "bis": null
       },
       "blatt": null
@@ -298,8 +298,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 1749,
-        "laenge": 239,
+        "von": 1661,
+        "laenge": 228,
         "schnitt": null,
         "tempo": 1
       },
@@ -335,10 +335,10 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 1988,
-        "laenge": 414,
+        "von": 1889,
+        "laenge": 407,
         "schnitt": null,
-        "tempo": 1.035
+        "tempo": 1.018
       },
       "zoom": null,
       "blatt": null
@@ -362,11 +362,11 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 2402,
+        "von": 2296,
         "laenge": 268,
         "schnitt": {
           "ab": 0,
-          "laenge": 86
+          "laenge": 87
         },
         "tempo": 1
       },
@@ -404,8 +404,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 2756,
-        "laenge": 340,
+        "von": 2651,
+        "laenge": 341,
         "schnitt": {
           "ab": 0,
           "laenge": 86
@@ -417,7 +417,7 @@
         "y": 308,
         "b": 1801,
         "h": 511,
-        "ab": 0,
+        "ab": 1,
         "bis": null
       },
       "blatt": null
@@ -441,13 +441,13 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 3182,
+        "von": 3079,
         "laenge": 340,
         "schnitt": {
           "ab": 0,
-          "laenge": 86
+          "laenge": 87
         },
-        "tempo": 1.379
+        "tempo": 1.38
       },
       "zoom": {
         "x": 59,
@@ -483,11 +483,11 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 3608,
-        "laenge": 342,
+        "von": 3506,
+        "laenge": 341,
         "schnitt": {
           "ab": 0,
-          "laenge": 86
+          "laenge": 87
         },
         "tempo": 1
       },
@@ -525,20 +525,20 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 4036,
-        "laenge": 340,
+        "von": 3933,
+        "laenge": 341,
         "schnitt": {
           "ab": 0,
           "laenge": 86
         },
-        "tempo": 1.133
+        "tempo": 1.134
       },
       "zoom": {
         "x": 22,
         "y": 154,
         "b": 1482,
         "h": 766,
-        "ab": 0,
+        "ab": 1,
         "bis": null
       },
       "blatt": null
@@ -562,7 +562,7 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 4462,
+        "von": 4360,
         "laenge": 341,
         "schnitt": {
           "ab": 0,
@@ -604,11 +604,11 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 4889,
-        "laenge": 367,
+        "von": 4787,
+        "laenge": 366,
         "schnitt": {
           "ab": 0,
-          "laenge": 182
+          "laenge": 183
         },
         "tempo": 1
       },
@@ -618,7 +618,7 @@
         "b": 1871,
         "h": 410,
         "ab": 90,
-        "bis": 284
+        "bis": 283
       },
       "blatt": null
     },
@@ -641,10 +641,10 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 5438,
-        "laenge": 363,
+        "von": 5336,
+        "laenge": 362,
         "schnitt": null,
-        "tempo": 1.485
+        "tempo": 1.482
       },
       "zoom": {
         "x": 307,
@@ -652,7 +652,7 @@
         "b": 1306,
         "h": 692,
         "ab": 81,
-        "bis": 141
+        "bis": 142
       },
       "blatt": null
     },
@@ -675,7 +675,7 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 5801,
+        "von": 5698,
         "laenge": 274,
         "schnitt": null,
         "tempo": 1
@@ -712,7 +712,7 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 6075,
+        "von": 5972,
         "laenge": 382,
         "schnitt": {
           "ab": 0,
@@ -747,8 +747,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 6655,
-        "laenge": 286,
+        "von": 6552,
+        "laenge": 287,
         "schnitt": null,
         "tempo": 1
       },
@@ -757,7 +757,7 @@
         "y": 329,
         "b": 395,
         "h": 749,
-        "ab": 66,
+        "ab": 67,
         "bis": null
       },
       "blatt": null
@@ -786,11 +786,11 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 6941,
+        "von": 6839,
         "laenge": 302,
         "schnitt": {
           "ab": 0,
-          "laenge": 205
+          "laenge": 192
         },
         "tempo": 1
       },
@@ -821,8 +821,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 7448,
-        "laenge": 204,
+        "von": 7333,
+        "laenge": 205,
         "schnitt": null,
         "tempo": 1
       },
@@ -860,8 +860,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 7652,
-        "laenge": 304,
+        "von": 7538,
+        "laenge": 303,
         "schnitt": null,
         "tempo": 1
       },
@@ -887,7 +887,7 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 7956,
+        "von": 7841,
         "laenge": 183,
         "schnitt": null,
         "tempo": 1
@@ -914,8 +914,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 8139,
-        "laenge": 265,
+        "von": 8024,
+        "laenge": 266,
         "schnitt": null,
         "tempo": 1
       },
@@ -941,8 +941,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 8403,
-        "laenge": 237,
+        "von": 8290,
+        "laenge": 236,
         "schnitt": null,
         "tempo": 1
       },
@@ -978,8 +978,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 8640,
-        "laenge": 505,
+        "von": 8525,
+        "laenge": 506,
         "schnitt": {
           "ab": 0,
           "laenge": 19
@@ -1020,17 +1020,17 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 9164,
-        "laenge": 305,
+        "von": 9051,
+        "laenge": 442,
         "schnitt": null,
-        "tempo": 1
+        "tempo": 1.04
       },
       "zoom": {
         "x": 425,
         "y": 10,
         "b": 1069,
         "h": 1059,
-        "ab": 103,
+        "ab": 99,
         "bis": null
       },
       "blatt": null
@@ -1059,10 +1059,10 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 9469,
-        "laenge": 557,
+        "von": 9493,
+        "laenge": 605,
         "schnitt": null,
-        "tempo": 1.313
+        "tempo": 1.428
       },
       "zoom": null,
       "blatt": null
@@ -1144,11 +1144,11 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 10026,
+        "von": 10098,
         "laenge": 384,
         "schnitt": {
           "ab": 0,
-          "laenge": 19
+          "laenge": 20
         },
         "tempo": 1
       },
@@ -1157,12 +1157,12 @@
         "y": 234,
         "b": 1906,
         "h": 247,
-        "ab": 1,
+        "ab": 0,
         "bis": null
       },
       "blatt": {
         "datei": "pixel-erklaervideo/heft1-s10.png",
-        "ab": 201
+        "ab": 200
       }
     },
     {
@@ -1189,8 +1189,8 @@
       ],
       "art": "aufnahme",
       "bild": {
-        "von": 10429,
-        "laenge": 385,
+        "von": 10502,
+        "laenge": 384,
         "schnitt": null,
         "tempo": 1
       },

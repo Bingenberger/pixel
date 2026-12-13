@@ -1,0 +1,35 @@
+{
+  "schlagzeile": "Für Lehrkräfte: sehen, wo es hakt",
+  "musik": "ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "clips": [
+    {
+      "video": "pixel-reels",
+      "szene": "l-auswertung",
+      "tempo": 1.2,
+      "zeile": "Typische Fehler erkennen"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "l-klasse",
+      "tempo": 1.2,
+      "zeile": "Die ganze Klasse auf einen Blick"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "l-material",
+      "tempo": 1.0,
+      "zeile": "Hefte und Material kostenlos"
+    },
+    {
+      "video": "pixel-reels",
+      "szene": "l-qr",
+      "tempo": 1.3,
+      "zeile": "Per QR-Code direkt zur Übung"
+    }
+  ]
+}

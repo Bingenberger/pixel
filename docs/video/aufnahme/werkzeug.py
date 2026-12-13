@@ -7,7 +7,7 @@ Mauszeiger mit Klick-Welle ein und schreibt Szenenmarken mit. Ergebnis je Video:
     ausgabe/<name>/szenen.json    – [{id, start, ende, zoom?, bild?, schnitt?}] in Sekunden
 
 Übernommen aus den Erklärvideos von abgen und dem Grundschul-Wörterbuch. Aufgenommen wird das
-gebaute dist/ (wie auf GitHub Pages), ausgeliefert über einen kleinen http-Server.
+gebaute dist/, unter der Adresse von GitHub Pages (BASIS) aus dem lokalen Ordner ausgeliefert.
 """
 
 from __future__ import annotations
@@ -16,11 +16,9 @@ import base64
 import json
 import math
 import shutil
-import functools
 import os
-import http.server
+import mimetypes
 import subprocess
-import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -30,8 +28,13 @@ from playwright.sync_api import Page, sync_playwright
 FPS = 30
 GERAETE = {
     "desktop": {"viewport": (1440, 810), "video": (1920, 1080), "touch": False},
+    # Hochformat 4:5 (wie ein Tablet hochkant) für die Instagram-Reels
+    "hoch": {"viewport": (720, 900), "video": (1080, 1350), "touch": False},
 }
 AUSGABE = Path(__file__).resolve().parent.parent / "ausgabe"
+# Adresse wie auf GitHub Pages: Link-Dialog und QR-Codes zeigen das echte Ziel. Ausgeliefert wird
+# trotzdem das lokale dist/ (Playwright-Routing, kein Netz nötig).
+BASIS = "https://bingenberger.github.io/pixel/"
 DIST = Path(__file__).resolve().parents[3] / "dist"
 
 # Mauszeiger und Klick-Welle – nur für die Aufnahme, die App selbst bleibt unverändert.
@@ -95,7 +98,7 @@ def _verlauf(dauer: float, takt: float = 1 / 60):
 
 
 class Aufnahme:
-    """``with Aufnahme("pixel-erklaervideo") as a:`` – startet einen http-Server für dist/
+    """``with Aufnahme("pixel-erklaervideo") as a:`` – liefert dist/ unter der Pages-Adresse aus
     und öffnet die Übersichtsseite in einem frischen Browser (leerer Speicher)."""
 
     def __init__(self, name: str, geraet: str = "desktop"):
@@ -119,15 +122,13 @@ class Aufnahme:
             raise SystemExit("dist/ fehlt – erst python3 build.py --all --scorm")
         shutil.rmtree(self.ziel, ignore_errors=True)
         self.bilder.mkdir(parents=True)
-        leise = type("Leise", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None})
-        self._server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(leise, directory=str(DIST)))
-        threading.Thread(target=self._server.serve_forever, daemon=True).start()
-        self.basis = f"http://127.0.0.1:{self._server.server_address[1]}/"
+        self.basis = BASIS
         self._pw = sync_playwright().start()
         self._browser = self._pw.chromium.launch(args=["--lang=de-DE", "--hide-scrollbars"])
         self._ctx = self._browser.new_context(
             viewport={"width": self.breite, "height": self.hoehe}, device_scale_factor=self.skala,
             locale="de-DE", timezone_id="Europe/Berlin", accept_downloads=True)
+        self._ctx.route(BASIS + "**", self._dist)
         self._ctx.add_init_script(STIMME_JS)
         self._ctx.add_init_script(ZEIGER_JS)
         self.seite: Page = self._ctx.new_page()
@@ -139,7 +140,6 @@ class Aufnahme:
         self.stopp()
         self._browser.close()
         self._pw.stop()
-        self._server.shutdown()
         if exc[0] is None:
             self._video_bauen()
 
@@ -156,6 +156,17 @@ class Aufnahme:
             self._screencast_aus()
             if self.szenen:
                 self.szenen[-1]["ende"] = round(self.t_ende - self.t0, 3)
+
+    @staticmethod
+    def _dist(route) -> None:
+        """Anfragen an BASIS aus dist/ beantworten."""
+        pfad = route.request.url[len(BASIS):].split("?")[0].split("#")[0] or "index.html"
+        datei = (DIST / pfad).resolve()
+        if DIST.resolve() not in datei.parents or not datei.is_file():
+            route.fulfill(status=404, body="nicht gefunden")
+            return
+        art = mimetypes.guess_type(datei.name)[0] or "application/octet-stream"
+        route.fulfill(status=200, body=datei.read_bytes(), headers={"Content-Type": art + ("; charset=utf-8" if art.startswith("text/") else "")})
 
     def _screencast_an(self, seite: Page) -> None:
         self._cdp = self._ctx.new_cdp_session(seite)

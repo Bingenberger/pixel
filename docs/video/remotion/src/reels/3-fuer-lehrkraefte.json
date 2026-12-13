@@ -1,0 +1,130 @@
+{
+  "name": "3-fuer-lehrkraefte",
+  "schlagzeile": "Für Lehrkräfte: sehen, wo es hakt",
+  "musik": "reels/musik/ikoliks-children-ukulele-upbeat-positive-pop-rock-622115.mp3",
+  "musikAb": 0,
+  "dauer": 719,
+  "takt": {
+    "bpm": 100,
+    "erster": 0.58
+  },
+  "schlaege": [
+    17,
+    35,
+    53,
+    71,
+    89,
+    107,
+    125,
+    143,
+    161,
+    179,
+    197,
+    215,
+    233,
+    251,
+    269,
+    287,
+    305,
+    323,
+    341,
+    359,
+    377,
+    395,
+    413,
+    431,
+    449,
+    467,
+    485,
+    503,
+    521,
+    539,
+    557,
+    575,
+    593,
+    611,
+    629,
+    647,
+    665,
+    683,
+    701
+  ],
+  "clips": [
+    {
+      "video": "pixel-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 2873,
+      "ab": 0,
+      "laenge": 161,
+      "tempo": 1.248,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Typische Fehler erkennen"
+    },
+    {
+      "video": "pixel-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 3074,
+      "ab": 161,
+      "laenge": 144,
+      "tempo": 1.14,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Die ganze Klasse auf einen Blick"
+    },
+    {
+      "video": "pixel-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 3473,
+      "ab": 305,
+      "laenge": 144,
+      "tempo": 1.048,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Hefte und Material kostenlos"
+    },
+    {
+      "video": "pixel-reels/aufnahme.mp4",
+      "quelle": {
+        "b": 1080,
+        "h": 1350
+      },
+      "von": 3624,
+      "ab": 449,
+      "laenge": 162,
+      "tempo": 1.262,
+      "ausschnitt": {
+        "x": 0,
+        "y": 0,
+        "b": 1080,
+        "h": 1350
+      },
+      "zeile": "Per QR-Code direkt zur Übung"
+    }
+  ],
+  "abspann": {
+    "ab": 611,
+    "laenge": 108
+  }
+}
