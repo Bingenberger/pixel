@@ -415,11 +415,11 @@ seite(21, 6, 'programme', 's21.ichkann', [{ app: 'r6_zaehler', modus: 'ende' }],
   s.bild(BREITE - 14, KOPF, { typ: 'datei', pfad: 'heft/grafik/lupe.svg' }, { w: 14, h: 14 });
   merke(s, KOPF + 15, 's21.intro', 16);
   let y = s.anweisung(0, KOPF + 35, BREITE, 'write', c.T('s21.anweisung')).unten + 4;
-  const sp = [34, 60, 86], tb = s.tabelle(0, y, sp, 4, 40, null);
+  const sp = [34, 60, 86], tb = s.tabelle(0, y + 10, sp, 3, 40, null);
   s.rechteck(0, y, BREITE, 10, { farbe: '#8d969c', fuellung: FARBE.hell, rund: false, stark: 0.4 });
   [c.T('s21.geraet'), c.T('s21.was'), c.T('s21.wann')].forEach((k, i) => s.text(tb.spalteX(i) + 1.5, y + 1, sp[i] - 3, 8, k, { size: 13, farbe: FARBE.blau }));
   ['fussball', 'aufzug', 'kasse'].forEach((g, i) => {
-    const yy = y + 40 * (i + 1) - 28;
+    const yy = y + 10 + 40 * i + 6;
     geraet(s, 5, yy + 1, g, 22);
     s.text(1, yy + 23, 32, 6, c.T('g.' + g), { size: 11, align: 'center', farbe: FARBE.grau });
     s.loesung(tb.spalteX(1) + 2, yy + 2, sp[1] - 4, 12, c.T('s21.' + g + '.was'), { size: 13 });

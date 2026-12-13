@@ -1014,6 +1014,13 @@
   "h": 384,
   "sha256": "5751e70651aa03ecc5f59b76a2e49bef24ab04b9f04537da3e2ed2881c775e63"
  },
+ "symbol_aufzug": {
+  "datei": "symbol_aufzug.png",
+  "mime": "image/png",
+  "w": 128,
+  "h": 128,
+  "sha256": "f62a43d3d24f04fa825992ba1c689e5c6b8b6094e08e585bd4acb984550ff797"
+ },
  "symbol_backofen": {
   "datei": "symbol_backofen.svg",
   "mime": "image/svg+xml",
@@ -1077,6 +1084,13 @@
   "h": 384,
   "sha256": "5780cf03fa2aaf1885cae530b92881fa4d478811dc6443918a4b9d4370fd4742"
  },
+ "symbol_fussball": {
+  "datei": "symbol_fussball.svg",
+  "mime": "image/svg+xml",
+  "w": 1152,
+  "h": 1152,
+  "sha256": "2b06c429a598987632f105d6c0496984ecb4fe6b0f50bb9e6457cb1188ac16c5"
+ },
  "symbol_giesskanne": {
   "datei": "symbol_giesskanne.svg",
   "mime": "image/svg+xml",
@@ -1111,6 +1125,20 @@
   "w": 384,
   "h": 384,
   "sha256": "37fa85ec01c9c38b38f96513e76b3a70e4960124221baaa33ab028013cf07ad4"
+ },
+ "symbol_kasse": {
+  "datei": "symbol_kasse.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "040af52583a5524668a994c1a41e86f8159770d2e686c659c620f0f3a8af7b25"
+ },
+ "symbol_klingel": {
+  "datei": "symbol_klingel.svg",
+  "mime": "image/svg+xml",
+  "w": 2304,
+  "h": 2304,
+  "sha256": "bd23a5a001f62dfd85107b650704dcb77fcee85a088483408ae7c3c868423cd2"
  },
  "symbol_kuchen": {
   "datei": "symbol_kuchen.svg",
@@ -1168,12 +1196,40 @@
   "h": 384,
   "sha256": "889afe8218ea77db7099ca0862801adf20acd8e74fb7cc148cc7a494e2764e01"
  },
+ "symbol_strassenlaterne": {
+  "datei": "symbol_strassenlaterne.svg",
+  "mime": "image/svg+xml",
+  "w": 768,
+  "h": 768,
+  "sha256": "74b3ac47a90b8afff4a04cdbc46447145e7e849b15151ccd3c72d82b02282f8e"
+ },
  "symbol_teller": {
   "datei": "symbol_teller.svg",
   "mime": "image/svg+xml",
   "w": 512,
   "h": 512,
   "sha256": "b908523c07c23cb4818c20e73b7c85fa35c82ae311f92f73ea774c1952d7290b"
+ },
+ "symbol_toaster": {
+  "datei": "symbol_toaster.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "b2d0122b5260e5d6bc43ab736621cca1c9c458de3cbaaa5ba0debde66314449f"
+ },
+ "symbol_tuer": {
+  "datei": "symbol_tuer.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "6f1e91c28b2e688ddd2f1876d961b009964f61ba4d95cd39418f5cbf02403b25"
+ },
+ "symbol_waschmaschine": {
+  "datei": "symbol_waschmaschine.svg",
+  "mime": "image/svg+xml",
+  "w": 384,
+  "h": 384,
+  "sha256": "32d9ae61ef9692a066b9e2933d351942edf835c5506da79ba72433ccf88c943d"
  },
  "symbol_wasserhahn": {
   "datei": "symbol_wasserhahn.svg",
