@@ -61,10 +61,10 @@
       if (!st) return box.append(lvui.note(data ? 'Der gespeicherte Stand stammt aus einer anderen App oder Version und kann hier nicht angezeigt werden.' : 'Dieses Kind hat die Übung noch nicht bearbeitet.'));
       lvui.report(box, st);
     },
-    report(box, st) {
+    report(box, st, opts) {
       const p = { id: 'lv', name: '', lp: st.lp || 'S' };
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Lernweg und Umfang:' }), LA.teacher.childSummary(p, st.pdata)));
-      LA.teacher.childReport(box, p, st.pdata, true);
+      LA.teacher.childReport(box, p, st.pdata, true, opts);
       box.append(h('p', { class: 't-mute', text: 'Nur zur Ansicht. Ergebnisse ändern oder löschen ist in LearningView nicht möglich.' }));
     },
 
@@ -86,6 +86,17 @@
           }
           if (!res.data.length) return box.append(lvui.note('Im Kurs sind noch keine Lernenden.'));
           let withData = 0;
+          if (LA.app && typeof LA.app.classView === 'function') {        // eigene Klassenansicht der App; Antippen öffnet den Ansehen-Modus
+            const kids = res.data.map(s => {
+              const name = [s.name, s.surname].filter(x => typeof x === 'string' && x.trim()).join(' ') || 'ohne Namen';
+              const st = lv.unpack(typeof s.data === 'string' ? s.data : '', m.id);
+              if (st) withData++;
+              return { name, pdata: st ? st.pdata : null, note: st ? '' : s.data ? 'Stand nicht lesbar (andere App oder ältere Version)' : 'noch nicht bearbeitet',
+                open: st ? projekt => lvui.showChild(box, name, st, load, { projekt }) : null };
+            });
+            box.append(h('p', { class: 't-mute', text: res.data.length + (res.data.length === 1 ? ' Kind im Kurs, ' : ' Kinder im Kurs, ') + withData + ' mit Lernstand.' }));
+            return LA.app.classView(box, kids);
+          }
           const rows = res.data.map(s => {
             const name = [s.name, s.surname].filter(x => typeof x === 'string' && x.trim()).join(' ') || 'ohne Namen';
             const st = lv.unpack(typeof s.data === 'string' ? s.data : '', m.id);
@@ -99,9 +110,9 @@
       };
       load();
     },
-    showChild(box, name, st, back) {
+    showChild(box, name, st, back, opts) {
       box.replaceChildren(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small t-back', text: '← Zur Klassenübersicht', onclick: back }), h('h3', { text: name })));
-      lvui.report(box, st);
+      lvui.report(box, st, opts);
     },
 
     /* ---------- Einstellungen der Aufgabe ---------- */
@@ -137,6 +148,7 @@
         }
         if (typeof def === 'boolean') { el = h('input', { type: 'checkbox', 'data-set': k, onchange: () => update() }); el.checked = !!val; return h('label', { class: 't-check' }, el, ' ' + i.label); }
         if (typeof def === 'number') return h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: val, onchange: () => update() }));
+        if (i.text || i.datei) return LA.teacher.textSetting(k, i, val, () => update());
         return null;
       }).filter(Boolean);
       const fill = (sel, items, want) => {

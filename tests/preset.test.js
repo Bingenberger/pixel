@@ -114,4 +114,13 @@ test('SCORM: abgeschlossen erst nach der eingestellten Rundenzahl', () => {
   LA.scorm.active = false;
 });
 
+test('parse: Text-Einstellungen gekürzt (settingsInfo.max, sonst 200 Zeichen), Zahlen als Text gehen auch', () => {
+  const M2 = { id: 's1', modes: [{ id: 'studio', levels: [1] }], levels: [{ id: 1 }], settings: { auftrag: '', startprojekt: '', name: '' },
+    settingsInfo: { auftrag: { label: 'A', text: true, max: 10 }, startprojekt: { label: 'S', datei: '.codingprojekt', max: 20000 } } };
+  const p = LA.preset.parse({ v: 1, app: 's1', app_settings: { auftrag: 'x'.repeat(50), startprojekt: 'y'.repeat(25000), name: 'z'.repeat(300) } }, M2);
+  assert.deepStrictEqual([p.app_settings.auftrag.length, p.app_settings.name.length], [10, 200]);
+  assert.ok(!('startprojekt' in p.app_settings), 'zu lang für ein Startprojekt: verworfen statt abgeschnitten (sonst kaputtes JSON)');
+  assert.strictEqual(LA.preset.parse({ v: 1, app: 's1', app_settings: { startprojekt: '{"v":1}' } }, M2).app_settings.startprojekt, '{"v":1}');
+});
+
 console.log(n + ' Tests bestanden (Vorgabe).');

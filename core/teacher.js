@@ -81,6 +81,45 @@
       s.value = value;
       return s;
     },
+    /** Text- und Datei-Einstellungen einer App (settingsInfo mit text: true oder datei: '.endung', max = Zeichen), für Lehrkraftbereich
+        und LearningView. Den Wert trägt ein Eingabefeld mit data-set (Datei: verstecktes Feld); onval(wert) bei jeder Änderung.
+        Datei: Inhalt muss JSON sein und höchstens max Zeichen haben; ihre Prüfung im Einzelnen macht die App. */
+    textSetting(k, i, val, onval) {
+      const max = i.max || 200;
+      if (!i.datei) {
+        const inp = h('input', { type: 'text', 'data-set': k, maxlength: max, 'aria-label': i.label, class: 't-text', onchange: e => onval(e.target.value.trim()) });
+        inp.value = val || '';
+        return h('label', { class: 't-num t-textset' }, i.label + ' ', inp);
+      }
+      const wert = h('input', { type: 'hidden', 'data-set': k });
+      const info = h('span', { class: 't-mute t-datei-info', role: 'status' });
+      const weg = h('button', { type: 'button', class: 'btn btn-small t-datei-weg', text: 'Entfernen', onclick: () => setze('') });
+      const zeige = msg => {
+        let titel = '';
+        try { const o = JSON.parse(wert.value); titel = o && typeof o.titel === 'string' ? ' „' + o.titel + '“' : ''; } catch (e) { /* leer */ }
+        info.textContent = msg || (wert.value ? 'Gesetzt:' + titel + ' (' + wert.value.length + ' Zeichen).' : 'Keine Datei gesetzt.');
+        weg.hidden = !wert.value;
+      };
+      const setze = v => { wert.value = v; zeige(); onval(v); };
+      const file = h('input', { type: 'file', accept: i.datei + ',.json,application/json', 'aria-label': i.label, class: 't-datei', onchange: () => {
+        const f = file.files && file.files[0];
+        file.value = '';
+        if (!f) return;
+        if (f.size > max * 4) return zeige('Die Datei ist zu groß (höchstens ' + max + ' Zeichen).');
+        const rd = new FileReader();
+        rd.onload = () => {
+          const s = String(rd.result || '');
+          let ok = s.length <= max;
+          try { JSON.parse(s); } catch (e) { ok = false; }
+          if (!ok) return zeige(s.length > max ? 'Die Datei ist zu groß (höchstens ' + max + ' Zeichen).' : 'Die Datei konnte nicht gelesen werden.');
+          setze(JSON.stringify(JSON.parse(s)));              // ohne Einrückung: spart Platz in Vorgabe und Link
+        };
+        rd.readAsText(f);
+      } });
+      wert.value = val || '';
+      zeige();
+      return h('div', { class: 't-row t-dateiset' }, h('span', { text: i.label + ':' }), file, weg, info, wert);
+    },
     /** Q2: deutlicher Hinweis, wenn keine deutsche Vorlesestimme da ist (wichtig für Kinder, die noch nicht lesen). */
     voiceWarning(box, important) {
       if (LA.speech.available || !important) return;
@@ -157,7 +196,8 @@
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Kind:' }),
         teacher.select(kids.map(k => [k.id, k.name]), p.id, v => { teacher.child = v; teacher.show('auswertung'); }, 'Kind'),
         teacher.childSummary(p, pd)));
-      teacher.childReport(box, p, pd, false);
+      const oeffne = teacher.oeffne; teacher.oeffne = null;
+      teacher.childReport(box, p, pd, false, oeffne ? { projekt: oeffne } : null);
       box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
         teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
@@ -167,20 +207,20 @@
         (fertig.length ? ' · fertig gemeldet: ' + fertig.join(', ') : '') });
     },
     /** K3: Ansehen-Modus der freien Modi (mode.review(box, daten, ctx)): Projekte des Kindes, nichts ist änderbar. */
-    reviews(box, pd) {
+    reviews(box, pd, opts) {
       const m = LA.data.manifest, app = LA.app || { modes: {} };
       for (const meta of (m.modes || []).filter(x => x.free && app.modes[x.id] && app.modes[x.id].review)) {
         const f = (pd.fertig || {})[meta.id], rb = h('div', { class: 't-review', 'data-mode': meta.id });
         box.append(h('h3', { text: meta.title }), h('p', { class: 't-mute', text: f ? 'Fertig gemeldet am ' + new Date(f.t * 1000).toLocaleDateString('de-DE') + ' (' + Math.round(f.anteil * 100) + ' %).' : 'Noch nicht fertig gemeldet.' }), rb);
         const kopie = JSON.parse(JSON.stringify(pd));
         try {
-          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null,
+          app.modes[meta.id].review(rb, kopie.app || {}, { t, settings: LA.profiles.settings.app, mode: meta, readonly: true, fertig: f || null, oeffne: (opts && opts.projekt) || null,
             store: LA.store.make(kopie, { readonly: true }), onLeave: () => {} });
         } catch (e) { rb.append(h('p', { class: 't-warn', text: 'Die Ansicht konnte nicht aufgebaut werden.' })); }
       }
     },
     /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
-    childReport(box, p, pd, readonly) {
+    childReport(box, p, pd, readonly, opts) {
       const m = LA.data.manifest;
       box.append(h('h3', { text: 'Kompetenzen' }));
       for (const c of LA.log.competenceStats(pd, m)) {
@@ -196,7 +236,7 @@
       }
       box.append(h('p', { class: 't-mute', text: 'Einstufung wie in den Diagnosetests: sicher ab 80 % ohne Hilfe (mindestens 10 Aufgaben), teilweise sicher 50–79 %, Förderbedarf unter 50 %. Grundlage sind die letzten 20 Aufgaben je Kompetenz.' }));
 
-      teacher.reviews(box, pd);
+      teacher.reviews(box, pd, opts);
       box.append(h('h3', { text: 'Fehlertypen' }));
       const errs = LA.log.errorStats(pd, m);
       if (!errs.length) box.append(h('p', { text: 'Bisher keine Fehler protokolliert.' }));
@@ -211,6 +251,10 @@
     /* ---------- Klassenübersicht ---------- */
     tab_klasse(box) {
       const P = LA.profiles, m = LA.data.manifest;
+      if (LA.app && typeof LA.app.classView === 'function') {           // eigene Klassenansicht der App (Studio: Projekte mit Bausteine-Nachweis)
+        return LA.app.classView(box, teacher.children().map(p => ({ name: p.name, pdata: P.loadData(p.id),
+          open: projekt => { teacher.child = p.id; teacher.oeffne = projekt; teacher.show('auswertung'); } })));
+      }
       teacher.classTable(box, teacher.children().map(p => ({ name: p.name, lp: p.lp, stats: LA.log.competenceStats(P.loadData(p.id), m) })));
     },
     /** rows: [{ name, lp, stats, pick? }] – mit pick wird der Name zum Knopf (LearningView: Auswertung des Kindes öffnen). */
@@ -233,7 +277,7 @@
         onchange: e => { s[key] = LA.clamp(parseInt(e.target.value, 10) || s[key], min, max); e.target.value = s[key]; save(); } }));
 
       const fixed = (kind, key) => LA.preset && LA.preset.fixed(kind, key);
-      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
+      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select, button').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
       if (LA.preset && LA.preset.active) box.append(h('p', { class: 't-note t-preset', text: 'Diese Datei wurde mit dem Kursbaukasten erstellt. Grau dargestellte Einstellungen sind festgelegt.' }));
       box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
@@ -263,6 +307,7 @@
           else if (typeof m.settings[k] === 'boolean') box.append(lockIf(check(i.label, () => s.app[k], v => { s.app[k] = v; }), fixed('app', k)));
           else if (typeof m.settings[k] === 'number') box.append(lockIf(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
             onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })), fixed('app', k)));
+          else if (i.text || i.datei) box.append(lockIf(teacher.textSetting(k, i, s.app[k], v => { s.app[k] = v; save(); }), fixed('app', k)));
         }
       }
     },

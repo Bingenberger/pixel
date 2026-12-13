@@ -149,6 +149,23 @@ async function playRound(frame) {
   eq(await p5.evaluate(() => LA.shell.lp), 'Fuchs', 'Lernweg Forscher aus der Vorgabe');
   await p5.goto("about:blank");      /* WebKit hängt beim Schließen einer App-Seite – Seite nur verlassen */
 
+  console.log('• Text- und Datei-Einstellungen (Auftrag 16)');
+  await page.evaluate(() => BK_UI.pick('x4'));
+  await page.locator('#modes input[value="befehl"]').check();
+  await page.fill('#appset input[data-set="auftrag"]', 'Baut zu zweit!');
+  await page.locator('#appset input[type="file"]').setInputFiles({ name: 'tanz.codingprojekt', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ v: 1, titel: 'Tanz', x: 'y'.repeat(9000) }, null, 2)) });
+  await page.waitForFunction(() => /Tanz/.test(document.querySelector('#appset .datei-info').textContent));
+  await page.click('#b-link');
+  const vg = JSON.parse(Buffer.from(new URL(await page.inputValue('#link')).searchParams.get('vorgabe').replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+  eq([vg.app_settings.auftrag, JSON.parse(vg.app_settings.startprojekt).titel], ['Baut zu zweit!', 'Tanz'], 'Text und Datei in der Vorgabe (Datei ohne Einrückung)');
+  ok(await page.waitForFunction(() => /sehr lang/.test(document.querySelector('#msg').textContent), null, { timeout: 5000 }).then(() => true, () => false), 'Hinweis bei sehr langem Link');
+  await page.locator('#appset .datei-weg').click();
+  await page.click('#b-link');
+  ok(!('startprojekt' in (JSON.parse(Buffer.from(new URL(await page.inputValue('#link')).searchParams.get('vorgabe').replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8')).app_settings || {})), 'Datei entfernt');
+  await page.locator('#appset input[type="file"]').setInputFiles({ name: 'k.codingprojekt', mimeType: 'application/json', buffer: Buffer.from('{kaputt') });
+  await page.waitForFunction(() => /nicht gelesen/.test(document.querySelector('#appset .datei-info').textContent));
+  ok(true, 'kaputte Datei wird gemeldet');
+
   console.log('• Ohne Netz und schmal');
   const p6 = page;      /* Hauptseite wiederverwenden (WebKit: neue Seiten nach App-Seiten sehr langsam) */
   await p6.goto('file://' + path.join(DIST, 'baukasten.html'));

@@ -59,6 +59,11 @@
           n.addEventListener('input', () => { const v = Number(n.value); vals[k] = n.value !== '' && Number.isFinite(v) ? Math.max(i.min != null ? i.min : v, Math.min(i.max != null ? i.max : v, v)) : d; onchange(); });
           return h('label', { class: 'link-row link-set' }, h('span', { text: i.label }), n);
         }
+        if (i.text) {                                           // Text (z. B. Auftrag); Dateien (Startprojekt) passen nicht in Link und QR-Code
+          const x = h('input', { type: 'text', 'data-set': k, maxlength: i.max || 200, value: vals[k] || '', 'aria-label': i.label });
+          x.addEventListener('input', () => { vals[k] = x.value.trim(); onchange(); });
+          return h('label', { class: 'link-row link-set' }, h('span', { text: i.label }), x);
+        }
         return null;
       }).filter(Boolean);
     },
@@ -79,7 +84,7 @@
       const warn = h('p', { class: 'link-note', hidden: link.online(), text: 'Ohne Webadresse funktioniert der Link nur auf diesem Gerät.' });
       // Einstellungen der App: Start mit den Einstellungen dieses Geräts
       const cur = (LA.profiles && LA.profiles.settings && LA.profiles.settings.app) || {}, vals = {};
-      for (const k of Object.keys(m.settings || {})) vals[k] = k in cur ? cur[k] : m.settings[k];
+      for (const k of Object.keys(m.settings || {})) if (!((m.settingsInfo || {})[k] || {}).datei) vals[k] = k in cur ? cur[k] : m.settings[k];   // Dateien nicht in Link und QR-Code
       const setRows = link.settingsForm(vals, () => draw());
       const setBox = setRows.length ? h('fieldset', { class: 'link-sets' }, h('legend', { text: 'Einstellungen der App' }), ...setRows,
         h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.' })) : null;

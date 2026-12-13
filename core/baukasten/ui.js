@@ -44,6 +44,8 @@
       }
       if (typeof def === 'boolean') { const cb = h('input', { type: 'checkbox', 'data-set': k, onchange: update }); cb.checked = def; return h('label', { class: 'chk' }, cb, ' ' + i.label); }
       if (typeof def === 'number') return h('label', { class: 'num' }, i.label + ' ', h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: def, oninput: update }));
+      if (i.text) return h('label', { class: 'set-row' }, h('span', { text: i.label }), h('input', { type: 'text', 'data-set': k, maxlength: i.max || 200, oninput: update }));
+      if (i.datei) return dateiSetting(k, i);
       return null;
     }).filter(Boolean));
     $('grp-app').hidden = !box.childNodes.length;
@@ -54,6 +56,30 @@
     $('apps').closest('.step').hidden = true;
     update();
     $('form').scrollIntoView({ block: 'start' });
+  }
+
+  /** Datei als Einstellung (z. B. eigenes Startprojekt): Inhalt muss JSON sein, höchstens i.max Zeichen; Wert im versteckten Feld. */
+  function dateiSetting(k, i) {
+    const max = i.max || 200, wert = h('input', { type: 'hidden', 'data-set': k });
+    const info = h('span', { class: 'datei-info', role: 'status', text: 'Keine Datei gesetzt.' });
+    const weg = h('button', { type: 'button', class: 'datei-weg', text: 'Entfernen', hidden: true, onclick: () => setze('', 'Keine Datei gesetzt.') });
+    const setze = (v, msg) => { wert.value = v; info.textContent = msg; weg.hidden = !v; update(); };
+    const file = h('input', { type: 'file', accept: i.datei + ',.json,application/json', 'aria-label': i.label, onchange: () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        let o = null;
+        try { o = JSON.parse(String(rd.result || '')); } catch (e) { o = null; }
+        const s = o ? JSON.stringify(o) : '';
+        if (!o) return setze('', 'Die Datei konnte nicht gelesen werden.');
+        if (s.length > max) return setze('', 'Die Datei ist zu groß (höchstens ' + max + ' Zeichen).');
+        setze(s, 'Gesetzt' + (typeof o.titel === 'string' ? ': „' + o.titel + '“' : '') + ' (' + s.length + ' Zeichen).');
+      };
+      rd.readAsText(f);
+    } });
+    return h('div', { class: 'set-row set-datei' }, h('span', { text: i.label }), file, weg, info, wert);
   }
 
   /* ---------- 2. Vorgabe aus dem Formular ---------- */
@@ -137,7 +163,8 @@
   async function copyLink() {
     const l = BK.link(base(), app, preset());
     $('link').value = l; $('linkout').hidden = false;
-    try { await navigator.clipboard.writeText(l); say('Link kopiert.'); } catch (e) { $('link').select(); say('Link unten markiert – bitte kopieren.'); }
+    const lang = l.length > 8000 ? ' Achtung: Der Link ist sehr lang (' + l.length + ' Zeichen, z. B. wegen eines Startprojekts). Manche Programme kürzen so lange Links; sicherer sind HTML-Datei oder Lernpaket.' : '';
+    try { await navigator.clipboard.writeText(l); say('Link kopiert.' + lang); } catch (e) { $('link').select(); say('Link unten markiert – bitte kopieren.' + lang); }
   }
 
   /* ---------- Start ---------- */

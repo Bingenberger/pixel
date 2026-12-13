@@ -290,6 +290,19 @@ test('scorm: Arbeitsstand bleibt unter 4000 Zeichen und lässt sich wiederherste
   assert.strictEqual(LA.scorm.init(), false);                          // normale HTML-Datei: SCORM bleibt aus
 });
 
+test('scorm: App-Nachweis (LA.app.scormInfo) im Arbeitsstand, fällt weg, wenn er nicht passt', () => {
+  const p = LA.profiles.freshData(); p.cur = { sym: 1 };
+  const alt = LA.app;
+  LA.app = { scormInfo: pd => ({ karten: 2, projekte: [{ t: 'Quiz', s: 6, b: 'Re En', g: 1 }] }) };
+  assert.deepStrictEqual(JSON.parse(LA.scorm.pack(p, 'S', manifest)).a, { karten: 2, projekte: [{ t: 'Quiz', s: 6, b: 'Re En', g: 1 }] });
+  LA.app = { scormInfo: () => ({ x: 'y'.repeat(5000) }) };
+  const s = LA.scorm.pack(p, 'S', manifest);
+  assert.ok(s.length < 4000 && !('a' in JSON.parse(s)));
+  LA.app = { scormInfo: () => { throw new Error('kaputt'); } };
+  assert.ok(!('a' in JSON.parse(LA.scorm.pack(p, 'S', manifest))), 'Fehler der App bricht den Stand nicht');
+  LA.app = alt;
+});
+
 /* ---------- Erweiterung 1.1 ---------- */
 test('Q1 fmt: Dreiergruppen ab fünf Stellen mit U+202F', () => {
   const N = '\u202F';

@@ -1,7 +1,7 @@
 /* Test-Regal für die Browser-Tests von Regal, Übersicht, Kursbaukasten und LearningView.
    Die Tests sollen nicht davon abhängen, welche Apps es gerade gibt. Deshalb baut dieses Modul Abwandlungen von apps/k0_demo
    in einen temporären Ordner (build.py mit PIXEL_APPS und PIXEL_DIST) – mit verschiedenen Klassen, Bereichen, einer
-   Forscher-Übung, App-Einstellungen, einer Pflicht-Einstellung und verschiedenen Standards (x1/x3 wie k0_demo, x2, x4 eigene). Das echte dist/ bleibt unberührt.
+   Forscher-Übung, App-Einstellungen, einer Pflicht-Einstellung und verschiedenen Standards (x1/x3 wie k0_demo, x2, x4 eigene; x4 mit Text- und Datei-Einstellung). Das echte dist/ bleibt unberührt.
    Nutzung: const fx = require('./regal_fixture.js').build();  → { root, apps, dist, manifests, cleanup() } */
 'use strict';
 const fs = require('fs');
@@ -25,6 +25,8 @@ const VARIANTS = [
     settingsInfo: Object.assign({}, BASE.settingsInfo, { start: { label: 'Startrichtung', options: [['o', 'oben'], ['u', 'unten']] } }),
     requiredSettings: ['start'] }],
   ['x4_studio', { id: 'x4', file: 'x4_studio.html', title: 'Kleines Studio', subtitle: 'Test-App für Klasse 4', klassen: [4], regal: 'studio',
+    settings: Object.assign({}, BASE.settings, { auftrag: '', startprojekt: '' }),                     // Text- und Datei-Einstellung (Auftrag 16)
+    settingsInfo: Object.assign({}, BASE.settingsInfo, { auftrag: { label: 'Auftrag', text: true, max: 40 }, startprojekt: { label: 'Startprojekt', datei: '.codingprojekt', max: 20000 } }),
     competences: [Object.assign({}, BASE.competences[0], { standards: ['GI-P1', 'MKR-6.3', 'MKR-6.4'] })] }]
 ];
 

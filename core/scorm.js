@@ -52,13 +52,17 @@
       return { id: 'lms' + String(id).replace(/[^A-Za-z0-9]/g, '').slice(0, 24), name: first.trim().split(' ')[0].slice(0, 20) || 'Kind' };
     },
 
-    /** Kompakter Arbeitsstand (< 4000 Zeichen): Stufen, Sterne, Kompetenz-Zähler der letzten 20 Aufgaben – keine Rohprotokolle. */
+    /** Kompakter Arbeitsstand (< 4000 Zeichen): Stufen, Sterne, Kompetenz-Zähler der letzten 20 Aufgaben, Nachweis der App (a) – keine Rohprotokolle. */
     pack(pdata, lp, manifest) {
       const k = {};
       for (const c of LA.log.competenceStats(pdata, manifest)) k[c.id] = [c.n, c.ok0, c.recentN, Math.round((c.recentPct || 0) * c.recentN / 100)];
       const state = { v: 1, lp, cur: pdata.cur, st: pdata.stars, r: pdata.rounds, k };
       if (pdata.leitner) state.l = pdata.leitner;
+      if (LA.app && typeof LA.app.scormInfo === 'function') {               // K4: kurzer Nachweis der App (Studio: Bausteine-Nachweis), ohne Projekte
+        try { const a = LA.app.scormInfo(pdata); if (a && typeof a === 'object') state.a = a; } catch (e) { /* ohne Nachweis */ }
+      }
       let s = JSON.stringify(state);
+      if (s.length > MAX_SUSPEND && state.a) { delete state.a; s = JSON.stringify(state); }
       if (s.length > MAX_SUSPEND && state.l) { delete state.l; s = JSON.stringify(state); }
       if (s.length > MAX_SUSPEND) s = JSON.stringify({ v: 1, lp, cur: pdata.cur, st: pdata.stars, r: pdata.rounds });
       return s;

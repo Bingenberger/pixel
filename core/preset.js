@@ -53,7 +53,11 @@
           const t = typeof def[k];
           if (t === 'boolean' && typeof v === 'boolean') as[k] = v;
           else if (t === 'number' && Number.isFinite(Number(v)) && v !== '' && typeof v !== 'boolean') as[k] = Number(v);
-          else if (t === 'string' && (typeof v === 'string' || typeof v === 'number')) as[k] = String(v);
+          else if (t === 'string' && (typeof v === 'string' || typeof v === 'number')) {
+            const i = (m.settingsInfo || {})[k] || {}, max = Number.isInteger(i.max) ? i.max : 200, str = String(v);
+            if (str.length <= max) as[k] = str;
+            else if (!i.datei) as[k] = str.slice(0, max);           // Dateiinhalt (z. B. Startprojekt) nie abschneiden: verwerfen
+          }
         }
         if (Object.keys(as).length) out.app_settings = as;
       }
